@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const PISTES = [
-  { href: "/", titre: "L'accueil", texte: "Ce que fait Compyo, en une journée d'artisan." },
+  { href: "/", titre: "L’accueil", texte: "Ce que fait Compyo, en une journée d’artisan." },
   { href: "/metiers", titre: "Votre métier", texte: "Électricien, plombier, maçon, couvreur… métier par métier." },
   { href: "/questions-frequentes", titre: "Questions fréquentes", texte: "Les réponses courtes aux questions des artisans." },
 ];
@@ -24,7 +24,7 @@ export default function PageIntrouvable() {
   return (
     <PageFil appel={false}>
       <TitrePage question="Cette page existe ?" reponse="Non, ou plus.">
-        <p className="fil-accroche">Le lien est peut-être ancien, ou l&apos;adresse a une faute de frappe.</p>
+        <p className="fil-accroche">Le lien est peut-être ancien, ou l’adresse a une faute de frappe.</p>
       </TitrePage>
       <section className="fil-section fil-cadre">
         <h2 className="fil-h2">Où reprendre</h2>

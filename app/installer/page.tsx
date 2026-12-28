@@ -14,9 +14,9 @@ import { AssistantInstallation } from "@/components/pwa/AssistantInstallation";
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
 export const metadata: Metadata = metaPage({
-  titre: "Installer l'application",
+  titre: "Installer l’application",
   description:
-    "Installez Compyo sur votre téléphone ou votre ordinateur : un appui depuis votre écran d'accueil, sans passer par le navigateur.",
+    "Installez Compyo sur votre téléphone ou votre ordinateur : un appui depuis votre écran d’accueil, sans passer par le navigateur.",
   chemin: "/installer",
   indexer: false,
 });
@@ -26,7 +26,7 @@ export default function InstallerPage() {
     <PageFil appel={false}>
       <TitrePage question="Ça s’installe comment ?" reponse="Depuis cette page, sans magasin d’applications.">
         <p className="fil-accroche">
-          Rien de lourd à télécharger. Compyo s&apos;ouvre ensuite d&apos;un appui. Il lui faut du réseau pour afficher
+          Rien de lourd à télécharger. Compyo s’ouvre ensuite d’un appui. Il lui faut du réseau pour afficher
           vos projets.
         </p>
       </TitrePage>

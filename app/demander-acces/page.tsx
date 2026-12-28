@@ -67,7 +67,7 @@ function FormulaireInscription() {
     setCompteExistant(false);
 
     if (form.motDePasse.length < LONGUEUR_MIN_MOT_DE_PASSE) {
-      setErreur(`Choisissez un mot de passe d'au moins ${LONGUEUR_MIN_MOT_DE_PASSE} caractères.`);
+      setErreur(`Choisissez un mot de passe d’au moins ${LONGUEUR_MIN_MOT_DE_PASSE} caractères.`);
       return;
     }
 
@@ -89,7 +89,7 @@ function FormulaireInscription() {
           return;
         }
         setReessayable(res.status >= 500);
-        setErreur(data?.error ?? "L'envoi a échoué. Réessayez dans un instant.");
+        setErreur(data?.error ?? "L’envoi a échoué. Réessayez dans un instant.");
         return;
       }
 
@@ -130,7 +130,7 @@ function FormulaireInscription() {
         texte={
           envoye.ouvert
             ? "Connectez-vous avec votre email et le mot de passe que vous venez de choisir."
-            : "La bêta est complète pour l'instant : vous êtes sur la liste d'attente. Vous pourrez vous connecter dès que votre compte sera ouvert."
+            : "La bêta est complète pour l’instant : vous êtes sur la liste d’attente. Vous pourrez vous connecter dès que votre compte sera ouvert."
         }
       >
         <Link href="/login" className="fil-bouton">
@@ -143,7 +143,7 @@ function FormulaireInscription() {
   return (
     <CadreCompte
       titre="Créez votre compte Compyo"
-      texte="Gratuit pendant la bêta, sans carte bancaire. Votre espace s'ouvre tout de suite."
+      texte="Gratuit pendant la bêta, sans carte bancaire. Votre espace s’ouvre tout de suite."
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -210,7 +210,7 @@ function FormulaireInscription() {
             </button>
           </div>
           <span id="aide-mdp" className={AIDE}>
-            8 caractères minimum. C&apos;est avec lui que vous vous connecterez.
+            8 caractères minimum. C’est avec lui que vous vous connecterez.
           </span>
         </div>
 
@@ -248,8 +248,8 @@ function FormulaireInscription() {
         </button>
 
         <p className="text-sm text-steel">
-          {PLACES_BETA} places pour cette bêta. Quand elles sont prises, l&apos;inscription vous met sur la liste
-          d&apos;attente. En créant votre compte, vous acceptez nos{" "}
+          {PLACES_BETA} places pour cette bêta. Quand elles sont prises, l’inscription vous met sur la liste
+          d’attente. En créant votre compte, vous acceptez nos{" "}
           <Link href="/cgu" className="underline">
             CGU
           </Link>{" "}

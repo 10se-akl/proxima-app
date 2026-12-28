@@ -11,7 +11,7 @@ import { metaPage } from "@/lib/seo";
 export const metadata: Metadata = metaPage({
   titre: "Créer votre compte Compyo",
   description:
-    "Créez votre compte Compyo, le compagnon administratif des artisans du bâtiment : gratuit pendant la bêta, sans carte bancaire, votre espace s'ouvre tout de suite.",
+    "Créez votre compte Compyo : gratuit pendant la bêta, sans carte bancaire. Devis, relances et factures pour les artisans du bâtiment, sur votre téléphone.",
   chemin: "/demander-acces",
 });
 

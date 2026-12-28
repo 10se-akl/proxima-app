@@ -7,7 +7,7 @@ import { Fonctionnalites } from "@/components/marketing/fil/Fonctionnalites";
 export const metadata: Metadata = metaPage({
   titre: "Fonctionnalités",
   description:
-    "Ce que fait Compyo, avec de vraies captures : un message devient un projet, notes dictées, devis avec vos prix, signature en ligne, relances, factures, planning.",
+    "Ce que fait Compyo, écran par écran : message devenu projet, notes dictées, devis avec vos prix, signature en ligne, relances, factures, planning.",
   chemin: "/fonctionnalites",
 });
 

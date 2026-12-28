@@ -67,22 +67,22 @@ function nomNavigateur(moteur: MoteurRestreint, plateforme: Plateforme): string 
 function instructions(moteur: MoteurRestreint, plateforme: Plateforme): string[] {
   if (moteur === "webview_app") {
     return [
-      "Cette page s'est ouverte dans l'application qui vous a envoyé le lien (WhatsApp, Instagram, Messenger…), pas dans votre navigateur.",
-      "Appuyez sur ⋮ ou ••• en haut de l'écran, puis sur « Ouvrir dans le navigateur » (ou « Ouvrir dans Chrome »).",
-      "Revenez ensuite sur cette page : le bouton d'installation apparaîtra.",
+      "Cette page s’est ouverte dans l’application qui vous a envoyé le lien (WhatsApp, Instagram, Messenger…), pas dans votre navigateur.",
+      "Appuyez sur ⋮ ou ••• en haut de l’écran, puis sur « Ouvrir dans le navigateur » (ou « Ouvrir dans Chrome »).",
+      "Revenez ensuite sur cette page : le bouton d’installation apparaîtra.",
     ];
   }
   if (plateforme === "ios") {
     return [
-      "Sur iPhone et iPad, l'installation passe obligatoirement par le menu de Safari — aucun site n'a le droit de la déclencher lui-même.",
-      "Appuyez sur le bouton Partager (le carré avec une flèche vers le haut), en bas de l'écran.",
-      "Faites défiler, puis appuyez sur « Sur l'écran d'accueil ».",
+      "Sur iPhone et iPad, l’installation passe obligatoirement par le menu de Safari : aucun site n’a le droit de la déclencher lui-même.",
+      "Appuyez sur le bouton Partager (le carré avec une flèche vers le haut), en bas de l’écran.",
+      "Faites défiler, puis appuyez sur « Sur l’écran d’accueil ».",
     ];
   }
   if (moteur === "firefox_android") {
     return [
       "Appuyez sur ⋮ en haut à droite de Firefox.",
-      "Choisissez « Installer » (ou « Ajouter à l'écran d'accueil » selon la version).",
+      "Choisissez « Installer » (ou « Ajouter à l’écran d’accueil » selon la version).",
     ];
   }
   if (moteur === "samsung_internet") {
@@ -92,27 +92,27 @@ function instructions(moteur: MoteurRestreint, plateforme: Plateforme): string[]
     // affiché au-dessus est le vrai chemin.
     if (installationBloqueeParAndroid()) {
       return [
-        "Appuyez sur « Ouvrir cette page dans Chrome », ci-dessus : cette même page s'ouvre dans Chrome.",
+        "Appuyez sur « Ouvrir cette page dans Chrome », ci-dessus : cette même page s’ouvre dans Chrome.",
         "Dans Chrome, appuyez sur « Installer Compyo ». Cette fois, Android acceptera.",
-        "Si le bouton ne fait rien, c'est que Chrome n'est pas installé sur ce téléphone : copiez l'adresse ci-dessous et ouvrez-la dans un autre navigateur.",
+        "Si le bouton ne fait rien, c’est que Chrome n’est pas installé sur ce téléphone : copiez l’adresse ci-dessous et ouvrez-la dans un autre navigateur.",
       ];
     }
     return [
       "Appuyez sur le menu de Samsung Internet : les trois traits ☰ en bas à droite (ou ⋮ en haut à droite selon la version).",
-      "Choisissez « Ajouter une page à », puis « Écran d'accueil ».",
-      "Si ça échoue, ouvrez plutôt cette page dans Chrome avec le bouton ci-dessus : l'installation s'y fait en un seul geste.",
+      "Choisissez « Ajouter une page à », puis « Écran d’accueil ».",
+      "Si ça échoue, ouvrez plutôt cette page dans Chrome avec le bouton ci-dessus : l’installation s’y fait en un seul geste.",
     ];
   }
   if (plateforme === "desktop") {
     return [
-      "Cherchez l'icône d'installation à droite de la barre d'adresse (un écran avec une flèche).",
+      "Cherchez l’icône d’installation à droite de la barre d’adresse (un écran avec une flèche).",
       "Ou ouvrez le menu ⋮ du navigateur, puis « Installer Compyo ».",
     ];
   }
   return [
     "Ouvrez le menu de votre navigateur : ⋮ en haut à droite, ou ☰ en bas.",
-    "Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
-    "Si cette ligne n'existe pas, c'est que ce navigateur ne sait pas installer d'application : ouvrez cette page dans Chrome.",
+    "Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».",
+    "Si cette ligne n’existe pas, c’est que ce navigateur ne sait pas installer d’application : ouvrez cette page dans Chrome.",
   ];
 }
 
@@ -180,13 +180,13 @@ export function AssistantInstallation() {
     const ajouter = (cle: string, valeur: string) => lignes.push(`${cle} : ${valeur}`);
 
     ajouter("Page", window.location.href);
-    ajouter("Connexion sécurisée (https)", window.isSecureContext ? "oui" : "NON — l'installation est impossible sans https");
+    ajouter("Connexion sécurisée (https)", window.isSecureContext ? "oui" : "NON — l’installation est impossible sans https");
     ajouter("Navigateur détecté", nomNavigateur(detecterMoteurRestreint(), detecterPlateforme()));
     ajouter("Plateforme", detecterPlateforme());
-    ajouter("Événement d'installation reçu", installationDirectePossible() ? "OUI" : "non");
+    ajouter("Événement d’installation reçu", installationDirectePossible() ? "OUI" : "non");
     ajouter("Déjà installée (mode application)", estDejaInstallee() ? "oui" : "non");
     const android = versionAndroid();
-    if (android !== null) ajouter("Version d'Android", String(android));
+    if (android !== null) ajouter("Version d’Android", String(android));
     if (installationBloqueeParAndroid()) {
       ajouter("Blocage connu", "Samsung Internet + Android 14+ : Android refuse le paquet fabriqué par ce navigateur");
     }
@@ -203,7 +203,7 @@ export function AssistantInstallation() {
       const enregistrement = await navigator.serviceWorker?.getRegistration();
       ajouter(
         "Service worker",
-        enregistrement ? `actif (${enregistrement.active ? "en service" : "en cours d'installation"})` : "aucun"
+        enregistrement ? `actif (${enregistrement.active ? "en service" : "en cours d’installation"})` : "aucun"
       );
     } catch {
       ajouter("Service worker", "non supporté");
@@ -275,10 +275,10 @@ export function AssistantInstallation() {
 
         {etat === "reussie" && (
           <div>
-            <p className={TITRE_SECTION}>C&apos;est installé.</p>
+            <p className={TITRE_SECTION}>C’est installé.</p>
             <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
-              Compyo est maintenant sur votre écran d&apos;accueil, avec vos autres applications.
-              Ouvrez-le depuis son icône : plus de barre d&apos;adresse, plus de navigateur.
+              Compyo est maintenant sur votre écran d’accueil, avec vos autres applications.
+              Ouvrez-le depuis son icône : plus de barre d’adresse, plus de navigateur.
             </p>
           </div>
         )}
@@ -287,7 +287,7 @@ export function AssistantInstallation() {
           <div>
             <p className={TITRE_SECTION}>Compyo est déjà installé.</p>
             <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
-              Vous lisez cette page depuis l&apos;application. Rien à faire de plus.
+              Vous lisez cette page depuis l’application. Rien à faire de plus.
             </p>
           </div>
         )}
@@ -299,14 +299,14 @@ export function AssistantInstallation() {
             </p>
             <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
               {plateforme === "desktop"
-                ? "Compyo s'ouvrira dans sa propre fenêtre, depuis votre bureau ou votre barre des tâches."
-                : "Compyo s'ajoute à votre écran d'accueil, comme une vraie application : un appui et c'est ouvert, même avec une mauvaise connexion."}
+                ? "Compyo s’ouvrira dans sa propre fenêtre, depuis votre bureau ou votre barre des tâches."
+                : "Compyo s’ajoute à votre écran d’accueil, comme une vraie application : un appui et c’est ouvert, même avec une mauvaise connexion."}
             </p>
             <button type="button" onClick={installer} disabled={enCours} className={`mt-6 w-full sm:w-auto ${BOUTON_PLEIN}`}>
               {enCours ? "Installation…" : "Installer Compyo"}
             </button>
             <p className={AIDE}>
-              Votre navigateur vous demandera de confirmer. Rien ne s&apos;installe sans votre accord.
+              Votre navigateur vous demandera de confirmer. Rien ne s’installe sans votre accord.
             </p>
           </div>
         )}
@@ -321,14 +321,14 @@ export function AssistantInstallation() {
             <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
               {bloqueParAndroid ? (
                 <>
-                  Si vous avez vu « Appli non sécurisée et bloquée », ce n&apos;est pas Compyo :
+                  Si vous avez vu « Appli non sécurisée et bloquée », ce n’est pas Compyo :
                   quand Samsung Internet installe une application web, il fabrique un paquet Android
                   périmé, et Android {versionAndroid() ?? 14} le refuse. Chrome, lui, en fabrique un
-                  à jour — la même page s&apos;y installe sans rien bloquer.
+                  à jour — la même page s’y installe sans rien bloquer.
                 </>
               ) : (
                 <>
-                  Ce navigateur ne permet pas à un site de lancer l&apos;installation lui-même. Elle
+                  Ce navigateur ne permet pas à un site de lancer l’installation lui-même. Elle
                   se fait depuis son propre menu, en deux gestes :
                 </>
               )}
@@ -358,7 +358,7 @@ export function AssistantInstallation() {
             {plateforme === "android" && (
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-gris-clair pt-4">
                 <button type="button" onClick={copierAdresse} className={BOUTON_CREUX}>
-                  {adresseCopiee ? "Adresse copiée" : "Copier l'adresse de la page"}
+                  {adresseCopiee ? "Adresse copiée" : "Copier l’adresse de la page"}
                 </button>
                 {/* Certaines versions de Samsung Internet installent quand
                     même : on ne ferme pas la porte à celles-là. */}
@@ -392,7 +392,7 @@ export function AssistantInstallation() {
             {copie ? "Copié" : "Copier le diagnostic"}
           </button>
           <a href={lienEmail("Installation Compyo")} className={BOUTON_TEXTE}>
-            Nous l&apos;envoyer par mail
+            Nous l’envoyer par mail
           </a>
         </div>
       </details>

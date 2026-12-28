@@ -20,7 +20,7 @@ export default function MaintenancePage() {
   return (
     <CadreCompte
       titre="Compyo fait une pause."
-      texte="Une mise à jour est en cours. Revenez dans quelques minutes : vos données n'ont pas bougé."
+      texte="Une mise à jour est en cours. Revenez dans quelques minutes : vos données n’ont pas bougé."
       retour={null}
     >
       <a href="/" className="fil-bouton">

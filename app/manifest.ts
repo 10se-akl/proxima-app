@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PROMESSE, RESUME } from "@/lib/site";
 
 // Convention Next.js App Router : ce fichier génère automatiquement
 // /manifest.webmanifest et injecte lui-même la balise <link rel="manifest">
@@ -26,7 +27,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Compyo",
     short_name: "Compyo",
     description:
-      "Le compagnon des artisans : chaque chantier rangé, du premier message à la facture.",
+      `${PROMESSE} ${RESUME}`,
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

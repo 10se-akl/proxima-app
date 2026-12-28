@@ -18,7 +18,7 @@ import { BoutonDeconnexionAttente } from "./BoutonDeconnexionAttente";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Liste d'attente",
+  title: "Liste d’attente",
   robots: { index: false, follow: false },
 };
 
@@ -42,13 +42,13 @@ export default async function CandidatureEnCoursPage() {
     // (20 places, lib/candidatures/places.ts) ou si l'ouverture automatique a
     // raté. Axel ouvre le compte à la main.
     <CadreCompte
-      titre="Vous êtes sur la liste d'attente."
+      titre="Vous êtes sur la liste d’attente."
       texte={`Merci${prenom ? `, ${prenom}` : ""} : votre compte est créé.`}
       retour={{ href: "/", texte: "Accueil" }}
     >
       <div className="space-y-4">
         <p>
-          Les places de la bêta sont prises pour l&apos;instant. Dès qu&apos;une place s&apos;ouvre, votre compte est
+          Les places de la bêta sont prises pour l’instant. Dès qu’une place s’ouvre, votre compte est
           ouvert et vous recevez un email.
         </p>
         <p className="break-words">

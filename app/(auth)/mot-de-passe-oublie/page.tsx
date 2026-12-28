@@ -41,7 +41,7 @@ export default function MotDePasseOubliePage() {
     // sur laquelle l'artisan peut agir (attendre). Toute autre erreur est
     // traitée comme un succès, pour ne rien révéler sur l'adresse.
     if (error && /rate|limit|too many/i.test(error.message)) {
-      setErreur("Trop de demandes d'un coup. Réessayez dans quelques minutes.");
+      setErreur("Trop de demandes d’un coup. Réessayez dans quelques minutes.");
       return;
     }
     setEnvoye(true);
@@ -63,7 +63,7 @@ export default function MotDePasseOubliePage() {
       ) : (
         <form onSubmit={envoyer} className="flex flex-col gap-5">
           <p>
-            Indiquez l&apos;email de votre compte : vous recevrez un lien pour en choisir un
+            Indiquez l’email de votre compte : vous recevrez un lien pour en choisir un
             nouveau.
           </p>
           <Field

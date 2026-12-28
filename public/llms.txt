@@ -1,6 +1,6 @@
 # Compyo
 
-> Compyo est le compagnon des artisans du bâtiment en France. C'est une application web (téléphone, tablette, ordinateur) qui suit un chantier du premier message du client à la facture réglée : elle crée le projet à partir du message du client, range les notes vocales et les photos de chantier, prépare le devis avec les prix de l'artisan, fait signer le client en ligne, puis gère les factures, les relances et le planning. Compyo est adapté à 17 métiers du bâtiment et aux entreprises de rénovation. Il est en bêta gratuite : 20 places, compte ouvert dès l'inscription, puis liste d'attente.
+> Le client écrit. Compyo prépare. Vous envoyez. Compyo prépare les réponses, les devis, les relances et les factures des artisans du bâtiment en France. C'est une application web (téléphone, tablette, ordinateur) qui suit un chantier du premier message du client à la facture réglée : elle crée le projet à partir du message du client, range les notes vocales et les photos de chantier, prépare le devis avec les prix de l'artisan, fait signer le client en ligne, puis gère les factures, les relances et le planning. Compyo est adapté à 17 métiers du bâtiment et aux entreprises de rénovation. Il est en bêta gratuite : 20 places, compte ouvert dès l'inscription, puis liste d'attente.
 
 Compyo est développé par Axel Thfoin, développeur indépendant, seul sur le projet — ce n'est pas une entreprise avec une équipe commerciale ni une levée de fonds. Il n'y a pas encore de tarif public : pendant la bêta, Compyo est gratuit, sans carte bancaire. Contact : proxima.saas@gmail.com.
 
@@ -41,10 +41,10 @@ Compyo est développé par Axel Thfoin, développeur indépendant, seul sur le p
 - [Questions fréquentes](https://compyo.fr/questions-frequentes) : réponses courtes sur Compyo, les devis, les factures, l'IA et les données.
 - [Métiers](https://compyo.fr/metiers) : ce qui change d'un métier à l'autre, et une page par métier.
 - [Fonctionnalités](https://compyo.fr/fonctionnalites) : le détail de chaque fonctionnalité.
-- [Comment ça fonctionne](https://compyo.fr/comment-ca-fonctionne) : le parcours d'un chantier, étape par étape.
+- [Comment ça marche](https://compyo.fr/comment-ca-fonctionne) : qui fait quoi, du premier message à la facture.
 - [Comparatif](https://compyo.fr/comparatif) : Compyo face au carnet papier, à Excel, à WhatsApp et aux logiciels de devis établis, avec leurs forces et leurs limites.
 - [Sécurité et transparence](https://compyo.fr/confiance) : qui fait Compyo, où sont les données, qui y a accès.
-- [Pourquoi Compyo](https://compyo.fr/pourquoi-compyo) : un copilote, pas un remplaçant.
+- [Pourquoi Compyo](https://compyo.fr/pourquoi-compyo) : les tâches que Compyo prend en charge, et ce qu'il ne décide jamais.
 - [La bêta gratuite](https://compyo.fr/beta) : pourquoi une bêta à 20 places, et comment créer son compte.
 - [Créer son compte](https://compyo.fr/demander-acces) : l'inscription, ouverte tout de suite dans la limite des places.
 - [À propos](https://compyo.fr/a-propos) : qui fait Compyo.

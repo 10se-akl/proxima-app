@@ -1,3 +1,4 @@
+import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
 import { faqPage, metaPage } from "@/lib/seo";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import { Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
 export const metadata: Metadata = metaPage({
-  titre: "Compyo est-il sérieux et sécurisé ? — Transparence",
+  titre: "Compyo est-il sérieux et sécurisé ?",
   description:
     "Qui fait Compyo, où sont hébergées les données, qui y a accès : des réponses factuelles avant de confier ses données clients à un nouvel outil.",
   chemin: "/confiance",
@@ -29,31 +30,31 @@ const REPONSES: Reponse[] = [
     question: "Qui a fait Compyo ?",
     reponse:
       "Compyo est développé par Axel Thfoin, 16 ans, seul, en indépendant. Un développeur, nommément, pas une entité floue.",
-    lien: { href: "/a-propos", texte: "L'histoire du projet" },
+    lien: { href: "/a-propos", texte: "L’histoire du projet" },
   },
   {
     question: "Où sont mes données ?",
     reponse:
-      "Le site et l'application sont chez Vercel. La base de données, avec vos données et celles de vos clients, est chez Supabase, dans l'Union européenne (région de Stockholm, en Suède). Elles sont chiffrées pendant leur transport et à leur stockage.",
-    suite: "L'analyse par l'IA passe par Anthropic, aux États-Unis.",
+      "Le site et l’application sont chez Vercel. La base de données, avec vos données et celles de vos clients, est chez Supabase, dans l’Union européenne (région de Stockholm, en Suède). Elles sont chiffrées pendant leur transport et à leur stockage.",
+    suite: "L’analyse par l’IA passe par Anthropic, aux États-Unis.",
   },
   {
     question: "Qui peut les voir ?",
     reponse:
-      "Votre entreprise, et elle seule : chacune ne voit que ses propres projets, clients et devis. Un seul compte administrateur, celui d'Axel, a un accès technique à la base. Vos données ne sont ni vendues, ni partagées à des fins commerciales, et peuvent être supprimées sur simple demande.",
+      "Votre entreprise, et elle seule : chacune ne voit que ses propres projets, clients et devis. Un seul compte administrateur, celui d’Axel, a un accès technique à la base. Vos données ne sont ni vendues, ni partagées à des fins commerciales, et peuvent être supprimées sur simple demande.",
     lien: { href: "/politique-de-confidentialite", texte: "La politique de confidentialité" },
   },
   {
-    question: "C'est impossible à pirater ?",
+    question: "C’est impossible à pirater ?",
     reponse:
       "Non, et aucun outil en ligne ne peut le promettre. En cas de faille touchant vos données, vous êtes informé sans délai injustifié, la CNIL est prévenue sous 72 heures si la faille présente un risque pour vos droits, et les personnes concernées le sont aussi si ce risque est élevé (articles 33 et 34 du RGPD).",
   },
   {
     question: "Compyo est une société ?",
     reponse:
-      "Pas encore. Créer une entreprise a un coût, et Axel veut d'abord de vrais retours d'artisans : est-ce que l'outil fait gagner du temps, est-ce qu'il tient dans la durée. C'est pour ça que Compyo reste une bêta gratuite, limitée à 20 places.",
+      "Pas encore. Créer une entreprise a un coût, et Axel veut d’abord de vrais retours d’artisans : est-ce que l’outil fait gagner du temps, est-ce qu’il tient dans la durée. C’est pour ça que Compyo reste une bêta gratuite, limitée à 20 places.",
     suite:
-      "Concrètement, sans SIRET ni assurance professionnelle, c'est Axel personnellement qui reste responsable. Un conseil franc : pour l'instant, ne faites pas de Compyo le seul endroit où vous gardez des informations critiques.",
+      "Concrètement, sans SIRET ni assurance professionnelle, c’est Axel personnellement qui reste responsable. Un conseil franc : pour l’instant, ne faites pas de Compyo le seul endroit où vous gardez des informations critiques.",
   },
 ];
 
@@ -65,8 +66,8 @@ export default function ConfiancePage() {
       <Longues>
         {REPONSES.map((r) => (
           <Longue key={r.question} question={r.question}>
-            <p>{r.reponse}</p>
-            {r.suite && <p>{r.suite}</p>}
+            <p>{fr(r.reponse)}</p>
+            {r.suite && <p>{fr(r.suite)}</p>}
             {r.lien && (
               <p>
                 <Link className="fil-lien-seul" href={r.lien.href}>

@@ -86,7 +86,7 @@ export default function DefinirMotDePassePage() {
     try {
       const { error } = await supabase.auth.updateUser({ password: motDePasse });
       if (error) {
-        setErreur("Impossible d'enregistrer ce mot de passe. Réessayez.");
+        setErreur("Impossible d’enregistrer ce mot de passe. Réessayez.");
         return;
       }
 
@@ -105,7 +105,7 @@ export default function DefinirMotDePassePage() {
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setErreur("Pas de réseau. Le mot de passe n'est pas enregistré.");
+      setErreur("Pas de réseau. Le mot de passe n’est pas enregistré.");
     } finally {
       setChargement(false);
     }
@@ -119,7 +119,7 @@ export default function DefinirMotDePassePage() {
   const texte = reinitialisation
     ? "Choisissez un nouveau mot de passe pour votre compte Compyo."
     : invitation
-      ? `Choisissez votre mot de passe pour rejoindre l'équipe de ${invitation.entreprise}. Vous verrez tout : devis, prix, factures.`
+      ? `Choisissez votre mot de passe pour rejoindre l’équipe de ${invitation.entreprise}. Vous verrez tout : devis, prix, factures.`
       : "Votre compte Compyo est ouvert. Définissez votre mot de passe pour accéder à votre espace.";
 
   return (
@@ -142,7 +142,7 @@ export default function DefinirMotDePassePage() {
             </p>
           )}
           <button type="submit" disabled={chargement} className="fil-bouton w-full">
-            {chargement ? "Un instant…" : invitation ? "Rejoindre l'équipe" : "Accéder à mon espace"}
+            {chargement ? "Un instant…" : invitation ? "Rejoindre l’équipe" : "Accéder à mon espace"}
           </button>
         </form>
       ) : erreur ? (

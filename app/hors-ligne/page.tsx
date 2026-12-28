@@ -24,7 +24,7 @@ export default function HorsLignePage() {
     <main id="contenu" className="mx-auto flex min-h-screen max-w-xl flex-col justify-center bg-paper px-4 py-12 text-ink">
       <h1 className="font-display text-4xl font-bold leading-tight">Pas de réseau.</h1>
       <p className="mt-3 text-lg">
-        Compyo en a besoin pour afficher vos projets. Réessayez dès qu&apos;il revient.
+        Compyo en a besoin pour afficher vos projets. Réessayez dès qu’il revient.
       </p>
       <p className="mt-6">
         <a

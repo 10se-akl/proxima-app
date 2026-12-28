@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
+import { PROMESSE, RESUME } from "@/lib/site";
 import { Accueil } from "@/components/marketing/fil/Accueil";
 
 // ============================================================
@@ -14,9 +15,8 @@ import { Accueil } from "@/components/marketing/fil/Accueil";
 // ============================================================
 
 // Titre « absolu » : le gabarit « %s — Compyo » du layout l'aurait doublé.
-const TITRE = "Compyo — Devis, relances et factures pour artisans du bâtiment";
-const DESCRIPTION =
-  "Compyo range les demandes de vos clients et prépare la réponse, le devis, la relance et la facture. Vous relisez, vous envoyez de votre téléphone : rien ne part sans vous. Bêta gratuite pour les artisans du bâtiment.";
+const TITRE = "Compyo : devis, relances et factures pour artisans du bâtiment";
+const DESCRIPTION = `${PROMESSE} ${RESUME} Gratuit pendant la bêta.`;
 
 export const metadata: Metadata = metaPage({ titre: TITRE, description: DESCRIPTION, chemin: "/", titreAbsolu: true });
 

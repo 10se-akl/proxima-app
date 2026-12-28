@@ -23,18 +23,18 @@ export default function AProposPage() {
   return (
     <PageFil>
       <TitrePage question="C’est qui, derrière Compyo ?" reponse="Axel Thfoin, 16 ans. Seul, en indépendant.">
-        <p className="fil-accroche">Pas de levée de fonds, pas d&apos;équipe commerciale, pas d&apos;histoire enjolivée.</p>
+        <p className="fil-accroche">Pas de levée de fonds, pas d’équipe commerciale, pas d’histoire enjolivée.</p>
       </TitrePage>
 
       <Longues>
         <Longue question="Pourquoi les artisans ?">
           <p>
-            J&apos;ai toujours voulu construire quelque chose d&apos;utile. L&apos;idée de Compyo est partie d&apos;une
-            discussion avec un ami, qui m&apos;a parlé d&apos;un problème qu&apos;il rencontrait dans son métier
-            d&apos;artisan.
+            J’ai toujours voulu construire quelque chose d’utile. L’idée de Compyo est partie d’une
+            discussion avec un ami, qui m’a parlé d’un problème qu’il rencontrait dans son métier
+            d’artisan.
           </p>
           <p>
-            En creusant, j&apos;ai réalisé que ce n&apos;était pas un cas isolé&nbsp;: des appels qui coupent le chantier,
+            En creusant, j’ai réalisé que ce n’était pas un cas isolé&nbsp;: des appels qui coupent le chantier,
             des devis refaits le soir, des photos éparpillées entre la galerie du téléphone et trois conversations.
           </p>
         </Longue>

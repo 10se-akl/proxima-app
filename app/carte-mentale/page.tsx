@@ -10,7 +10,7 @@ import { CATEGORIES } from "@/lib/retours/taxonomie";
 export const metadata: Metadata = metaPage({
   titre: "Carte mentale",
   description:
-    "Les grands thèmes que remonteront les artisans qui utiliseront Compyo, regroupés automatiquement par IA — sans jamais révéler qui a dit quoi.",
+    "Les grands thèmes que remonteront les artisans qui utiliseront Compyo, regroupés sans jamais révéler qui a dit quoi.",
   chemin: "/carte-mentale",
 });
 

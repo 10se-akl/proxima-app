@@ -24,7 +24,7 @@ export type LigneExemple = {
 };
 
 export type ExempleMetier = {
-  id: string; // identique à l'id de l'illustration (LandingImmersive.tsx)
+  id: string; // identique à l’id de l’illustration (LandingImmersive.tsx)
   nom: string;
   chantier: string;
   cotes: [{ libelle: string; valeur: string }, { libelle: string; valeur: string }];
@@ -42,7 +42,7 @@ const BRUTS: Brut[] = [
     id: "plombier",
     nom: "Plombier",
     typeChantier: "plomberie",
-    chantier: "Remplacement d'un chauffe-eau 200 L",
+    chantier: "Remplacement d’un chauffe-eau 200 L",
     cotes: [
       { libelle: "Volume", valeur: "200 L" },
       { libelle: "Durée", valeur: "½ journée" },
@@ -50,8 +50,8 @@ const BRUTS: Brut[] = [
     lignes: [
       { designation: "Chauffe-eau électrique vertical 200 L", quantite: 1, unite: "u", prixUnitaire: 690 },
       { designation: "Groupe de sécurité et raccords", quantite: 1, unite: "u", prixUnitaire: 48 },
-      { designation: "Dépose et évacuation de l'ancien appareil", quantite: 1, unite: "forfait", prixUnitaire: 90 },
-      { designation: "Main-d'œuvre", quantite: 3, unite: "h", prixUnitaire: 55 },
+      { designation: "Dépose et évacuation de l’ancien appareil", quantite: 1, unite: "forfait", prixUnitaire: 90 },
+      { designation: "Main-d’œuvre", quantite: 3, unite: "h", prixUnitaire: 55 },
     ],
     tvaPct: 10,
   },
@@ -59,7 +59,7 @@ const BRUTS: Brut[] = [
     id: "electricien",
     nom: "Électricien",
     typeChantier: "electricite",
-    chantier: "Mise aux normes d'un tableau électrique",
+    chantier: "Mise aux normes d’un tableau électrique",
     cotes: [
       { libelle: "Logement", valeur: "T3 · 65 m²" },
       { libelle: "Durée", valeur: "1 jour" },
@@ -68,7 +68,7 @@ const BRUTS: Brut[] = [
       { designation: "Tableau 3 rangées pré-équipé", quantite: 1, unite: "u", prixUnitaire: 420 },
       { designation: "Disjoncteurs divisionnaires", quantite: 12, unite: "u", prixUnitaire: 18 },
       { designation: "Interrupteurs différentiels 30 mA type A", quantite: 2, unite: "u", prixUnitaire: 95 },
-      { designation: "Main-d'œuvre", quantite: 7, unite: "h", prixUnitaire: 55 },
+      { designation: "Main-d’œuvre", quantite: 7, unite: "h", prixUnitaire: 55 },
     ],
     tvaPct: 10,
   },
@@ -76,7 +76,7 @@ const BRUTS: Brut[] = [
     id: "couvreur",
     nom: "Couvreur",
     typeChantier: "toiture",
-    chantier: "Réfection d'une toiture en tuiles",
+    chantier: "Réfection d’une toiture en tuiles",
     cotes: [
       { libelle: "Surface", valeur: "80 m²" },
       { libelle: "Durée", valeur: "5 jours" },
@@ -93,14 +93,14 @@ const BRUTS: Brut[] = [
     id: "peintre",
     nom: "Peintre",
     typeChantier: "peinture",
-    chantier: "Peinture complète d'un séjour",
+    chantier: "Peinture complète d’un séjour",
     cotes: [
       { libelle: "Murs", valeur: "48 m²" },
       { libelle: "Durée", valeur: "3 jours" },
     ],
     lignes: [
       { designation: "Protection et préparation des supports", quantite: 48, unite: "m²", prixUnitaire: 6 },
-      { designation: "Sous-couche d'impression", quantite: 48, unite: "m²", prixUnitaire: 5.5 },
+      { designation: "Sous-couche d’impression", quantite: 48, unite: "m²", prixUnitaire: 5.5 },
       { designation: "Peinture murs, deux couches", quantite: 48, unite: "m²", prixUnitaire: 14 },
       { designation: "Peinture plafond, deux couches", quantite: 22, unite: "m²", prixUnitaire: 16 },
     ],
@@ -110,7 +110,7 @@ const BRUTS: Brut[] = [
     id: "macon",
     nom: "Maçon",
     typeChantier: "maconnerie",
-    chantier: "Ouverture d'un mur porteur",
+    chantier: "Ouverture d’un mur porteur",
     cotes: [
       { libelle: "Ouverture", valeur: "2,40 m" },
       { libelle: "Durée", valeur: "3 jours" },
@@ -143,7 +143,7 @@ const BRUTS: Brut[] = [
     id: "carreleur",
     nom: "Carreleur",
     typeChantier: "carrelage",
-    chantier: "Carrelage au sol d'une cuisine",
+    chantier: "Carrelage au sol d’une cuisine",
     cotes: [
       { libelle: "Surface", valeur: "18 m²" },
       { libelle: "Format", valeur: "60 × 60" },
@@ -160,16 +160,16 @@ const BRUTS: Brut[] = [
     id: "chauffagiste",
     nom: "Chauffagiste",
     typeChantier: "chauffage",
-    chantier: "Remplacement d'une chaudière gaz",
+    chantier: "Remplacement d’une chaudière gaz",
     cotes: [
       { libelle: "Puissance", valeur: "25 kW" },
       { libelle: "Durée", valeur: "1 jour" },
     ],
     lignes: [
       { designation: "Chaudière gaz murale à condensation", quantite: 1, unite: "u", prixUnitaire: 2650 },
-      { designation: "Dépose et évacuation de l'ancienne", quantite: 1, unite: "forfait", prixUnitaire: 180 },
+      { designation: "Dépose et évacuation de l’ancienne", quantite: 1, unite: "forfait", prixUnitaire: 180 },
       { designation: "Raccordements et mise en service", quantite: 1, unite: "forfait", prixUnitaire: 390 },
-      { designation: "Main-d'œuvre", quantite: 8, unite: "h", prixUnitaire: 58 },
+      { designation: "Main-d’œuvre", quantite: 8, unite: "h", prixUnitaire: 58 },
     ],
     tvaPct: 10,
   },
@@ -210,7 +210,7 @@ const BRUTS: Brut[] = [
     id: "facadier",
     nom: "Façadier",
     typeChantier: "facade",
-    chantier: "Ravalement d'une façade",
+    chantier: "Ravalement d’une façade",
     cotes: [
       { libelle: "Surface", valeur: "120 m²" },
       { libelle: "Durée", valeur: "6 jours" },
@@ -276,7 +276,7 @@ const BRUTS: Brut[] = [
     id: "vitrier",
     nom: "Vitrier",
     typeChantier: "vitrerie",
-    chantier: "Remplacement d'un double vitrage",
+    chantier: "Remplacement d’un double vitrage",
     cotes: [
       { libelle: "Dimensions", valeur: "120 × 90" },
       { libelle: "Durée", valeur: "2 h" },
@@ -291,7 +291,7 @@ const BRUTS: Brut[] = [
   {
     id: "paysagiste",
     nom: "Paysagiste",
-    chantier: "Plantation d'une haie de lauriers",
+    chantier: "Plantation d’une haie de lauriers",
     cotes: [
       { libelle: "Longueur", valeur: "20 m" },
       { libelle: "Durée", valeur: "2 jours" },
@@ -307,7 +307,7 @@ const BRUTS: Brut[] = [
     id: "pisciniste",
     nom: "Pisciniste",
     typeChantier: "piscine",
-    chantier: "Remise en route d'une piscine",
+    chantier: "Remise en route d’une piscine",
     cotes: [
       { libelle: "Bassin", valeur: "8 × 4 m" },
       { libelle: "Durée", valeur: "½ journée" },
@@ -316,7 +316,7 @@ const BRUTS: Brut[] = [
       { designation: "Retrait de la bâche et nettoyage", quantite: 1, unite: "forfait", prixUnitaire: 110 },
       { designation: "Contrôle de la filtration", quantite: 1, unite: "forfait", prixUnitaire: 65 },
       { designation: "Traitement choc", quantite: 1, unite: "forfait", prixUnitaire: 45 },
-      { designation: "Analyse et équilibrage de l'eau", quantite: 1, unite: "forfait", prixUnitaire: 35 },
+      { designation: "Analyse et équilibrage de l’eau", quantite: 1, unite: "forfait", prixUnitaire: 35 },
     ],
     tvaPct: 20,
   },
@@ -327,7 +327,7 @@ const BRUTS: Brut[] = [
     id: "renovation",
     nom: "Entreprise de rénovation",
     typeChantier: "autre",
-    chantier: "Rénovation complète d'un appartement",
+    chantier: "Rénovation complète d’un appartement",
     cotes: [
       { libelle: "Surface", valeur: "62 m²" },
       { libelle: "Durée", valeur: "6 semaines" },

@@ -1,3 +1,4 @@
+import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -82,7 +83,7 @@ function DevisExemple({ metier }: { metier: ExempleMetier }) {
       <ul className="fil-lignes">
         {metier.lignes.map((l) => (
           <li key={l.designation}>
-            <span>{l.designation}</span>
+            <span>{fr(l.designation)}</span>
             <span>{euros(totalLigne(l))}</span>
           </li>
         ))}
@@ -142,8 +143,8 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
       >
         <p className="fil-accroche">
           {contenu
-            ? scene
-            : `La page dédiée aux ${minuscule}s est en cours d'écriture. En attendant, voici ce que Compyo demande avant de chiffrer un chantier de ${minuscule}, et à quoi ressemble le devis qui en sort.`}
+            ? fr(scene)
+            : `La page dédiée aux ${minuscule}s est en cours d’écriture. En attendant, voici ce que Compyo demande avant de chiffrer un chantier de ${minuscule}, et à quoi ressemble le devis qui en sort.`}
         </p>
         <div className="fil-aller">
           <Link href={INSCRIPTION} className="fil-bouton">
@@ -154,13 +155,13 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
       </TitrePage>
 
       <Fil etiquette="Un chantier, message après message">
-        <Moment>{heure || "Un exemple"}</Moment>
+        <Moment>{heure ? fr(heure) : "Un exemple"}</Moment>
         <Bulle de="client" qui="Un client">
-          <Dit>{MESSAGES_METIERS[fiche.id]}</Dit>
+          <Dit>{fr(MESSAGES_METIERS[fiche.id])}</Dit>
         </Bulle>
         {vitrine && (
           <Bulle de="note" qui="Sur place, vous dictez">
-            <p>«&nbsp;{vitrine.dictee}&nbsp;»</p>
+            <p>«&nbsp;{fr(vitrine.dictee)}&nbsp;»</p>
           </Bulle>
         )}
         {exemple && (
@@ -169,13 +170,13 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
               <h2>Avant de chiffrer, Compyo vous demande&nbsp;:</h2>
               <ul>
                 {exemple.checklist.map((question) => (
-                  <li key={question}>{question}</li>
+                  <li key={question}>{fr(question)}</li>
                 ))}
               </ul>
             </Bulle>
             <Bulle de="compyo" large>
               <h2>Le devis est préparé. Les prix, ce sont les vôtres.</h2>
-              <p>{exemple.chantier}</p>
+              <p>{fr(exemple.chantier)}</p>
               <DevisExemple metier={exemple} />
               <p>Un exemple de structure, pas un tarif&nbsp;: dans Compyo, les montants viennent de vos prix.</p>
             </Bulle>
@@ -194,8 +195,8 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
           <div className="fil-grille trois">
             {contenu.points.map((point) => (
               <div key={point.titre}>
-                <h3>{point.titre}</h3>
-                <p>{point.texte}</p>
+                <h3>{fr(point.titre)}</h3>
+                <p>{fr(point.texte)}</p>
               </div>
             ))}
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { fr } from "./fr";
 import { useEffect, useState } from "react";
 import type { Idee, ResultatVote } from "@/lib/ideesVotees";
 
@@ -112,8 +113,8 @@ export function VotesIdees({ idees }: { idees: Idee[] }) {
         return (
           <li key={idee.id} className="fil-idee">
             <p>
-              <b>{idee.titre}</b>
-              {idee.detail}
+              <b>{fr(idee.titre)}</b>
+              {fr(idee.detail)}
             </p>
             <div className="fil-votes" role="group" aria-label={`Votre avis : ${idee.titre}`}>
               {options.map(([valeur, libelle]) => (

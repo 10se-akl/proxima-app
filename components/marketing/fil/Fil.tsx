@@ -1,3 +1,4 @@
+import { fr } from "./fr";
 import Link from "next/link";
 import { Entete } from "./Entete";
 import { Pied } from "./Pied";
@@ -53,7 +54,7 @@ export function TitrePage({
   return (
     <section className="fil-haut fil-cadre">
       {ariane && (
-        <nav aria-label="Fil d'Ariane" className="fil-ariane">
+        <nav aria-label="Fil d’Ariane" className="fil-ariane">
           {ariane.map((e, i) => (
             <span key={e.nom} className="contents">
               {i > 0 && <span aria-hidden="true">/</span>}
@@ -63,8 +64,8 @@ export function TitrePage({
         </nav>
       )}
       <h1 className="fil-titre">
-        <span className="fil-bulle fil-client">{question} </span>
-        {reponse && <span className="fil-bulle fil-envoye">{reponse}</span>}
+        <span className="fil-bulle fil-client">{fr(question)} </span>
+        {reponse && <span className="fil-bulle fil-envoye">{fr(reponse)}</span>}
       </h1>
       {children}
     </section>
@@ -176,10 +177,10 @@ export function Questions({ liste, ouvertes = 0 }: { liste: readonly QuestionRep
       {liste.map((q, i) => (
         <details key={q.question} open={i < ouvertes}>
           <summary className="fil-bulle fil-client">
-            <h3>{q.question}</h3>
+            <h3>{fr(q.question)}</h3>
           </summary>
           <div className="fil-bulle fil-envoye">
-            <p>{q.reponse}</p>
+            <p>{fr(q.reponse)}</p>
             {q.lien && <Link href={q.lien.href}>{q.lien.texte}</Link>}
           </div>
         </details>
@@ -193,7 +194,7 @@ export function Questions({ liste, ouvertes = 0 }: { liste: readonly QuestionRep
 export function Longue({ question, children }: { question: string; children: React.ReactNode }) {
   return (
     <div className="fil-longue">
-      <h2 className="fil-bulle fil-client fil-dit">{question}</h2>
+      <h2 className="fil-bulle fil-client fil-dit">{fr(question)}</h2>
       {children}
     </div>
   );
@@ -229,7 +230,7 @@ export function Appel() {
             Essayer gratuitement
           </Link>
         </div>
-        <p className="fil-petit">Gratuit pendant la bêta, sans carte bancaire. 20 places, votre espace s’ouvre tout de suite.</p>
+        <p className="fil-petit">Gratuit pendant la bêta, sans carte bancaire. 20&nbsp;places, votre espace s’ouvre tout de suite.</p>
       </div>
     </section>
   );

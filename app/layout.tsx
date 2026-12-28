@@ -2,7 +2,7 @@ import { EMAIL_CONTACT } from "@/lib/contact";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/lib/site";
+import { PROMESSE, RESUME, SITE_URL } from "@/lib/site";
 import { InstallPWA } from "@/components/pwa/InstallPWA";
 import { MiseAJourPWA } from "@/components/pwa/MiseAJourPWA";
 import { EnregistrerServiceWorker } from "@/components/pwa/EnregistrerServiceWorker";
@@ -10,9 +10,8 @@ import { MesureAudience } from "@/components/MesureAudience";
 import { ThemeSite } from "@/components/ThemeSite";
 
 const URL_SITE = SITE_URL;
-const TITRE = "Compyo — Le compagnon des artisans";
-const DESCRIPTION =
-  "Du premier message du client à la facture, Compyo garde chaque chantier rangé : le projet, les notes, les photos, le planning, le devis et la facture, sans rien ressaisir. Bêta gratuite pour les artisans du bâtiment.";
+const TITRE = "Compyo : devis, relances et factures pour artisans du bâtiment";
+const DESCRIPTION = `${PROMESSE} ${RESUME} Gratuit pendant la bêta.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITE),
@@ -32,8 +31,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Compyo" }],
   robots: { index: true, follow: true },
-  // Pas de champ "images" ici : app/opengraph-image.tsx est un fichier de
-  // convention Next.js qui génère déjà automatiquement les balises
+  // Pas de champ "images" ici : app/opengraph-image.png est un fichier de
+  // convention Next.js qui ajoute déjà automatiquement les balises
   // og:image et twitter:image — les redéclarer ici produirait deux
   // balises pour la même image, ce que certains outils de partage
   // (LinkedIn notamment) gèrent mal.
@@ -153,8 +152,7 @@ const DONNEES_STRUCTUREES = {
         height: 512,
       },
       email: EMAIL_CONTACT,
-      description:
-        "Compyo, le compagnon des artisans du bâtiment en France : du premier message du client à la facture réglée, chaque chantier reste rangé.",
+      description: `${PROMESSE} ${RESUME}`,
       areaServed: { "@type": "Country", name: "France" },
       founder: { "@id": `${URL_SITE}/#fondateur` },
       sameAs: [],
@@ -180,14 +178,14 @@ const DONNEES_STRUCTUREES = {
       "@type": "SoftwareApplication",
       "@id": `${URL_SITE}/#logiciel`,
       name: "Compyo",
-      alternateName: "Compyo, le compagnon des artisans du bâtiment",
+      alternateName: "Compyo, pour les artisans du bâtiment",
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Logiciel de devis, factures et suivi de chantier pour artisans du bâtiment",
       operatingSystem: "Web, Android, iOS, Windows, macOS",
       description:
         "Compyo est un assistant administratif pour les artisans du bâtiment : il crée le projet à partir du message du client, range les notes vocales et les photos de chantier, prépare le devis avec les prix de l'artisan, suit la signature en ligne, puis la facture et les relances. L'artisan valide tout ce qui part chez le client.",
       url: URL_SITE,
-      image: `${URL_SITE}/opengraph-image`,
+      image: `${URL_SITE}/opengraph-image.png`,
       screenshot: `${URL_SITE}/guide/journee-maintenant-telephone-clair.webp`,
       inLanguage: "fr-FR",
       isAccessibleForFree: true,

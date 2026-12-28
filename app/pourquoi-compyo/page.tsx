@@ -3,9 +3,9 @@ import { metaPage } from "@/lib/seo";
 import { Bulle, Dit, Fil, Moment, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
 
 export const metadata: Metadata = metaPage({
-  titre: "Pourquoi Compyo : un copilote, pas un remplaçant",
+  titre: "Pourquoi Compyo ? Pas pour vous remplacer",
   description:
-    "Compyo ne remplace pas les artisans, il supprime les tâches répétitives : il propose, l'artisan décide et garde toujours le contrôle.",
+    "Compyo ne remplace pas les artisans, il supprime les tâches répétitives : il propose, l’artisan décide et garde toujours le contrôle.",
   chemin: "/pourquoi-compyo",
 });
 
@@ -29,7 +29,7 @@ const ENNUIS = [
   },
   {
     titre: "Les clients sans réponse",
-    texte: "Personne ne l'a fait exprès. C'est souvent ce silence, plus que le prix, qui fait perdre un chantier.",
+    texte: "Personne ne l’a fait exprès. C’est souvent ce silence, plus que le prix, qui fait perdre un chantier.",
   },
 ];
 
@@ -45,7 +45,7 @@ export default function PourquoiCompyoPage() {
 
       <section className="fil-section fil-cadre" aria-labelledby="titre-ennuis">
         <h2 id="titre-ennuis" className="fil-h2">
-          Ce n&apos;est pas le métier qui est dur. C&apos;est tout ce qui l&apos;entoure.
+          Ce n’est pas le métier qui est dur. C’est tout ce qui l’entoure.
         </h2>
         <div className="fil-grille">
           {ENNUIS.map((e) => (
@@ -60,11 +60,11 @@ export default function PourquoiCompyoPage() {
       <Fil etiquette="Ce que Compyo ne décide jamais">
         <Moment>Ce que Compyo ne décide jamais</Moment>
         <Bulle de="client">
-          <Dit>Le prix, c&apos;est l&apos;IA qui le fixe&nbsp;?</Dit>
+          <Dit>Le prix, c’est l’IA qui le fixe&nbsp;?</Dit>
         </Bulle>
         <Bulle de="vous">
           <p>
-            Non. Les prix sortent d&apos;un calcul fixe, à partir des postes et des règles que vous définissez. L&apos;IA
+            Non. Les prix sortent d’un calcul fixe, à partir des postes et des règles que vous définissez. L’IA
             propose les postes, jamais leur montant.
           </p>
         </Bulle>
@@ -74,7 +74,7 @@ export default function PourquoiCompyoPage() {
         <Bulle de="vous">
           <p>
             Vous le voyez avant le client. Devis, messages, résumés&nbsp;: tout reste une proposition que vous corrigez,
-            ajustez ou refusez avant l&apos;envoi.
+            ajustez ou refusez avant l’envoi.
           </p>
         </Bulle>
         <Bulle de="client">
@@ -82,7 +82,7 @@ export default function PourquoiCompyoPage() {
         </Bulle>
         <Bulle de="vous">
           <p>
-            Votre métier. Lire un chantier, parler au client, décider. Compyo s&apos;occupe de ressaisir, de retrouver et
+            Votre métier. Lire un chantier, parler au client, décider. Compyo s’occupe de ressaisir, de retrouver et
             de se souvenir.
           </p>
         </Bulle>

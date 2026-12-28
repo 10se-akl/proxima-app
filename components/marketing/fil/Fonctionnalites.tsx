@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fr } from "./fr";
 import { Bulle, Dit, Ecran, Fil, Moment, PageFil, TitrePage } from "./Fil";
 
 // ============================================================
@@ -63,7 +64,6 @@ const FONCTIONS: Fonction[] = [
       "TVA à 20, 10 ou 5,5 %, ou franchise de TVA.",
       "Les mentions obligatoires sont contrôlées avant l’envoi.",
       "Le client signe en ligne, au doigt, sur son téléphone.",
-      "Un devis express pour un dépannage déjà chiffré sur place.",
     ],
     ecran: {
       nom: "devis-ia",
@@ -123,10 +123,10 @@ const FONCTIONS: Fonction[] = [
 const FICHE: Array<[string, string]> = [
   ["Métiers", "17, et la rénovation. Les questions à poser avant de chiffrer changent de l’un à l’autre."],
   ["Postes fréquents", "Compyo retient ce que vous chiffrez souvent, avec votre prix."],
+  ["Devis express", "À remplir à la main, pour un dépannage chiffré sur place."],
   ["Oublis", "Dépose, protection, évacuation : proposés, jamais ajoutés tout seuls."],
   ["Rappel d’entretien", "Dans 3, 6 ou 12 mois, pour les contrats et les visites qui reviennent."],
   ["Compte rendu dicté", "Compyo en tire les tâches qui restent et un message pour le client, à relire."],
-  ["Installation", "Depuis le navigateur, sur Android, iPhone et ordinateur."],
 ];
 
 const PAS_ENCORE: string[] = [
@@ -145,14 +145,14 @@ export function Fonctionnalites() {
         {FONCTIONS.map((f) => (
           <div key={f.id} id={f.id} className="fil-fil fil-ancre">
             <Bulle de="client">
-              <Dit>{f.dit}</Dit>
+              <Dit>{fr(f.dit)}</Dit>
             </Bulle>
             <Bulle de="compyo" ecran={<Ecran {...f.ecran} />}>
-              <h2>{f.titre}</h2>
-              <p>{f.texte}</p>
+              <h2>{fr(f.titre)}</h2>
+              <p>{fr(f.texte)}</p>
               <ul>
                 {f.points.map((p) => (
-                  <li key={p}>{p}</li>
+                  <li key={p}>{fr(p)}</li>
                 ))}
               </ul>
             </Bulle>
@@ -171,7 +171,7 @@ export function Fonctionnalites() {
           {FICHE.map(([nom, texte]) => (
             <div key={nom}>
               <dt>{nom}</dt>
-              <dd>{texte}</dd>
+              <dd>{fr(texte)}</dd>
             </div>
           ))}
           <div>
@@ -194,7 +194,7 @@ export function Fonctionnalites() {
         <Bulle de="vous">
           <ul className="fil-liste">
             {PAS_ENCORE.map((p) => (
-              <li key={p}>{p}</li>
+              <li key={p}>{fr(p)}</li>
             ))}
           </ul>
         </Bulle>

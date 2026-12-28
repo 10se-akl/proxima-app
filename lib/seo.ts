@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { PROMESSE, SITE_URL } from "@/lib/site";
 
 // ============================================================
 // Métadonnées des pages publiques (25/09).
@@ -16,10 +16,10 @@ import { SITE_URL } from "@/lib/site";
 // ============================================================
 
 const IMAGE_PARTAGE = {
-  url: "/opengraph-image",
+  url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Compyo — le compagnon des artisans du bâtiment",
+  alt: `Compyo. ${PROMESSE}`,
 };
 
 export function metaPage({

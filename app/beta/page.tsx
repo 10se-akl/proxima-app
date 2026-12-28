@@ -40,20 +40,20 @@ export default function BetaPage() {
         </Longue>
         <Longue question="Pourquoi seulement 20 places ?">
           <p>
-            Pour écouter chacun. Chaque nouvel inscrit est vu par une vraie personne, qui lui écrit pour l&apos;aider à
-            démarrer. Quand les 20 places sont prises, l&apos;inscription met sur une liste d&apos;attente.
+            Pour écouter chacun. Chaque nouvel inscrit est vu par une vraie personne, qui lui écrit pour l’aider à
+            démarrer. Quand les 20&nbsp;places sont prises, l’inscription met sur une liste d’attente.
           </p>
         </Longue>
         <Longue question="C’est fini, comme produit ?">
           <p>
-            Non. Des écrans peuvent changer d&apos;une semaine à l&apos;autre, et tout n&apos;est pas encore parfaitement
-            rodé. Si vous cherchez un outil qui ne bouge plus, ce n&apos;est peut-être pas encore le bon moment.
+            Non. Des écrans peuvent changer d’une semaine à l’autre, et tout n’est pas encore parfaitement
+            rodé. Si vous cherchez un outil qui ne bouge plus, ce n’est peut-être pas encore le bon moment.
           </p>
         </Longue>
         <Longue question="Comment je m’inscris ?">
           <p>
-            Votre nom, votre métier, votre téléphone, votre email et un mot de passe. Votre espace s&apos;ouvre aussitôt.
-            Si les places sont prises, vous êtes prévenu par email dès que votre compte s&apos;ouvre.
+            Votre nom, votre métier, votre téléphone, votre email et un mot de passe. Votre espace s’ouvre aussitôt.
+            Si les places sont prises, vous êtes prévenu par email dès que votre compte s’ouvre.
           </p>
         </Longue>
       </Longues>
@@ -63,7 +63,7 @@ export default function BetaPage() {
           Pas encore dans Compyo. Vous en pensez quoi&nbsp;?
         </h2>
         <p style={{ marginTop: 10, maxWidth: "34em" }}>
-          Ces trois idées n&apos;existent pas encore. Un appui pour nous dire si elles vous serviraient, sans nom ni
+          Ces trois idées n’existent pas encore. Un appui pour nous dire si elles vous serviraient, sans nom ni
           e-mail.
         </p>
         <VotesIdees idees={IDEES_VOTEES} />

@@ -1,3 +1,4 @@
+import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
 import { faqPage, metaPage } from "@/lib/seo";
 import Link from "next/link";
@@ -26,14 +27,14 @@ const FAQ = [
       "Ça dépend du besoin principal : un logiciel de facturation établi (Tolteck, Obat) reste pertinent pour le chiffrage seul. Compyo cible plutôt les artisans qui perdent du temps entre les messages clients, les photos de chantier et les devis refaits de mémoire le soir, en centralisant tout ce parcours en un seul endroit.",
   },
   {
-    question: "Comment un artisan peut-il gagner du temps sur l'administratif ?",
+    question: "Comment un artisan peut-il gagner du temps sur l’administratif ?",
     reponse:
-      "Les trois postes de temps perdu les plus courants sont : la ressaisie d'informations déjà données par le client (message, appel), la reconstitution d'un devis de mémoire le soir, et la recherche de photos ou de notes de chantier éparpillées. Un outil qui centralise ces trois éléments dès leur arrivée, plutôt qu'après coup, réduit ce temps le plus directement.",
+      "Les trois postes de temps perdu les plus courants sont : la ressaisie d’informations déjà données par le client (message, appel), la reconstitution d’un devis de mémoire le soir, et la recherche de photos ou de notes de chantier éparpillées. Un outil qui centralise ces trois éléments dès leur arrivée, plutôt qu’après coup, réduit ce temps le plus directement.",
   },
   {
     question: "Compyo remplace-t-il un logiciel de devis et facturation classique ?",
     reponse:
-      "De plus en plus : Compyo couvre désormais tout le cycle, du message client jusqu'à la facture (devis, acomptes, avoirs, numérotation légale, export comptable), en plus de tout ce qui précède le devis (notes, photos, rendez-vous). C'est cependant un produit jeune, en bêta, avec moins de recul et de fonctionnalités annexes qu'un logiciel de facturation établi depuis longtemps.",
+      "De plus en plus : Compyo couvre désormais tout le cycle, du message client jusqu’à la facture (devis, acomptes, avoirs, numérotation légale, export comptable), en plus de tout ce qui précède le devis (notes, photos, rendez-vous). C’est cependant un produit jeune, en bêta, avec moins de recul et de fonctionnalités annexes qu’un logiciel de facturation établi depuis longtemps.",
   },
 ] as const;
 
@@ -43,8 +44,8 @@ const FAQ = [
 const OUTILS = [
   {
     nom: "Le carnet papier",
-    pour: "Ne coûte rien, s'apprend tout seul, marche sans réseau.",
-    limite: "Une info notée reste dans ce carnet. Les photos n'y sont jamais.",
+    pour: "Ne coûte rien, s’apprend tout seul, marche sans réseau.",
+    limite: "Une info notée reste dans ce carnet. Les photos n’y sont jamais.",
   },
   {
     nom: "Excel",
@@ -58,13 +59,13 @@ const OUTILS = [
   },
   {
     nom: "Un logiciel de devis (Tolteck, Obat…)",
-    pour: "Solide pour chiffrer et facturer, avec des années de recul et beaucoup d'utilisateurs.",
+    pour: "Solide pour chiffrer et facturer, avec des années de recul et beaucoup d’utilisateurs.",
     limite: "Généralement centré sur le devis, pas sur ce qui se passe avant : le message, les photos, les notes.",
   },
   {
     nom: "Compyo",
     pour: "Du message du client à la facture, avec vos prix, vos photos et vos rendez-vous au même endroit. 17 métiers et la rénovation.",
-    limite: "Un produit jeune, en bêta, limité à 20 places : moins de recul qu'un logiciel établi.",
+    limite: "Un produit jeune, en bêta, limité à 20 places : moins de recul qu’un logiciel établi.",
   },
 ];
 
@@ -74,12 +75,12 @@ const CAS = [
     reponse: "Un carnet ou Excel suffisent, tant que rien ne se perd entre plusieurs supports.",
   },
   {
-    question: "Je facture beaucoup, et c'est le chiffrage qui me prend du temps.",
+    question: "Je facture beaucoup, et c’est le chiffrage qui me prend du temps.",
     reponse: "Un logiciel de facturation établi (Tolteck, Obat, Batappli) reste un bon choix.",
   },
   {
     question: "Je me perds entre les messages, les photos et les devis refaits le soir.",
-    reponse: "C'est exactement ce que Compyo vise en premier : ce qui se passe avant et autour du devis.",
+    reponse: "C’est exactement ce que Compyo vise en premier : ce qui se passe avant et autour du devis.",
   },
 ];
 
@@ -98,10 +99,10 @@ export default function ComparatifPage() {
         {CAS.map((cas) => (
           <div key={cas.question} className="fil-fil">
             <Bulle de="client">
-              <Dit>{cas.question}</Dit>
+              <Dit>{fr(cas.question)}</Dit>
             </Bulle>
             <Bulle de="vous">
-              <p>{cas.reponse}</p>
+              <p>{fr(cas.reponse)}</p>
             </Bulle>
           </div>
         ))}
@@ -116,9 +117,9 @@ export default function ComparatifPage() {
             <div key={o.nom}>
               <dt>{o.nom}</dt>
               <dd>
-                <p>{o.pour}</p>
+                <p>{fr(o.pour)}</p>
                 <p style={{ marginTop: 4 }}>
-                  <strong>Mais&nbsp;:</strong> {o.limite.charAt(0).toLowerCase() + o.limite.slice(1)}
+                  <strong>Mais&nbsp;:</strong> {fr(o.limite.charAt(0).toLowerCase() + o.limite.slice(1))}
                 </p>
               </dd>
             </div>

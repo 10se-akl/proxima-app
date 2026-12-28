@@ -1,9 +1,25 @@
 "use client";
 
+import { CeQueCompyoPrepare } from "@/components/projet/CeQueCompyoPrepare";
+import { CLASSE_PAGE } from "@/components/ui/EnTetePage";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconeEtincelle, IconePhoto } from "@/components/projet/icones";
-import { AIDE, BOUTON_CREUX, BOUTON_PLEIN, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, CARTE_PLEINE, CHAMP, ERREUR, LIBELLE, SECONDAIRE, TITRE_ECRAN, SELECT } from "@/components/ui/recettes";
+import {
+  AIDE,
+  BOUTON_CREUX,
+  BOUTON_PLEIN,
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  ERREUR,
+  LIBELLE,
+  PANNEAU_CLIENT,
+  PANNEAU_PRET,
+  PANNEAU_VOUS,
+  SECONDAIRE,
+  SELECT,
+  TITRE_ECRAN,
+} from "@/components/ui/recettes";
 import { heureLue } from "@/lib/heure";
 
 type Extrait = {
@@ -268,53 +284,63 @@ export default function ImporterCapturePage() {
     setLignes([]);
   }
 
-  // Design v3 (24/10) : un écran calme. Avant l'envoi, une seule grande
-  // action (choisir les captures) avec l'étincelle et « avec l'IA » ; après
-  // la lecture, une carte par capture (plus d'avatar coloré), le choix de
-  // destination en champ v3, et le bouton plein collé en bas.
-  return (
-    <div className="mx-auto max-w-3xl px-4 pb-8 pt-5 sm:p-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
-      <h1 className={TITRE_ECRAN}>Photos ou captures</h1>
-      <p className="mt-1 text-base text-steel">Une capture par conversation. Rien n&apos;est enregistré avant que vous confirmiez.</p>
+  // 29/12 (« Le fil ») : avant l'envoi, un panneau gris (les messages du
+  // client) avec une seule grande action ; après la lecture, une bulle
+  // jaune par capture, à relire, et le bouton plein collé en bas.
+  if (lignes.length === 0 && !importTermine) {
+    return (
+      <div className="grid gap-2 px-2 pb-6 pt-1 sm:p-2 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <section className={`arrive flex min-h-[calc(100vh-15rem)] flex-col justify-between gap-10 sm:min-h-0 ${PANNEAU_CLIENT}`}>
+          <div>
+            <h1 className="font-display text-[clamp(2.75rem,12.5vw,5.25rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]">Photos ou captures</h1>
+            <p className="mt-4 max-w-xl text-[18px] leading-snug text-steel">Une capture par conversation. Rien n&apos;est enregistré avant que vous confirmiez.</p>
+          </div>
+          <div>
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={(e) => analyserFichiers(e.target.files)}
+              disabled={analyseEnCours}
+              className="hidden"
+              id="captures-input"
+            />
+            {erreurGlobale && <p className={`mb-4 ${ERREUR}`}>{erreurGlobale}</p>}
+            <label
+              htmlFor="captures-input"
+              aria-disabled={analyseEnCours}
+              className={`${BOUTON_PLEIN_LARGE} !min-h-[4.75rem] cursor-pointer ${analyseEnCours ? "pointer-events-none opacity-60" : ""}`}
+            >
+              <IconePhoto className="h-7 w-7 shrink-0" />
+              {analyseEnCours ? "Lecture des captures…" : "Choisir des captures d'écran"}
+            </label>
+            <p className="mt-4 flex items-center gap-1.5 text-[17px] leading-snug text-steel">
+              <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
+              Lues avec l&apos;IA. Vous relisez avant d&apos;importer.
+            </p>
+          </div>
+        </section>
+        <CeQueCompyoPrepare />
+      </div>
+    );
+  }
 
-      {lignes.length === 0 && !importTermine && (
-        <div className="mt-6">
-          <input
-            ref={inputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={(e) => analyserFichiers(e.target.files)}
-            disabled={analyseEnCours}
-            className="hidden"
-            id="captures-input"
-          />
-          <label
-            htmlFor="captures-input"
-            aria-disabled={analyseEnCours}
-            className={`${BOUTON_PLEIN_LARGE} cursor-pointer sm:w-auto sm:px-8 ${analyseEnCours ? "pointer-events-none opacity-60" : ""}`}
-          >
-            <IconePhoto className="h-5 w-5 shrink-0" />
-            {analyseEnCours ? "Lecture des captures…" : "Choisir des captures d'écran"}
-          </label>
-          <p className={`mt-2 flex items-center gap-1.5 ${SECONDAIRE}`}>
-            <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
-            Lues avec l&apos;IA. Vous relisez avant d&apos;importer.
-          </p>
-          {erreurGlobale && <p className={`mt-3 ${ERREUR}`}>{erreurGlobale}</p>}
-        </div>
-      )}
+  return (
+    <div className={CLASSE_PAGE}>
+      <h1 className={TITRE_ECRAN}>Photos ou captures</h1>
+      <p className="mt-2 text-[17px] text-steel">Une capture par conversation. Rien n&apos;est enregistré avant que vous confirmiez.</p>
 
       {importTermine && (
-        <div className={`mt-6 ${CARTE_PLEINE}`}>
-          <p className="text-[17px] font-semibold text-ink">
+        <div className={`mt-6 ${PANNEAU_VOUS}`}>
+          <p className="font-display text-[clamp(1.9rem,8vw,2.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
             {importTermine.nbReussis} capture{importTermine.nbReussis > 1 ? "s" : ""} importée
             {importTermine.nbReussis > 1 ? "s" : ""}
             {importTermine.nbEchecs > 0
               ? `, ${importTermine.nbEchecs} échec${importTermine.nbEchecs > 1 ? "s" : ""}.`
               : "."}
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-2">
             <button type="button" className={BOUTON_PLEIN} onClick={() => router.push("/dashboard/demandes")}>
               Voir les projets
             </button>
@@ -326,17 +352,17 @@ export default function ImporterCapturePage() {
       )}
 
       {lignes.length > 0 && (
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-6 flex flex-col gap-2">
           {lignes.map((l) => (
-            <div key={l.index} className={CARTE_PLEINE}>
+            <div key={l.index} className={l.erreur ? "rounded-[28px] rounded-bl-[8px] bg-signal-fond p-5" : PANNEAU_PRET}>
               {l.erreur ? (
-                <p className="text-[15px] font-semibold text-signal-fonce">
+                <p className="font-display text-[19px] font-bold text-signal-fonce">
                   Capture {l.index + 1} : {l.erreur}
                 </p>
               ) : (
                 <>
-                  <p className="break-words text-[17px] font-semibold leading-snug text-ink">{l.extrait!.nom_client}</p>
-                  <p className={`mt-1 ${SECONDAIRE}`}>{l.extrait!.description_resumee}</p>
+                  <p className="break-words font-display text-[clamp(1.75rem,8vw,2.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-ink">{l.extrait!.nom_client}</p>
+                  <p className={`mt-2 ${SECONDAIRE}`}>{l.extrait!.description_resumee}</p>
                   {l.extrait!.rdv_date && (
                     <p className={AIDE}>
                       Rendez-vous proposé le {dateEnMots(l.extrait!.rdv_date)}
@@ -345,7 +371,7 @@ export default function ImporterCapturePage() {
                     </p>
                   )}
 
-                  <div className="mt-4">
+                  <div className="mt-6">
                     <label htmlFor={`destination-${l.index}`} className={LIBELLE}>
                       Où importer ce message ?
                     </label>
@@ -372,7 +398,7 @@ export default function ImporterCapturePage() {
 
           {erreurGlobale && <p className={ERREUR}>{erreurGlobale}</p>}
 
-          <div className="sticky bottom-[calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+1rem)] z-10 -mx-4 mt-2 flex flex-col gap-1 bg-paper px-4 pb-1 pt-2 sm:static sm:mx-0 sm:flex-row sm:items-center sm:gap-3 sm:bg-transparent sm:p-0">
+          <div className="sticky bottom-[calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+1rem)] z-10 mt-2 flex flex-col gap-1 rounded-[34px] bg-paper sm:static sm:flex-row sm:items-center sm:gap-3 sm:bg-transparent sm:p-0">
             <button type="button" onClick={confirmerImport} disabled={importEnCours} className={`${BOUTON_PLEIN_LARGE} sm:w-auto sm:px-8`}>
               {importEnCours ? "Import en cours…" : "Confirmer l'import"}
             </button>

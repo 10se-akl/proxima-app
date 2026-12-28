@@ -1,5 +1,6 @@
 "use client";
 
+import { CLASSE_PAGE } from "@/components/ui/EnTetePage";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -14,7 +15,11 @@ import {
 import type { BrouillonProjet } from "@/types";
 import { extraireTelephone } from "@/lib/clients/extraireTelephone";
 import { IconeEtincelle } from "@/components/projet/icones";
-import { BOUTON_TEXTE, CREUX, ERREUR, GROUPE, TITRE_ECRAN } from "@/components/ui/recettes";
+import {
+  BOUTON_TEXTE,
+  ERREUR,
+  TITRE_ECRAN,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // "Premier contact sans friction" (26/08) — écran atteint après un partage
@@ -300,7 +305,7 @@ export default function RevuePartagePage() {
   // chargement (message partagé + matching + préparation).
   if (erreurChargement) {
     return (
-      <div className="mx-auto max-w-lg px-4 pb-8 pt-5 sm:p-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
+      <div className={CLASSE_PAGE}>
         <EtatErreur
           message="Le message partagé n'a pas pu être récupéré. Vérifiez la connexion et réessayez."
           onReessayer={charger}
@@ -323,7 +328,7 @@ export default function RevuePartagePage() {
   // silencieux (voir commentaire en tête de fichier).
   if (correspondances.length > 0) {
     return (
-      <div className="mx-auto max-w-lg px-4 pb-8 pt-5 sm:p-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
+      <div className={CLASSE_PAGE}>
         <CorrespondanceProjetExistant
           correspondances={correspondances}
           onChoisir={ajouterAuProjet}
@@ -337,7 +342,7 @@ export default function RevuePartagePage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-4 pb-8 pt-5 sm:max-w-2xl sm:p-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
+    <div className={CLASSE_PAGE}>
       {/* 06/10 — pendant la préparation : le message lui-même, puis la
           forme vide du récapitulatif (règle 11 : la forme, pas un mot).
           Design v3 (24/10) : la forme vide est immobile (plus de pulsation
@@ -346,7 +351,7 @@ export default function RevuePartagePage() {
       {(etape === "chargement" || etape === "analyse") && (
         <div aria-busy="true" aria-live="polite">
           <h1 className={TITRE_ECRAN}>Message reçu.</h1>
-          <p className="mt-1 flex items-center gap-1.5 text-base text-steel">
+          <p className="mt-3 flex items-center gap-1.5 text-[18px] text-steel">
             {etape === "analyse" ? (
               <>
                 <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
@@ -357,15 +362,15 @@ export default function RevuePartagePage() {
             )}
           </p>
           {texteMessage?.trim() && (
-            <blockquote className={`mt-5 px-4 py-3 text-base text-ink ${CREUX}`}>
+            <blockquote className={`sur-client mt-5 rounded-[28px] rounded-bl-[8px] bg-client px-5 py-4 text-[19px] leading-snug text-ink`}>
               <p className="line-clamp-4 whitespace-pre-line">{texteMessage.trim()}</p>
             </blockquote>
           )}
-          <ul className={`mt-6 ${GROUPE}`} aria-hidden>
+          <ul className="sur-pret mt-2 flex flex-col gap-1.5 rounded-[28px] rounded-bl-[8px] bg-pret p-3 [&>li]:rounded-[20px] [&>li]:bg-white" aria-hidden>
             {[40, 32, 56, 28].map((l, i) => (
               <li key={i} className="flex min-h-16 flex-col justify-center gap-2 px-4 py-3">
-                <span className="h-3 w-16 rounded-full bg-paper-warm" />
-                <span className="h-4 rounded-full bg-paper-warm" style={{ width: `${l}%` }} />
+                <span className="h-3 w-16 rounded-full bg-[#dbe3e6]" />
+                <span className="h-4 rounded-full bg-[#dbe3e6]" style={{ width: `${l}%` }} />
               </li>
             ))}
           </ul>

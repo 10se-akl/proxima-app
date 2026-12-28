@@ -23,9 +23,9 @@ import {
   ERREUR,
   ETIQUETTE,
   LIBELLE,
+  PANNEAU_NOTE,
+  PANNEAU_PRET,
   SECONDAIRE,
-  TITRE_ECRAN,
-  TITRE_SECTION,
   puce,
 } from "@/components/ui/recettes";
 import { LABEL_STATUT, LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
@@ -438,11 +438,15 @@ export default function NouveauProjetPage() {
   // écrits ici plutôt qu'avec <Field> (components/ui/Input.tsx, hors zone)
   // pour porter les recettes v3 ; mêmes id, attributs et gestionnaires.
   return (
-    <div className="mx-auto max-w-lg px-4 pb-8 pt-5 sm:p-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
-      <h1 className={TITRE_ECRAN}>Nouveau projet</h1>
+    <div className="grid gap-2 px-2 pb-6 pt-1 sm:p-2 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      {/* 29/12 (« Le fil ») : écrit par vous, donc du papier cerclé. */}
+      <div className={`arrive ${PANNEAU_PRET} flex items-end`}>
+        <h1 className="font-display text-[clamp(2.75rem,12.5vw,5.25rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]">Nouveau projet</h1>
+      </div>
+      <div className={PANNEAU_NOTE}>
 
       {messageErreurPartage && (
-        <p role="alert" className={`mt-4 rounded-[14px] px-4 py-3 text-[15px] ${ETIQUETTE.attention}`}>
+        <p role="alert" className={`mb-5 rounded-[22px] rounded-bl-[6px] px-5 py-3.5 text-[17px] ${ETIQUETTE.attention}`}>
           {messageErreurPartage}
         </p>
       )}
@@ -454,19 +458,19 @@ export default function NouveauProjetPage() {
           Design v3 (24/10) : plus de halo qui pulse en boucle ; le micro
           plein suffit à dire « j'écoute ». */}
       {enregistrement && (
-        <div className="mt-12 flex flex-col items-center text-center">
+        <div className="flex min-h-full flex-col items-center justify-center py-8 text-center">
           <button
             type="button"
             onClick={arreterDictee}
             aria-label="Arrêter l'écoute"
-            className="grid h-28 w-28 place-items-center rounded-full bg-signal text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            className="grid h-40 w-40 place-items-center rounded-full bg-signal text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
-            <IconeMicro className="h-11 w-11" />
+            <IconeMicro className="h-16 w-16" />
           </button>
-          <p className={`mt-6 ${TITRE_SECTION}`}>Je vous écoute</p>
+          <p className="mt-8 font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">Je vous écoute</p>
           <p className={`mt-1 ${SECONDAIRE}`}>Le client, le chantier, son numéro.</p>
           {description && (
-            <p className="mt-6 w-full rounded-[20px] bg-surface p-4 text-left text-[17px] leading-relaxed text-ink ombre-douce">
+            <p className="mt-6 w-full rounded-[26px] rounded-br-[7px] bg-surface p-5 text-left text-[20px] leading-relaxed text-ink">
               {description}
             </p>
           )}
@@ -476,8 +480,8 @@ export default function NouveauProjetPage() {
         </div>
       )}
 
-      <div className={`mt-6 ${enregistrement ? "hidden" : ""}`}>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <div className={enregistrement ? "hidden" : ""}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div>
             {/* 25/10 — l'astérisque d'un champ requis revient (perdu avec <Field>). */}
             <label htmlFor="nom-client" className={LIBELLE}>
@@ -535,15 +539,15 @@ export default function NouveauProjetPage() {
           </div>
 
           <div>
-            <div className="mb-1.5 flex items-center justify-between gap-3">
-              <label htmlFor="description-projet" className="block text-[15px] font-medium text-ink">
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <label htmlFor="description-projet" className="block font-display text-[19px] font-bold text-ink">
                 Ce que veut le client{" "}<span className="text-signal-fonce">*</span>
               </label>
               {/* Seulement si le téléphone sait dicter ; sinon, le micro du
                   clavier fait très bien l'affaire. */}
               {dicteePossible && (
                 <button type="button" onClick={dicter} className={`gap-1.5 ${puce(false)}`}>
-                  <IconeMicro className="h-4 w-4" /> Dicter
+                  <IconeMicro className="h-5 w-5" /> Dicter
                 </button>
               )}
             </div>
@@ -565,12 +569,13 @@ export default function NouveauProjetPage() {
 
           {erreur && <p className={ERREUR}>{erreur}</p>}
 
-          <div className="sticky bottom-[calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+1rem)] z-10 -mx-4 bg-paper px-4 pb-1 pt-2 sm:static sm:mx-0 sm:bg-transparent sm:p-0">
+          <div className="sticky bottom-[calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+0.5rem)] z-10 sm:static">
             <button type="submit" disabled={chargement} className={BOUTON_PLEIN_LARGE}>
               {chargement ? "Création…" : "Créer le projet"}
             </button>
           </div>
         </form>
+      </div>
       </div>
     </div>
   );

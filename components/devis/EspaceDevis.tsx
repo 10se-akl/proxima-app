@@ -10,12 +10,13 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { IconeRetour } from "@/components/projet/icones";
 import {
   BOUTON_TEXTE,
-  CARTE_PLEINE,
   FOCUS,
-  FORME_ETIQUETTE,
-  MONTANT,
+  PANNEAU_CLIENT,
+  PANNEAU_NOTE,
+  PANNEAU_NUIT,
+  PANNEAU_PRET,
+  PANNEAU_VOUS,
   SECONDAIRE,
-  TITRE_ECRAN,
   euros,
 } from "@/components/ui/recettes";
 import { ValiderDevis } from "@/components/dashboard/ValiderDevis";
@@ -143,7 +144,7 @@ export function EspaceDevis({ devisId }: { devisId: string }) {
 
   if (etat === "chargement") {
     return (
-      <div className="px-4 py-6 sm:px-8 sm:py-8">
+      <div className="px-2 pt-1 sm:p-2">
         <Skeleton className="h-4 w-40" />
         <Skeleton className="mt-3 h-8 w-64" />
         <div className="mt-8 grid gap-8 xl:grid-cols-2">
@@ -293,6 +294,14 @@ export function VueEspaceDevis({
   // l'éditeur complet (sur téléphone, il n'apparaît qu'avec lui : la revue
   // n'a plus d'anneau) ; à l'étape « à envoyer », il garde sa place d'avant.
   const masqueTelephone = estBrouillon ? "max-sm:hidden" : "";
+  const panneauEtat =
+    estBrouillon || devis.statut === "a_valider"
+      ? PANNEAU_PRET
+      : devis.statut === "refuse"
+        ? PANNEAU_CLIENT
+        : ["accepte", "en_cours", "termine"].includes(projet.statut)
+          ? PANNEAU_NUIT
+          : PANNEAU_VOUS;
   const scoreDevis =
     estBrouillon || devis.statut === "a_valider" ? (
       <ScoreDevis
@@ -302,83 +311,30 @@ export function VueEspaceDevis({
     ) : null;
 
   return (
-    <div className="min-w-0 px-4 py-6 sm:px-8 sm:py-8 lg:max-w-6xl lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
+    // 29/12 (« Le fil ») — le devis est un panneau à la couleur de son état
+    // (jaune : à relire ; vert : parti ; noir : signé), le total en affiche ;
+    // à droite, le document posé sur le gris du client.
+    <div className="min-w-0 px-2 pb-10 pt-1 sm:p-2 sm:pb-14">
       {/* Refonte (03/10, duel F lot 3) — sur téléphone, le brouillon a sa
           propre revue (components/devis/RevueDevis.tsx), avec son retour au
           projet, son numéro et son total : on ne les montre pas deux fois. */}
-      {/* Design v3 (24/10) : le retour en 15 px lisible (12 px pâle avant),
-          le titre d'écran, l'état en étiquette, le total en chiffres fixes. */}
       <Link
         href={`/dashboard/demandes/${projet.id}`}
-        className={`-ml-2 inline-flex min-h-12 items-center gap-1 rounded-full pl-2 pr-3 text-[15px] font-semibold text-steel motion-safe:transition-colors sm:hover:text-ink ${FOCUS} ${masqueTelephone}`}
+        className={`mb-2 inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 font-display text-[18px] font-bold text-ink motion-safe:transition-colors active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper ${FOCUS} ${masqueTelephone}`}
       >
-        <IconeRetour className="h-4 w-4 shrink-0" />
-        Projet&nbsp;· {projet.nom_client}
+        <IconeRetour className="h-5 w-5 shrink-0" />
+        {projet.nom_client}
       </Link>
-
-      <div className={`mt-2 flex flex-wrap items-end justify-between gap-4 ${masqueTelephone}`}>
-        {/* Atelier (22/10) : le numéro, le client et le total posés sur le
-            fond, comme les autres pages. */}
-        <div className="min-w-0 flex-1">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className={`${TITRE_ECRAN} [text-wrap:balance]`}>Devis n°&nbsp;{devis.numero}</h1>
-              <span className={`${FORME_ETIQUETTE} ${statut.classe}`}>{statut.texte}</span>
-            </div>
-            <p className={`${SECONDAIRE} mt-1`}>
-              {projet.nom_client} ·{" "}
-              <span className={`whitespace-nowrap text-[17px] ${MONTANT}`}>{euros(totalAffiche, true)}&nbsp;TTC</span>
-            </p>
-            {versions.length > 0 && (
-              <p className={`${SECONDAIRE} mt-1`}>
-                Autres versions&nbsp;:{" "}
-                {versions.map((v, i) => (
-                  <span key={v.id}>
-                    {i > 0 && ", "}
-                    <Link
-                      href={adresseEspaceDevis(v.id)}
-                      className={`font-semibold text-ink underline decoration-ink/30 underline-offset-4 ${FOCUS}`}
-                    >
-                      n°&nbsp;{v.numero}
-                    </Link>
-                  </span>
-                ))}
-              </p>
-            )}
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="secondary"
-            onClick={() => actionPdf("telechargement")}
-            loading={pdfEnCours === "telechargement"}
-            disabled={pdfEnCours !== null}
-            title={estBrouillon ? "Brouillon : à valider avant de l'envoyer au client" : undefined}
-          >
-            Télécharger le PDF
-          </Button>
-          {partageFichier && !estBrouillon && (
-            <Button
-              variant="secondary"
-              onClick={() => actionPdf("partage")}
-              loading={pdfEnCours === "partage"}
-              disabled={pdfEnCours !== null}
-            >
-              Partager le PDF
-            </Button>
-          )}
-        </div>
-      </div>
       {erreurPdf && (
-        <p role="alert" className={`mt-2 text-[15px] font-semibold text-signal-fonce ${masqueTelephone}`}>
+        <p role="alert" className={`mb-2 px-3 text-[17px] font-bold text-signal-fonce ${masqueTelephone}`}>
           {erreurPdf}
         </p>
       )}
       {/* Design v3 (24/10) : la question est une carte ; « Oui » reste en
           creux (le bouton plein de l'écran est celui de l'envoi, plus bas). */}
       {questionEnvoi && devis.statut === "a_valider" && (
-        <div className={`${CARTE_PLEINE} mt-4`}>
-          <p className="text-[17px] font-semibold text-ink">Ce devis est parti chez le client ?</p>
+        <div className={`mb-2 ${PANNEAU_NOTE}`}>
+          <p className="font-display text-[26px] font-extrabold leading-none tracking-[-0.03em] text-ink">Ce devis est parti chez le client ?</p>
           <p className={`${SECONDAIRE} mt-0.5`}>Il sera noté envoyé et figé tel quel.</p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="secondary" onClick={noterEnvoye} loading={envoiEnCours} disabled={envoiEnCours}>
@@ -400,7 +356,7 @@ export function VueEspaceDevis({
       {estBrouillon && (
         // Design v3 (24/10) : une bascule en creux, l'onglet actif en surface.
         // 25/10 : en pilule, comme tout bouton compact.
-        <div className="mt-6 grid grid-cols-2 gap-1 rounded-full bg-paper-warm p-1 max-sm:hidden xl:hidden" role="tablist">
+        <div className="mb-2 grid grid-cols-2 gap-1 rounded-full bg-paper-warm p-1.5 max-sm:hidden xl:hidden" role="tablist">
           {(
             [
               ["edition", "Modifier"],
@@ -413,8 +369,8 @@ export function VueEspaceDevis({
               role="tab"
               aria-selected={vue === cle}
               onClick={() => setVue(cle)}
-              className={`min-h-11 rounded-full px-3 text-[15px] font-semibold motion-safe:transition-colors ${FOCUS} ${
-                vue === cle ? "bg-surface text-ink ombre-douce" : "text-steel sm:hover:text-ink"
+              className={`min-h-12 rounded-full px-3 font-display text-[18px] font-bold motion-safe:transition-colors ${FOCUS} ${
+                vue === cle ? "bg-ink text-paper" : "text-ink"
               }`}
             >
               {libelle}
@@ -424,15 +380,63 @@ export function VueEspaceDevis({
       )}
 
       <div
-        className={`grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] ${estBrouillon ? "mt-6 max-sm:mt-0" : "mt-6"}`}
+        className="grid items-start gap-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
       >
         {/* Sur téléphone, le brouillon n'a plus d'onglets : la revue (ou
             l'éditeur complet) est toujours là, le PDF s'ouvre depuis la
             revue (« Voir le PDF »). Même si l'onglet « Aperçu » avait été
             choisi avant de tourner le téléphone. */}
         <section
-          className={`min-w-0 space-y-4 ${estBrouillon && vue === "apercu" ? "hidden max-sm:block xl:block" : ""}`}
+          className={`min-w-0 space-y-2 ${estBrouillon && vue === "apercu" ? "hidden max-sm:block xl:block" : ""}`}
         >
+          <header className={`arrive flex flex-col justify-between gap-8 xl:min-h-[21rem] ${panneauEtat} ${masqueTelephone}`}>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-ink px-4 py-2.5 font-display text-[17px] font-bold leading-none text-paper">{statut.texte}</span>
+                <h1 className="font-display text-[21px] font-bold leading-tight text-ink">Devis n°&nbsp;{devis.numero}</h1>
+              </div>
+              <p className="mt-6 whitespace-nowrap font-display text-[clamp(3rem,15.5vw,6rem)] font-extrabold leading-[0.84] tracking-[-0.06em] tabular-nums text-ink sm:text-[clamp(4rem,8vw,6rem)] xl:text-[clamp(3.5rem,6vw,6.5rem)]">
+                {euros(totalAffiche, true)}
+              </p>
+              <p className="mt-4 font-display text-[23px] font-bold leading-tight text-ink">
+                {projet.nom_client} <span className="font-medium text-steel">· TTC</span>
+              </p>
+              {versions.length > 0 && (
+                <p className="mt-2 text-[17px] text-steel">
+                  Autres versions&nbsp;:{" "}
+                  {versions.map((v, i) => (
+                    <span key={v.id}>
+                      {i > 0 && ", "}
+                      <Link href={adresseEspaceDevis(v.id)} className={`font-bold text-ink underline decoration-2 underline-offset-4 ${FOCUS}`}>
+                        n°&nbsp;{v.numero}
+                      </Link>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => actionPdf("telechargement")}
+                loading={pdfEnCours === "telechargement"}
+                disabled={pdfEnCours !== null}
+                title={estBrouillon ? "Brouillon : à valider avant de l'envoyer au client" : undefined}
+              >
+                Télécharger le PDF
+              </Button>
+              {partageFichier && !estBrouillon && (
+                <Button
+                  variant="secondary"
+                  onClick={() => actionPdf("partage")}
+                  loading={pdfEnCours === "partage"}
+                  disabled={pdfEnCours !== null}
+                >
+                  Partager le PDF
+                </Button>
+              )}
+            </div>
+          </header>
           {/* Le score n'a de sens que tant qu'on peut encore corriger : une
               fois le devis parti, il est figé (voir mentions_legales). */}
           {!estBrouillon && scoreDevis}
@@ -474,15 +478,15 @@ export function VueEspaceDevis({
         </section>
 
         <aside
-          className={`min-w-0 xl:sticky xl:top-6 ${estBrouillon ? "max-sm:hidden" : ""} ${estBrouillon && vue === "edition" ? "hidden xl:block" : ""}`}
+          className={`sur-client min-w-0 rounded-[28px] rounded-bl-[8px] bg-client p-4 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-6 xl:sticky xl:top-2 ${estBrouillon ? "max-sm:hidden" : ""} ${estBrouillon && vue === "edition" ? "hidden xl:block" : ""}`}
           aria-label="Aperçu du PDF"
         >
-          <p className={`${SECONDAIRE} mb-3`}>
+          <p className="mb-4 px-1 font-display text-[21px] font-bold leading-tight text-ink">
             {estBrouillon
               ? "Aperçu exact du PDF, mis à jour à chaque modification."
               : "Le PDF tel que votre client le reçoit."}
           </p>
-          <div className="xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:pr-2">
+          <div className="xl:max-h-[calc(100vh-8rem)] xl:overflow-y-auto">
             <ApercuPdf modele={modele} />
           </div>
         </aside>

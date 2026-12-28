@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EnTeteColonnes, LigneDocument } from "@/components/dashboard/LigneDocument";
+import { LigneDocument } from "@/components/dashboard/LigneDocument";
 import { IconeDocument } from "@/components/ui/Icones";
 import Link from "next/link";
 import { EnTetePage } from "@/components/ui/EnTetePage";
@@ -111,7 +111,7 @@ export function ListeDevisRecherchable({
             défile, plutôt que de petites étiquettes de 24 px sur deux lignes. */}
         {/* Design v3 (24/10) : la rangée déborde jusqu'au bord de l'écran
             (16 px, puis 20 px dès 400 px, comme la grille de la page). */}
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] min-[400px]:-mx-5 min-[400px]:px-5 sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {LABEL_STATUT_FILTRE.map((f) => (
             <button
               key={f.cle}
@@ -128,13 +128,8 @@ export function ListeDevisRecherchable({
 
       {/* Refonte visuelle (04/10) : la liste dans une carte. Design v3
           (24/10) : la carte des recettes, les lignes séparées du filet. */}
-      <div className={`mt-5 overflow-hidden ${CARTE}`}>
-        {filtres.length > 0 && (
-          <div className="lg:border-b lg:border-gris-clair">
-            <EnTeteColonnes />
-          </div>
-        )}
-        <div className="divide-y divide-gris-clair">
+      <div className="mt-4">
+        <div className="flex flex-col gap-2">
         {filtres.length === 0 ? (
           // Design v3 (24/10) : l'état vide — une tuile d'icône neutre, une
           // phrase, un geste (en creux : le plein reste au [+] de la barre).
@@ -172,6 +167,7 @@ export function ListeDevisRecherchable({
                 }
                 montant={Number(d.total_estime ?? 0)}
                 etat={statutAffiche(d, d.demandes?.statut)}
+                ton={correspondFiltre(d, "a_traiter") ? "pret" : correspondFiltre(d, "envoye") ? "vous" : "neutre"}
               />
             ))}
           </>

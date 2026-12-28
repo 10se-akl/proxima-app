@@ -132,8 +132,8 @@ export function CompletionMention({
   }
 
   return (
-    <form onSubmit={enregistrer} className="mt-1">
-      <p className="text-[15px] leading-snug text-steel [text-wrap:pretty]">{definition.raison}</p>
+    <form onSubmit={enregistrer} className="mt-2">
+      <p className="text-[17px] leading-snug text-steel [text-wrap:pretty]">{definition.raison}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {definition.champs.map((c) => (
           <div key={c.cle}>

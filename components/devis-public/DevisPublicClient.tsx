@@ -11,18 +11,18 @@ import {
   BOUTON_ALERTE,
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
-  CARTE_PLEINE,
   CHAMP,
-  CREUX,
   ERREUR,
-  ETIQUETTE,
   FOCUS,
-  FORME_ETIQUETTE,
   LIBELLE,
-  TITRE_CARTE,
+  PANNEAU_CLIENT,
+  PANNEAU_NOTE,
+  PANNEAU_VOUS,
   euros,
 } from "@/components/ui/recettes";
 import type { DevisPublic } from "@/types";
+
+const GRAND_TITRE = "font-display text-[clamp(2.75rem,12vw,5rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]";
 
 // ============================================================
 // Signature électronique en ligne (08/09) — voir Module 31,
@@ -101,7 +101,7 @@ function PavéSignature({ canvasRef }: { canvasRef: React.RefObject<HTMLCanvasEl
         onPointerLeave={arreter}
         role="img"
         aria-label="Zone de signature (facultative)"
-        className="h-40 w-full cursor-crosshair touch-none rounded-[14px] bg-white ring-1 ring-inset ring-contour"
+        className="h-48 w-full cursor-crosshair touch-none rounded-[24px] rounded-br-[7px] bg-white ring-2 ring-inset ring-contour"
       />
       {/* Le pavé reste blanc dans les deux thèmes : le tracé est à l'encre
           sombre (strokeStyle ci-dessus), comme sur une feuille. Le bouton
@@ -111,7 +111,7 @@ function PavéSignature({ canvasRef }: { canvasRef: React.RefObject<HTMLCanvasEl
         <button
           type="button"
           onClick={effacer}
-          className={`inline-flex min-h-12 items-center rounded-full px-3 text-[14px] font-semibold text-steel motion-safe:transition-colors active:bg-ink/10 sm:hover:bg-ink/[0.06] ${FOCUS}`}
+          className={`inline-flex min-h-12 items-center rounded-full px-4 text-[17px] font-bold text-steel motion-safe:transition-colors active:bg-ink/10 sm:hover:bg-ink/[0.06] ${FOCUS}`}
         >
           Effacer
         </button>
@@ -266,113 +266,99 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
     // Design v3 (24/10) : la page publique prend les jetons et la police de
     // l'application (data-da="atelier", voir app/globals.css). Fond uni :
     // plus de halo orange en dégradé.
-    <div data-da="atelier" className="min-h-screen bg-paper px-4 pb-12 pt-6 sm:px-6 sm:pt-12">
-      <main className="mx-auto max-w-3xl">
+    <div data-da="atelier" className="min-h-screen bg-paper px-2 pb-8 pt-2 sm:px-4 sm:pt-4">
+      <main className="mx-auto max-w-5xl">
         {chargement && (
-          <p role="status" className="py-24 text-center text-[15px] text-steel">
+          <p role="status" className={`flex min-h-[60vh] items-end font-display text-[clamp(2.5rem,11vw,4.5rem)] font-extrabold leading-[0.9] tracking-[-0.045em] ${PANNEAU_CLIENT}`}>
             Chargement du devis…
           </p>
         )}
 
         {erreurChargement && !chargement && (
-          <div className={`${CARTE_PLEINE} mt-10 text-center`}>
-            <p className="text-[15px] text-steel">{erreurChargement}</p>
+          <div className={`flex min-h-[60vh] items-end ${PANNEAU_CLIENT}`}>
+            <p className="max-w-[16em] font-display text-[clamp(2rem,8vw,3.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">{erreurChargement}</p>
           </div>
         )}
 
         {devis && modele && !erreurChargement && (
           <>
-            {/* Design v3 (24/10) : l'essentiel d'abord, avant le détail —
-                qui envoie ce devis, combien, jusqu'à quand. Tout vient du
-                même modèle que le document : aucun chiffre n'est recalculé. */}
-            <header className="mb-6">
-              <div className="flex items-center gap-3">
+            {/* 29/12 (« Le fil ») : le message de l'artisan, en vert, comme il
+                l'a envoyé — qui, combien, jusqu'à quand. Tout vient du même
+                modèle que le document : aucun chiffre n'est recalculé. */}
+            <header className={`arrive ${PANNEAU_VOUS} sm:!p-10`}>
+              <div className="flex items-center gap-4">
                 {modele.emetteur.logoUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={modele.emetteur.logoUrl}
-                    alt=""
-                    className="h-12 w-12 shrink-0 rounded-[12px] bg-white object-contain p-1"
-                  />
+                  <img src={modele.emetteur.logoUrl} alt="" className="h-16 w-16 shrink-0 rounded-[20px] rounded-bl-[6px] bg-white object-contain p-1.5" />
                 )}
-                <div className="min-w-0">
-                  <p className="text-[15px] text-steel">Devis de</p>
-                  <h1 className="break-words text-[26px] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[32px]">
-                    {modele.emetteur.nom}
-                  </h1>
-                </div>
+                <h1 className="min-w-0 break-words font-display text-[clamp(1.6rem,7vw,2.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em]">
+                  <span className="block text-[18px] font-bold leading-tight tracking-normal">Devis de</span>
+                  {modele.emetteur.nom}
+                </h1>
               </div>
 
-              <div className={`${CARTE_PLEINE} mt-5 sm:p-6`}>
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                  <p className="text-[15px] text-steel">{modele.totaux.libelleTotal}</p>
-                  {reponseConnue && !autreSignee && (
-                    <span className={`${FORME_ETIQUETTE} ${ETIQUETTE[estAccepte ? "succes" : "neutre"]}`}>
-                      {estAccepte ? "Accepté" : "Refusé"}
-                    </span>
-                  )}
-                  {(remplace || autreSignee) && (
-                    <span className={`${FORME_ETIQUETTE} ${ETIQUETTE.neutre}`}>Remplacé</span>
-                  )}
-                </div>
-                <p className="mt-1 whitespace-nowrap text-[36px] font-bold leading-none tracking-[-0.03em] tabular-nums text-ink">
-                  {euros(modele.totaux.totalTtc, true)}
-                </p>
-                <p className="mt-2.5 text-[15px] text-steel">
-                  Devis n°&nbsp;<span className="tabular-nums">{modele.numero}</span> du {modele.date}
-                </p>
-                {(validite || acompte) && (
-                  <dl className="mt-4 space-y-1.5 border-t border-gris-clair pt-4 text-[15px]">
-                    {[validite, acompte].map((c) =>
-                      c ? (
-                        <div key={c.libelle}>
-                          <dt className="text-steel">{c.libelle}</dt>
-                          {/* L'espace fine des milliers (U+202F, presque invisible)
-                              devient une insécable lisible : même texte. */}
-                          <dd className="font-medium text-ink">{c.valeur.replace(/\u202f/g, "\u00a0")}</dd>
-                        </div>
-                      ) : null
-                    )}
-                  </dl>
+              <p className="mt-10 whitespace-nowrap font-display text-[clamp(3.1rem,16vw,8rem)] font-extrabold leading-[0.82] tracking-[-0.06em] tabular-nums">
+                {euros(modele.totaux.totalTtc, true)}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p className="font-display text-[21px] font-bold leading-tight">{modele.totaux.libelleTotal}</p>
+                {reponseConnue && !autreSignee && (
+                  <span className="rounded-full bg-white px-4 py-2 font-display text-[17px] font-bold leading-none text-[#0e1512]">{estAccepte ? "Accepté" : "Refusé"}</span>
                 )}
-                {!reponseConnue && !remplace && (
-                  <a href="#votre-reponse" className={`${BOUTON_TEXTE} -ml-3 mt-2`}>
-                    Aller à la signature
-                    {/* 25/10 — la flèche dit que c'est un lien (il descend à la signature). */}
-                    <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 text-steel" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 5v14M6 13l6 6 6-6" />
-                    </svg>
-                  </a>
+                {(remplace || autreSignee) && (
+                  <span className="rounded-full bg-white px-4 py-2 font-display text-[17px] font-bold leading-none text-[#0e1512]">Remplacé</span>
                 )}
               </div>
+              <p className="mt-2 text-[17px]">
+                Devis n°&nbsp;<span className="tabular-nums">{modele.numero}</span> du {modele.date}
+              </p>
+              {(validite || acompte) && (
+                <dl className="mt-7 grid gap-2 sm:grid-cols-2">
+                  {[validite, acompte].map((c) =>
+                    c ? (
+                      <div key={c.libelle} className="rounded-[22px] rounded-br-[6px] bg-[#056230] px-5 py-4">
+                        <dt className="text-[16px]">{c.libelle}</dt>
+                        {/* L'espace fine des milliers (U+202F, presque invisible)
+                            devient une insécable lisible : même texte. */}
+                        <dd className="mt-1 font-display text-[20px] font-bold leading-tight">{c.valeur.replace(/\u202f/g, "\u00a0")}</dd>
+                      </div>
+                    ) : null
+                  )}
+                </dl>
+              )}
+              {!reponseConnue && !remplace && (
+                <a href="#votre-reponse" className={`mt-7 sm:!w-fit sm:px-12 ${BOUTON_PLEIN_LARGE}`}>
+                  Aller à la signature
+                  {/* 25/10 — la flèche dit que c'est un lien (il descend à la signature). */}
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  </svg>
+                </a>
+              )}
             </header>
 
             {/* Sur papier, la zone "Bon pour accord" n'apparaît que si le
                 client imprime : à l'écran, il signe juste en dessous. */}
-            <DocumentDevis modele={modele} zoneSignature="impression" />
-
-            <div className="mt-4">
-              <Button
-                variant="secondary"
-                className="w-full sm:w-auto"
-                onClick={telechargerPdf}
-                loading={pdfEnCours}
-              >
-                {!pdfEnCours && <IconeTelecharger />}
-                Télécharger le devis en PDF
-              </Button>
-              {erreurPdf && (
-                <p role="alert" className={ERREUR}>
-                  Le PDF n&apos;a pas pu être préparé. Vérifiez votre connexion et réessayez.
-                </p>
-              )}
+            <div className="mt-2 rounded-[28px] rounded-bl-[8px] bg-client p-2 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-8 print:rounded-none print:bg-transparent print:p-0">
+              <DocumentDevis modele={modele} zoneSignature="impression" />
+              <div className="p-2 pt-4 sm:px-0 sm:pb-0 sm:pt-6">
+                <Button variant="secondary" className="w-full sm:w-auto" onClick={telechargerPdf} loading={pdfEnCours}>
+                  {!pdfEnCours && <IconeTelecharger />}
+                  Télécharger le devis en PDF
+                </Button>
+                {erreurPdf && (
+                  <p role="alert" className={ERREUR}>
+                    Le PDF n&apos;a pas pu être préparé. Vérifiez votre connexion et réessayez.
+                  </p>
+                )}
+              </div>
             </div>
 
-            <section id="votre-reponse" className="mt-8 scroll-mt-6">
+            <section id="votre-reponse" className="mt-2 scroll-mt-2">
               {remplace || autreSignee ? (
-                <div role="status" className={`${CARTE_PLEINE} px-6 py-8 text-center`}>
-                  <p className="text-xl font-bold text-ink">Ce devis a été remplacé</p>
-                  <p className="mx-auto mt-2 max-w-md text-[15px] text-steel">
+                <div role="status" className={`${PANNEAU_NOTE} sm:!p-10`}>
+                  <p className={GRAND_TITRE}>Ce devis a été remplacé</p>
+                  <p className="mt-4 max-w-2xl text-[18px] leading-snug text-steel">
                     {autreSignee
                       ? `Une autre version de ce devis a déjà été acceptée. ${nomArtisan} a votre accord : rien d'autre à faire ici.`
                       : `${nomArtisan} vous a envoyé une version plus récente de ce devis. Ouvrez le dernier lien reçu pour la lire et la signer.`}
@@ -381,21 +367,18 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
               ) : reponseConnue ? (
                 // Retravaillé le 13/09 : ce bloc est le dernier écran que
                 // voit le client après avoir engagé plusieurs milliers
-                // d'euros. Une phrase grise dans un cadre, sans le montant
-                // ni la moindre indication de la suite, faisait douter que
-                // la validation soit bien passée. On confirme désormais
-                // clairement, on rappelle ce qui a été accepté, et on dit
-                // ce qu'il se passe ensuite.
-                <div role="status" className={`${CARTE_PLEINE} px-6 py-8 text-center`}>
+                // d'euros. On confirme clairement, on rappelle ce qui a été
+                // accepté, et on dit ce qu'il se passe ensuite.
+                <div role="status" className={`${estAccepte ? PANNEAU_VOUS : PANNEAU_NOTE} sm:!p-10`}>
                   {estAccepte ? (
                     <>
-                      <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-succes-fond text-succes">
-                        <IconeCoche className="h-7 w-7" />
+                      <span className="grid h-20 w-20 place-items-center rounded-full bg-white text-envoi">
+                        <IconeCoche className="h-11 w-11" />
                       </span>
-                      <p className="mt-4 text-xl font-bold text-ink">Devis accepté, merci !</p>
-                      <p className="mx-auto mt-2 max-w-md text-[15px] text-steel">
+                      <p className={`mt-7 ${GRAND_TITRE}`}>Devis accepté, merci&nbsp;!</p>
+                      <p className="mt-4 max-w-2xl text-[18px] leading-snug">
                         Vous avez validé le devis n°{"\u00a0"}{devis.numero} d&apos;un montant de{" "}
-                        <span className="whitespace-nowrap font-semibold text-ink">
+                        <span className="whitespace-nowrap font-bold">
                           {euros(devis.total_estime, true)}{"\u00a0"}TTC
                         </span>
                         {devis.accepte_le
@@ -403,7 +386,7 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                           : ""}
                         .
                       </p>
-                      <p className="mx-auto mt-3 max-w-md text-[15px] text-steel">
+                      <p className="mt-3 max-w-2xl text-[18px] leading-snug">
                         {nomArtisan} en a été prévenu et vous recontactera
                         pour convenir de la date des travaux. Vous pouvez conserver ce devis en PDF
                         avec le bouton ci-dessus.
@@ -411,8 +394,8 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                     </>
                   ) : (
                     <>
-                      <p className="text-xl font-bold text-ink">Devis refusé</p>
-                      <p className="mx-auto mt-2 max-w-md text-[15px] text-steel">
+                      <p className={GRAND_TITRE}>Devis refusé</p>
+                      <p className="mt-4 max-w-2xl text-[18px] leading-snug text-steel">
                         {nomArtisan} en a été prévenu. Si c&apos;est une
                         erreur, ou si vous souhaitez faire modifier quelque chose, contactez-le
                         directement : il peut vous envoyer un nouveau devis.
@@ -421,10 +404,10 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                   )}
                 </div>
               ) : (
-                <div className={`${CARTE_PLEINE} sm:p-7`}>
-                  <h2 className={TITRE_CARTE}>Votre réponse</h2>
+                <div className={`${PANNEAU_NOTE} sm:!p-10`}>
+                  <h2 className={GRAND_TITRE}>Votre réponse</h2>
 
-                  <div className="mt-5">
+                  <div className="mt-7">
                     <label htmlFor="nom-signataire" className={LIBELLE}>
                       Votre nom (requis pour accepter)
                     </label>
@@ -440,7 +423,7 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                     />
                   </div>
 
-                  <div className="mt-5">
+                  <div className="mt-6">
                     <p className={LIBELLE}>Signature (optionnel — dessinez avec le doigt ou la souris)</p>
                     <PavéSignature canvasRef={canvasRef} />
                   </div>
@@ -455,10 +438,9 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
 
                   {/* La mention manuscrite ("reçu avant l'exécution des
                       travaux, bon pour accord") a ici son équivalent
-                      électronique : le client la déclare en cliquant.
-                      Design v3 (24/10) : même texte, lu AVANT le bouton
-                      plutôt qu'après, en 13 px lisible. */}
-                  <p className="mt-5 text-[13px] leading-relaxed text-steel [text-wrap:pretty]">
+                      électronique : le client la déclare en cliquant. Lue
+                      AVANT le bouton. */}
+                  <p className="mt-6 text-[16px] leading-relaxed text-steel [text-wrap:pretty]">
                     En cliquant sur « J&apos;accepte ce devis », vous déclarez l&apos;avoir reçu avant
                     l&apos;exécution des travaux et vous l&apos;acceptez dans les conditions décrites
                     ci-dessus (bon pour accord). Votre nom, l&apos;horodatage et votre signature sont
@@ -466,9 +448,9 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                   </p>
 
                   {confirmerRefus ? (
-                    <div className={`${CREUX} mt-4 p-4`}>
-                      <p className="text-[15px] font-semibold text-ink">Vous confirmez refuser ce devis ?</p>
-                      <p className="mt-1 text-[15px] text-steel">
+                    <div className="mt-5 rounded-[24px] rounded-bl-[7px] bg-surface p-5">
+                      <p className="font-display text-[22px] font-bold leading-tight text-ink">Vous confirmez refuser ce devis&nbsp;?</p>
+                      <p className="mt-2 text-[17px] text-steel">
                         {nomArtisan} en sera prévenu. Il pourra vous proposer un nouveau devis.
                       </p>
                       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -491,26 +473,25 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                       </div>
                     </div>
                   ) : (
-                    // Design v3 (24/10) : un seul bouton plein, pleine
-                    // largeur, sous le pouce ; refuser reste visible, en
-                    // toutes lettres juste dessous.
-                    <div className="mt-4">
+                    // Un seul bouton plein, pleine largeur, sous le pouce ;
+                    // refuser reste visible, en toutes lettres juste dessous.
+                    <div className="mt-5">
                       <button
                         type="button"
                         onClick={() => repondre("accepte")}
                         disabled={envoiEnCours !== null}
-                        className={BOUTON_PLEIN_LARGE}
+                        className={`!min-h-[4.75rem] !text-[25px] ${BOUTON_PLEIN_LARGE}`}
                       >
                         {envoiEnCours === "accepte" ? (
                           "Enregistrement…"
                         ) : (
                           <>
-                            <IconeCoche className="h-5 w-5" />
+                            <IconeCoche className="h-7 w-7" />
                             J&apos;accepte ce devis
                           </>
                         )}
                       </button>
-                      <p className="mt-2.5 text-center text-[13px] text-steel">
+                      <p className="mt-3 text-center text-[16px] text-steel">
                         Aucun paiement sur cette page : rien n&apos;est prélevé.
                       </p>
                       <div className="mt-1 flex justify-center">
@@ -533,7 +514,7 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
 
         {/* La marque reste discrète, en pied de page : c'est l'artisan qui
             envoie ce devis. */}
-        <footer className="mt-12 flex items-center justify-center gap-2 text-[13px] text-steel">
+        <footer className="mt-8 flex items-center justify-center gap-2 text-[16px] text-steel">
           {/* Le symbole est décoratif : le nom est déjà écrit à côté. */}
           <span aria-hidden="true" className="inline-flex">
             <CompyoMark taille={18} />

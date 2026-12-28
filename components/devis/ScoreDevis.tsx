@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { IconeChevron } from "@/components/projet/icones";
-import { BOUTON_TEXTE, CARTE_PLEINE, FOCUS } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, FOCUS } from "@/components/ui/recettes";
 import type { EvaluationDevis, PointQualite } from "@/lib/devis/qualite";
 import { COMPLETIONS, CompletionMention, type ContexteCompletion } from "./CompletionMention";
 
@@ -20,63 +20,53 @@ import { COMPLETIONS, CompletionMention, type ContexteCompletion } from "./Compl
 // champ (une TVA contradictoire).
 // ============================================================
 
-// Design v3 (25/10) : plus d'anneau ni de pourcentage. « 30 » dans un
-// anneau rouge sonnait comme une note sanctionnée ; l'artisan veut savoir
-// combien de points regarder, pas sa note. Le pourcentage reste calculé
-// (lib/devis/qualite) mais ne s'affiche plus ici.
-function Pastille({ aVerifier }: { aVerifier: number }) {
-  const ok = aVerifier === 0;
+function Ligne({ point, completion }: { point: PointQualite; completion?: ContexteCompletion }) {
+  const surPlace = point.niveau !== "ok" && completion && COMPLETIONS[point.id];
   return (
-    <span
-      aria-hidden
-      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-bold ${
-        ok ? "bg-succes-fond text-succes" : "bg-alerte-fond text-alerte-orange"
-      }`}
-    >
-      {ok ? "✓" : "!"}
-    </span>
+    <li className="rounded-[24px] rounded-bl-[7px] bg-paper px-5 py-4">
+      <div className="flex items-start gap-3">
+        <span
+          aria-hidden
+          className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-[18px] font-extrabold ${
+            point.niveau === "attention" ? "bg-signal text-white" : "bg-pret text-[#0e1512]"
+          }`}
+        >
+          !
+        </span>
+        {/* L'état n'était porté que par la couleur de la pastille : on le dit
+            aussi au lecteur d'écran. */}
+        <p className="min-w-0 flex-1 pt-0.5 font-display text-[21px] font-bold leading-[1.15] text-ink [text-wrap:pretty]">
+          <span className="sr-only">À corriger : </span>
+          {point.libelle}
+        </p>
+      </div>
+      {surPlace ? (
+        <CompletionMention pointId={point.id} contexte={completion} />
+      ) : (
+        <p className="mt-2 text-[17px] leading-snug text-steel [text-wrap:pretty]">{point.detail}</p>
+      )}
+      {point.lien && !surPlace && (
+        <Link href={point.lien.href} className={`-ml-3 mt-1 ${BOUTON_TEXTE}`}>
+          {point.lien.texte}
+        </Link>
+      )}
+    </li>
   );
 }
 
-function Ligne({ point, completion }: { point: PointQualite; completion?: ContexteCompletion }) {
-  const surPlace = point.niveau !== "ok" && completion && COMPLETIONS[point.id];
-  const icone = point.niveau === "ok" ? "✓" : point.niveau === "attention" ? "!" : "•";
-  // Design v3 (24/10) : des teintes opaques d'état (≥ 5,9:1), plus des
-  // couleurs à 12 % d'opacité.
-  const style =
-    point.niveau === "ok"
-      ? "bg-succes-fond text-succes"
-      : point.niveau === "attention"
-        ? "bg-signal-fond text-signal-fonce"
-        : "bg-alerte-fond text-alerte-orange";
+/** Ce qui est en ordre ne prend pas de place : des pastilles, à la suite. */
+function EnOrdre({ points }: { points: PointQualite[] }) {
+  if (points.length === 0) return null;
   return (
-    <li className="flex gap-3 py-3">
-      <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-[13px] font-bold ${style}`} aria-hidden>
-        {icone}
-      </span>
-      <div className="min-w-0 flex-1">
-        {/* L'état n'était porté que par la couleur de la pastille : on le dit
-            aussi au lecteur d'écran. */}
-        <p className={`text-base [text-wrap:pretty] ${point.niveau === "ok" ? "text-steel" : "font-semibold text-ink"}`}>
-          <span className="sr-only">{point.niveau === "ok" ? "OK : " : "À corriger : "}</span>
-          {point.libelle}
-        </p>
-        {surPlace ? (
-          <CompletionMention pointId={point.id} contexte={completion} />
-        ) : (
-          point.niveau !== "ok" && <p className="mt-0.5 text-[15px] leading-relaxed text-steel [text-wrap:pretty]">{point.detail}</p>
-        )}
-        {point.lien && !surPlace && (
-          <Link
-            href={point.lien.href}
-            className={`-ml-3 ${BOUTON_TEXTE}`}
-          >
-            {point.lien.texte}
-            <IconeChevron className="h-4 w-4 text-steel" />
-          </Link>
-        )}
-      </div>
-    </li>
+    <ul className="mt-3 flex flex-wrap gap-1.5">
+      {points.map((p) => (
+        <li key={p.id} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-succes-fond px-4 py-1.5 text-[16px] leading-tight text-succes">
+          <span aria-hidden className="font-bold">✓</span>
+          <span className="sr-only">OK : </span>
+          {p.libelle}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -84,58 +74,56 @@ export function ScoreDevis({ evaluation, completion }: { evaluation: EvaluationD
   const manquesImportants = evaluation.conformite.some((p) => p.niveau === "attention");
   const [ouvert, setOuvert] = useState(manquesImportants);
 
-  const aTrier = (points: PointQualite[]) =>
-    [...points].sort((a, b) => {
-      const ordre = { attention: 0, conseil: 1, ok: 2 };
-      return ordre[a.niveau] - ordre[b.niveau];
-    });
+  const aRevoir = (points: PointQualite[]) =>
+    points.filter((p) => p.niveau !== "ok").sort((a, b) => Number(a.niveau === "conseil") - Number(b.niveau === "conseil"));
+  const enOrdre = (points: PointQualite[]) => points.filter((p) => p.niveau === "ok");
+  const n = evaluation.aVerifier;
 
   return (
-    <div className={CARTE_PLEINE}>
-      {/* Design v3 (24/10) : plus de capitales espacées ni de gris pâle ;
-          le chevron des autres listes au lieu du triangle. */}
+    <div className="rounded-[28px] rounded-bl-[8px] bg-surface p-5 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-7">
       <button
         type="button"
         onClick={() => setOuvert((o) => !o)}
         aria-expanded={ouvert}
-        className={`-m-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-[20px] p-2 text-left ${FOCUS}`}
+        className={`-m-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-[24px] p-2 text-left ${FOCUS}`}
       >
-        <Pastille aVerifier={evaluation.aVerifier} />
-        <div className="min-w-0 flex-1">
-          <p className="text-[15px] text-steel">Avant d&apos;envoyer</p>
-          <p
-            className={`mt-0.5 font-display text-[17px] font-semibold ${
-              evaluation.aVerifier === 0 ? "text-succes" : "text-alerte-orange"
-            }`}
-          >
-            {evaluation.aVerifier === 0
-              ? "Tout est en ordre"
-              : `${evaluation.aVerifier} point${evaluation.aVerifier > 1 ? "s" : ""} à vérifier`}
-          </p>
-          <p className="mt-0.5 text-sm text-steel [text-wrap:pretty]">
+        <span
+          aria-hidden
+          className={`grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-[32px] font-extrabold leading-none ${
+            n === 0 ? "bg-envoi text-white" : "bg-pret text-[#0e1512]"
+          }`}
+        >
+          {n === 0 ? "✓" : n}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[27px] font-extrabold leading-[0.98] tracking-[-0.035em] text-ink">
+            {n > 0 && <span className="sr-only">{n} </span>}
+            {n === 0 ? "Tout est en ordre" : `${n > 1 ? "points" : "point"} à vérifier`}
+          </span>
+          <span className="mt-1.5 block text-[16px] leading-snug text-steel [text-wrap:pretty]">
             Vous restez libre d&apos;envoyer ce devis tel quel.
-          </p>
-        </div>
-        <IconeChevron
-          className={`h-5 w-5 shrink-0 text-steel motion-safe:transition-transform ${ouvert ? "rotate-90" : ""}`}
-        />
+          </span>
+        </span>
+        <IconeChevron className={`h-6 w-6 shrink-0 text-ink motion-safe:transition-transform ${ouvert ? "-rotate-90" : "rotate-90"}`} />
       </button>
 
       {ouvert && (
-        <div className="mt-4 border-t border-gris-clair pt-1">
-          <ul className="divide-y divide-gris-clair">
-            {aTrier(evaluation.conformite).map((p) => (
+        <div className="mt-5">
+          <ul className="flex flex-col gap-2">
+            {aRevoir(evaluation.conformite).map((p) => (
               <Ligne key={p.id} point={p} completion={completion} />
             ))}
           </ul>
+          <EnOrdre points={enOrdre(evaluation.conformite)} />
           {evaluation.lisibilite.length > 0 && (
             <>
-              <p className="mt-5 text-base font-semibold text-ink">Ce que votre client comprendra</p>
-              <ul className="divide-y divide-gris-clair">
-                {aTrier(evaluation.lisibilite).map((p) => (
+              <p className="mt-6 font-display text-[21px] font-bold leading-tight text-ink">Ce que votre client comprendra</p>
+              <ul className="mt-3 flex flex-col gap-2 empty:hidden">
+                {aRevoir(evaluation.lisibilite).map((p) => (
                   <Ligne key={p.id} point={p} completion={completion} />
                 ))}
               </ul>
+              <EnOrdre points={enOrdre(evaluation.lisibilite)} />
             </>
           )}
         </div>

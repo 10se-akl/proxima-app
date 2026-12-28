@@ -13,12 +13,11 @@ import { detailLigne } from "@/components/devis/formatLigne";
 import {
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
-  CARTE,
   COMPTEUR,
   CREUX,
   FOCUS,
-  GROUPE,
   MONTANT,
+  PANNEAU_PRET,
   TITRE_SECTION,
   euros,
 } from "@/components/ui/recettes";
@@ -92,14 +91,14 @@ function Rangee({
   // ligne est la cible. Design v3 (24/10) : une rangée d'un groupe (le
   // conteneur porte la carte), la description sur deux lignes au plus au
   // lieu d'être coupée, le montant en 17 px aligné à droite.
-  const classe = `flex min-h-16 w-full min-w-0 items-center gap-3 px-4 py-3 text-left active:bg-ink/10 sm:hover:bg-ink/[0.03] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+  const classe = `flex min-h-[5rem] w-full min-w-0 items-center gap-3 px-5 py-3.5 text-left active:bg-ink/10 sm:hover:bg-ink/10 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
   const contenu = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 text-[17px] font-semibold leading-snug text-ink">{principal}</span>
-        {detail && <span className="mt-0.5 block text-[15px] leading-snug text-steel">{detail}</span>}
+        <span className="line-clamp-2 font-display text-[20px] font-bold leading-[1.12] text-ink">{principal}</span>
+        {detail && <span className="mt-1 block text-[16px] leading-snug text-steel">{detail}</span>}
       </span>
-      {montant && <span className={`shrink-0 whitespace-nowrap text-[17px] ${MONTANT}`}>{montant}</span>}
+      {montant && <span className={`shrink-0 whitespace-nowrap text-[21px] tracking-[-0.03em] ${MONTANT}`}>{montant}</span>}
       {fin}
     </>
   );
@@ -180,17 +179,17 @@ export function RevueDevis({
   const nombreLignes = lignes.length;
 
   return (
-    <div className="pb-28">
-      <div className="flex items-center justify-between gap-2">
+    <div className="pb-32">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <Link
           href={lienProjet}
-          className={`-ml-2 inline-flex min-h-12 min-w-0 items-center gap-1 rounded-full pl-2 pr-3 text-base font-semibold text-ink ${FOCUS}`}
+          className={`inline-flex min-h-12 min-w-0 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 font-display text-[18px] font-bold text-ink active:bg-ink/15 ${FOCUS}`}
         >
-          <IconeRetour className="h-4 w-4 shrink-0" />
+          <IconeRetour className="h-5 w-5 shrink-0" />
           {/* Un nom de client ne se coupe pas : deux lignes au plus. */}
           <span className="line-clamp-2 break-words">{nomClient}</span>
         </Link>
-        <button type="button" onClick={() => setPdfOuvert(true)} className={`-mr-3 shrink-0 ${BOUTON_TEXTE}`}>
+        <button type="button" onClick={() => setPdfOuvert(true)} className={`shrink-0 ${BOUTON_TEXTE}`}>
           Voir le PDF
         </button>
       </div>
@@ -199,41 +198,37 @@ export function RevueDevis({
           relues à l'ouverture se disent, avec la sortie (même comportement
           que l'éditeur complet). */}
       {retrouve && (
-        <div className={`${CREUX} mb-2 px-4 py-1`} role="status">
-          <p className="pt-2 text-[15px] text-ink">Vos modifications ont été retrouvées.</p>
+        <div className={`${CREUX} mb-2 px-5 py-2`} role="status">
+          <p className="pt-2 text-[17px] text-ink">Vos modifications ont été retrouvées.</p>
           <button type="button" onClick={revenirAuDevisEnregistre} className={`-ml-3 ${BOUTON_TEXTE}`}>
             Revenir au devis enregistré
           </button>
         </div>
       )}
 
-      {/* Design v3 (24/10) : le total en gros chiffre (32 px), comme
-          « À encaisser » sur l'accueil. */}
-      <p className="mt-1 text-[15px] text-steel">Devis n°&nbsp;{numero}</p>
-      <p className="mt-0.5 whitespace-nowrap">
-        <span className={`text-[32px] leading-tight tracking-[-0.03em] ${MONTANT} font-bold`}>
+      {/* 29/12 (« Le fil ») : jaune, Compyo l'a préparé ; le total en affiche.
+          Un appui montre comment on arrive du prix au total. */}
+      <section className={`arrive ${PANNEAU_PRET}`}>
+        <p className="font-display text-[21px] font-bold leading-tight">Devis n°&nbsp;{numero}</p>
+        <p className="mt-4 whitespace-nowrap font-display text-[clamp(3rem,15.5vw,5rem)] font-extrabold leading-[0.84] tracking-[-0.06em] tabular-nums">
           {formatEuros(totaux.total_ttc)}
-        </span>{" "}
-        <span className="text-[15px] text-steel">TTC</span>
-      </p>
-
-      <button
-        type="button"
-        onClick={() => setRecapOuvert(true)}
-        className={`mt-1 flex min-h-12 w-full items-center gap-1 rounded-full text-left text-sm text-steel ${FOCUS}`}
-      >
-        {/* Une ligne, jamais deux : sans « HT » et à interlettrage serré, la
-            version la plus longue (avec déplacement) tient à 360 px. */}
-        <span className="min-w-0 flex-1 truncate tracking-tight">
-          Vos prix {formatEuros(totaux.sous_total_ht)} + {totaux.deplacement > 0 ? "déplacement, " : ""}marge, TVA
-        </span>
-        <IconeChevron className="h-4 w-4 shrink-0" />
-      </button>
+        </p>
+        <button
+          type="button"
+          onClick={() => setRecapOuvert(true)}
+          className={`-mb-2 mt-4 flex min-h-12 w-full items-center gap-2 rounded-[18px] text-left text-[17px] leading-snug ${FOCUS}`}
+        >
+          <span className="min-w-0 flex-1">
+            TTC. Vos prix {formatEuros(totaux.sous_total_ht)} + {totaux.deplacement > 0 ? "déplacement, " : ""}marge, TVA
+          </span>
+          <IconeChevron className="h-6 w-6 shrink-0" />
+        </button>
+      </section>
 
       {/* Chiffré sans les tarifs de l'artisan : ses prix sont ceux par
           défaut de Compyo, il doit le savoir avant de valider. */}
       {parametresNonConfigures && (
-        <div className={`${CARTE} mt-3 overflow-hidden`}>
+        <div className="mt-2 overflow-hidden rounded-[26px] rounded-bl-[8px] bg-signal-fond">
           <Rangee
             principal={<span className={ALERTE}>Paramètres non configurés</span>}
             detail="Prix chiffrés avec des valeurs par défaut"
@@ -244,7 +239,7 @@ export function RevueDevis({
       )}
 
       {premier && (
-        <div className={`${CARTE} mt-3 overflow-hidden`}>
+        <div className="mt-2 overflow-hidden rounded-[26px] rounded-bl-[8px] bg-signal-fond">
           <Rangee
             principal={<span className={ALERTE}>{TITRE_MANQUE[premier.id] ?? premier.libelle}</span>}
             detail={detailManque(premier)}
@@ -260,14 +255,14 @@ export function RevueDevis({
         </div>
       )}
 
-      <h2 className={`${TITRE_SECTION} mt-8 flex items-baseline gap-2`}>
+      <h2 className={`${TITRE_SECTION} mt-9 flex items-baseline gap-2 px-3`}>
         Les lignes <span className={COMPTEUR}>{nombreLignes}</span>
       </h2>
 
       {nombreLignes === 0 ? (
         <p className="mt-2.5 text-base text-steel">Aucune ligne.</p>
       ) : (
-        <div className={`${GROUPE} mt-2.5`}>
+        <div className="mt-4 flex flex-col gap-2 [&>*]:rounded-[26px] [&>*]:rounded-bl-[8px] [&>*]:bg-surface">
           {visibles.map(({ ligne, signal }) => (
             <Rangee
               key={ligne.cle}
@@ -315,9 +310,9 @@ export function RevueDevis({
           lignes défilent, le bouton reste sous le pouce. Le fond couvre le
           rebord de la barre, et laisse la place du « + » qui dépasse
           (même mesure que l'ancien bouton « Valider ce devis »). */}
-      <div className="fixed inset-x-0 z-30 border-t border-gris-clair bg-paper px-4 pb-9 pt-3 [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)-0.5rem)]">
+      <div className="fixed inset-x-2 z-30 rounded-[36px] bg-paper p-1 [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom))]">
         {erreur && (
-          <p className="mb-2 text-[15px] font-semibold text-signal-fonce" role="alert">
+          <p className="px-4 pb-2 pt-1 text-[17px] font-bold text-signal-fonce" role="alert">
             {erreur}
           </p>
         )}
@@ -367,8 +362,8 @@ export function RevueDevis({
             </div>
           ))}
           <div className="mt-1 flex min-h-14 items-center justify-between gap-3 border-t border-gris-clair pt-1">
-            <dt className="text-[17px] font-semibold text-ink">Total TTC</dt>
-            <dd className={`whitespace-nowrap text-2xl ${MONTANT} font-bold`}>{formatEuros(totaux.total_ttc)}</dd>
+            <dt className="font-display text-[22px] font-extrabold text-ink">Total TTC</dt>
+            <dd className={`whitespace-nowrap text-[34px] tracking-[-0.045em] ${MONTANT}`}>{formatEuros(totaux.total_ttc)}</dd>
           </div>
         </dl>
         <p className="mt-2 text-[15px] text-steel [text-wrap:pretty]">Sur le PDF, la marge est dans chaque prix.</p>

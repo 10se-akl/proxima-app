@@ -80,9 +80,9 @@ const boutonDiscret = BOUTON_TEXTE.replace("text-ink", "text-steel");
 // droite du chevron.
 const selectColonne = SELECT.replace("pl-4 pr-10", "pl-3 pr-9");
 const selectLot = `${SELECT.replace("w-full ", "").replace("pl-4 pr-10", "pl-3 pr-9")} w-auto max-w-[11rem] truncate`;
-const libelleColonne = "mb-1 block text-[13px] font-medium text-steel";
+const libelleColonne = "mb-1 block text-[15px] text-steel";
 // La rangée « + Ajouter une ligne », dernière ligne du groupe.
-const rangeeAjout = `flex min-h-14 w-full items-center gap-3 px-4 text-left text-base font-semibold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.03] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+const rangeeAjout = `flex min-h-[4.5rem] w-full items-center gap-3 px-4 text-left font-display text-[20px] font-bold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.03] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
 
 export function EditeurLignes({
   lignes,
@@ -420,7 +420,7 @@ export function EditeurLignes({
               <option value="">Hors lot</option>
             </select>
           )}
-          <p className={`ml-auto whitespace-nowrap pl-2 text-[17px] ${MONTANT}`}>{formatEuros(ligne.total)}</p>
+          <p className={`ml-auto whitespace-nowrap pl-2 text-[24px] tracking-[-0.03em] ${MONTANT}`}>{formatEuros(ligne.total)}</p>
         </div>
       </div>
     );
@@ -431,8 +431,8 @@ export function EditeurLignes({
   // Design v3 (24/10) : la dernière rangée du groupe, avec son « + ».
   const boutonAjouter = (lotId: string | null, libelle: string) => (
     <button type="button" onClick={() => ajouter(lotId)} className={rangeeAjout}>
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-warm" aria-hidden>
-        <IconePlus className="h-4 w-4" />
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-paper" aria-hidden>
+        <IconePlus className="h-5 w-5" />
       </span>
       {libelle}
     </button>
@@ -525,7 +525,7 @@ export function EditeurLignes({
                 <span className={SECONDAIRE}>
                   {lignesDuLot.length} ligne{lignesDuLot.length > 1 ? "s" : ""} · sous-total
                 </span>
-                <span className={`whitespace-nowrap text-[17px] ${MONTANT}`}>{formatEuros(sousTotal)}</span>
+                <span className={`whitespace-nowrap text-[24px] tracking-[-0.03em] ${MONTANT}`}>{formatEuros(sousTotal)}</span>
               </div>
 
               {!replie && (

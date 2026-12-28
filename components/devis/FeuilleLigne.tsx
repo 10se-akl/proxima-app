@@ -44,12 +44,12 @@ import {
 // plein en bas, retrait en bouton d'alerte jamais plein) ; les − / + sont
 // des boutons en creux de 56 px. 25/10 : rayon 20 (grand bouton), hauteur
 // minimale plutôt que fixe (le texte agrandi ne déborde plus).
-const BOUTON_PAS = `grid min-h-14 w-14 shrink-0 place-items-center rounded-[20px] bg-paper-warm text-2xl font-semibold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.08] motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`;
+const BOUTON_PAS = `grid h-16 w-16 shrink-0 place-items-center rounded-full bg-ink font-display text-[30px] font-bold leading-none text-paper active:opacity-80 motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`;
 
 // Le champ chiffré : contour lisible (jeton `contour`), l'unité à droite,
 // chiffres à chasse fixe.
 const CHAMP_CHIFFRE =
-  "flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-[14px] bg-surface px-4 ring-1 ring-inset ring-contour focus-within:ring-2 focus-within:ring-ink";
+  "flex min-h-16 min-w-0 flex-1 items-center gap-2 rounded-[22px] bg-paper px-5 ring-2 ring-inset ring-contour focus-within:ring-[3.5px] focus-within:ring-ink";
 
 export function FeuilleLigne({
   ligne,
@@ -183,7 +183,7 @@ function ContenuLigne({
                   inputMode="decimal"
                   enterKeyHint="done"
                   autoComplete="off"
-                  className="min-w-0 flex-1 bg-transparent text-xl font-semibold tabular-nums text-ink outline-none"
+                  className="min-w-0 flex-1 bg-transparent font-display text-[28px] font-extrabold tabular-nums text-ink outline-none"
                 />
                 <span className="shrink-0 text-[15px] text-steel">{ligne.unite}</span>
               </div>
@@ -207,7 +207,7 @@ function ContenuLigne({
                 inputMode="decimal"
                 enterKeyHint="done"
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent text-xl font-semibold tabular-nums text-ink outline-none"
+                className="min-w-0 flex-1 bg-transparent font-display text-[28px] font-extrabold tabular-nums text-ink outline-none"
               />
               <span className="shrink-0 text-[15px] text-steel">€</span>
             </div>
@@ -218,9 +218,9 @@ function ContenuLigne({
         </>
       )}
 
-      <div className="mt-5 flex min-h-12 items-baseline justify-between gap-3 border-t border-gris-clair pt-4">
+      <div className="mt-7 flex min-h-12 items-baseline justify-between gap-3">
         <span className="text-[15px] text-steel">Cette ligne</span>
-        <span className={`whitespace-nowrap text-[28px] leading-tight tracking-[-0.02em] ${MONTANT} font-bold`}>
+        <span className={`whitespace-nowrap text-[44px] leading-none tracking-[-0.05em] ${MONTANT}`}>
           {euros(ligne.total, true)}
         </span>
       </div>

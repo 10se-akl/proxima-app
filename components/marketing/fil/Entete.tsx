@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/marketing/fil/Lien";
+import { usePathname, useRouter } from "next/navigation";
 import { CompyoMark } from "@/components/marketing/CompyoMark";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { PolicesSite } from "./PolicesSite";
@@ -73,6 +73,16 @@ export function Entete() {
   const chemin = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   const fermer = () => menu.current?.close();
+
+  // L'inscription est la seule page préparée d'avance, une fois la page
+  // affichée et tranquille, et jamais si le téléphone économise ses données.
+  const router = useRouter();
+  useEffect(() => {
+    const reseau = (navigator as { connection?: { saveData?: boolean } }).connection;
+    if (chemin === "/demander-acces" || reseau?.saveData) return;
+    const attente = setTimeout(() => router.prefetch("/demander-acces"), 4000);
+    return () => clearTimeout(attente);
+  }, [chemin, router]);
 
   // On change de page depuis le menu : il se ferme.
   useEffect(() => {

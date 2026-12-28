@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { Bulle, Fil, Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à

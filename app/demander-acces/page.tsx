@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { Field } from "@/components/ui/Input";
 import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
 import { ErreurInline } from "@/components/ui/EtatErreur";
 import { CHAMP, LIBELLE, AIDE, SELECT } from "@/components/ui/recettes";
 import { METIERS } from "@/lib/metiers";
 import { PLACES_BETA } from "@/lib/candidatures/places-constante";
-import { createClient } from "@/lib/supabase/client";
 
 // ============================================================
 // Créer son compte (12/11, accès immédiat — décision d'Axel).
@@ -22,6 +21,19 @@ import { createClient } from "@/lib/supabase/client";
 // Voir app/api/candidatures/route.ts.
 // ============================================================
 const LONGUEUR_MIN_MOT_DE_PASSE = 8;
+
+// 28/12 — le code de connexion (65 Ko) ne se charge plus avec la page, mais
+// dès qu'on touche un champ : le formulaire s'affiche plus vite en 4G.
+const chargerConnexion = () => import("@/lib/supabase/client");
+/** Les champs à remplir, et leur nom dans le message d'erreur. */
+const OBLIGATOIRES = [
+  ["prenom", "votre prénom"],
+  ["nom", "votre nom"],
+  ["telephone", "votre téléphone"],
+  ["email", "votre email"],
+] as const;
+
+const preparerConnexion = () => void chargerConnexion().catch(() => {});
 
 export default function DemanderAccesPage() {
   return <FormulaireInscription />;
@@ -46,6 +58,7 @@ function FormulaireInscription() {
   const [voirMotDePasse, setVoirMotDePasse] = useState(false);
   const [compteExistant, setCompteExistant] = useState(false);
   const [envoi, setEnvoi] = useState(false);
+  const enCours = useRef(false);
   const [envoye, setEnvoye] = useState<null | { ouvert: boolean }>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   // « Réessayer » seulement quand renvoyer la même chose peut marcher
@@ -71,11 +84,24 @@ function FormulaireInscription() {
       return;
     }
 
+    // Des espaces seuls passent le contrôle du navigateur : on dit quel champ.
+    const vide = OBLIGATOIRES.find(([champ]) => !form[champ].trim());
+    if (vide) {
+      setErreur(`Il manque ${vide[1]}.`);
+      return;
+    }
+
+    // Deux appuis dans le même instant : React n'a pas encore grisé le bouton.
+    if (enCours.current) return;
+    enCours.current = true;
     setEnvoi(true);
     // Pendant la redirection, le bouton reste désactivé : un double appui
     // renverrait l'inscription.
     let redirection = false;
     try {
+      // Avant de créer le compte : si ce code n'arrive pas (réseau), rien
+      // n'est créé et on peut réessayer.
+      const { createClient } = await chargerConnexion();
       const res = await fetch("/api/candidatures", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -114,7 +140,10 @@ function FormulaireInscription() {
       setReessayable(true);
       setErreur("Connexion impossible. Vérifiez votre réseau et réessayez.");
     } finally {
-      if (!redirection) setEnvoi(false);
+      if (!redirection) {
+        enCours.current = false;
+        setEnvoi(false);
+      }
     }
   }
 
@@ -145,7 +174,7 @@ function FormulaireInscription() {
       titre="Créez votre compte Compyo"
       texte="Gratuit pendant la bêta, sans carte bancaire. Votre espace s’ouvre tout de suite."
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <form onFocus={preparerConnexion} onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Prénom" required autoComplete="given-name" value={form.prenom} onChange={update("prenom")} />
           <Field label="Nom" required autoComplete="family-name" value={form.nom} onChange={update("nom")} />

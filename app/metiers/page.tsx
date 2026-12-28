@@ -1,6 +1,6 @@
 import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FICHE_PAR_SLUG } from "@/lib/metiersPages";

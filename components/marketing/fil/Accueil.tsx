@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { FICHES_METIERS } from "@/lib/metiersPages";
 import { Bulle, Dit, Ecran, Fil, INSCRIPTION, Moment, PageFil } from "./Fil";
 import { ReponsePrete } from "./ReponsePrete";

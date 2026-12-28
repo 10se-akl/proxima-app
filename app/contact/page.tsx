@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { Moment, PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
 import { EMAIL_CONTACT, lienEmail } from "@/lib/contact";
 

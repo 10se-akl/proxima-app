@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { CompyoMark } from "@/components/marketing/CompyoMark";
 import { PolicesSite } from "./PolicesSite";
 import "./fil.css";

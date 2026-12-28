@@ -1,6 +1,6 @@
 import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { notFound } from "next/navigation";
 import { Bulle, Dit, Fil, INSCRIPTION, Moment, PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
 import { CONTENUS_METIERS } from "@/components/marketing/metiers/contenusMetiers";

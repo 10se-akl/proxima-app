@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { Moment, PageFil, Questions, TitrePage, type QuestionReponse } from "@/components/marketing/fil/Fil";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPage, filAriane, metaPage } from "@/lib/seo";

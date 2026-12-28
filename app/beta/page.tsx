@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { metaPage } from "@/lib/seo";
 import { INSCRIPTION, Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
 import { VotesIdees } from "@/components/marketing/fil/VotesIdees";

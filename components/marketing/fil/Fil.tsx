@@ -1,6 +1,6 @@
 import { Arrivees } from "./Arrivees";
 import { fr } from "./fr";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { Entete } from "./Entete";
 import { Pied } from "./Pied";
 import "./fil.css";

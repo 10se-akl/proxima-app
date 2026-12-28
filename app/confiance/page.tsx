@@ -1,7 +1,7 @@
 import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
 import { faqPage, metaPage } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/marketing/fil/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
 

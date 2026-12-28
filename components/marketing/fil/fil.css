@@ -218,7 +218,7 @@
  .fil-longue{grid-template-columns:minmax(0,1fr) minmax(0,38rem);gap:14px 56px;align-items:start}
  .fil-page .fil-longue-texte{margin:18px 0 0}
 }
-.fil-compte :is(input,select){font-size:18px}
+.fil-compte .fil-compte-forme :is(input,select){font-size:18px}
 
 /* ---- le mouvement : une bulle arrive, une fois (Arrivees.tsx) ---- */
 @media screen and (prefers-reduced-motion:no-preference){

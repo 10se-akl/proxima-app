@@ -1,3 +1,4 @@
+import { Arrivees } from "./Arrivees";
 import { fr } from "./fr";
 import Link from "next/link";
 import { Entete } from "./Entete";
@@ -35,6 +36,7 @@ export function PageFil({ children, appel = true }: { children: React.ReactNode;
         {appel && <Appel />}
       </main>
       <Pied />
+      <Arrivees />
     </>
   );
 }

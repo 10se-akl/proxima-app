@@ -219,3 +219,14 @@
  .fil-page .fil-longue-texte{margin:18px 0 0}
 }
 .fil-compte :is(input,select){font-size:18px}
+
+/* ---- le mouvement : une bulle arrive, une fois (Arrivees.tsx) ---- */
+@media screen and (prefers-reduced-motion:no-preference){
+ .fil-fil .fil-bulle{transition:opacity .28s ease-out,transform .28s ease-out}
+ .fil-attend{opacity:0;transform:translateY(22px) scale(.97)}
+ .fil-attend:is(.fil-client,.fil-pret){transform-origin:0 100%}
+ .fil-attend:is(.fil-envoye,.fil-note){transform-origin:100% 100%}
+ .fil-questions details[open]>.fil-envoye{animation:fil-reponse .22s ease-out}
+ .fil-bouton:active,.fil-puce:active{transform:scale(.97)}
+}
+@keyframes fil-reponse{from{opacity:0;transform:translateY(-8px)}}

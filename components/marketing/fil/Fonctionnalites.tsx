@@ -139,7 +139,7 @@ const PAS_ENCORE: string[] = [
 export function Fonctionnalites() {
   return (
     <PageFil>
-      <TitrePage question="Ça fait quoi, exactement ?" reponse="Du premier message à la facture payée." />
+      <TitrePage question="Ça fait quoi, exactement ?" reponse="Du premier message|à la facture payée." />
 
       <Fil etiquette="Les fonctions">
         {FONCTIONS.map((f) => (

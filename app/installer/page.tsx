@@ -24,7 +24,7 @@ export const metadata: Metadata = metaPage({
 export default function InstallerPage() {
   return (
     <PageFil appel={false}>
-      <TitrePage question="Ça s’installe comment ?" reponse="Depuis cette page, sans magasin d’applications.">
+      <TitrePage question="Ça s’installe comment ?" reponse="Depuis cette page,|sans magasin d’applications.">
         <p className="fil-accroche">
           Rien de lourd à télécharger. Compyo s’ouvre ensuite d’un appui. Il lui faut du réseau pour afficher
           vos projets.

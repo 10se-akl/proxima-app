@@ -62,7 +62,7 @@ export default function ConfiancePage() {
   return (
     <PageFil>
       <JsonLd donnees={faqPage(REPONSES)} />
-      <TitrePage question="C’est sérieux ? C’est sécurisé ?" reponse="Voici les faits, et ce qu’on ne promet pas." />
+      <TitrePage question="C’est sérieux ? C’est sécurisé ?" reponse="Voici les faits,|et ce qu’on ne promet pas." />
       <Longues>
         {REPONSES.map((r) => (
           <Longue key={r.question} question={r.question}>

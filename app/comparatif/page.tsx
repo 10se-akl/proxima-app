@@ -91,8 +91,8 @@ export default function ComparatifPage() {
     <PageFil>
       <JsonLd donnees={faqPage(FAQ)} />
       <TitrePage
-        question="Quelle est la meilleure application pour un artisan du bâtiment ?"
-        reponse="Ça dépend de ce qui vous fait perdre du temps."
+        question="Quelle est la meilleure|application pour un artisan|du bâtiment ?"
+        reponse="Ça dépend de ce qui|vous fait perdre du temps."
       />
 
       <Fil etiquette="Selon votre situation">

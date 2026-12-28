@@ -20,7 +20,7 @@ export const metadata: Metadata = metaPage({
 export default function BetaPage() {
   return (
     <PageFil>
-      <TitrePage question="C’est gratuit, vraiment ?" reponse="Oui, pendant la bêta. 20 places.">
+      <TitrePage question="C’est gratuit, vraiment ?" reponse="Oui, pendant la bêta.|20 places.">
         <p className="fil-accroche">
           Sans carte bancaire. Le prix sera annoncé avant la fin de la bêta&nbsp;: vous déciderez à ce moment-là.
         </p>

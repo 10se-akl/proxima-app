@@ -138,7 +138,7 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
         </>
       )}
       <TitrePage
-        question={`Compyo pour ${fiche.article} ${minuscule}, ça donne quoi ?`}
+        question={`Compyo pour ${fiche.article} ${minuscule},|ça donne quoi ?`}
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Métiers", href: "/metiers" }, { nom: fiche.nom }]}
       >
         <p className="fil-accroche">

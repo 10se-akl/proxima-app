@@ -37,8 +37,8 @@ export default function PourquoiCompyoPage() {
   return (
     <PageFil>
       <TitrePage
-        question="Ça va faire mon métier à ma place ?"
-        reponse="Non. Seulement les tâches qui se répètent."
+        question="Ça va faire mon métier|à ma place ?"
+        reponse="Non. Seulement les tâches|qui se répètent."
       >
         <p className="fil-accroche">Compyo travaille avec les artisans. Pas à leur place.</p>
       </TitrePage>

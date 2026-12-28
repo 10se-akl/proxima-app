@@ -40,6 +40,23 @@ export function PageFil({ children, appel = true }: { children: React.ReactNode;
 }
 
 /** Le titre d'une page : la question que l'artisan se pose, puis la réponse. */
+/** « Voici les faits,|et ce qu’on ne promet pas. » : la barre dit où couper sur
+ *  ordinateur, pour que la bulle épouse son texte. Sur téléphone, le texte
+ *  coule normalement. */
+function EnLignes({ texte }: { texte: string }) {
+  const lignes = texte.split("|");
+  return (
+    <>
+      {lignes.map((l, i) => (
+        <span key={l} className="fil-coupe">
+          {fr(l)}
+          {i < lignes.length - 1 && " "}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function TitrePage({
   question,
   reponse,
@@ -64,8 +81,14 @@ export function TitrePage({
         </nav>
       )}
       <h1 className="fil-titre">
-        <span className="fil-bulle fil-client">{fr(question)} </span>
-        {reponse && <span className="fil-bulle fil-envoye">{fr(reponse)}</span>}
+        <span className="fil-bulle fil-client">
+          <EnLignes texte={question} />{" "}
+        </span>
+        {reponse && (
+          <span className="fil-bulle fil-envoye">
+            <EnLignes texte={reponse} />
+          </span>
+        )}
       </h1>
       {children}
     </section>
@@ -195,7 +218,7 @@ export function Longue({ question, children }: { question: string; children: Rea
   return (
     <div className="fil-longue">
       <h2 className="fil-bulle fil-client fil-dit">{fr(question)}</h2>
-      {children}
+      <div className="fil-longue-texte">{children}</div>
     </div>
   );
 }
@@ -224,12 +247,11 @@ export function Appel() {
         <h2 id="titre-appel" className="fil-h2">
           Essayez avec un vrai message.
         </h2>
-        <div className="fil-saisie-barre">
+        {/* Ça ressemble à un champ : on appuie n'importe où, on y va. */}
+        <Link className="fil-saisie-barre" href={INSCRIPTION}>
           <span aria-hidden="true">Le dernier message d’un client…</span>
-          <Link className="fil-bouton" href={INSCRIPTION}>
-            Essayer gratuitement
-          </Link>
-        </div>
+          <b className="fil-bouton">Essayer gratuitement</b>
+        </Link>
         <p className="fil-petit">Gratuit pendant la bêta, sans carte bancaire. 20&nbsp;places, votre espace s’ouvre tout de suite.</p>
       </div>
     </section>

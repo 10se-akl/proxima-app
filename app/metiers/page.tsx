@@ -119,7 +119,7 @@ export default function PageMetiers() {
 
       <TitrePage
         question="Et pour mon métier ?"
-        reponse="17 métiers du bâtiment, et la rénovation."
+        reponse="17 métiers du bâtiment,|et la rénovation."
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Métiers" }]}
       >
         <p className="fil-accroche">

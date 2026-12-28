@@ -22,7 +22,7 @@ export const metadata: Metadata = metaPage({
 export default function AProposPage() {
   return (
     <PageFil>
-      <TitrePage question="C’est qui, derrière Compyo ?" reponse="Axel Thfoin, 16 ans. Seul, en indépendant.">
+      <TitrePage question="C’est qui, derrière Compyo ?" reponse="Axel Thfoin, 16 ans.|Seul, en indépendant.">
         <p className="fil-accroche">Pas de levée de fonds, pas d’équipe commerciale, pas d’histoire enjolivée.</p>
       </TitrePage>
 

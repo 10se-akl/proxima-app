@@ -17,11 +17,11 @@ import { BOUTON_CREUX, BOUTON_PLEIN, CHAMP, SECONDAIRE, TITRE_ECRAN, puce } from
 
 /** Design v3 (24/10) — la grille d'un écran : 16 px de marge jusqu'à
  *  399 px, 20 px au-delà, 32 px dès 640 px, 40 px dès 1024 px. Centré. */
-export const CLASSE_PAGE = "mx-auto w-full px-4 pb-10 pt-6 min-[400px]:px-5 sm:p-8 lg:p-10 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10";
+export const CLASSE_PAGE = "w-full px-3 pb-10 pt-5 sm:px-6 sm:pb-14 sm:pt-6 xl:px-8";
 /** Un écran de lecture ou de réglages (Argent, Paramètres, erreur). */
-export const CLASSE_PAGE_ETROITE = `${CLASSE_PAGE} max-w-2xl`;
+export const CLASSE_PAGE_ETROITE = `${CLASSE_PAGE} max-w-4xl`;
 /** Un écran de liste ou de chiffres (Projets, Devis, Factures, Bilan, Guide). */
-export const CLASSE_PAGE_LARGE = `${CLASSE_PAGE} max-w-4xl xl:max-w-5xl`;
+export const CLASSE_PAGE_LARGE = `${CLASSE_PAGE} max-w-[88rem]`;
 
 export function EnTetePage({
   titre,
@@ -44,11 +44,11 @@ export function EnTetePage({
   // bord ». Le titre est posé sur le fond, comme sur l'accueil ; la seule
   // carte sombre de l'application reste « Maintenant ».
   return (
-    <header className={className}>
+    <header className={`px-1 ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
           <h1 className={TITRE_ECRAN}>{titre}</h1>
-          {sousTitre && <p className={`mt-1 ${SECONDAIRE} sm:text-base`}>{sousTitre}</p>}
+          {sousTitre && <p className={`mt-3 ${SECONDAIRE} sm:text-[20px]`}>{sousTitre}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>

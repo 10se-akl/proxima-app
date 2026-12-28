@@ -87,7 +87,7 @@ export default async function DashboardLayout({
       {/* min-w-0 (27/09) : à côté de la barre latérale (tablette, téléphone
           en paysage), un nom de client très long faisait déborder toute la
           page de 144 px sur le côté au lieu d'être coupé par « … ». */}
-      <main className="flex-1 min-w-0 min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-0">
+      <main className="flex-1 min-w-0 min-h-screen pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:pb-0">
         <BandeauReseau />
         <LienPrecedent />
         {children}

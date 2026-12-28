@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Feuille } from "@/components/projet/Feuille";
 import { IconeChevron, IconeCrayon, IconeDocument, IconePhoto } from "@/components/projet/icones";
 import { IconeNote } from "@/components/ui/Icones";
-import { CARTE, FOCUS, SECONDAIRE, TUILE_ICONE } from "@/components/ui/recettes";
+import { FOCUS, SECONDAIRE, TUILE_ICONE } from "@/components/ui/recettes";
 
 // ============================================================
 // La capture d'un nouveau projet — ce qu'ouvre le bouton [+] de la
@@ -72,11 +72,11 @@ export function LigneChoix({ c, surFermer }: { c: Choix; surFermer: () => void }
     <Link
       href={c.href}
       onClick={surFermer}
-      className={`${CARTE} flex min-h-[4.75rem] items-center gap-4 px-4 py-3 active:bg-paper-warm sm:hover:bg-paper-warm/60 motion-safe:transition-colors ${FOCUS}`}
+      className={`flex min-h-[5.75rem] items-center gap-4 rounded-[28px] rounded-bl-[8px] bg-surface px-4 py-4 active:bg-paper-warm sm:hover:bg-paper-warm motion-safe:transition-colors ${FOCUS}`}
     >
-      <span className={`${TUILE_ICONE} !h-12 !w-12`}>{c.icone}</span>
+      <span className={`${TUILE_ICONE} !h-14 !w-14`}>{c.icone}</span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[17px] font-semibold leading-snug text-ink">{c.libelle}</span>
+        <span className="block font-display text-[23px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">{c.libelle}</span>
         <span className={`mt-0.5 block leading-snug ${SECONDAIRE}`}>{c.detail}</span>
       </span>
       <IconeChevron className="h-5 w-5 shrink-0 text-steel" />

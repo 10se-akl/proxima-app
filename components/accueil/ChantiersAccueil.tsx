@@ -1,14 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CLASSE_ETIQUETTE, Pastille, type CouleurPastille } from "@/components/ui/Pastille";
-import { Cordeau } from "@/components/ui/Cordeau";
-import { IconeDossier } from "@/components/ui/Icones";
-import { IconeCalendrier, IconeChevron, IconeLieu, IconeMessage, IconeTelephone } from "@/components/projet/icones";
+import type { CouleurPastille } from "@/components/ui/Pastille";
+import { IconeLieu, IconeMessage, IconeTelephone } from "@/components/projet/icones";
 import { numeroSms, numeroWhatsApp } from "@/lib/messagesClient";
-import { CLASSE_CARTE_BLOC, CLASSE_GROUPE, TitreBloc } from "./Blocs";
-import { initiales } from "@/components/ui/Avatar";
+import { CLASSE_CARTE_BLOC, CLASSE_GROUPE, TON_BULLE, TitreBloc, type Ton } from "./Blocs";
 import { Priorite } from "@/components/ui/Priorite";
-import { BOUTON_TEXTE } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, BULLE } from "@/components/ui/recettes";
 
 // ============================================================
 // « Mes projets » sur l'accueil (refonte visuelle 04/10, maquette d'Axel).
@@ -40,7 +37,6 @@ export type ChantierAccueil = {
   estompe?: boolean;
 };
 
-const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink";
 
 /** « Rendez-vous aujourd'hui à 14h » devient « auj. 14h » : sur téléphone,
  *  l'heure doit tenir à côté de l'étape. */
@@ -50,23 +46,25 @@ function infoCourte(info: string): string {
   return info.replace(/^Rendez-vous /, "").replace(/^aujourd'hui/, "auj.").replace(" à ", " ").replace(/ /g, " ");
 }
 
+/** De qui c'est le tour, à la couleur de la bulle : gris, le client a écrit ;
+ *  jaune, Compyo a préparé, à relire ; vert, le devis est parti ; noir, le
+ *  chantier tourne ; neutre, c'est fini. */
+export function tonDuProjet(statut: string | undefined): Ton {
+  if (statut === "devis_genere") return "pret";
+  if (statut === "devis_envoye") return "vous";
+  if (statut === "accepte" || statut === "en_cours") return "nuit";
+  if (statut === "termine") return "neutre";
+  return "client";
+}
+
 export function ChantiersAccueil({ chantiers, total }: { chantiers: ChantierAccueil[]; total: number }) {
   if (chantiers.length === 0) return null;
   return (
     <section aria-label="Mes projets" className={CLASSE_CARTE_BLOC}>
-      <div className="flex items-center justify-between gap-3">
-        <TitreBloc
-          titre="Mes projets"
-          nombre={total}
-          icone={
-            <Pastille couleur="signal" variante="doux" taille="petite">
-              <IconeDossier taille={16} />
-            </Pastille>
-          }
-        />
-        {/* 25/10 — une action tertiaire : BOUTON_TEXTE, encre, chevron. */}
-        <Link href="/dashboard/demandes" className={`-mr-3 ${BOUTON_TEXTE}`}>
-          Voir tous <IconeChevron className="h-4 w-4" />
+      <div className="flex items-end justify-between gap-3">
+        <TitreBloc titre="Mes projets" nombre={total} />
+        <Link href="/dashboard/demandes" className={`-my-2 ${BOUTON_TEXTE}`}>
+          Voir tous
         </Link>
       </div>
       <ul className={CLASSE_GROUPE}>
@@ -78,78 +76,49 @@ export function ChantiersAccueil({ chantiers, total }: { chantiers: ChantierAccu
   );
 }
 
-/** Une ligne de projet : l'accueil et la page Projets la partagent. */
-/** `compact` (l'accueil, design v3) : seulement « Appeler » à droite — la
- *  colonne de droite de l'ordinateur est étroite ; WhatsApp et l'itinéraire
- *  sont sur la fiche. */
+/** Une bulle de projet : l'accueil et la page Projets la partagent.
+ *  `compact` (l'accueil) : seulement « Appeler » à droite. */
 export function LigneChantier({ c, compact = false }: { c: ChantierAccueil; compact?: boolean }) {
   const whatsapp = c.telephone ? numeroWhatsApp(c.telephone) : null;
   const tel = c.telephone ? numeroSms(c.telephone) : "";
-  // 08/10 (passe de finition) — quoi et où sur une seule ligne : la ligne
-  // passe de quatre étages à trois.
   const detail = [c.quoi, c.lieu].filter(Boolean).join(" · ");
 
   return (
-    // Design v3 (23/10) : en un regard qui (le nom, un point orange si
-    // c'est urgent), quoi et où, où on en est (le cordeau et l'étape en
-    // mots) et la prochaine date. Plus de pastilles de couleurs mêlées.
-    // 25/10 — un projet terminé (« estompe ») n'est plus éclairci par
-    // opacité : son nom passe en `steel`.
-    <li className="flex items-center gap-2 px-3 py-3 sm:gap-3">
-      <Link href={`/dashboard/demandes/${c.id}`} className={`flex min-w-0 flex-1 items-center gap-3 rounded-xl ${FOCUS}`}>
-        {c.photo ? (
-          // Une miniature signée, déjà petite : pas besoin de next/image.
+    <li className={`${BULLE} relative flex items-stretch overflow-hidden ${TON_BULLE[tonDuProjet(c.statut)]}`}>
+      <Link
+        href={`/dashboard/demandes/${c.id}`}
+        className="flex min-w-0 flex-1 items-stretch gap-4 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink"
+      >
+        {c.photo && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={c.photo} alt="" loading="lazy" width={56} height={56} className="h-14 w-14 shrink-0 rounded-[14px] bg-paper-warm object-cover" />
-        ) : (
-          <span
-            aria-hidden
-            className="grid h-14 w-14 shrink-0 place-items-center rounded-[14px] bg-paper-warm font-display text-base font-semibold text-steel"
-          >
-            {initiales(c.nom)}
-          </span>
+          <img src={c.photo} alt="" loading="lazy" width={104} height={128} className="w-[5.5rem] shrink-0 self-stretch bg-paper-warm object-cover sm:w-[7rem]" />
         )}
-        <span className="min-w-0 flex-1">
-          <span className="flex min-w-0 items-center gap-2">
-            <span className={`line-clamp-2 break-words text-[17px] font-semibold ${c.estompe ? "text-steel" : "text-ink"}`}>{c.nom}</span>
+        <span className={`flex min-w-0 flex-1 flex-col justify-center py-4 ${c.photo ? "" : "pl-5"}`}>
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="line-clamp-2 break-words font-display text-[25px] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">{c.nom}</span>
             {c.urgent && <Priorite niveau="urgent" />}
           </span>
-          {detail && <span className="block truncate text-[15px] text-steel">{detail}</span>}
-          {/* 08/10 — l'étape et le prochain rendez-vous (« demain 9h »)
-              sous le nom, à toutes les largeurs. Avant, à partir de la
-              tablette, ils partaient dans une colonne de 160 px qui
-              écrasait le nom (« Mme D… » sur l'accueil en 1280 px, plus
-              rien du tout en 768) ; et sur téléphone, le rendez-vous ne
-              s'affichait pas. À côté d'« Urgent », sur téléphone, il
-              n'aurait plus la place. */}
-          <span className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <Cordeau statut={c.statut ?? ""} className="shrink-0" />
-            <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[13px] font-semibold ${CLASSE_ETIQUETTE[c.couleur]}`}>{c.etape}</span>
+          {detail && <span className="mt-1 block truncate text-[16px] text-steel">{detail}</span>}
+          <span className="mt-2 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 font-display text-[18px] font-bold leading-tight text-ink">
+            {c.etape}
             {c.info && (
-              <span className="flex items-center gap-1 whitespace-nowrap text-[13px] text-steel">
-                <IconeCalendrier className="h-3.5 w-3.5 shrink-0" />
-                <span>
-                  <span className="sr-only">Rendez-vous </span>
-                  {infoCourte(c.info)}
-                </span>
+              <span className="whitespace-nowrap text-[17px] font-medium text-steel">
+                <span className="sr-only">Rendez-vous </span>
+                {infoCourte(c.info)}
               </span>
             )}
           </span>
         </span>
       </Link>
-      {/* Largeur fixe à partir de la tablette : les colonnes restent
-          alignées même quand un projet n'a ni numéro ni adresse. */}
-      {/* 25/10 — 48 px réservés même sans numéro (Mme Martin) : les
-          colonnes restent alignées sur téléphone aussi. */}
-      <span className={`flex min-w-12 shrink-0 items-center justify-end gap-1.5 ${compact ? "" : "sm:w-[9.75rem]"}`}>
+      <span className="flex min-w-[4.25rem] shrink-0 items-center justify-end gap-1.5 pr-4">
         {tel && (
           <BoutonRond href={`tel:${tel}`} libelle={`Appeler ${c.nom}`}>
-            <IconeTelephone className="h-5 w-5" />
+            <IconeTelephone className="h-6 w-6" />
           </BoutonRond>
         )}
         {whatsapp && !compact && (
           <BoutonRond href={`https://wa.me/${whatsapp}`} libelle={`Écrire à ${c.nom} sur WhatsApp`} externe className="hidden sm:grid">
-            <IconeMessage className="h-5 w-5" />
+            <IconeMessage className="h-6 w-6" />
           </BoutonRond>
         )}
         {c.adresse && !compact && (
@@ -159,7 +128,7 @@ export function LigneChantier({ c, compact = false }: { c: ChantierAccueil; comp
             externe
             className="hidden sm:grid"
           >
-            <IconeLieu className="h-5 w-5" />
+            <IconeLieu className="h-6 w-6" />
           </BoutonRond>
         )}
       </span>
@@ -186,7 +155,7 @@ function BoutonRond({
       aria-label={libelle}
       title={libelle}
       {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${className} h-12 w-12 place-items-center rounded-full bg-ink/[0.06] text-ink active:bg-ink/15 sm:hover:bg-ink/10 motion-safe:transition-colors ${FOCUS}`}
+      className={`${className} h-[3.25rem] w-[3.25rem] place-items-center rounded-full bg-paper-warm text-ink active:opacity-80 sm:hover:bg-ink sm:hover:text-paper motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink`}
     >
       {children}
     </a>

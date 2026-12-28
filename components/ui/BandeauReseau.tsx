@@ -30,8 +30,8 @@ export function BandeauReseau() {
   return (
     <div aria-live="polite">
       {horsLigne && (
-        <p className="flex min-h-11 items-center gap-2 bg-paper-warm px-4 text-[15px] font-semibold text-ink">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-alerte-orange" aria-hidden="true" />
+        <p className="sur-pret mx-2 mt-2 flex min-h-12 items-center gap-3 rounded-[24px] rounded-bl-[8px] bg-pret px-5 font-display text-[18px] font-bold text-ink">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-ink" aria-hidden="true" />
           Pas de réseau.
         </p>
       )}

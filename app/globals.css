@@ -811,7 +811,7 @@
    d'installation) se posent au-dessus d'elle plutôt que dessus. */
 @media (max-width: 639px) {
   html:has([data-barre-bas]) {
-    --barre-bas: 4.5rem;
+    --barre-bas: 5.75rem;
   }
   /* 27/09 — Pendant la saisie, la barre du bas s'efface : sur iPhone (et
      certains navigateurs Android), une barre fixe peut remonter au-dessus
@@ -829,145 +829,212 @@
 }
 
 /* ============================================================
-   Design v3 « Compagnon » (23/10, refonte complète demandée par Axel,
-   synthèse de 7 visions : UI, UX mobile, design system, accessibilité,
-   performance, accueil, applis natives — voir docs/design-v3.md).
-
-   Encre bleu-nuit sur papier clair ; une seule police (Inter, servie par
-   le site via next/font, variable --font-app) ; chaque couleur a un seul
-   sens : vert = argent / c'est fait, orange (signal) = maintenant /
-   urgent, bleu = information, ambre = à faire, lilas = facture. Les
-   étiquettes d'état sont des teintes OPAQUES conçues par mode (plus de
-   « /15 » transparent qui change de contraste selon le fond). Texte ≥ 7:1
-   (encre et secondaire), étiquettes ≥ 5,9:1, rien sous 13 px.
-   Le sombre est dessiné à part (« nuit d'encre », un peu froid), pas un
-   inversé du clair. Limité à l'application : le tableau de bord porte
-   data-da="atelier" (nom gardé : bancs, captures et feuilles en dépendent),
-   et les valeurs sont posées sur <html> (:has) pour que les feuilles,
-   rendues dans <body>, les reçoivent aussi. Le site vitrine ne change pas.
+   L'application : « Le fil » (29/12/2026) — docs/design-app.md.
+   La même matière que le site : une page blanche, des panneaux de couleur
+   à un coin pointu, des titres d'affiche. Trois couleurs, un sens chacune :
+     gris  (client) = ça vient du client ;
+     jaune (pret)   = Compyo l'a préparé, à relire ;
+     vert  (envoi)  = c'est vous qui envoyez (tous les boutons d'action).
+   Le noir (nuit) porte la navigation et « Maintenant ». Le rouge ne dit que
+   « en retard », « urgent » ou une erreur. Aucune autre teinte.
+   Limité à l'application : le tableau de bord porte data-da="atelier" (nom
+   gardé : bancs, captures et feuilles en dépendent), et les valeurs sont
+   posées sur <html> (:has) pour que les feuilles, rendues dans <body>, les
+   reçoivent aussi. Le document du devis (.document-papier) ne change pas.
    ============================================================ */
 html:has([data-da="atelier"]) {
   color-scheme: light;
-  --t-xs: 0.8125rem; /* plancher : text-xs = 13 px dans l'application */
-  --t-xs-lh: 1.15rem;
-  /* 02/11/2026 — le carnet de chantier (même direction que le site) :
-     papier quadrillé, encre graphite, bleu du cordeau pour l'action,
-     rouge du crayon pour l'urgent. */
-  --c-paper: 243 242 237; /* le papier du carnet */
-  --c-paper-warm: 234 232 225; /* creux : boutons secondaires, pilule active */
-  --c-surface: 255 255 255; /* cartes pleines et blanches, lisibles au soleil */
-  --c-ink: 28 30 33; /* encre graphite (16,5:1) */
-  --c-steel: 70 75 82; /* le seul gris de texte (7,9:1 sur le papier) */
-  --c-gris-clair: 210 213 218; /* filets (décor seulement) */
-  --c-action: 35 86 196; /* bleu du cordeau : l'action principale (blanc dessus 6,5:1) */
-  --c-action-ombre: 23 62 150;
+  --t-xs: 0.9375rem; /* plancher : text-xs = 15 px dans l'application */
+  --t-xs-lh: 1.25rem;
+  --app-titre: "Gabarito", "Gabarito Secours", Arial, sans-serif;
+  --app-texte: "Atkinson Site", "Gabarito", Verdana, sans-serif;
+  --c-paper: 255 255 255; /* la page : blanche, le plus lisible au soleil */
+  --c-surface: 235 240 242; /* un panneau neutre */
+  --c-paper-warm: 219 227 230; /* creux : boutons secondaires, tuiles */
+  --c-client: 219 227 230;
+  --c-pret: 255 214 31;
+  --c-envoi: 6 122 60;
+  --c-ink: 14 21 18; /* 18:1 sur la page */
+  --c-steel: 66 77 81; /* le seul gris de texte (8,7:1 page, 6,7:1 gris client) */
+  --c-gris-clair: 203 213 217; /* filets (décor seulement) */
+  --c-action: 6 122 60; /* le vert de l'envoi (blanc dessus 5,4:1) */
+  --c-action-ombre: 7 92 46;
   --c-sur-action: 255 255 255;
-  --carreau: rgb(56 96 170 / 0.07);
-  --c-contour: 130 127 121; /* contour des champs, gris chaud : 4:1, on voit où taper (WCAG 1.4.11) */
-  --c-nuit: 16 21 27; /* la carte « Maintenant » : la nuit du carnet */
-  --c-anthracite: 16 21 27;
-  --c-signal: 181 55 34; /* rouge du crayon : maintenant, urgent (blanc dessus 6,2:1) */
-  --c-signal-fonce: 150 45 28; /* rouge crayon en texte (7,2:1) */
-  --c-signal-clair: 255 178 156; /* sur la carte de nuit */
-  --c-succes: 18 96 58; /* argent qui rentre, c'est fait */
-  --c-alerte-orange: 122 70 0; /* à faire, attention */
-  --c-bleu: 35 86 196; /* information, rendez-vous */
-  --c-violet: 86 54 158; /* factures */
+  --c-contour: 98 107 114; /* contour des champs : 5,4:1 */
+  --c-nuit: 14 21 18;
+  --c-anthracite: 14 21 18;
+  --c-signal: 194 36 27; /* en retard, urgent, erreur (blanc dessus 6:1) */
+  --c-signal-fonce: 168 28 20;
+  --c-signal-clair: 255 180 171;
+  --c-succes: 5 98 48; /* c'est fait, c'est payé */
+  --c-alerte-orange: 92 68 0; /* à relire, à compléter */
+  --c-bleu: 40 54 60; /* chez le client */
+  --c-violet: 40 54 60;
   /* Teintes d'étiquettes, opaques. */
-  --c-succes-fond: 226 242 232;
-  --c-alerte-fond: 251 239 216;
-  --c-bleu-fond: 230 238 251;
-  --c-violet-fond: 239 235 251;
-  --c-signal-fond: 251 234 225;
-  /* Deux élévations : les cartes, puis les feuilles et menus. */
-  --ombre-douce: 0 0 0 1px rgb(20 25 36 / 0.04), 0 1px 2px rgb(20 25 36 / 0.04), 0 6px 16px -4px rgb(20 25 36 / 0.07);
-  --ombre-feuille: 0 -8px 32px -12px rgb(20 25 36 / 0.25);
-  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6F5F2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  /* Le chevron des listes déroulantes (recettes : SELECT), en steel. */
-  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23424855' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --c-succes-fond: 190 232 206;
+  --c-alerte-fond: 255 214 31;
+  --c-bleu-fond: 203 213 217;
+  --c-violet-fond: 203 213 217;
+  --c-signal-fond: 255 221 216;
+  /* Aucune ombre : les panneaux tiennent par leur couleur. */
+  --ombre-douce: 0 0 0 0 transparent;
+  --ombre-feuille: 0 -8px 40px -12px rgb(14 21 18 / 0.35);
+  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  /* Le chevron des listes déroulantes (recettes : SELECT). */
+  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1512' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 html.dark:has([data-da="atelier"]) {
   color-scheme: dark;
-  /* 02/11/2026 — l'ardoise du chantier : fond ardoise, texte craie. */
-  --c-paper: 27 32 35;
-  --c-paper-warm: 42 50 55;
-  --c-surface: 37 44 49;
-  --c-ink: 236 237 233; /* la craie, jamais de blanc pur */
-  --c-steel: 188 193 191; /* 7,7:1 sur la surface */
-  --c-gris-clair: 54 62 67;
-  --c-action: 142 176 255; /* cordeau éclairci (texte sombre dessus 8,4:1) */
-  --c-action-ombre: 79 111 184;
-  --c-sur-action: 12 20 36;
-  --carreau: rgb(255 255 255 / 0.04);
-  --c-contour: 118 116 111; /* 3:1 sur la surface ardoise */
-  --c-nuit: 16 21 27; /* « Maintenant » : la nuit, plus profonde que l'ardoise */
-  --c-anthracite: 16 21 27;
-  --c-signal: 181 55 34;
-  --c-signal-fonce: 255 159 135; /* crayon éclairci en texte (7:1) */
-  --c-signal-clair: 255 159 135;
-  --c-succes: 120 204 150;
-  --c-alerte-orange: 238 182 92;
-  --c-bleu: 140 180 255;
-  --c-violet: 190 166 255;
-  --c-succes-fond: 26 52 38;
-  --c-alerte-fond: 58 44 22;
-  --c-bleu-fond: 28 40 64;
-  --c-violet-fond: 44 38 68;
-  --c-signal-fond: 62 34 24;
-  /* En sombre, pas d'ombre : le relief vient des paliers de surface. */
-  --ombre-douce: inset 0 1px 0 rgb(255 255 255 / 0.04);
-  --ombre-feuille: inset 0 1px 0 rgb(255 255 255 / 0.06);
-  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E0F12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4B8C2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --c-paper: 20 27 24;
+  --c-surface: 33 43 39;
+  --c-paper-warm: 50 63 58;
+  --c-client: 46 58 63;
+  --c-ink: 243 246 244;
+  --c-steel: 190 201 197;
+  --c-gris-clair: 60 74 68;
+  --c-action: 8 131 65; /* blanc dessus 4,8:1 */
+  --c-action-ombre: 6 100 50;
+  --c-contour: 134 149 143;
+  --c-nuit: 4 7 6; /* plus profond que la page */
+  --c-anthracite: 4 7 6;
+  --c-signal: 205 48 38;
+  --c-signal-fonce: 255 168 157;
+  --c-succes: 126 214 160;
+  --c-alerte-orange: 255 214 31;
+  --c-bleu: 214 223 227;
+  --c-violet: 214 223 227;
+  --c-succes-fond: 22 66 42;
+  --c-alerte-fond: 70 59 8;
+  --c-bleu-fond: 58 71 77;
+  --c-violet-fond: 58 71 77;
+  --c-signal-fond: 84 30 24;
+  --ombre-feuille: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3F6F4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
-
-/* Une seule police, Inter (next/font, app/layout.tsx), pour le texte, les
-   titres et les chiffres : fin des trois familles et de la rustine des
-   chiffres. cv11 : le « a » à un étage, plus doux ; tnum là où on aligne. */
-/* 02/11/2026 — les polices du carnet : Atkinson Hyperlegible pour le texte
-   (dessinée pour ceux qui voient mal : l, I, 1, O, 0 distincts), Bricolage
-   Grotesque pour les titres et les grands chiffres. */
+/* Sur un panneau de couleur, les jetons changent de valeur : un composant
+   posé dessus (texte, bouton, champ, étiquette) s'accorde tout seul, en
+   clair comme en sombre. Classes posées par les recettes PANNEAU_*. */
+html:has([data-da="atelier"]) .sur-client {
+  --c-paper-warm: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-gris-clair: 178 192 198;
+  --c-bleu-fond: 255 255 255;
+}
+html.dark:has([data-da="atelier"]) .sur-client {
+  --c-paper-warm: 67 82 88;
+  --c-surface: 58 71 77;
+  --c-gris-clair: 84 100 106;
+  --c-bleu-fond: 67 82 88;
+}
+html:has([data-da="atelier"]) .sur-pret {
+  color-scheme: light;
+  --c-paper: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-paper-warm: 255 255 255;
+  --c-ink: 14 21 18;
+  --c-steel: 58 52 6;
+  --c-gris-clair: 214 176 0;
+  --c-contour: 92 80 8;
+  --c-action: 6 122 60;
+  --c-signal-fonce: 150 20 12;
+  --c-signal-fond: 255 255 255;
+  --c-succes: 5 84 41;
+  --c-succes-fond: 255 255 255;
+  --c-alerte-orange: 58 52 6;
+  --c-alerte-fond: 255 255 255;
+  --c-bleu: 14 21 18;
+  --c-bleu-fond: 255 255 255;
+}
+html:has([data-da="atelier"]) :is(.sur-vous, .sur-nuit) {
+  color-scheme: dark;
+  --c-ink: 255 255 255;
+  --c-steel: 238 247 242;
+  --c-paper: 14 21 18;
+  --c-gris-clair: 77 160 116;
+  --c-contour: 200 226 211;
+  --c-paper-warm: 5 98 48;
+  --c-surface: 5 98 48;
+  --c-action: 255 255 255;
+  --c-sur-action: 14 21 18;
+  --c-signal-fonce: 255 214 209;
+  --c-succes: 255 255 255;
+  --c-succes-fond: 5 98 48;
+}
+html:has([data-da="atelier"]) .sur-nuit {
+  --c-steel: 190 201 196;
+  --c-gris-clair: 62 74 69;
+  --c-paper-warm: 41 52 47;
+  --c-surface: 30 40 36;
+  --c-action: 255 214 31;
+  --c-sur-action: 14 21 18;
+  --c-succes: 126 214 160;
+  --c-succes-fond: 22 66 42;
+  --c-signal-fonce: 255 180 171;
+}
+/* Les polices du site : Gabarito pour les titres, les boutons et les
+   chiffres, Atkinson pour le texte (l, I, 1, O et 0 bien distincts). */
 html:has([data-da="atelier"]) body,
 html:has([data-da="atelier"]) .font-sans,
 html:has([data-da="atelier"]) .font-mono {
-  font-family: "Atkinson Texte", var(--font-app), Verdana, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--app-texte);
 }
 html:has([data-da="atelier"]) .font-display {
-  font-family: "Bricolage Grotesque", "Arial Black", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--app-titre);
+  letter-spacing: -0.025em;
 }
 /* Le document du devis et de la facture reste sobre : Inter, comme avant. */
 html:has([data-da="atelier"]) :is(.document-papier, .doc-imprimable),
 html:has([data-da="atelier"]) :is(.document-papier, .doc-imprimable) :is(.font-sans, .font-display, .font-mono) {
   font-family: var(--font-app), Inter, ui-sans-serif, system-ui, sans-serif;
 }
-/* Le quadrillage du carnet, très discret, derrière les cartes blanches. */
 html:has([data-da="atelier"]) body {
   background-color: rgb(var(--c-paper));
-  background-image: linear-gradient(var(--carreau) 1px, transparent 1px), linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-html:has([data-da="atelier"]) body {
-  font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
 }
-/* Les titres serrés, façon titres d'Apple. */
-html:has([data-da="atelier"]) .font-display {
-  letter-spacing: -0.02em;
+/* Un texte courant à 17 px, un détail à 16 : lisible à bout de bras. Le
+   document du devis garde ses tailles d'impression. */
+:where(html:has([data-da="atelier"])) :is(.text-sm, .text-\[14px\], .text-\[15px\]):where(:not(.doc-imprimable, .doc-imprimable *, .document-papier, .document-papier *)) {
+  font-size: 1rem;
+  line-height: 1.4rem;
+}
+:where(html:has([data-da="atelier"])) .text-base:where(:not(.doc-imprimable, .doc-imprimable *, .document-papier, .document-papier *)) {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+/* Le geste d'un panneau : il se tasse sous le doigt. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-da="atelier"]) :is(.panneau-lien, .bulle) {
+    transition: border-radius 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+  }
+  html:has([data-da="atelier"]) .panneau-lien:active {
+    transform: scale(0.985);
+  }
+  /* Les panneaux arrivent l'un après l'autre, comme des messages. */
+  html:has([data-da="atelier"]) .arrive {
+    animation: arrive 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.98);
+  }
 }
 
 /* Plancher de lisibilité (accessibilité, 23/10) : rien sous 13 px dans
    l'application, sauf le document du devis, qui garde sa mise en page
-   d'impression. */
+   d'impression. 29/12 : le plancher passe à 15 px. */
 /* Attention (audit 25/10) : seuls hover: et dark: (deux classes) passent
    au-dessus de ce plancher ; une variante de largeur (sm:, lg:) NON. */
 /* :where() garde la force d'une seule classe : un hover:, sm: ou dark: posé
    sur l'élément l'emporte toujours. text-xs passe par la variable --t-xs
    (tailwind.config.ts). */
-:where(html:has([data-da="atelier"])) :is(.text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\]):where(:not(.doc-imprimable, .doc-imprimable *)) {
-  font-size: 0.8125rem;
-  line-height: 1.15rem;
+:where(html:has([data-da="atelier"])) :is(.text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\], .text-\[13px\]):where(:not(.doc-imprimable, .doc-imprimable *)) {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
 }
 /* Le document du devis garde ses tailles d'impression. */
 .doc-imprimable {

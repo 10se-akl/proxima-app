@@ -16,7 +16,7 @@ const CLE = "compyo-mode-sombre";
 
 function appliquer(sombre: boolean) {
   document.documentElement.classList.toggle("dark", sombre);
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", sombre ? "#1B2023" : "#F3F2ED"));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", sombre ? "#141B18" : "#FFFFFF"));
 }
 
 export function ThemeAppli() {

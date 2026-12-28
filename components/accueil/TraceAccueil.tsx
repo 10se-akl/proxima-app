@@ -140,14 +140,14 @@ function LigneTrace() {
   const { trace, erreurTrace, enCours, annuler } = useTraceAccueil();
   if (!trace) return null;
   return (
-    <div className="flex min-h-14 items-center gap-3 bg-succes/10 py-1 pl-4 text-sm text-ink">
-      <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-succes/10 text-succes">
-        <IconeCoche className="h-4 w-4" />
+    <div className="sur-vous arrive flex min-h-[4.5rem] items-center gap-3 rounded-[26px] rounded-br-[8px] bg-envoi py-2 pl-5 pr-2 font-display text-[19px] font-bold text-white">
+      <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-envoi">
+        <IconeCoche className="h-5 w-5" />
       </span>
       {/* 25/10 — sur deux lignes plutôt que coupé (police agrandie). */}
       <span className="line-clamp-2 min-w-0 flex-1 break-words">{trace.texte}</span>
       {erreurTrace && (
-        <span className="shrink-0 text-sm font-semibold text-signal-fonce dark:text-signal-clair">Pas enregistré</span>
+        <span className="shrink-0 text-base font-bold text-signal-fonce">Pas enregistré</span>
       )}
       {trace.annuler && (
         <button type="button" onClick={() => void annuler()} disabled={enCours !== null} className={`${CLASSE_BOUTON_TEXTE} shrink-0 disabled:opacity-60`}>
@@ -193,7 +193,7 @@ export function BlocAvecTrace({
 
   if (lignes.length === 0) {
     return avecTrace ? (
-      <div className={sansTitre ? "mt-2.5" : "mt-8"}>
+      <div className={sansTitre ? "mt-4" : "mt-10"}>
         <LigneTrace />
       </div>
     ) : null;
@@ -210,11 +210,11 @@ export function BlocAvecTrace({
       {lignes.length > LIGNES_MAX &&
         !ouvert &&
         (lienTous ? (
-          <Link href={lienTous} className={`-ml-3 mt-1 ${CLASSE_BOUTON_TEXTE}`}>
+          <Link href={lienTous} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
             Voir les {lignes.length}
           </Link>
         ) : (
-          <button type="button" onClick={() => setOuvert(true)} aria-expanded={false} className={`-ml-3 mt-1 ${CLASSE_BOUTON_TEXTE}`}>
+          <button type="button" onClick={() => setOuvert(true)} aria-expanded={false} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
             Voir les {lignes.length}
           </button>
         ))}
@@ -230,11 +230,11 @@ export function FinCoche({ libelle, surFait, occupe }: { libelle: string; surFai
       onClick={surFait}
       disabled={occupe}
       aria-label={`Fait : ${libelle}`}
-      className="group grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-ink/10 sm:hover:bg-ink/5 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+      className="group grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full disabled:opacity-60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink"
     >
       {/* Le rond à cocher : un trait à 3:1 et plus (il se voit au soleil). */}
-      <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-steel/80 text-transparent group-active:border-succes group-active:bg-succes-fond group-active:text-succes sm:group-hover:text-steel">
-        <IconeCoche className="h-4 w-4" />
+      <span className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink text-transparent group-active:border-envoi group-active:bg-envoi group-active:text-white sm:group-hover:border-envoi sm:group-hover:bg-envoi sm:group-hover:text-white">
+        <IconeCoche className="h-5 w-5" />
       </span>
     </button>
   );

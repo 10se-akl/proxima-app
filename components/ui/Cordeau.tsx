@@ -31,11 +31,11 @@ export function Cordeau({ statut, taille = "mini", className = "" }: { statut: s
   const fini = etape === ETAPES_PROJET.length - 1;
   const fait = fini ? "bg-succes" : "bg-ink";
   return (
-    <span aria-hidden className={`flex ${taille === "grand" ? "gap-1" : "w-16 gap-[3px]"} ${className}`}>
+    <span aria-hidden className={`flex ${taille === "grand" ? "gap-1" : "w-20 gap-[3px]"} ${className}`}>
       {ETAPES_PROJET.map((e, i) => (
         <span
           key={e.libelle}
-          className={`flex-1 rounded-full ${taille === "grand" ? "h-1.5" : "h-1"} ${i <= etape ? fait : "bg-gris-clair"}`}
+          className={`flex-1 rounded-full ${taille === "grand" ? "h-2.5" : "h-[7px]"} ${i <= etape ? fait : "bg-ink/20"}`}
         />
       ))}
     </span>

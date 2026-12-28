@@ -7,11 +7,10 @@ export function Priorite({ niveau, className = "" }: { niveau: "urgent" | "impor
   const urgent = niveau === "urgent";
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] font-semibold ${
-        urgent ? "text-signal-fonce" : "text-alerte-orange"
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 font-display text-[16px] font-bold leading-none ${
+        urgent ? "bg-signal text-white" : "bg-alerte-fond text-alerte-orange"
       } ${className}`}
     >
-      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${urgent ? "bg-signal" : "bg-alerte-orange"}`} />
       {urgent ? "Urgent" : "Important"}
     </span>
   );

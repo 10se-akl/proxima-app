@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BOUTON_TEXTE, COMPTEUR, TITRE_SECTION } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, BULLE, COMPTEUR, TITRE_SECTION } from "@/components/ui/recettes";
 
 // ============================================================
 // Les briques de l'accueil (26/09 — « moins mais mieux », lot B).
@@ -23,22 +23,31 @@ export function TitreBloc({ titre, nombre }: { titre: string; nombre: number; ic
   return (
     // 25/10 — les recettes communes : le même titre et le même compteur
     // que « À faire » (le compteur était en 14 px ici, en 15 ailleurs).
-    <h2 className={`flex items-baseline gap-2 ${TITRE_SECTION}`}>
+    <h2 className={`flex items-baseline gap-2 px-3 ${TITRE_SECTION}`}>
       {titre}
       <span className={COMPTEUR}>{nombre}</span>
     </h2>
   );
 }
 
-/** Refonte visuelle (04/10, maquette d'Axel) : chaque bloc est une carte
- *  qui porte son titre et ses lignes, au lieu de lignes posées sur le
- *  fond. Accueil et Argent la partagent. */
-export const CLASSE_CARTE_BLOC = "mt-8";
+/** 29/12 (« Le fil ») : plus de carte autour d'un bloc. Un titre d'affiche,
+ *  puis des bulles posées sur la page blanche, chacune à la couleur de ce
+ *  qu'elle dit. Accueil et Argent la partagent. */
+export const CLASSE_CARTE_BLOC = "mt-10";
+export const CLASSE_GROUPE = "mt-4 flex flex-col gap-2";
 
-/** Atelier (22/10) : les lignes d'un bloc, groupées sur une surface
- *  blanche à l'ombre très douce, séparées d'un filet fin — plus de cadre
- *  autour de chaque ligne. */
-export const CLASSE_GROUPE = "mt-2.5 overflow-hidden rounded-[20px] bg-surface ombre-douce divide-y divide-ink/[0.08]";
+/** La couleur d'une bulle dit de qui c'est le tour :
+ *  client = il a écrit, à vous ; pret = Compyo l'a préparé, à relire ;
+ *  vous = c'est parti ; nuit = le chantier tourne ; note = vos notes. */
+export type Ton = "neutre" | "client" | "pret" | "vous" | "nuit" | "note";
+export const TON_BULLE: Record<Ton, string> = {
+  neutre: "rounded-bl-[8px] bg-surface text-ink",
+  client: "sur-client rounded-bl-[8px] bg-client text-ink",
+  pret: "sur-pret rounded-bl-[8px] bg-pret text-ink",
+  vous: "sur-vous rounded-br-[8px] bg-envoi text-white",
+  nuit: "sur-nuit rounded-bl-[8px] bg-nuit text-white",
+  note: "rounded-br-[8px] bg-paper text-ink ring-[2.5px] ring-inset ring-ink",
+};
 
 /** « Voir les N », « Tous les devis »… : un bouton texte (règle 6).
  *  25/10 — la recette commune : encre, sans soulignement (on ne souligne
@@ -64,7 +73,7 @@ export function BlocAccueil({
       <TitreBloc titre={titre} nombre={nombre} icone={icone} />
       <div className={CLASSE_GROUPE}>{children}</div>
       {lienTous && nombre > LIGNES_MAX && (
-        <Link href={lienTous} className={`-ml-3 mt-1 ${CLASSE_BOUTON_TEXTE}`}>
+        <Link href={lienTous} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
           Voir les {nombre}
         </Link>
       )}
@@ -72,13 +81,13 @@ export function BlocAccueil({
   );
 }
 
-/** Une ligne : un repère à gauche (heure, durée), qui, quoi. Toute la
- *  ligne ouvre l'élément. */
+/** Une ligne : une bulle. L'heure à gauche s'il y en a une, qui, quoi, et
+ *  le geste à droite. Toute la bulle ouvre l'élément. */
 export function LigneAccueil({
   href,
   repere,
   repereAccent = false,
-  repereEtroit = false,
+  ton = "neutre",
   principal,
   secondaire,
   alerte,
@@ -87,9 +96,7 @@ export function LigneAccueil({
   href: string;
   repere?: string;
   repereAccent?: boolean;
-  /** 25/10 — des repères courts (« 6 j », « hier ») : colonne de 48 px au
-   *  lieu de 56 (« 14 h 30 » demande les 56). */
-  repereEtroit?: boolean;
+  ton?: Ton;
   principal: string;
   secondaire?: string;
   /** « Pas enregistré » : remplace le détail, en texte d'alerte (règle 13). */
@@ -98,33 +105,29 @@ export function LigneAccueil({
   fin?: ReactNode;
 }) {
   return (
-    // Design v3 : les gestes de fin sont des pastilles posées dans la ligne
-    // (plus de colonnes séparées par des filets : « ça fait tableur »).
-    <div className="flex min-h-[4.25rem] items-center">
+    <div className={`${BULLE} flex min-h-[5rem] items-center ${TON_BULLE[ton]}`}>
       <Link
         href={href}
-        className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+        className="flex min-w-0 flex-1 items-center gap-4 self-stretch rounded-[26px] py-3.5 pl-5 pr-3 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink"
       >
         {repere && (
           <span
-            className={`${repereEtroit ? "min-w-12" : "min-w-[3.5rem]"} shrink-0 whitespace-nowrap font-display text-base font-bold tabular-nums ${
-              repereAccent ? "text-signal-fonce dark:text-signal-clair" : "text-ink"
+            className={`min-w-[4.25rem] shrink-0 whitespace-nowrap font-display text-[24px] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${
+              repereAccent ? "text-signal-fonce" : "text-ink"
             }`}
           >
             {repere}
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 block break-words text-[17px] font-semibold leading-snug text-ink">{principal}</span>
+          <span className="line-clamp-2 block break-words font-display text-[21px] font-bold leading-[1.1] text-ink">{principal}</span>
           {alerte ? (
-            <span className="line-clamp-2 block break-words text-sm font-semibold text-signal-fonce dark:text-signal-clair">{alerte}</span>
+            <span className="mt-1 line-clamp-2 block break-words text-base font-bold text-signal-fonce">{alerte}</span>
           ) : (
-            // 23/10 — sur deux lignes plutôt que coupé (« Sans réponse · 3 se… ») :
-            // à côté de deux boutons, la place manque sur téléphone.
-            // 25/10 — la fin courte (« · 3 sem. ») ne se coupe jamais : elle passe
-            // à la ligne d'un bloc, avec son point médian.
+            // 23/10 — sur deux lignes plutôt que coupé ; 25/10 — la fin courte
+            // (« · 3 sem. ») ne se coupe jamais.
             secondaire && (
-              <span className="line-clamp-2 block text-sm text-steel">
+              <span className="mt-1 line-clamp-2 block text-[16px] leading-snug text-steel">
                 {typeof secondaire === "string" ? sansCoupureFinale(secondaire) : secondaire}
               </span>
             )
@@ -136,25 +139,26 @@ export function LigneAccueil({
   );
 }
 
-/** La colonne de fin d'une ligne, quand l'action est un mot. */
-export const CLASSE_FIN_TEXTE =
-  "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-paper-warm px-4 text-[15px] font-semibold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.08] motion-safe:transition-colors motion-safe:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink";
+const FIN =
+  "inline-flex min-h-12 shrink-0 items-center whitespace-nowrap rounded-[24px] px-4 font-display text-[18px] font-bold leading-none motion-safe:transition-[border-radius,background-color] motion-safe:duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink";
+/** Le geste d'une bulle, en un mot : cerclé. */
+export const CLASSE_FIN_TEXTE = `${FIN} text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper`;
+/** Le même quand quelque chose est prêt à partir : vert. */
+export const CLASSE_FIN_ENVOI = `${FIN} rounded-br-[7px] bg-action text-sur-action active:rounded-br-[24px] sm:hover:rounded-br-[24px]`;
 
-/** 23/10 — la colonne de fin quand le geste est une page : « Facturer »,
- *  « Planifier », « Relire »… (panel : « la ligne la plus rentable n'a
- *  aucun bouton »). */
-export function FinLien({ href, libelle }: { href: string; libelle: string }) {
+/** 23/10 — le geste est une page : « Facturer », « Planifier », « Relire »… */
+export function FinLien({ href, libelle, envoi = false }: { href: string; libelle: string; envoi?: boolean }) {
   return (
-    <Link href={href} className={CLASSE_FIN_TEXTE}>
+    <Link href={href} className={envoi ? CLASSE_FIN_ENVOI : CLASSE_FIN_TEXTE}>
       {libelle}
     </Link>
   );
 }
 
-/** La colonne de fin « Relancer » : le message prêt s'ouvre sur la fiche. */
+/** « Relancer » : le message prêt s'ouvre sur la fiche. */
 export function FinRelancer({ href }: { href: string }) {
   return (
-    <Link href={href} className={CLASSE_FIN_TEXTE}>
+    <Link href={href} className={CLASSE_FIN_ENVOI}>
       Relancer
     </Link>
   );

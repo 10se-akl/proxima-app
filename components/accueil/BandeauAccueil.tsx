@@ -17,9 +17,9 @@ import { FOCUS } from "@/components/ui/recettes";
 // ============================================================
 export function BandeauAccueil() {
   return (
-    <div className="mb-5 flex items-center gap-2">
+    <div className="flex items-center gap-1">
       <form role="search" action="/dashboard/demandes" method="get" className="relative min-w-0 flex-1">
-        <IconeLoupe taille={19} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-steel" />
+        <IconeLoupe taille={22} className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-steel" />
         <input
           type="search"
           name="q"
@@ -27,7 +27,7 @@ export function BandeauAccueil() {
           aria-label="Chercher dans mes projets"
           enterKeyHint="search"
           autoComplete="off"
-          className={`h-12 w-full rounded-[14px] border border-gris-clair bg-surface pl-11 pr-4 text-base text-ink placeholder:text-steel ${FOCUS}`}
+          className={`h-14 w-full rounded-full bg-surface pl-[3.25rem] pr-5 text-[18px] text-ink placeholder:text-steel ${FOCUS}`}
         />
       </form>
       <div className="shrink-0">

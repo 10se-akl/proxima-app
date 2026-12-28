@@ -130,7 +130,7 @@ export function Feuille({
         data-fermer
         tabIndex={-1}
         onClick={surFermer}
-        className="absolute inset-0 cursor-default feuille-voile bg-black/40 dark:bg-black/60"
+        className="absolute inset-0 cursor-default feuille-voile bg-nuit/70"
       />
       <div
         ref={panneau}
@@ -152,7 +152,7 @@ export function Feuille({
             annoncerNavigation();
           }
         }}
-        className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[28px] bg-paper ombre-feuille outline-none feuille-panneau sm:rounded-[28px] ${
+        className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[36px] bg-paper ombre-feuille outline-none feuille-panneau sm:rounded-[40px] sm:rounded-bl-[10px] ${
           large ? "sm:max-w-2xl" : "sm:max-w-lg"
         }`}
       >
@@ -161,11 +161,11 @@ export function Feuille({
           onPointerMove={pendantGlisser}
           onPointerUp={finGlisser}
           onPointerCancel={finGlisser}
-          className="flex touch-none items-center justify-between gap-3 px-5 pb-2 pt-5 sm:pt-4"
+          className="flex touch-none items-center justify-between gap-3 px-5 pb-2 pt-7 sm:px-7 sm:pt-6"
         >
           {/* La poignée, sur téléphone : elle se tire. */}
-          <span aria-hidden className="absolute left-1/2 top-2 h-[5px] w-10 -translate-x-1/2 rounded-full bg-steel/60 sm:hidden" />
-          <h2 id={idTitre} className="font-display text-xl font-semibold text-ink">
+          <span aria-hidden className="absolute left-1/2 top-2 h-[6px] w-14 -translate-x-1/2 rounded-full bg-ink/40 sm:hidden" />
+          <h2 id={idTitre} className="font-display text-[34px] font-extrabold leading-[0.95] tracking-[-0.035em] text-ink sm:text-[42px]">
             {titre}
           </h2>
           <button
@@ -173,12 +173,12 @@ export function Feuille({
             data-fermer
             onClick={surFermer}
             aria-label="Fermer"
-            className="-mr-2 grid h-12 w-12 shrink-0 place-items-center rounded-full text-steel active:bg-ink/10 motion-safe:transition-colors sm:hover:bg-ink/5 sm:hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="-mr-1 grid h-12 w-12 self-start shrink-0 place-items-center rounded-full bg-paper-warm text-ink active:bg-ink/20 motion-safe:transition-colors sm:hover:bg-ink sm:hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             <IconeFermer className="h-5 w-5" />
           </button>
         </div>
-        <div className="overflow-y-auto px-5 pb-5 pt-2 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">{children}</div>
+        <div className="overflow-y-auto px-5 pb-5 pt-3 sm:px-7 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>,
     document.body

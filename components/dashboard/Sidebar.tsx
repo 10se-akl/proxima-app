@@ -7,7 +7,6 @@ import { createClient } from "@/lib/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { CompyoMark } from "@/components/marketing/CompyoMark";
 import { Avatar } from "@/components/ui/Avatar";
-import { BOUTON_PLEIN } from "@/components/ui/recettes";
 import { BoutonInstallerDiscret } from "@/components/pwa/BoutonInstallerDiscret";
 import { CentreNotifications } from "@/components/notifications/CentreNotifications";
 import { IconeSortie } from "@/components/ui/Icones";
@@ -149,42 +148,40 @@ function BlocCompteSidebar({
   cloche?: boolean;
 }) {
   return (
-    <div className="px-4 py-5 border-t border-ink/[0.08] flex flex-col gap-3">
-      <div className="flex items-center gap-2.5 px-2">
-        <Avatar nom={nomArtisan || "?"} taille={30} />
-        <p className="line-clamp-2 break-words text-sm font-semibold text-ink">{nomArtisan}</p>
+    <div className="flex flex-col gap-1 px-3 pb-4 pt-3">
+      <div className="flex items-center gap-3 px-3">
+        <Avatar nom={nomArtisan || "?"} taille={40} className="!bg-white !text-[#0e1512]" />
+        <p className="line-clamp-2 break-words font-display text-[18px] font-bold leading-tight text-white">{nomArtisan}</p>
       </div>
       {/* gap-1 (27/09) : quatre boutons de 44 px tiennent dans la barre
           (192 px utiles) ; avec gap-2.5 ils se tassaient sous 44 px. */}
-      <div className="flex items-center gap-1 px-2">
+      <div className="flex items-center gap-1 px-1.5">
         {cloche && <CentreNotifications />}
-        <ThemeToggle className="w-11 h-11 grid place-items-center rounded-lg text-steel hover:text-ink hover:bg-ink/[0.05] transition-colors" />
+        <ThemeToggle className="w-12 h-12 grid place-items-center rounded-full text-white hover:bg-white/15 transition-colors" />
         <BoutonInstallerDiscret
           compact
-          className="w-11 h-11 grid place-items-center rounded-lg text-steel hover:text-ink hover:bg-ink/[0.05] transition-colors"
+          className="w-12 h-12 grid place-items-center rounded-full text-white hover:bg-white/15 transition-colors"
         />
         <button
           onClick={onDeconnexion}
           title="Se déconnecter"
           aria-label="Se déconnecter"
-          className="w-11 h-11 grid place-items-center rounded-lg text-steel hover:text-ink hover:bg-ink/[0.05] transition-colors"
+          className="w-12 h-12 grid place-items-center rounded-full text-white hover:bg-white/15 transition-colors"
         >
-          <IconeSortie taille={19} />
+          <IconeSortie taille={22} />
         </button>
       </div>
       <button
         type="button"
         onClick={ouvrirRetour}
-        className="flex items-center gap-2 rounded-lg px-2 text-sm text-steel transition-colors hover:text-ink [@media(pointer:coarse)]:min-h-11"
+        className="flex min-h-11 items-center gap-2 rounded-full px-3 text-[17px] text-steel transition-colors hover:text-white"
       >
         <IconeRetours taille={16} />
         Donner mon avis
       </button>
-      <div className="flex items-center gap-2.5 px-2 pt-2 border-t border-ink/[0.07] text-xs text-steel">
-        <Link href="/contact" className="flex items-center hover:text-ink transition-colors [@media(pointer:coarse)]:min-h-11">
-          Contact
-        </Link>
-      </div>
+      <Link href="/contact" className="flex min-h-11 items-center rounded-full px-3 text-[17px] text-steel transition-colors hover:text-white">
+        Contact
+      </Link>
     </div>
   );
 }
@@ -249,12 +246,10 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
           (refonte 03/10 : l'avatar ouvre Paramètres, Guide, avis, thème,
           installation, déconnexion). pt safe-area : sous l'encoche en
           application installée. */}
-      {/* Design v3 (23/10) : opaque, un filet d'un pixel, plus de flou
-          (fluidité sur Android d'entrée de gamme). */}
-      <div className="sm:hidden sticky top-0 z-30 flex items-center justify-between border-b border-gris-clair bg-paper text-ink pl-4 pr-1 min-h-14 [padding-top:env(safe-area-inset-top)]">
+      <div className="sm:hidden sticky top-0 z-30 flex items-center justify-between bg-paper text-ink pl-4 pr-2 min-h-16 [padding-top:env(safe-area-inset-top)]">
         <span className="flex items-center gap-2">
           <span aria-hidden><CompyoMark variante="couleur" taille={22} /></span>
-          <span className="font-display font-semibold">Compyo</span>
+          <span className="font-display text-[24px] font-extrabold">Compyo</span>
         </span>
         <span className="flex items-center">
           {!clocheDansLaPage && <CentreNotifications vers="bas" />}
@@ -266,9 +261,9 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
       <nav
         data-barre-bas
         aria-label="Navigation principale"
-        className="sm:hidden fixed inset-x-0 bottom-0 z-40 border-t border-gris-clair bg-surface [padding-bottom:env(safe-area-inset-bottom)]"
+        className="sur-nuit sm:hidden fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 rounded-[32px] rounded-bl-[10px] bg-nuit text-white"
       >
-        <ul className="grid grid-cols-5 items-end">
+        <ul className="grid grid-cols-[1.28fr_1fr_1.08fr_1.05fr_0.9fr] items-center px-1">
           {DESTINATIONS.slice(0, 2).map((d) => (
             <li key={d.href}>
               <OngletBas
@@ -285,18 +280,14 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
               type="button"
               onClick={capturer}
               aria-label={libelleCapture ? "Ajouter à ce projet" : "Nouveau projet"}
-              className="group flex min-h-[4.25rem] w-full flex-col items-center justify-end gap-1 pb-2 focus-visible:outline-none"
+              className="group grid min-h-[4.75rem] w-full place-items-center focus-visible:outline-none"
             >
-              {/* Design v3 : le + en bleu-nuit, posé dans la barre (8 px de
-                  débord au plus), sans halo coloré ni anneau. 25/10 : en
-                  sombre, le bouton principal clair (le bleu-nuit s'y perdait,
-                  1,25:1 face à la barre). */}
-              <span className="-mt-2 grid h-14 w-14 place-items-center rounded-full bg-action text-sur-action ombre-douce motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-active:scale-95 group-focus-visible:ring-2 group-focus-visible:ring-ink group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface">
+              {/* 29/12 (« Le fil ») : jaune, « Compyo prépare ». Il dit toujours ce
+                  qu'il fait : « Nouveau », ou « Ajouter » sur une fiche. */}
+              <span className="flex h-16 w-full flex-col items-center justify-center gap-0.5 rounded-[24px] rounded-bl-[7px] bg-pret text-[#0e1512] motion-safe:transition-[border-radius,transform] motion-safe:duration-150 motion-safe:group-active:scale-95 group-active:rounded-bl-[24px] group-focus-visible:ring-[3px] group-focus-visible:ring-white">
                 <IconePlus className="h-7 w-7" />
+                <span className="font-display text-[15px] font-bold leading-none tracking-[-0.02em]">{libelleCapture ?? "Nouveau"}</span>
               </span>
-              {/* 25/10 — en steel comme les autres onglets : en gras, il passait
-                  pour la page ouverte. */}
-              <span className="text-xs font-medium text-steel">{libelleCapture ?? "Nouveau"}</span>
             </button>
           </li>
           <li>
@@ -361,29 +352,28 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
           27/09 — Sur écran tactile (tablette, téléphone en paysage), les
           petits liens montent à 44 px de haut ; à la souris, rien ne
           change. */}
-      {/* Refonte visuelle (04/10, maquette d'Axel) : bleu nuit, et la page
-          ouverte en pilule terracotta pleine — on la voit du premier coup
-          d'œil. « Nouveau projet » passe en bouton clair sur la nuit pour
-          ne pas lui faire concurrence. */}
-      <aside className="hidden sm:sticky sm:top-0 sm:flex sm:h-screen sm:w-60 sm:shrink-0 sm:self-start bg-surface text-ink flex-col justify-between border-r border-gris-clair">
+      {/* 29/12 (« Le fil ») : un grand panneau noir détaché du bord. La page
+          ouverte est une bulle blanche, « Nouveau projet » est jaune : c'est
+          Compyo qui prépare. */}
+      <aside className="sur-nuit hidden sm:sticky sm:top-2 sm:my-2 sm:ml-2 sm:flex sm:h-[calc(100vh-1rem)] sm:w-[15.5rem] sm:shrink-0 sm:self-start flex-col justify-between rounded-[40px] rounded-bl-[12px] bg-nuit text-white xl:w-[17.5rem]">
         {/* 13/10 — collée à l'écran : le haut défile seul si la fenêtre est
             basse ; le bas (rappels, compte) reste visible, et le panneau
             des rappels, qui s'ouvre vers le haut, n'est jamais coupé. */}
-        <div className="min-h-0 overflow-y-auto">
-          <div className="px-6 py-6 flex items-center gap-2.5">
+        <div className="min-h-0 overflow-y-auto px-3 pt-3">
+          <div className="flex items-center gap-2.5 px-4 pb-5 pt-4">
             <span aria-hidden><CompyoMark variante="couleur" taille={26} /></span>
-            <p className="font-display font-semibold">Compyo</p>
+            <p className="font-display text-[30px] font-extrabold leading-none">Compyo</p>
           </div>
-          <div className="px-3 pt-4">
+          <div>
             <button
               type="button"
               onClick={() => setCaptureOuverte(true)}
-              className={`${BOUTON_PLEIN} w-full text-[15px]`}
+              className="flex min-h-[4.5rem] w-full items-center gap-3 rounded-[30px] rounded-bl-[9px] bg-pret px-5 text-left font-display text-[22px] font-extrabold leading-none text-[#0e1512] motion-safe:transition-[border-radius] sm:hover:rounded-bl-[30px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white"
             >
-              <IconePlus className="h-5 w-5" /> Nouveau projet
+              <IconePlus className="h-7 w-7 shrink-0" /> Nouveau projet
             </button>
           </div>
-          <nav aria-label="Navigation principale" className="mt-3 flex flex-col gap-1 px-3">
+          <nav aria-label="Navigation principale" className="mt-4 flex flex-col gap-1">
             {(CINQUIEME_CASE === "argent" ? [...DESTINATIONS, ARGENT] : DESTINATIONS).map((lien) => {
               const actif = lien.href === ARGENT.href ? argentActif(pathname) : estActif(pathname, lien.href);
               return (
@@ -391,17 +381,17 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
                   key={lien.href}
                   href={lien.href}
                   aria-current={actif ? "page" : undefined}
-                  className={`relative flex items-center gap-3 px-3.5 py-3 text-[15px] rounded-xl motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                  className={`flex min-h-[3.75rem] items-center gap-3.5 rounded-[26px] px-5 font-display text-[24px] font-bold leading-none tracking-[-0.02em] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-white ${
                     actif
-                      ? "bg-paper-warm text-ink font-semibold before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-ink"
-                      : "text-steel hover:text-ink hover:bg-ink/[0.05]"
+                      ? "rounded-bl-[8px] bg-white text-[#0e1512]"
+                      : "text-white hover:bg-white/10"
                   }`}
                 >
-                  <lien.Icone taille={19} />
+                  <lien.Icone taille={24} />
                   <span className="flex-1">{lien.label}</span>
                   {lien.href === "/dashboard" && nbEnRetard > 0 && (
                     <>
-                      <span aria-hidden className="rounded-full bg-signal px-1.5 text-[13px] font-semibold text-white">
+                      <span aria-hidden className="grid h-8 min-w-8 place-items-center rounded-full bg-signal px-2 text-[18px] font-bold text-white">
                         {nbEnRetard}
                       </span>
                       <span className="sr-only">, {nbEnRetard} en retard</span>
@@ -411,7 +401,7 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
               );
             })}
           </nav>
-          <nav aria-label="Aide et réglages" className="mx-3 mt-3 flex flex-col gap-1 border-t border-gris-clair pt-3">
+          <nav aria-label="Aide et réglages" className="mt-4 flex flex-col">
             {AIDE_ET_REGLAGES.map((lien) => {
               const actif = lien.href !== "/" && estActif(pathname, lien.href);
               return (
@@ -419,13 +409,13 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
                   key={lien.href}
                   href={lien.href}
                   aria-current={actif ? "page" : undefined}
-                  className={`relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                  className={`flex min-h-12 items-center gap-3.5 rounded-[24px] px-5 text-[18px] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-white ${
                     actif
-                      ? "bg-paper-warm font-semibold text-ink before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-ink"
-                      : "text-steel hover:bg-ink/[0.05] hover:text-ink"
+                      ? "rounded-bl-[8px] bg-white font-bold text-[#0e1512]"
+                      : "text-steel hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <lien.Icone taille={19} />
+                  <lien.Icone taille={22} />
                   {lien.label}
                 </Link>
               );
@@ -441,7 +431,7 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
                   href={lien.href}
                   aria-current={actif ? "page" : undefined}
                   className={`flex items-center gap-2.5 px-3 py-2 text-[13px] rounded-lg transition-colors [@media(pointer:coarse)]:min-h-11 ${
-                    actif ? "bg-surface text-ink font-medium" : "text-steel hover:text-ink hover:bg-ink/[0.05]"
+                    actif ? "bg-surface text-ink font-medium" : "text-white hover:bg-white/10"
                   }`}
                 >
                   <lien.Icone taille={15} />
@@ -473,37 +463,29 @@ function OngletBas({
   pastille?: number;
 }) {
   return (
+    // 29/12 (« Le fil ») : la barre est noire ; la page ouverte est une bulle
+    // blanche. On sait où l'on est, même au soleil.
     <Link
       href={href}
       aria-current={actif ? "page" : undefined}
-      className={`relative flex min-h-[4.25rem] flex-col items-center justify-center gap-1 pt-2 pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
-        actif ? "font-semibold text-ink" : "font-medium text-steel"
+      className={`relative mx-0.5 my-1.5 flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-[24px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-white motion-safe:transition-colors ${
+        actif ? "rounded-bl-[7px] bg-white text-[#0e1512]" : "text-white active:bg-white/15"
       }`}
     >
-      {/* Design v3 (23/10) : l'onglet actif porte une pilule derrière son
-          icône, comme dans les applis natives. 25/10 (audit) : la pilule
-          crème ne se voyait pas sur la barre blanche (1,2:1) ; elle passe à
-          l'encre, icône claire : on sait où l'on est, même au soleil. */}
-      <span
-        className={`relative grid h-8 w-14 place-items-center rounded-full motion-safe:transition-colors motion-safe:duration-150 ${
-          actif ? "bg-ink text-paper" : ""
-        }`}
-      >
+      <span className="relative grid h-7 w-10 place-items-center">
         {icone}
         {pastille > 0 && (
-          <>
-            <span
-              aria-hidden
-              className="absolute right-1 -top-1 min-w-[1.25rem] rounded-full bg-signal px-1 text-center text-xs font-semibold leading-5 text-white ring-2 ring-surface"
-            >
-              {pastille}
-            </span>
-          </>
+          <span
+            aria-hidden
+            className="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-signal px-1 text-center font-display text-[15px] font-bold leading-none text-white"
+          >
+            {pastille}
+          </span>
         )}
       </span>
       {/* 25/10 (audit) : police agrandie à 130 %, le libellé passe à la ligne
           plutôt que de sortir de sa colonne. */}
-      <span className="max-w-full text-center text-xs leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">{label}</span>
+      <span className="max-w-full text-center font-display text-[15px] font-bold leading-none tracking-[-0.02em] [overflow-wrap:anywhere]">{label}</span>
       {pastille > 0 && <span className="sr-only">, {pastille} en retard</span>}
     </Link>
   );

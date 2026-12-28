@@ -1,85 +1,96 @@
 // ============================================================
-// Design v3 « Compagnon » — les recettes (24/10).
+// « Le fil » dans l'application (29/12/2026) — les recettes.
 //
 // Une décision de style se prend ICI, une fois, jamais dans un écran. Les
 // écrans composent avec ces chaînes de classes (Tailwind, jetons de
-// app/globals.css). Voir docs/design-v3.md pour le pourquoi.
+// app/globals.css). Voir docs/design-app.md pour le pourquoi.
 //
-// Règles : un seul bouton plein par écran ; le secondaire est en creux ;
-// une carte = surface + ombre douce (pas de contour) ; un champ garde un
-// contour (on doit voir où taper) ; texte en `ink` ou `steel`, jamais une
-// opacité d'encre ; rien sous 13 px ; cibles ≥ 48 px ; pas de flou, pas de
-// dégradé, pas de capitales espacées ; `dark:` seulement en dernier recours
-// (les jetons changent déjà avec le thème).
+// Règles :
+//   - la page est blanche ; ce qui compte est un PANNEAU de couleur, à un
+//     coin pointu (en bas à gauche : le client ou Compyo ; en bas à droite :
+//     vous). Pas d'ombre, pas de carte blanche posée sur un fond gris ;
+//   - gris = le client, jaune = préparé par Compyo, vert = vous envoyez,
+//     noir = maintenant et la navigation, rouge = en retard ;
+//   - un seul bouton vert plein par écran ; le secondaire est cerclé ;
+//   - titres et chiffres en Gabarito, très gros ; rien sous 15 px ;
+//   - cibles ≥ 48 px ; pas de flou, pas de dégradé ;
+//   - `dark:` seulement en dernier recours (les jetons changent déjà).
 // ============================================================
 
 /** L'anneau de focus clavier, partout. */
 export const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+  "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+
+// ---- Panneaux --------------------------------------------------------------
+
+const FORME_PANNEAU = "rounded-[28px] p-5 sm:rounded-[36px] sm:p-7";
+/** Ça vient du client. */
+export const PANNEAU_CLIENT = `sur-client ${FORME_PANNEAU} !rounded-bl-[8px] bg-client text-ink`;
+/** Compyo l'a préparé : à relire. */
+export const PANNEAU_PRET = `sur-pret ${FORME_PANNEAU} !rounded-bl-[8px] bg-pret text-ink`;
+/** C'est à vous d'envoyer, ou c'est parti. */
+export const PANNEAU_VOUS = `sur-vous ${FORME_PANNEAU} !rounded-br-[8px] bg-envoi text-white`;
+/** Maintenant. */
+export const PANNEAU_NUIT = `sur-nuit ${FORME_PANNEAU} !rounded-bl-[8px] bg-nuit text-white`;
+/** Vos notes, vos chiffres : du papier cerclé. */
+export const PANNEAU_NOTE = `${FORME_PANNEAU} !rounded-br-[8px] bg-paper text-ink ring-[2.5px] ring-inset ring-ink`;
 
 // ---- Surfaces --------------------------------------------------------------
 
-/** Une carte (sans marge intérieure). */
-export const CARTE = "rounded-[20px] bg-surface ombre-douce";
-/** Une carte avec sa marge intérieure standard. */
-export const CARTE_PLEINE = "rounded-[20px] bg-surface p-5 ombre-douce";
-/** Une liste groupée : des lignes séparées d'un filet, dans une carte. */
-export const GROUPE = "overflow-hidden rounded-[20px] bg-surface ombre-douce divide-y divide-gris-clair";
+/** Un panneau neutre (sans marge intérieure). */
+export const CARTE = "rounded-[28px] bg-surface";
+/** Un panneau neutre avec sa marge intérieure standard. */
+export const CARTE_PLEINE = "rounded-[28px] bg-surface p-5 sm:p-6";
+/** Une liste groupée : des lignes empilées, séparées d'un vide franc. */
+export const GROUPE = "overflow-hidden rounded-[28px] bg-surface divide-y-[3px] divide-paper";
 /** Une zone en creux (encart, rappel, état vide discret). */
-export const CREUX = "rounded-[20px] bg-paper-warm";
+export const CREUX = "rounded-[24px] bg-paper-warm";
+/** Une bulle dans une liste de bulles (Aujourd'hui, Projets). */
+export const BULLE = "bulle rounded-[26px]";
 
 // ---- Boutons ---------------------------------------------------------------
 
-// 25/10 — une seule forme de bouton : la pilule, compacte (48 px) ou large
-// (56 px). Les tuiles d'action (Appeler, Photo…), plus hautes, ont le rayon
-// 20 des cartes. Avant : 12, 14, 16, 20 et la pilule selon l'écran.
+// Le bouton du site : une bulle au coin pointu, en Gabarito.
 const BASE =
-  "inline-flex items-center justify-center gap-2 font-semibold motion-safe:transition-colors motion-safe:duration-150 disabled:cursor-not-allowed disabled:opacity-60";
-const COMPACT = `${BASE} min-h-12 rounded-[12px] px-5 text-base`;
-const LARGE = `${BASE} min-h-14 w-full rounded-[12px] px-6 text-[17px]`;
-// 02/11/2026 — le bleu du cordeau, avec sa petite ombre dessous qui s'écrase
-// à l'appui (le bouton du carnet de chantier).
-const PLEIN =
-  "bg-action text-sur-action shadow-[0_4px_0_rgb(var(--c-action-ombre))] active:translate-y-[3px] active:shadow-[0_1px_0_rgb(var(--c-action-ombre))] sm:hover:brightness-110";
-const EN_CREUX = "bg-paper-warm text-ink active:bg-ink/10 sm:hover:bg-ink/[0.08]";
-const EN_SURFACE = "bg-surface text-ink active:bg-ink/10 sm:hover:bg-ink/[0.06]";
+  "inline-flex items-center justify-center gap-2 font-display font-bold leading-tight motion-safe:transition-[border-radius,background-color,filter] motion-safe:duration-150 disabled:cursor-not-allowed disabled:opacity-60";
+const COMPACT = `${BASE} min-h-[3.25rem] rounded-[26px] px-5 text-[18px]`;
+const LARGE = `${BASE} min-h-16 w-full rounded-[32px] px-6 text-[21px]`;
+const PLEIN = "!rounded-br-[8px] bg-action text-sur-action active:!rounded-br-[26px] active:brightness-90 sm:hover:!rounded-br-[26px]";
+const EN_CREUX = "bg-transparent text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper";
+const EN_SURFACE = EN_CREUX;
 
-/** L'action principale de l'écran (un seul par écran). En sombre, l'encre
- *  devient claire : le bouton principal est clair, texte sombre, partout. */
+/** L'action principale de l'écran (un seul par écran), en vert. */
 export const BOUTON_PLEIN = `${COMPACT} ${PLEIN} ${FOCUS}`;
-/** L'action principale en bas d'écran ou de feuille : pleine largeur, 56 px. */
+/** L'action principale en bas d'écran ou de feuille : pleine largeur, 64 px. */
 export const BOUTON_PLEIN_LARGE = `${LARGE} ${PLEIN} ${FOCUS}`;
-/** Une action secondaire : en creux, sans contour. */
+/** Une action secondaire : cerclée. */
 export const BOUTON_CREUX = `${COMPACT} ${EN_CREUX} ${FOCUS}`;
 /** Le secondaire pleine largeur. */
 export const BOUTON_CREUX_LARGE = `${LARGE} ${EN_CREUX} ${FOCUS}`;
-/** Le secondaire posé sur un fond déjà en creux ou teinté (encart,
- *  alerte) : en surface, pour rester visible. */
+/** Le secondaire posé sur un panneau : le même, cerclé. */
 export const BOUTON_CREUX_SURFACE = `${COMPACT} ${EN_SURFACE} ${FOCUS}`;
 /** Une action destructrice ou d'alerte (jamais pleine). */
-export const BOUTON_ALERTE = `${COMPACT} bg-signal-fond text-signal-fonce active:brightness-95 ${FOCUS}`;
-/** Une action tertiaire en toutes lettres (« Voir les 8 », « Annuler »,
- *  « Voir le PDF ») : de l'encre, sans soulignement — on ne souligne que
- *  dans un texte courant. Un chevron peut suivre (« Voir tous › »). */
-const BASE_TEXTE = `inline-flex min-h-12 items-center gap-1 rounded-full px-3 font-semibold active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors ${FOCUS}`;
-export const BOUTON_TEXTE = `${BASE_TEXTE} text-base text-ink`;
-/** La même, plus discrète (15 px, steel) : « Ignorer », « Retirer le lot ». */
-export const BOUTON_TEXTE_DISCRET = `${BASE_TEXTE} text-[15px] text-steel`;
-const BASE_ICONE = `grid h-12 w-12 shrink-0 place-items-center rounded-full active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors ${FOCUS}`;
+export const BOUTON_ALERTE = `${COMPACT} bg-transparent text-signal-fonce ring-[2.5px] ring-inset ring-signal-fonce active:bg-signal-fond ${FOCUS}`;
+/** Une action tertiaire en toutes lettres (« Voir les 8 », « Annuler »). */
+const BASE_TEXTE = `inline-flex min-h-12 items-center gap-1 rounded-full px-3 font-display font-bold underline decoration-2 underline-offset-[5px] active:bg-ink/10 sm:hover:bg-ink/[0.08] motion-safe:transition-colors ${FOCUS}`;
+export const BOUTON_TEXTE = `${BASE_TEXTE} text-[18px] text-ink`;
+/** La même, plus discrète : « Ignorer », « Retirer le lot ». */
+export const BOUTON_TEXTE_DISCRET = `${BASE_TEXTE} text-[17px] text-steel`;
+const BASE_ICONE = `grid h-12 w-12 shrink-0 place-items-center rounded-full active:bg-ink/15 sm:hover:bg-ink/10 motion-safe:transition-colors ${FOCUS}`;
 /** Un bouton icône seul (48 × 48) : toujours un aria-label. */
 export const BOUTON_ICONE = `${BASE_ICONE} text-ink`;
 /** Le même en steel (fermer, supprimer une ligne, astuce). */
 export const BOUTON_ICONE_DISCRET = `${BASE_ICONE} text-steel`;
-const BASE_TUILE = "flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-[20px] px-2 text-[15px] font-semibold motion-safe:transition-colors";
+const BASE_TUILE = "flex min-h-[5.25rem] flex-col items-center justify-center gap-1.5 rounded-[26px] px-2 font-display text-[18px] font-bold leading-none motion-safe:transition-colors";
 /** Une tuile d'action (Appeler, Photo, Dicter…) : icône au-dessus, mot dessous. */
-export const TUILE_ACTION = `${BASE_TUILE} ${EN_CREUX} ${FOCUS}`;
-/** La même tuile quand elle est l'action principale de l'écran. */
-export const TUILE_ACTION_PLEINE = `${BASE_TUILE} ${PLEIN} ${FOCUS}`;
+export const TUILE_ACTION = `${BASE_TUILE} bg-surface text-ink active:bg-ink/15 sm:hover:bg-ink/10 ${FOCUS}`;
+/** La même tuile quand elle est l'action principale de l'écran : noire. */
+export const TUILE_ACTION_PLEINE = `${BASE_TUILE} bg-ink text-paper active:opacity-85 ${FOCUS}`;
 
 /** Une pastille de filtre (« Tous », « À traiter ») : l'actif à l'encre. */
 export const puce = (actif: boolean) =>
-  `inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-[15px] font-semibold motion-safe:transition-colors ${FOCUS} ${
-    actif ? "bg-ink text-paper" : "bg-paper-warm text-ink sm:hover:bg-ink/[0.08]"
+  `inline-flex min-h-12 shrink-0 items-center rounded-full px-5 font-display text-[18px] font-bold motion-safe:transition-colors ${FOCUS} ${
+    actif ? "bg-ink text-paper" : "bg-paper-warm text-ink sm:hover:bg-ink/20"
   }`;
 
 // ---- Champs ----------------------------------------------------------------
@@ -87,7 +98,7 @@ export const puce = (actif: boolean) =>
 // 25/10 (audit) — le contour d'un champ passe de gris-clair (1,3:1, on ne
 // voyait pas où taper) au jeton `contour` (3,5:1, WCAG 1.4.11).
 const BASE_CHAMP =
-  "min-h-12 rounded-[14px] bg-surface text-base text-ink placeholder:text-steel ring-1 ring-inset ring-contour focus:outline-none focus:ring-2 focus:ring-ink disabled:opacity-60";
+  "min-h-[3.5rem] rounded-[20px] bg-paper text-[18px] text-ink placeholder:text-steel ring-2 ring-inset ring-contour focus:outline-none focus:ring-[3.5px] focus:ring-ink disabled:opacity-60";
 /** Un champ texte, une zone de texte, une liste déroulante. */
 export const CHAMP = `w-full ${BASE_CHAMP} px-4`;
 /** Un champ serré (colonnes de chiffres d'un devis) : 12 px de marge. */
@@ -97,41 +108,40 @@ export const CHAMP_COMPACT_AUTO = `w-auto ${BASE_CHAMP} px-3`;
 /** Une liste déroulante : l'apparence maison (chevron en steel), le
  *  comportement natif (clavier, lecteur d'écran, roue du téléphone). */
 export const SELECT = `w-full ${BASE_CHAMP} appearance-none bg-no-repeat pl-4 pr-10 [background-position:right_0.875rem_center] [background-size:16px] [background-image:var(--chevron-select)]`;
-/** Une case à cocher maison (22 px, coins 6) : contour lisible, encre et
+/** Une case à cocher maison (28 px, coins 9) : contour lisible, encre et
  *  coche claire une fois cochée. Reste un <input type="checkbox"> natif. */
 export const CASE =
-  "h-[22px] w-[22px] shrink-0 cursor-pointer appearance-none rounded-[6px] bg-surface bg-center bg-no-repeat [background-size:16px] ring-1 ring-inset ring-contour checked:bg-ink checked:ring-ink checked:[background-image:var(--coche)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60";
+  "h-7 w-7 shrink-0 cursor-pointer appearance-none rounded-[9px] bg-paper bg-center bg-no-repeat [background-size:20px] ring-2 ring-inset ring-contour checked:bg-action checked:ring-action checked:[background-image:var(--coche)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60";
 
-/** Sur ordinateur, toutes les pages partent du même bord : celui d'un cadre
- *  de 72 rem centré dans la zone de contenu (40 px de marge intérieure). À
- *  ajouter au conteneur racine d'une page, à côté de son max-w. */
-export const CADRE_PAGE = "lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10";
+/** Sur ordinateur, toutes les pages partent du même bord, contre la barre
+ *  noire, et prennent la largeur (29/12). À ajouter au conteneur racine. */
+export const CADRE_PAGE = "mx-0 lg:px-6 xl:px-8";
 /** Le libellé d'un champ (au-dessus). */
-export const LIBELLE = "mb-1.5 block text-[15px] font-medium text-ink";
+export const LIBELLE = "mb-2 block font-display text-[19px] font-bold text-ink";
 /** L'aide sous un champ. */
-export const AIDE = "mt-1.5 block text-sm text-steel";
+export const AIDE = "mt-2 block text-base text-steel";
 /** Le message d'erreur sous un champ. */
-export const ERREUR = "mt-1.5 block text-sm font-semibold text-signal-fonce";
+export const ERREUR = "mt-2 block text-base font-bold text-signal-fonce";
 
 // ---- Textes ----------------------------------------------------------------
 
 /** Le titre d'un écran (h1). */
-export const TITRE_ECRAN = "font-display text-3xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-4xl";
+export const TITRE_ECRAN = "font-display text-[clamp(2.75rem,12.5vw,5.25rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-ink [text-wrap:balance]";
 /** Le titre d'un bloc ou d'une section (h2), aligné sur les cartes. */
-export const TITRE_SECTION = "font-display text-xl font-bold text-ink";
+export const TITRE_SECTION = "font-display text-[28px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:text-[34px]";
 /** Le titre dans une carte ou une feuille. */
-export const TITRE_CARTE = "font-display text-lg font-semibold text-ink";
+export const TITRE_CARTE = "font-display text-[24px] font-extrabold leading-[1.05] text-ink";
 /** Le petit compteur gris après un titre. */
-export const COMPTEUR = "font-sans text-[15px] font-normal tabular-nums tracking-normal text-steel";
+export const COMPTEUR = "font-display text-[0.62em] font-bold tabular-nums text-steel";
 /** Un texte secondaire (détail, date, lieu). */
-export const SECONDAIRE = "text-[15px] text-steel";
+export const SECONDAIRE = "text-[17px] leading-snug text-steel";
 /** Un montant. */
-export const MONTANT = "font-semibold tabular-nums text-ink";
+export const MONTANT = "font-display font-extrabold tabular-nums text-ink";
 
 // ---- États -----------------------------------------------------------------
 
-/** La tuile d'icône neutre devant une ligne (40 × 40). */
-export const TUILE_ICONE = "grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-paper-warm text-ink";
+/** La tuile d'icône neutre devant une ligne (48 × 48). */
+export const TUILE_ICONE = "grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-paper";
 
 export type Ton = "neutre" | "succes" | "attention" | "info" | "urgent" | "facture";
 
@@ -145,7 +155,7 @@ export const ETIQUETTE: Record<Ton, string> = {
   facture: "bg-violet-fond text-violet",
 };
 /** La forme d'une étiquette (à combiner avec ETIQUETTE[ton]). */
-export const FORME_ETIQUETTE = "inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-semibold";
+export const FORME_ETIQUETTE = "inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3 py-1 font-display text-[16px] font-bold leading-none";
 
 /** Un montant en euros, sans coupure (« 4 820 € » ne se coupe jamais). */
 export function euros(n: number, centimes = false): string {

@@ -223,6 +223,7 @@ export function ARegler({ elements, sansTitre = false }: { elements: ElementAReg
           return (
             <LigneAccueil
               key={e.cle}
+              ton="note"
               href={e.href}
               principal={e.principal}
               secondaire={e.secondaire}

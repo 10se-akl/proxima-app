@@ -12,12 +12,12 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 const VARIANTS: Record<Variant, string> = {
   // 02/11/2026 — le bleu du cordeau (comme les recettes).
   primary:
-    "bg-action text-sur-action shadow-[0_4px_0_rgb(var(--c-action-ombre))] active:translate-y-[3px] active:shadow-[0_1px_0_rgb(var(--c-action-ombre))] sm:hover:brightness-110",
+    "!rounded-br-[8px] bg-action text-sur-action active:!rounded-br-[26px] active:brightness-90 sm:hover:!rounded-br-[26px]",
   // Design v3 (23/10) : « secondary » était identique à « primary » (relevé
   // par l'inventaire du design system) — un seul plein par écran ; le
   // secondaire est en creux.
-  secondary: "bg-paper-warm text-ink active:bg-ink/10 sm:hover:bg-ink/[0.08]",
-  ghost: "bg-transparent text-ink ring-1 ring-inset ring-ink/60 active:bg-ink/10 sm:hover:bg-ink/5",
+  secondary: "bg-transparent text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper",
+  ghost: "bg-transparent text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper",
   // Audit Cycle 2 (Agent UX Senior) : aucune variante ne distinguait
   // visuellement une action destructrice/négative (refuser un devis,
   // retirer un employé) d'une action neutre — les deux utilisaient le même
@@ -25,7 +25,7 @@ const VARIANTS: Record<Variant, string> = {
   // Fond plein (pas juste une bordure colorée) pour que ce soit visible
   // même avec un contraste dégradé en extérieur.
   danger:
-    "bg-transparent text-signal-fonce ring-1 ring-inset ring-signal-fonce active:bg-signal-fonce/10 dark:text-signal-clair dark:ring-signal-clair",
+    "bg-transparent text-signal-fonce ring-[2.5px] ring-inset ring-signal-fonce active:bg-signal-fonce/10 dark:text-signal-clair dark:ring-signal-clair",
 };
 
 // rounded-xl + léger scale/ombre au survol, cohérent avec le reste de
@@ -56,7 +56,7 @@ export function Button({
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] px-5 text-base font-semibold motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-[3.5rem] items-center justify-center gap-2 rounded-[28px] px-6 font-display text-[19px] font-bold leading-tight motion-safe:transition-[border-radius,background-color,filter] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${VARIANTS[variant]} ${className}`}
       {...props}
     >
       {loading && (

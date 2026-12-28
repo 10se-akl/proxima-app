@@ -64,6 +64,11 @@ const config: Config = {
         "bleu-fond": "rgb(var(--c-bleu-fond) / <alpha-value>)",
         "violet-fond": "rgb(var(--c-violet-fond) / <alpha-value>)",
         "signal-fond": "rgb(var(--c-signal-fond) / <alpha-value>)",
+        // « Le fil » (29/12) — les trois couleurs qui portent le sens :
+        // gris du client, jaune de ce que Compyo prépare, vert de l'envoi.
+        client: "rgb(var(--c-client, 219 227 230) / <alpha-value>)",
+        pret: "rgb(var(--c-pret, 255 214 31) / <alpha-value>)",
+        envoi: "rgb(var(--c-envoi, 6 122 60) / <alpha-value>)",
       },
       // Design v3 (23/10) : text-xs vaut 13 px dans l'application (plancher de
       // lisibilité, variable posée par app/globals.css), 12 px ailleurs.

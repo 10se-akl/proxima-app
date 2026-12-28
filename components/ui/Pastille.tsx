@@ -31,8 +31,8 @@ const DOUX: Record<CouleurPastille, string> = {
 };
 
 const TAILLES = {
-  petite: "h-8 w-8 rounded-lg",
-  moyenne: "h-11 w-11 rounded-xl",
+  petite: "h-9 w-9 rounded-full",
+  moyenne: "h-12 w-12 rounded-full",
   grande: "h-12 w-12 rounded-full sm:h-14 sm:w-14",
   tuile: "h-10 w-10 rounded-full sm:h-14 sm:w-14",
 } as const;

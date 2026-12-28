@@ -42,11 +42,11 @@ export function BlocDepliable({
       {apres}
       {reste &&
         (lienTous ? (
-          <Link href={lienTous} className={`-ml-3 mt-1 ${CLASSE_BOUTON_TEXTE}`}>
+          <Link href={lienTous} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
             Voir les {lignes.length}
           </Link>
         ) : (
-          <button type="button" onClick={() => setOuvert(true)} aria-expanded={false} className={`-ml-3 mt-1 ${CLASSE_BOUTON_TEXTE}`}>
+          <button type="button" onClick={() => setOuvert(true)} aria-expanded={false} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
             Voir les {lignes.length}
           </button>
         ))}

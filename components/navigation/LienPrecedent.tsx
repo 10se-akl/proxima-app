@@ -169,12 +169,12 @@ export function LienPrecedent() {
   if (!parent) return null;
 
   return (
-    <div className="px-4 pt-2 sm:px-8 sm:pt-5 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:max-w-6xl lg:px-10">
+    <div className="px-3 pt-2 sm:px-6 sm:pt-4">
       <button
         type="button"
         onClick={() => (precedent ? revenir(router) : router.push(parent))}
         // Design v3 (24/10) : rayon 14 des boutons, appui en couleur.
-        className={`-ml-2 inline-flex min-h-12 items-center gap-1 rounded-full pl-1 pr-3 text-base font-medium text-steel active:bg-ink/10 sm:hover:text-ink motion-safe:transition-colors ${FOCUS}`}
+        className={`inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 font-display text-[18px] font-bold text-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper motion-safe:transition-colors ${FOCUS}`}
       >
         <IconeRetour className="h-5 w-5" /> Retour
       </button>

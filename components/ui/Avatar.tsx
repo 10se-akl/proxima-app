@@ -35,8 +35,8 @@ export function Avatar({
 }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center bg-paper-warm font-display font-semibold text-steel ${carre ? "rounded-xl" : "rounded-full"} ${className}`}
-      style={{ width: taille, height: taille, fontSize: Math.max(13, Math.round(taille * 0.4)) }}
+      className={`inline-flex shrink-0 items-center justify-center bg-client font-display font-extrabold text-ink ${carre ? "rounded-[18px] rounded-bl-[5px]" : "rounded-full"} ${className}`}
+      style={{ width: taille, height: taille, fontSize: Math.max(15, Math.round(taille * 0.4)) }}
       aria-hidden
     >
       {initiales(nom)}

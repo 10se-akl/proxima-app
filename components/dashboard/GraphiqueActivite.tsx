@@ -40,7 +40,7 @@ function Barre({ valeur, max, couleur }: { valeur: number; max: number; couleur:
   return (
     <div
       aria-hidden
-      className={`w-full max-w-[1.4rem] rounded-t-[4px] ${couleur}`}
+      className={`w-full max-w-[2.75rem] rounded-t-[10px] ${couleur}`}
       style={{ height: `${hauteur}%` }}
     />
   );
@@ -56,7 +56,7 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
         {/* Graduations, en vrais textes */}
         <div
           aria-hidden
-          className="flex h-44 shrink-0 flex-col justify-between whitespace-nowrap text-right text-[13px] leading-none tabular-nums text-steel sm:h-52"
+          className="flex h-52 shrink-0 flex-col justify-between whitespace-nowrap text-right text-[15px] leading-none tabular-nums text-steel sm:h-72"
         >
           <span>{euros(max)}</span>
           <span>{euros(max / 2)}</span>
@@ -65,13 +65,13 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
 
         <div className="relative min-w-0 flex-1">
           {/* Lignes de repère : haut, milieu, base */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-44 sm:h-52">
-            <div className="absolute inset-x-0 top-[6px] border-t border-gris-clair" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-72">
+            <div className="absolute inset-x-0 top-[6px] border-t-2 border-gris-clair" />
             <div className="absolute inset-x-0 top-1/2 border-t border-gris-clair" />
-            <div className="absolute inset-x-0 bottom-0 border-t border-steel/40" />
+            <div className="absolute inset-x-0 bottom-0 border-t-[3px] border-ink" />
           </div>
 
-          <div className="relative flex h-44 items-end sm:h-52">
+          <div className="relative flex h-52 items-end sm:h-72">
             {points.map((p) => {
               const actif = memeMois(p.mois, moisActif);
               return (
@@ -82,10 +82,10 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
                   // devenait grise et ne répondait plus à la légende). Le
                   // mois regardé se repère à un fond en creux et à son nom
                   // en gras.
-                  className={`flex h-full flex-1 items-end justify-center gap-[3px] rounded-t-[8px] px-1 ${actif ? "bg-paper-warm" : ""}`}
+                  className={`flex h-full flex-1 items-end justify-center gap-[3px] rounded-t-[16px] px-1 ${actif ? "bg-client" : ""}`}
                 >
                   <Barre valeur={p.signe} max={max} couleur="bg-ink" />
-                  <Barre valeur={p.encaisse} max={max} couleur="bg-succes" />
+                  <Barre valeur={p.encaisse} max={max} couleur="bg-envoi" />
                 </div>
               );
             })}
@@ -100,8 +100,8 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
             {points.map((p) => (
               <span
                 key={`l-${p.mois.annee}-${p.mois.mois}`}
-                className={`flex-1 text-center text-[13px] ${
-                  memeMois(p.mois, moisActif) ? "font-semibold text-ink" : "text-steel"
+                className={`flex-1 text-center text-[15px] ${
+                  memeMois(p.mois, moisActif) ? "font-display font-bold text-ink" : "text-steel"
                 }`}
               >
                 {nomCourt(p.mois)}
@@ -111,12 +111,12 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
         </div>
       </div>
 
-      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-steel">
+      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-steel">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-3 w-3 rounded-[3px] bg-ink" /> Signé (devis acceptés)
+          <span aria-hidden className="h-4 w-4 rounded-[5px] bg-ink" /> Signé (devis acceptés)
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-3 w-3 rounded-[3px] bg-succes" /> Encaissé (factures payées)
+          <span aria-hidden className="h-4 w-4 rounded-[5px] bg-envoi" /> Encaissé (factures payées)
         </span>
       </figcaption>
 

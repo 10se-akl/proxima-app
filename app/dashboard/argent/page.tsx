@@ -3,11 +3,12 @@ import { createClient } from "@/lib/supabase/server";
 import { getOrganisationId } from "@/lib/organisation";
 import type { ReactNode } from "react";
 import { aplatirClient, calculerArgent, JOURS_PAUSE_RELANCE, type LigneEnAttente } from "@/lib/argent";
-import { CLASSE_FIN_TEXTE, FinRelancer } from "@/components/accueil/Blocs";
+import { CLASSE_FIN_ENVOI, FinRelancer, TON_BULLE, type Ton } from "@/components/accueil/Blocs";
 import { BlocDepliable } from "@/components/accueil/BlocDepliable";
 import { LienAncre } from "@/components/accueil/LienAncre";
-import { CLASSE_PAGE_ETROITE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_TEXTE, CARTE_PLEINE, MONTANT, SECONDAIRE, euros } from "@/components/ui/recettes";
+import { CLASSE_PAGE_LARGE } from "@/components/ui/EnTetePage";
+import { IconeChevron } from "@/components/projet/icones";
+import { BOUTON_PLEIN, BULLE, FOCUS, PANNEAU_VOUS, euros } from "@/components/ui/recettes";
 
 // ============================================================
 // Argent (refonte 03/10 — duel B, lot 2).
@@ -84,42 +85,42 @@ export default async function ArgentPage() {
     aEncaisser.enRetard > 0 ? `${aEncaisser.enRetard} ${aEncaisser.enRetard > 1 ? "factures" : "facture"} en retard` : null;
 
   return (
-    // Design v3 (24/10) : la grille commune ; en tête, le même gros chiffre
-    // « À encaisser » que la carte de l'accueil (ChiffresMois), puis les
-    // listes en cartes groupées, chaque ligne avec son montant à droite.
-    <div className={CLASSE_PAGE_ETROITE}>
-      <EnTetePage titre="Argent" sousTitre="Ce qu'on vous doit, et ce qui reste à faire." />
+    // 29/12 (« Le fil ») : ce qu'on vous doit prend tout le haut de l'écran,
+    // en vert (c'est parti chez le client). Dessous, des bulles : jaune, à
+    // vous d'agir ; vert, chez le client.
+    <div className={CLASSE_PAGE_LARGE}>
+      <h1 className="sr-only">Argent</h1>
 
-      <section aria-label="À encaisser" className={`mt-6 ${CARTE_PLEINE}`}>
+      <section aria-label="À encaisser" className={`arrive -mx-1 flex flex-col justify-between gap-10 sm:mx-0 lg:min-h-[24rem] ${PANNEAU_VOUS}`}>
         {aEncaisser.nombre > 0 ? (
           <>
-            <p className="flex items-baseline justify-between gap-3">
-              <span className="text-[15px] font-medium text-steel">À encaisser</span>
-              <span className="text-[13px] text-steel">TTC</span>
-            </p>
-            <p className="mt-1 whitespace-nowrap font-display text-[2rem] font-bold leading-10 tracking-[-0.03em] tabular-nums text-ink min-[400px]:text-[2.25rem]">
-              {euros(Math.round(aEncaisser.total))}
-            </p>
-            {retard && (
-              <p className="mt-1 flex items-center gap-2 text-[15px] font-semibold text-signal-fonce">
-                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-signal" />
-                dont {retard}
+            <p className="font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold leading-none tracking-[-0.035em]">On vous doit</p>
+            <div>
+              {retard && (
+                <p className="mb-5 inline-flex items-center rounded-full bg-white px-5 py-3 font-display text-[19px] font-bold leading-none text-[#a81c14]">dont {retard}</p>
+              )}
+              <p className="whitespace-nowrap font-display text-[clamp(4.25rem,22.5vw,13rem)] font-extrabold leading-[0.78] tracking-[-0.065em] tabular-nums">
+                {euros(Math.round(aEncaisser.total))}
               </p>
-            )}
-            <div className="mt-3 border-t border-gris-clair pt-1">
-              <Link href="/dashboard/factures?statut=emise" className={`-mb-2 -ml-3 ${BOUTON_TEXTE}`}>
-                {aEncaisser.nombre} {aEncaisser.nombre > 1 ? "factures émises" : "facture émise"}
-              </Link>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[18px]">
+                  TTC, sur {aEncaisser.nombre} {aEncaisser.nombre > 1 ? "factures émises" : "facture émise"}
+                </p>
+                <Link href="/dashboard/factures?statut=emise" className={BOUTON_PLEIN}>
+                  Voir {aEncaisser.nombre > 1 ? "les factures" : "la facture"}
+                </Link>
+              </div>
             </div>
           </>
         ) : (
           <>
-            <p className="text-[15px] font-medium text-steel">À encaisser</p>
-            <p className="mt-1 text-[17px] font-semibold text-ink">Rien à encaisser.</p>
+            <p className="font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold leading-none tracking-[-0.035em]">À encaisser</p>
+            <p className="font-display text-[clamp(3rem,15vw,7rem)] font-extrabold leading-[0.85] tracking-[-0.055em]">Rien à encaisser.</p>
           </>
         )}
       </section>
 
+      <div className="gap-x-8 lg:grid lg:grid-cols-2 lg:items-start">
       {/* 2. En attente du client, au complet. */}
       {enAttente.length > 0 && (
         <BlocDepliable
@@ -131,6 +132,7 @@ export default async function ArgentPage() {
               principal={l.nom}
               secondaire={detailEnAttente(l)}
               montant={l.montant}
+              ton="vous"
               fin={l.relance ? <FinRelancer href={l.relance} /> : undefined}
             />
           ))}
@@ -149,6 +151,7 @@ export default async function ArgentPage() {
               principal={d.nom}
               secondaire={d.quoi === "Devis à relire" ? "À relire" : "Prêt à envoyer"}
               montant={d.montant}
+              ton="pret"
             />
           ))}
         />
@@ -167,8 +170,9 @@ export default async function ArgentPage() {
               principal={l.nom}
               secondaire={`Reste à facturer · ${l.jours} j`}
               montant={l.solde}
+              ton="pret"
               fin={
-                <LienAncre href={l.href} ancre="facturation" className={CLASSE_FIN_TEXTE}>
+                <LienAncre href={l.href} ancre="facturation" className={CLASSE_FIN_ENVOI}>
                   Facturer
                 </LienAncre>
               }
@@ -177,38 +181,43 @@ export default async function ArgentPage() {
         />
       )}
 
-      {/* Le pied : les listes complètes, en boutons texte. */}
-      <nav aria-label="Listes" className="-ml-3 mt-8 flex flex-wrap items-center">
-        <Link href="/dashboard/devis" className={BOUTON_TEXTE}>
-          Tous les devis
-        </Link>
-        <span aria-hidden className="text-steel">
-          ·
-        </span>
-        <Link href="/dashboard/factures" className={BOUTON_TEXTE}>
-          Toutes les factures
-        </Link>
-        <span aria-hidden className="text-steel">
-          ·
-        </span>
-        <Link href="/dashboard/bilan" className={BOUTON_TEXTE}>
-          Bilan du mois
-        </Link>
+      </div>
+
+      {/* Les listes complètes : trois portes, pas trois mots. */}
+      <nav aria-label="Listes" className="mt-10 grid gap-2 sm:grid-cols-3">
+        {(
+          [
+            ["/dashboard/devis", "Tous les devis"],
+            ["/dashboard/factures", "Toutes les factures"],
+            ["/dashboard/bilan", "Bilan du mois"],
+          ] as const
+        ).map(([href, libelle]) => (
+          <Link
+            key={href}
+            href={href}
+            className={`panneau-lien flex min-h-[4.5rem] items-center justify-between gap-3 rounded-[28px] rounded-bl-[8px] bg-client px-6 font-display text-[23px] font-extrabold leading-tight tracking-[-0.025em] text-ink sm:min-h-[9rem] sm:items-end sm:py-6 sm:text-[27px] ${FOCUS}`}
+          >
+            {libelle}
+            <IconeChevron className="h-7 w-7 shrink-0" />
+          </Link>
+        ))}
       </nav>
     </div>
   );
 }
 
-/** Design v3 (24/10) — une ligne d'argent : qui, quoi, et le montant à
- *  droite (le chiffre se lit d'un coup d'œil, sans coupure) ; le geste
- *  (Relancer, Facturer) reste hors du lien, en pastille creuse. */
+/** 29/12 — une ligne d'argent, une bulle : qui, quoi, et le montant en gros
+ *  sous le nom (le chiffre se lit d'un coup d'œil, sans coupure) ; le geste
+ *  (Relancer, Facturer) reste hors du lien. */
 function LigneArgent({
   href,
   principal,
   secondaire,
   montant,
   fin,
+  ton = "neutre",
 }: {
+  ton?: Ton;
   href: string;
   principal: string;
   secondaire: string;
@@ -216,20 +225,20 @@ function LigneArgent({
   fin?: ReactNode;
 }) {
   return (
-    <div className="flex min-h-[4.25rem] items-center">
+    <div className={`${BULLE} ${TON_BULLE[ton]} flex items-end gap-2`}>
       <Link
         href={href}
-        className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-3 active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+        className="min-w-0 flex-1 rounded-[26px] py-4 pl-5 pr-2 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink"
       >
-        <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 block text-[17px] font-semibold leading-snug text-ink">{principal}</span>
-          <span className={`line-clamp-2 block ${SECONDAIRE}`}>{secondaire}</span>
-        </span>
+        <span className="line-clamp-2 block font-display text-[21px] font-bold leading-[1.1] text-ink">{principal}</span>
+        <span className="mt-0.5 line-clamp-2 block text-[16px] leading-snug text-steel">{secondaire}</span>
         {montant != null && (
-          <span className={`shrink-0 whitespace-nowrap text-[17px] ${MONTANT}`}>{euros(montant, !Number.isInteger(montant))}</span>
+          <span className="mt-3 block whitespace-nowrap font-display text-[clamp(1.75rem,8vw,2.25rem)] font-extrabold leading-none tracking-[-0.045em] tabular-nums text-ink">
+            {euros(montant, !Number.isInteger(montant))}
+          </span>
         )}
       </Link>
-      {fin && <span className="flex shrink-0 items-center py-2 pr-3">{fin}</span>}
+      {fin && <span className="flex shrink-0 items-center pb-3.5 pr-3.5">{fin}</span>}
     </div>
   );
 }

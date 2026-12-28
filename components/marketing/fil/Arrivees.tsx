@@ -17,10 +17,26 @@ import { usePathname } from "next/navigation";
 export function Arrivees() {
   const chemin = usePathname();
 
+  // La barre d'écriture (Fil.tsx, Appel) attend qu'on ait quitté le premier
+  // écran, où le bouton est déjà là.
+  useEffect(() => {
+    const page = document.querySelector(".fil-page");
+    const premier = page?.firstElementChild;
+    if (!page || !premier || !("IntersectionObserver" in window)) {
+      page?.classList.remove("fil-haut-de-page");
+      return;
+    }
+    const guet = new IntersectionObserver(([v]) => page.classList.toggle("fil-haut-de-page", v.isIntersecting), {
+      rootMargin: "-45% 0px 0px 0px",
+    });
+    guet.observe(premier);
+    return () => guet.disconnect();
+  }, [chemin]);
+
   useEffect(() => {
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const bas = window.innerHeight;
-    const enAttente = [...document.querySelectorAll<HTMLElement>(".fil-page .fil-fil .fil-bulle")].filter(
+    const enAttente = [...document.querySelectorAll<HTMLElement>(".fil-page :is(.fil-fil,.fil-scene) .fil-bulle")].filter(
       (b) => b.getBoundingClientRect().top > bas
     );
     const arrive = (b: Element) => b.classList.remove("fil-attend");

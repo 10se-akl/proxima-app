@@ -29,7 +29,11 @@ export function Pied() {
   return (
     <footer className="fil-pied">
       <div className="fil-cadre">
-        <p className="fil-pied-promesse">Le client écrit. Compyo prépare. Vous envoyez.</p>
+        <p className="fil-pied-promesse">
+          <span>Le client écrit. </span>
+          <span>Compyo prépare. </span>
+          <span>Vous envoyez.</span>
+        </p>
         <nav aria-label="Toutes les pages">
           <ul>
             {LIENS.map((l) => (

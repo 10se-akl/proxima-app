@@ -31,7 +31,9 @@ export function PageFil({ children, appel = true }: { children: React.ReactNode;
   return (
     <>
       <Entete />
-      <main id="contenu" className="fil-page">
+      {/* « fil-haut-de-page » : la barre d’écriture attend qu’on ait quitté le
+          premier écran (Arrivees.tsx). */}
+      <main id="contenu" className="fil-page fil-haut-de-page">
         {children}
         {appel && <Appel />}
       </main>
@@ -71,29 +73,104 @@ export function TitrePage({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="fil-haut fil-cadre">
-      {ariane && (
-        <nav aria-label="Fil d’Ariane" className="fil-ariane">
-          {ariane.map((e, i) => (
-            <span key={e.nom} className="contents">
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {e.href ? <Link href={e.href}>{e.nom}</Link> : <span aria-current="page">{e.nom}</span>}
-            </span>
-          ))}
-        </nav>
-      )}
-      <h1 className="fil-titre">
-        <span className="fil-bulle fil-client">
-          <EnLignes texte={question} />{" "}
-        </span>
-        {reponse && (
-          <span className="fil-bulle fil-envoye">
-            <EnLignes texte={reponse} />
-          </span>
+    <div className="fil-tete">
+      <section className="fil-plan client">
+        {ariane && (
+          <nav aria-label="Fil d’Ariane" className="fil-ariane">
+            {ariane.map((e, i) => (
+              <span key={e.nom} className="contents">
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {e.href ? <Link href={e.href}>{e.nom}</Link> : <span aria-current="page">{e.nom}</span>}
+              </span>
+            ))}
+          </nav>
         )}
-      </h1>
+        <h1 className="fil-question">
+          <EnLignes texte={question} />
+        </h1>
+      </section>
+      {reponse && (
+        <section className="fil-plan vous">
+          <p className="fil-reponse">
+            <EnLignes texte={reponse} />
+          </p>
+        </section>
+      )}
+      {children && <div className="fil-tete-suite">{children}</div>}
+    </div>
+  );
+}
+
+const PLANS = { client: "client", compyo: "compyo", vous: "vous", note: "note", nuit: "nuit" } as const;
+
+/** Un panneau : une prise de parole à la taille de l'écran. */
+export function Plan({
+  de,
+  id,
+  className = "",
+  etiquette,
+  children,
+}: {
+  de: keyof typeof PLANS;
+  id?: string;
+  className?: string;
+  /** L'id du titre qui nomme la section. */
+  etiquette?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={etiquette} className={`fil-plan ${PLANS[de]} ${className}`}>
       {children}
     </section>
+  );
+}
+
+/** Une photo du métier, en panneau. Images libres (Pexels) dans public/site/ ;
+ *  personne sur ces photos ne recommande Compyo, et on ne le laisse pas
+ *  entendre. */
+export function Photo({
+  nom,
+  grand,
+  alt,
+  cadrage,
+  droite = false,
+  prioritaire = false,
+  children,
+}: {
+  nom: "camion" | "depart" | "chantier" | "soir";
+  /** La largeur du grand fichier (le petit fait 560). */
+  grand: number;
+  alt: string;
+  cadrage?: string;
+  droite?: boolean;
+  prioritaire?: boolean;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={`fil-photo${droite ? " droite" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/site/${nom}-560.webp`}
+        srcSet={`/site/${nom}-560.webp 560w, /site/${nom}-${grand}.webp ${grand}w`}
+        sizes="(min-width: 900px) 42vw, 100vw"
+        alt={alt}
+        loading={prioritaire ? "eager" : "lazy"}
+        decoding="async"
+        style={cadrage ? { objectPosition: cadrage } : undefined}
+      />
+      {children}
+    </div>
+  );
+}
+
+/** Un moment de la journée : l'heure reste collée en haut de l'écran tant
+ *  qu'on est dedans, comme dans une messagerie. */
+export function Scene({ quand, id, children }: { quand: string; id?: string; children: React.ReactNode }) {
+  return (
+    <div className="fil-scene" id={id}>
+      <p className="fil-moment">{fr(quand)}</p>
+      {children}
+    </div>
   );
 }
 
@@ -241,21 +318,25 @@ export function Prose({ titre, id, children }: { titre?: string; id?: string; ch
   );
 }
 
-/** L'appel à essayer, en bas de chaque page : la barre où l'on écrit. */
+/** L'appel à essayer, en bas de chaque page. La barre où l'on écrit est
+ *  posée à part : sur téléphone elle suit le pouce pendant toute la lecture
+ *  (sticky), puis vient se ranger dans ce panneau. On appuie n'importe où. */
 export function Appel() {
   return (
-    <section className="fil-saisie" aria-labelledby="titre-appel">
-      <div className="fil-cadre">
-        <h2 id="titre-appel" className="fil-h2">
-          Essayez avec un vrai message.
-        </h2>
-        {/* Ça ressemble à un champ : on appuie n'importe où, on y va. */}
-        <Link className="fil-saisie-barre" href={INSCRIPTION}>
-          <span aria-hidden="true">Le dernier message d’un client…</span>
-          <b className="fil-bouton">Essayer gratuitement</b>
-        </Link>
-        <p className="fil-petit">Vous créez votre compte, puis vous donnez le message à Compyo. Gratuit pendant la bêta, sans carte bancaire.</p>
-      </div>
-    </section>
+    <>
+      <section className="fil-plan vous fil-appel" aria-labelledby="titre-appel">
+        <div className="fil-dans">
+          <h2 id="titre-appel" className="fil-geant">
+            À vous.
+          </h2>
+          <p className="fil-moyen">Essayez avec le dernier message d’un vrai client.</p>
+          <p>Vous créez votre compte, puis vous donnez le message à Compyo. Gratuit pendant la bêta, sans carte bancaire.</p>
+        </div>
+      </section>
+      <Link className="fil-saisie-barre" href={INSCRIPTION}>
+        <span aria-hidden="true">Le dernier message d’un client…</span>
+        <b className="fil-bouton">Essayer</b>
+      </Link>
+    </>
   );
 }

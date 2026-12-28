@@ -63,7 +63,7 @@ function useConnecte() {
 function Logo() {
   return (
     <Link href="/" className="fil-logo" aria-label="Compyo, accueil">
-      <CompyoMark taille={32} />
+      <CompyoMark taille={36} variante="mono" />
       <span aria-hidden="true">Compyo</span>
     </Link>
   );
@@ -111,8 +111,8 @@ export function Entete() {
             <Link className="fil-connexion" href="/login">
               Connexion
             </Link>
-            <Link className="fil-bouton petit" href="/demander-acces">
-              Essayer<span className="hidden sm:inline">&nbsp;gratuitement</span>
+            <Link className="fil-bouton petit fil-essai" href="/demander-acces">
+              Essayer gratuitement
             </Link>
           </>
         )}

@@ -9,10 +9,27 @@ function euros(n: number): string {
 // Un devis à lire, pas une capture : quantité, prix unitaire, HT, TVA, TTC.
 // 29/12/2026 (relecture « Gérard ») : sans la quantité ni le total HT, les
 // lignes ne tombaient pas sur le total, et il croyait à une erreur.
-export function DevisExemple({ lignes, tvaPct }: { lignes: LigneExemple[]; tvaPct: number }) {
+export function DevisExemple({
+  lignes,
+  tvaPct,
+  titre,
+  pour,
+}: {
+  lignes: LigneExemple[];
+  tvaPct: number;
+  /** L'en-tête du papier : « Devis n° 2026-014 », et pour qui. */
+  titre?: string;
+  pour?: string;
+}) {
   const somme = totaux({ lignes, tvaPct });
   return (
     <div className="fil-feuille fil-devis">
+      {titre && (
+        <p className="fil-devis-tete">
+          {titre}
+          {pour && <span>{pour}</span>}
+        </p>
+      )}
       <ul className="fil-lignes">
         {lignes.map((l) => (
           <li key={l.designation}>

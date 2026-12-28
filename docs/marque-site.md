@@ -1,10 +1,17 @@
-# La fiche de marque du site Compyo
+# La fiche de marque du site Compyo : « Le fil »
 
-Écrite le 14/11/2026, d'après la méthode des formations « sites à 10 000 $ avec Claude Code »
-(celles du TikTok envoyé par Axel). Leur règle de base : avant de toucher au design, une page
-qui dit pour qui on travaille, l'effet voulu, l'action unique, les polices, les couleurs et ce
-qui est interdit. **À lire avant toute retouche du site vitrine.** Pour l'application, la
-référence reste `docs/langage-interface.md`.
+Écrite le 14/11/2026, **réécrite le 28/12/2026** : Axel a choisi la direction « Le fil » parmi trois.
+Elle remplace le « carnet de chantier » sur tout le site public. **À lire avant toute retouche du
+site.** Pour l'application, la référence reste `docs/langage-interface.md` : elle garde le carnet
+jusqu'à sa propre refonte.
+
+## L'idée
+
+Le site est une conversation. Un artisan lit des messages toute la journée : il sait déjà
+comment ça marche. On comprend qui écrit, qui prépare et qui envoie rien qu'avec les couleurs.
+
+**La promesse, la même partout :** « Le client écrit. Compyo prépare. Vous envoyez. »
+Elle est écrite une seule fois dans le code (`PROMESSE`, `lib/site.ts`). Pas d'autre signature.
 
 ## Pour qui
 
@@ -13,82 +20,96 @@ les dix minutes. Il ne lit pas : il regarde, il appuie, il repart. Souvent, c'es
 qui choisit le logiciel. Et aussi Karim (plombier, 2 salariés, urgences) et Lucas (peintre,
 29 ans, iPhone).
 
-## L'effet voulu, en trois mots
+**L'effet voulu : net, du métier, franc.** Chaque phrase est vraie, les exemples inventés sont dits
+inventés, ce qui n'existe pas encore est rangé à part (`/beta`).
 
-**Net, du métier, franc.** Net : lisible d'un coup d'œil, au soleil. Du métier : le carnet de
-chantier, le camion, le devis ; pas une « startup ». Franc : chaque phrase est vraie, les
-exemples inventés sont dits inventés, ce qui n'existe pas encore est rangé à part.
+**L'action unique : « Essayer gratuitement »** (`/demander-acces`). Dans l'en-tête, sur le premier
+écran, à la fin de la page. Rien ne lui fait concurrence.
 
-## L'action unique
+**Le test des cinq secondes :** on cache l'écran, la personne doit dire « c'est pour les artisans,
+ça prépare les réponses, les devis et les factures ».
 
-**« Essayer gratuitement »** (créer son compte, `/demander-acces`). Visible sans faire défiler
-(premier écran et en-tête), répétée à la fin. Aucune autre action ne lui fait concurrence :
-« Voir comment » est un lien discret.
+## Une forme : la bulle. Un sens par couleur
 
-## Le test des cinq secondes
+| Bulle | Couleur | Ce qu'elle veut dire | Côté |
+|---|---|---|---|
+| `client` | gris `#E6EAED` | le client écrit, ou le visiteur pose sa question | gauche |
+| `compyo` | jaune `#FFDC3E` | Compyo l'a préparé, ce n'est pas parti | gauche |
+| `vous` | vert `#0B7A3E`, texte blanc | vous l'envoyez, ou le site répond | droite |
+| `note` | contour noir | ce que l'artisan dicte | droite |
 
-Quelqu'un regarde l'accueil cinq secondes, on cache l'écran : il doit pouvoir dire « c'est pour
-les artisans, ça prépare les réponses, les devis et les factures ». Si une retouche casse ça,
-elle est mauvaise.
+- **Le vert est aussi la couleur du bouton** : appuyer, c'est envoyer. Jamais de vert pour décorer.
+- Le jaune ne sert qu'à ce que Compyo prépare. Le rouge (`--c-signal`) ne sert qu'aux erreurs.
+- Les textes longs ne vont pas dans une bulle : la question en bulle grise, la réponse en texte
+  sur blanc (`Longue`). Sinon tout crie et plus rien ne se lit.
+- Fond blanc : c'est ce qui se lit le mieux au soleil. Le mode sombre existe, il ne s'impose pas.
 
 ## Polices
 
-- Titres : **Bricolage Grotesque**.
-- Texte : **Atkinson Hyperlegible** (chiffres en Inter, à cause du zéro barré).
-- Une seule exception, comptée : **Caveat** (écriture à la main), uniquement pour les heures de
-  la journée et les numéros entourés. Jamais pour une phrase.
-
-## Couleurs (une couleur = un rôle)
-
-| Rôle | Couleur |
-|---|---|
-| Fond | papier quadrillé `#F3F2ED` (et `#EAE8E1` une section sur deux) |
-| Texte | encre `#1C1E21`, secondaire `#464B52` |
-| **L'action** | bleu cordeau `#2356C4` (boutons, liens) |
-| L'action sur fond sombre | jaune du mètre `#F2C02E` (photo du haut, nuit de la fin) |
-| L'annotation | rouge crayon `#B53722` (étiquettes de section, heures) |
-| C'est fait | vert `#21754A` (coches, tampon) |
-
-Pas d'autre couleur. Pas de dégradé décoratif (le seul dégradé assombrit la photo sous le texte).
+- Titres, chiffres, boutons : **Gabarito**.
+- Texte : **Atkinson Hyperlegible Next**, 18 px au minimum pour ce qui se lit, 16 px pour les
+  mentions. Ses chiffres sont remplacés par ceux de Gabarito (Axel n'aime pas le zéro barré).
+- Deux fichiers servis par le site (`public/fonts/site/`), demandés dès le début : rien ne saute.
+- Typographie française : passer les textes venus d'une liste par `fr()` (apostrophe courbe,
+  espaces insécables). Dans un titre de page, `|` coupe la ligne sur ordinateur.
 
 ## Images
 
-1. D'abord **de vraies captures de l'application** (`public/guide/`, refaites à chaque changement
-   de design). C'est la preuve.
-2. Ensuite de vraies photos d'artisans, sans pose de banque d'images, avec la mention « Photo
-   d'illustration » (licence Pexels : la personne ne recommande pas Compyo).
-3. Les téléphones dessinés servent seulement à montrer un geste animé, avec « exemples inventés ».
-4. Pas d'image générée payante sans l'accord d'Axel. Pas d'icônes en emoji.
+De **vraies captures de l'application** (`public/guide/`), à refaire à chaque changement de design
+de l'application. Jamais de téléphone dessiné, d'illustration au trait, d'emoji en guise d'icône,
+ni d'image générée payante sans l'accord d'Axel.
 
 ## Mouvement
 
-Une animation par section, au plus. Autour de 250 à 450 ms. **Rien qui rebondit.** Tout reste
-lisible si les animations sont coupées (`prefers-reduced-motion`) ou si le script ne tourne pas.
+Un seul : une bulle encore sous l'écran arrive quand on descend (0,28 s, une fois,
+`Arrivees.tsx`). Le titre ne bouge jamais : il doit être là tout de suite. Rien ne bouge avec
+`prefers-reduced-motion`, et rien n'est caché sans JavaScript ni à l'impression.
 
 ## Texte
 
-Phrases courtes, concrètes, au présent. Un chiffre vaut mieux qu'un adjectif (« 387,20 € »,
-« 18 h 45 »). On parle de la soirée de l'artisan, pas de nos fonctions.
+Phrases courtes, au présent. Un chiffre vaut mieux qu'un adjectif. Les titres sont les questions
+que se pose l'artisan (« Ça va faire mon métier à ma place ? »), et la réponse vient tout de suite.
+
+**Ce qui est vrai, vérifié dans le code le 28/12/2026 :**
+
+- Le devis part de la demande et des notes. **Jamais des photos** : elles sont rangées, pas lues.
+- Les prix sont les tarifs de l'artisan, ou un tarif de référence qu'il ajuste.
+- La météo est celle de la ville de l'entreprise, pas du chantier.
+- Le rappel d'entretien ne sonne qu'une fois, dans 3, 6 ou 12 mois.
+- Les relances sont prêtes à 5 et 10 jours. Compyo n'envoie jamais rien seul au client.
+- L'espace de l'artisan a besoin de réseau.
+- Compyo n'est pas une plateforme agréée de facturation électronique, ni une comptabilité.
+- Le partage direct marche sur Android ; sur iPhone, on copie le message ou une capture.
 
 ## Interdits
 
 - Un avis, un chiffre d'utilisateurs ou un logo de client qui n'existe pas.
 - « Solution innovante », « révolutionnaire », « boostez », « IA » en titre.
-- Tout centrer. Les dégradés violets, les halos, le verre dépoli.
 - Les phrases qu'on ne peut pas tenir (« plus rien à faire », « réponse sous 24 h »).
+- Une quatrième couleur, un dégradé, un halo, du verre dépoli, un texte long centré.
 - Un deuxième bouton plein à côté du premier.
-- Demander tous les changements d'un coup : une couche à la fois (tailles, puis espaces, puis
-  mouvement), et « ne touche à rien d'autre ».
+- Changer tout d'un coup : une couche à la fois, un commit par couche.
 
-## La grille de relecture (à passer avant de pousser)
+## Comment c'est construit
 
-Pour chaque point : fort, moyen ou absent. Sans complaisance.
+Tout est dans `components/marketing/fil/` ; les couleurs sont dans `app/globals.css`, bloc
+« Le site public » (`html.site-fil`).
 
-1. Un point de vue (on reconnaît Compyo sans le logo ?)
-2. La typographie (deux polices, une échelle régulière)
-3. La couleur (retenue : une couleur, un rôle)
-4. La hiérarchie (l'œil sait quoi lire en 1er, 2e, 3e)
-5. Les images (vraies, utiles)
-6. Le texte (court, vrai, concret)
-7. Le mouvement (guide l'œil, ne distrait pas)
-8. Le téléphone (pensé à 360-375 px, pas seulement « adapté »)
+- `Fil.tsx` : `PageFil` (la page entière), `TitrePage`, `Fil`, `Moment`, `Bulle`, `Ecran`,
+  `Questions`, `Longue`, `Prose`, `Appel` (la fin de page).
+- `CadreCompte.tsx` : connexion, inscription, mot de passe.
+- `Lien.tsx` : **toujours ce lien-là sur le site**, pas `next/link`, qui télécharge d'avance
+  toutes les pages visées et faisait tomber la note de vitesse de 96 à 90.
+- Une nouvelle page publique passe par `metaPage()` et s'ajoute à `app/sitemap.ts`.
+- Une question donnée à Google (données structurées) doit être visible sur la page, mot pour mot.
+
+## Avant de publier
+
+1. `npx tsc --noEmit`, les tests, `npm run build`.
+2. Les pages touchées à 360, 390, 768 et 1440 px, en clair et en sombre : aucun débordement,
+   cibles de 48 px de haut, contraste de 4,5:1.
+3. Lighthouse mobile : 95 ou plus. Au 28/12/2026 : accueil 96, fonctionnalités 96, plombier 97,
+   inscription 96, comparatif 96, questions 97.
+4. La grille, sans complaisance (fort, moyen, absent) : un point de vue ; la typographie ; la
+   couleur (un sens chacune) ; la hiérarchie ; les images vraies ; le texte court et vrai ; le
+   mouvement ; le téléphone pensé à 360 px.

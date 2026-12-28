@@ -91,7 +91,7 @@ export function Accueil() {
         <Bulle de="compyo" large>
           <h2>La relance est prête. C’est vous qu’on prévient, pas le client.</h2>
           <p className="fil-feuille">
-            Bonjour, je me permets de revenir vers vous au sujet du devis n° 2026-014 du 2 octobre. Avez-vous des
+            Bonjour, je me permets de revenir vers vous au sujet du devis <span className="whitespace-nowrap">n° 2026-014</span> du 2 octobre. Avez-vous des
             questions&nbsp;? Je reste disponible.
           </p>
         </Bulle>

@@ -109,7 +109,7 @@ const FONCTIONS: Fonction[] = [
     texte:
       "Rendez-vous et chantiers sont au même endroit. Compyo vous arrête avant d’enregistrer deux rendez-vous à la même heure.",
     points: [
-      "La météo est signalée pour les chantiers dehors.",
+      "Pluie ou vent fort dans votre ville : les chantiers dehors sont signalés.",
       "« Prévenir le client » : le message est prêt, vous l’envoyez.",
     ],
     image: {

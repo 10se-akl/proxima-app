@@ -36,7 +36,7 @@ export default function CommentCaFonctionnePage() {
           </h1>
           <p className="mt-5 text-base sm:text-lg text-ink/60 max-w-xl mx-auto leading-relaxed">
             Rien ne change pour vos clients. Tout change pour vous : à chaque étape, Compyo
-            capture, range et prépare — pour que le soir, il ne reste presque plus rien à faire.
+            range et prépare. Vous relisez, et c&apos;est vous qui envoyez.
           </p>
         </div>
       </div>
@@ -88,7 +88,7 @@ function Parcours() {
       n: "05",
       titre: "Ce qu'il manque",
       texte:
-        "Compyo fait la synthèse de vos notes et de vos photos, et repère ce qu'il manque encore pour finaliser le devis — une mesure, un choix de matériau, un accès à confirmer.",
+        "À partir de la demande et de vos notes, Compyo repère ce qu'il manque encore pour finaliser le devis — une mesure, un choix de matériau, un accès à confirmer.",
     },
     {
       n: "06",
@@ -101,7 +101,7 @@ function Parcours() {
       n: "07",
       titre: "Suivi du chantier",
       texte:
-        "Rendez-vous et tâches restent liés au projet, dans un planning unifié. Pas de double réservation possible, pas de rendez-vous oublié entre deux chantiers.",
+        "Rendez-vous et tâches restent liés au projet, dans un planning unifié. Deux rendez-vous ne peuvent pas être pris à la même heure.",
     },
     {
       n: "08",

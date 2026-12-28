@@ -13,28 +13,31 @@ import { FICHES_REDIGEES } from "@/lib/metiersPages";
 // mise en ligne est ignorée par les moteurs. À mettre à jour à la main
 // quand le texte d'une page change.
 const MAJ_25_09 = "2026-09-25";
+// 28/12 — phrases corrigées (photos, météo, réseau, rappels, âge).
+const MAJ_28_12 = "2026-12-28";
+const METIERS_28_12 = ["charpentier", "chauffagiste", "climaticien", "couvreur", "electricien", "facadier", "macon", "paysagiste", "peintre", "pisciniste", "terrassier", "vitrier"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
   return [
-    { url: base, lastModified: MAJ_25_09, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/metiers`, lastModified: MAJ_25_09, changeFrequency: "monthly", priority: 0.9 },
+    { url: base, lastModified: MAJ_28_12, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/metiers`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.9 },
     ...FICHES_REDIGEES.map((f) => ({
       url: `${base}/metiers/${f.slug}`,
-      lastModified: MAJ_25_09,
+      lastModified: METIERS_28_12.includes(f.slug) ? MAJ_28_12 : MAJ_25_09,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${base}/fonctionnalites`, lastModified: MAJ_25_09, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/questions-frequentes`, lastModified: MAJ_25_09, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/comment-ca-fonctionne`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/comparatif`, lastModified: MAJ_25_09, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/confiance`, lastModified: MAJ_25_09, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/pourquoi-compyo`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/beta`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/fonctionnalites`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/questions-frequentes`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/comment-ca-fonctionne`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/comparatif`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/confiance`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/pourquoi-compyo`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/beta`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/demander-acces`, lastModified: MAJ_25_09, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/carte-mentale`, changeFrequency: "weekly", priority: 0.5 },
-    { url: `${base}/a-propos`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/a-propos`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/politique-de-confidentialite`, changeFrequency: "yearly", priority: 0.2 },

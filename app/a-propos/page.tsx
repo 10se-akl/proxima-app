@@ -8,7 +8,7 @@ import { Header, Footer, Reveal, SectionLabel } from "@/components/marketing/Cad
 export const metadata: Metadata = metaPage({
   titre: "À propos",
   description:
-    "Compyo est développé par Axel Thfoin, développeur indépendant de 15 ans, en bêta gratuite, construit pour les artisans du bâtiment.",
+    "Compyo est développé par Axel Thfoin, développeur indépendant de 16 ans, en bêta gratuite, construit pour les artisans du bâtiment.",
   chemin: "/a-propos",
 });
 
@@ -82,7 +82,7 @@ function Intro() {
         <Reveal>
           <p className="text-base text-ink/70 leading-relaxed">
             Compyo est développé par <span className="font-semibold text-ink">Axel Thfoin</span>,
-            15 ans, seul, en indépendant. Pas de levée de fonds, pas d&apos;équipe commerciale,
+            16 ans, seul, en indépendant. Pas de levée de fonds, pas d&apos;équipe commerciale,
             pas de storytelling enjolivé.
           </p>
         </Reveal>

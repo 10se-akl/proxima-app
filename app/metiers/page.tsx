@@ -57,12 +57,12 @@ const CE_QUI_CHANGE = [
   {
     titre: "La météo, pour les métiers d'extérieur",
     texte:
-      "Maçon, terrassier, façadier, couvreur, charpentier, paysagiste : un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur le planning.",
+      "Maçon, terrassier, façadier, couvreur, charpentier, paysagiste : un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur le planning, d'après la météo de la ville de l'entreprise.",
   },
   {
     titre: "Les rappels d'entretien",
     texte:
-      "Chauffagiste, climaticien, pisciniste, paysagiste : un rappel récurrent par client revient à la bonne saison, avec l'historique des interventions.",
+      "Chauffagiste, climaticien, pisciniste, paysagiste : un rappel à programmer dans 3, 6 ou 12 mois depuis le projet du client, avec l'historique des interventions.",
   },
 ];
 
@@ -70,7 +70,7 @@ const FAQ = [
   {
     question: "Existe-t-il un assistant IA pour les artisans du bâtiment ?",
     reponse:
-      "Oui. Compyo est un assistant administratif conçu pour les artisans du bâtiment en France. À partir du message d'un client, d'une note dictée sur le chantier ou d'une photo, il crée le projet, range les informations, prépare le devis avec les prix de l'artisan, suit la signature en ligne, puis la facture et les relances. L'IA propose ; l'artisan valide tout ce qui part chez le client, et les prix viennent d'un calcul fixe, jamais d'une estimation de l'IA. Compyo est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+      "Oui. Compyo est un assistant administratif conçu pour les artisans du bâtiment en France. À partir du message d'un client, d'une capture d'écran ou de quelques mots dictés, il crée le projet, range les informations, prépare le devis avec les prix de l'artisan, suit la signature en ligne, puis la facture et les relances. L'IA propose ; l'artisan valide tout ce qui part chez le client, et les prix viennent d'un calcul fixe, jamais d'une estimation de l'IA. Compyo est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
   },
   {
     question: "Compyo convient-il à tous les métiers du bâtiment ?",

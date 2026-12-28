@@ -130,8 +130,8 @@ const FONCTIONS = [
   "Signature du devis en ligne par le client",
   "Factures, acomptes et avoirs depuis le devis, numérotation continue, export comptable",
   "Relances préparées en brouillon, jamais envoyées sans validation",
-  "Planning des rendez-vous et chantiers sans double réservation, alerte météo pour les métiers d'extérieur",
-  "Rappels d'entretien récurrent (chaudière, climatisation, piscine, jardin)",
+  "Planning des rendez-vous et chantiers sans double réservation, alerte météo pour les métiers d'extérieur (ville de l'entreprise)",
+  "Rappels d'entretien à programmer dans 3, 6 ou 12 mois (chaudière, climatisation, piscine, jardin)",
   "Application web installable sur téléphone, tablette et ordinateur",
 ];
 
@@ -185,7 +185,7 @@ const DONNEES_STRUCTUREES = {
         "Compyo est un assistant administratif pour les artisans du bâtiment : il crée le projet à partir du message du client, range les notes vocales et les photos de chantier, prépare le devis avec les prix de l'artisan, suit la signature en ligne, puis la facture et les relances. L'artisan valide tout ce qui part chez le client.",
       url: URL_SITE,
       image: `${URL_SITE}/opengraph-image`,
-      screenshot: `${URL_SITE}/compyo-demo-vertical-affiche.jpg`,
+      screenshot: `${URL_SITE}/guide/journee-maintenant-telephone-clair.webp`,
       inLanguage: "fr-FR",
       isAccessibleForFree: true,
       featureList: FONCTIONS,

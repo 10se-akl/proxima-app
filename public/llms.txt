@@ -17,14 +17,14 @@ Compyo est développé par Axel Thfoin, développeur indépendant, seul sur le p
 - Crée un projet à partir du message d'un client partagé depuis un SMS, WhatsApp, un e-mail ou une capture d'écran (nom, adresse, téléphone, demande), et repère une urgence.
 - Transcrit les notes vocales dictées sur le chantier et les range dans le bon projet, avec les photos.
 - Pose, avant de chiffrer, les questions propres à chaque métier (accès, état de l'existant, contraintes).
-- Prépare le devis : l'IA propose les lignes à partir des notes ; les montants viennent d'un calcul déterministe fondé sur les taux horaires, les prix et la marge de l'artisan — jamais d'un prix estimé par l'IA. L'artisan relit chaque ligne. Un « devis express » se remplit à la main, sans IA, pour une intervention chiffrée sur place.
+- Prépare le devis : l'IA propose les lignes à partir de la demande du client et des notes (pas des photos, qui sont seulement rangées dans le projet) ; les montants viennent d'un calcul déterministe fondé sur les taux horaires, les prix et la marge de l'artisan — jamais d'un prix estimé par l'IA. L'artisan relit chaque ligne. Un « devis express » se remplit à la main, sans IA, pour une intervention chiffrée sur place.
 - Devis en lots ; taux de TVA 20 %, 10 % ou 5,5 %, ou mention de franchise « TVA non applicable, art. 293 B du CGI » ; mentions obligatoires (validité, assurance décennale et responsabilité civile professionnelle, médiateur de la consommation), avec un signalement de ce qui manque avant l'envoi.
 - Signature du devis en ligne par le client, qui peut aussi le refuser.
 - Factures depuis le devis accepté : facture d'acompte, facture de solde qui déduit les acomptes, avoir, numérotation continue, export comptable. Les factures sont produites au format PDF.
 - Relances préparées en brouillon, jamais envoyées sans validation de l'artisan.
-- Planning des rendez-vous et chantiers sans double réservation ; alerte météo (forte pluie, vent fort) pour les métiers d'extérieur.
-- Rappels d'entretien récurrents par client (chaudière, climatisation, piscine, jardin).
-- Postes fréquents réutilisables, fiche client avec l'historique, résumé de fin de journée.
+- Planning des rendez-vous et chantiers sans double réservation ; alerte météo (forte pluie, vent fort) sur le planning pour les métiers d'extérieur, d'après la météo de la ville de l'entreprise.
+- Rappel d'entretien à programmer par client, dans 3, 6 ou 12 mois (chaudière, climatisation, piscine, jardin). Il ne se répète pas tout seul.
+- Postes fréquents réutilisables, fiche client avec l'historique.
 
 ## Ce que Compyo n'est pas
 
@@ -32,11 +32,12 @@ Compyo est développé par Axel Thfoin, développeur indépendant, seul sur le p
 - Il ne fixe jamais un prix par IA.
 - Il n'envoie rien au client (devis, facture, relance, message) sans validation explicite de l'artisan.
 - Il ne remplace pas le jugement de l'artisan : il supprime la ressaisie, les recherches et les oublis, pas les décisions.
+- Il a besoin d'une connexion internet : pas d'utilisation complète sans réseau.
 - Ce n'est pas une plateforme de dématérialisation agréée pour la réforme de la facturation électronique.
 
 ## Pages principales
 
-- [Accueil](https://compyo.fr/) : une journée d'artisan avec Compyo, de 07:48 à 18:52.
+- [Accueil](https://compyo.fr/) : ce que Compyo prépare pour l'artisan (la réponse, le devis, la facture), avec de vraies captures de l'application.
 - [Questions fréquentes](https://compyo.fr/questions-frequentes) : réponses courtes sur Compyo, les devis, les factures, l'IA et les données.
 - [Métiers](https://compyo.fr/metiers) : ce qui change d'un métier à l'autre, et une page par métier.
 - [Fonctionnalités](https://compyo.fr/fonctionnalites) : le détail de chaque fonctionnalité.

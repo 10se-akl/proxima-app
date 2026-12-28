@@ -123,7 +123,7 @@ function Frustrations() {
 // ============================================================
 function Resultats() {
   const items = [
-    "Moins d'appels ratés",
+    "Moins de ressaisie",
     "Moins d'oublis",
     "Moins d'administratif le soir",
     "Plus de temps sur le terrain",

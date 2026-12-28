@@ -8,7 +8,7 @@ import { Header, Footer, Reveal, SectionLabel } from "@/components/marketing/Cad
 export const metadata: Metadata = metaPage({
   titre: "La bêta gratuite",
   description:
-    "Pourquoi Compyo se construit en bêta gratuite, avec 20 places pour les premiers artisans plutôt qu'en lancement ouvert, et comment créer son compte.",
+    "Pourquoi Compyo se construit en bêta gratuite, avec 20 places pour les premiers artisans, et comment créer son compte.",
   chemin: "/beta",
 });
 
@@ -31,7 +31,7 @@ export default function BetaPage() {
             Compyo se construira avec ses premiers artisans, pas seul dans son coin.
           </h1>
           <p className="mt-6 text-lg text-ink/70 max-w-xl mx-auto leading-relaxed">
-            Pas de lancement ouvert : 20 places, un compte qui s&apos;ouvre tout de suite, et un
+            20 places, un compte qui s&apos;ouvre tout de suite, et un
             produit qui évoluera avec les gens qui l&apos;utiliseront vraiment.
           </p>
         </div>

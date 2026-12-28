@@ -80,7 +80,7 @@ const THEMES: { id: string; titre: string; questions: Question[] }[] = [
       {
         question: "Compyo gère-t-il le planning ?",
         reponse:
-          "Oui : rendez-vous et chantiers dans un même planning, où un créneau pris ne peut pas l'être deux fois. Pour les métiers d'extérieur, un chantier prévu un jour de forte pluie ou de vent fort est signalé à l'avance.",
+          "Oui : rendez-vous et chantiers dans un même planning, où un créneau pris ne peut pas l'être deux fois. Pour les métiers d'extérieur, un chantier prévu un jour de forte pluie ou de vent fort est signalé à l'avance, d'après la météo de la ville de votre entreprise.",
       },
     ],
   },
@@ -91,7 +91,7 @@ const THEMES: { id: string; titre: string; questions: Question[] }[] = [
       {
         question: "Comment Compyo prépare-t-il un devis ?",
         reponse:
-          "À partir de ce qui est dans le projet — le message du client, vos notes, vos photos — l'IA propose les lignes du devis. Les montants, eux, viennent d'un calcul fixe fondé sur vos taux horaires, vos prix et votre marge. Vous relisez et corrigez chaque ligne avant l'envoi. Pour une intervention simple, le devis express se remplit à la main, sans IA.",
+          "À partir du message du client et de vos notes, l'IA propose les lignes du devis. Les photos restent rangées dans le projet : elles ne servent pas à chiffrer. Les montants, eux, viennent d'un calcul fixe fondé sur vos taux horaires, vos prix et votre marge. Vous relisez et corrigez chaque ligne avant l'envoi. Pour une intervention simple, le devis express se remplit à la main, sans IA.",
       },
       {
         question: "Les mentions obligatoires figurent-elles sur les devis et les factures ?",

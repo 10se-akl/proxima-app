@@ -79,7 +79,7 @@ function QuiEtOu() {
           <div className="mt-10 space-y-6 text-base text-ink/70 leading-relaxed">
             <p>
               Compyo est développé par <span className="font-semibold text-ink">Axel Thfoin</span>,
-              15 ans, seul, en indépendant — voir <Link href="/a-propos" className="underline hover:text-ink">la page À propos</Link>{" "}
+              16 ans, seul, en indépendant — voir <Link href="/a-propos" className="underline hover:text-ink">la page À propos</Link>{" "}
               pour l&apos;histoire complète du projet.
             </p>
             <p>
@@ -217,7 +217,7 @@ const DONNEES_STRUCTUREES_FAQ = {
       name: "Qui a créé Compyo ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Compyo est développé par Axel Thfoin, 15 ans, développeur indépendant, seul sur le projet. Ce n'est pas une entreprise avec une équipe commerciale ni une levée de fonds.",
+        text: "Compyo est développé par Axel Thfoin, 16 ans, développeur indépendant, seul sur le projet. Ce n'est pas une entreprise avec une équipe commerciale ni une levée de fonds.",
       },
     },
     {

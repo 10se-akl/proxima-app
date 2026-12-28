@@ -65,7 +65,7 @@ const CAPTURES = [
     src: "/guide/planning-semaine-telephone-clair.webp",
     alt: "Capture de Compyo, planning de la semaine : les chantiers jour par jour, une alerte météo et le bouton Prévenir le client.",
     titre: "Planning",
-    texte: "La semaine, la météo des chantiers dehors, « Prévenir le client ».",
+    texte: "La semaine, la météo de votre ville, « Prévenir le client ».",
   },
 ];
 

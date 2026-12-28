@@ -20,8 +20,10 @@
 //     devis avec les prix de l'artisan, lots, TVA, mentions obligatoires
 //     (décennale, validité, médiateur, franchise de TVA), signature en
 //     ligne, acompte, facture, avoir, relance en brouillon, planning sans
-//     double réservation, alerte météo (métiers d'extérieur), rappel
-//     d'entretien récurrent, devis express ;
+//     double réservation, alerte météo (métiers d'extérieur, d'après la ville
+//     de l'entreprise), rappel d'entretien programmé (une seule fois, dans
+//     3, 6 ou 12 mois), devis express. Le devis se prépare avec la demande
+//     et les notes, JAMAIS avec les photos (elles sont seulement rangées) ;
 //   - pour la TVA, la règle générale et ses conditions, jamais un conseil
 //     fiscal : le taux dépend du chantier, c'est l'artisan qui le choisit.
 //
@@ -192,7 +194,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   electricien: {
     titreMeta: "Logiciel de devis et factures pour électricien",
     descriptionMeta:
-      "Devis d'électricien préparés depuis vos notes et photos de chantier : mise aux normes, tableau, rénovation. Vos prix, des lots clairs, signature en ligne.",
+      "Devis d'électricien préparés depuis vos notes dictées sur le chantier : mise aux normes, tableau, rénovation. Vos prix, des lots clairs, signature en ligne.",
     titre: "Compyo pour un électricien.",
     scene:
       "Il est 18h50. Le tableau est ouvert depuis ce matin, la moitié des circuits sont étiquetés au feutre. Le client veut un prix pour la mise aux normes avant ce soir.",
@@ -217,7 +219,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Quel est le meilleur logiciel de devis pour un électricien ?",
         reponse:
-          "Celui qui colle à votre façon de travailler. Compyo part de ce que vous faites déjà sur le chantier — des photos du tableau, quelques phrases dictées — et prépare le devis avec vos prix, en lots, avec le bon taux de TVA et les mentions obligatoires. Il est pensé pour être utilisé sur téléphone, entre deux interventions. Il est en bêta gratuite (20 places, compte ouvert à l'inscription) ; un logiciel de facturation établi depuis longtemps aura plus de recul et de fonctions annexes.",
+          "Celui qui colle à votre façon de travailler. Compyo part du message du client et de quelques phrases dictées sur place, et prépare le devis avec vos prix, en lots, avec le taux de TVA que vous choisissez et les mentions obligatoires. Les photos du tableau restent à côté, dans le projet. Il est pensé pour être utilisé sur téléphone, entre deux interventions. Il est en bêta gratuite (20 places, compte ouvert à l'inscription) ; un logiciel de facturation établi depuis longtemps aura plus de recul et de fonctions annexes.",
       },
       {
         question: "Quel taux de TVA pour une mise aux normes électrique ?",
@@ -227,7 +229,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Peut-on faire un devis d'électricité depuis son téléphone ?",
         reponse:
-          "Oui. Compyo s'installe comme une application sur le téléphone. Vous dictez le relevé, prenez les photos, et le devis se prépare dans le projet du client ; vous le relisez et l'envoyez depuis le téléphone ou, le soir, depuis l'ordinateur.",
+          "Oui. Compyo s'installe comme une application sur le téléphone. Vous dictez le relevé, vous prenez les photos : tout se range dans le projet du client. Le devis se prépare à partir de la demande et de vos notes ; vous le relisez et l'envoyez depuis le téléphone ou, le soir, depuis l'ordinateur.",
       },
       {
         question: "L'IA fixe-t-elle mes prix ?",
@@ -259,14 +261,14 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "L'entretien annuel, sans carnet de rappels.",
         texte:
-          "Un clic sur la fiche du client programme son rappel d'entretien. L'an prochain, Compyo vous le rappelle au bon moment, avec l'historique de ses interventions.",
+          "Un appui dans le projet du client programme son rappel d'entretien. L'an prochain, Compyo vous le rappelle au bon moment, avec l'historique de ses interventions.",
       },
     ],
     faq: [
       {
         question: "Quel logiciel pour un chauffagiste ?",
         reponse:
-          "Un chauffagiste alterne dépannages urgents, remplacements d'appareils et entretiens annuels. Compyo crée le projet depuis le message du client et repère l'urgence, prépare le devis avec vos prix, fait signer le client en ligne, puis vous rappelle ses entretiens chaque année. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Un chauffagiste alterne dépannages urgents, remplacements d'appareils et entretiens annuels. Compyo crée le projet depuis le message du client et repère l'urgence, prépare le devis avec vos prix, fait signer le client en ligne, puis vous rappelle l'entretien à la date que vous avez programmée. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "Quel taux de TVA pour le remplacement d'une chaudière ?",
@@ -276,7 +278,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Comment ne plus oublier les entretiens annuels ?",
         reponse:
-          "Compyo garde un rappel d'entretien récurrent par client. Vous l'activez une fois ; il revient à l'échéance, avec l'adresse, l'appareil et l'historique des interventions.",
+          "L'intervention terminée, vous programmez un rappel dans le projet du client : dans 3 mois, 6 mois ou un an. Compyo vous le rappelle à cette date, avec le projet et vos notes. Le rappel ne se répète pas tout seul : après la visite, vous programmez le suivant.",
       },
       {
         question: "Peut-on demander un acompte avant de commander l'appareil ?",
@@ -308,7 +310,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "L'entretien suivi d'une année sur l'autre.",
         texte:
-          "Activez le rappel d'entretien sur la fiche du client : il revient à l'échéance, avec le matériel posé et l'historique.",
+          "Programmez le rappel d'entretien dans le projet du client : Compyo vous le rappelle à la date choisie, avec vos notes et l'historique.",
       },
     ],
     faq: [
@@ -325,7 +327,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Compyo gère-t-il les contrats d'entretien ?",
         reponse:
-          "Compyo garde un rappel d'entretien récurrent par client et l'historique de ses interventions ; l'entretien se chiffre et se facture comme une intervention. Il ne gère pas encore de contrat d'entretien avec prélèvement.",
+          "Compyo garde l'historique de chaque client et vous rappelle son entretien à la date que vous programmez (3, 6 ou 12 mois) ; l'entretien se chiffre et se facture comme une intervention. Il ne gère pas encore de contrat d'entretien avec prélèvement.",
       },
     ],
     proches: ["chauffagiste", "electricien", "plombier"],
@@ -334,7 +336,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   macon: {
     titreMeta: "Logiciel de devis et factures pour maçon",
     descriptionMeta:
-      "Devis de maçonnerie en lots depuis vos notes et photos, assurance décennale sur chaque document, acompte, et alerte météo sur le planning.",
+      "Devis de maçonnerie en lots depuis vos notes de chantier, assurance décennale sur chaque document, acompte, et alerte météo sur le planning.",
     titre: "Compyo pour un maçon.",
     scene:
       "Il est 18h40. Un mur porteur à ouvrir, un client pressé, et rien à laisser au hasard : l'étaiement, la poutre, les enduits des deux côtés. Le devis doit être juste du premier coup.",
@@ -352,14 +354,14 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "La météo sur le planning.",
         texte:
-          "Un coulage ou une maçonnerie extérieure prévus un jour de forte pluie ou de vent fort : Compyo vous prévient à l'avance, pour décaler le chantier avant qu'il ne soit trop tard.",
+          "Un coulage ou une maçonnerie extérieure prévus un jour de forte pluie ou de vent fort : le planning le signale à l'avance, d'après la météo de votre ville. Vous décalez à temps.",
       },
     ],
     faq: [
       {
         question: "Quel logiciel de devis pour un maçon ?",
         reponse:
-          "Pour un maçon, le devis doit être découpé, justifié et porter les bonnes mentions. Compyo prépare le devis en lots à partir de vos notes et photos de chantier, avec vos prix, écrit votre assurance décennale et le délai de validité, puis le fait signer en ligne. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Pour un maçon, le devis doit être découpé, justifié et porter les bonnes mentions. Compyo prépare le devis en lots à partir de vos notes de chantier, avec vos prix, écrit votre assurance décennale et le délai de validité, puis le fait signer en ligne. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "L'assurance décennale doit-elle figurer sur le devis ?",
@@ -374,7 +376,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Compyo prévient-il en cas de mauvais temps ?",
         reponse:
-          "Oui, pour les métiers d'extérieur : un chantier de maçonnerie planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur votre planning.",
+          "Oui, pour les métiers d'extérieur : un chantier de maçonnerie planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur votre planning. La météo est celle de la ville de votre entreprise, pas celle de chaque chantier.",
       },
     ],
     proches: ["terrassier", "facadier", "entreprise-de-renovation"],
@@ -383,7 +385,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   couvreur: {
     titreMeta: "Logiciel de devis et factures pour couvreur",
     descriptionMeta:
-      "Chiffrez une réfection de toiture depuis votre relevé et vos photos, demandez l'acompte avant la commande, et soyez prévenu quand la météo menace.",
+      "Chiffrez une réfection de toiture depuis votre relevé dicté, demandez l'acompte avant la commande, et voyez sur le planning quand la météo menace.",
     titre: "Compyo pour un couvreur.",
     scene:
       "Il est 18h20. Le relevé est fait sur le toit, les photos aussi, mais le métré attendra ce soir. Pas le client : il a trois devis à comparer et une tache au plafond qui grandit.",
@@ -401,7 +403,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "Le planning qui regarde le ciel.",
         texte:
-          "Un chantier de toiture planifié un jour de vent fort ou de pluie : Compyo vous prévient à l'avance, pour déplacer le rendez-vous et prévenir le client.",
+          "Un chantier de toiture planifié un jour de vent fort ou de forte pluie : le planning le signale à l'avance, d'après la météo de votre ville. Vous déplacez le rendez-vous et vous prévenez le client.",
       },
     ],
     faq: [
@@ -418,7 +420,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Compyo tient-il compte de la météo ?",
         reponse:
-          "Oui. Pour les métiers d'extérieur comme la couverture, un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur votre planning.",
+          "Oui. Pour les métiers d'extérieur comme la couverture, un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur votre planning. La météo est celle de la ville de votre entreprise, pas celle de chaque chantier.",
       },
     ],
     proches: ["charpentier", "facadier", "macon"],
@@ -427,7 +429,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   charpentier: {
     titreMeta: "Logiciel de devis et factures pour charpentier",
     descriptionMeta:
-      "Devis de charpente en lots depuis vos photos du grenier : traitement, renfort, remplacement. Décennale sur le devis, acompte, alerte météo.",
+      "Devis de charpente en lots depuis vos notes prises au grenier : traitement, renfort, remplacement. Décennale sur le devis, acompte, alerte météo.",
     titre: "Compyo pour un charpentier.",
     scene:
       "Il est 18h05. Des chevrons attaqués, une panne à renforcer, de la sciure d'insectes sur le plancher du grenier. Vous avez tout vu à la lampe frontale ; reste à le mettre en devis.",
@@ -445,14 +447,14 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "Le levage, pas sous la pluie.",
         texte:
-          "Une pose ou un levage planifiés un jour de pluie ou de vent fort : Compyo vous prévient avant, sur le planning.",
+          "Une pose ou un levage planifiés un jour de forte pluie ou de vent fort : le planning le signale à l'avance, d'après la météo de votre ville.",
       },
     ],
     faq: [
       {
         question: "Quel logiciel de devis pour un charpentier ?",
         reponse:
-          "Compyo prépare le devis d'un charpentier à partir de ce qu'il a vu et photographié sur place : lots clairs, vos prix, assurance décennale et délai de validité écrits sur le document, signature en ligne, puis acompte et facture depuis le devis. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Compyo prépare le devis d'un charpentier à partir de ce qu'il a noté ou dicté sur place, et garde les photos dans le projet : lots clairs, vos prix, assurance décennale et délai de validité écrits sur le document, signature en ligne, puis acompte et facture depuis le devis. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "Quel taux de TVA pour un traitement de charpente ?",
@@ -515,7 +517,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   peintre: {
     titreMeta: "Logiciel de devis pour peintre en bâtiment",
     descriptionMeta:
-      "Votre métré de murs et plafonds devient un devis clair, les devis sans réponse sont relancés, la facture part du devis signé. Vos prix, toujours.",
+      "Votre métré de murs et plafonds devient un devis clair, la relance des devis sans réponse est prête, la facture part du devis signé. Vos prix, toujours.",
     titre: "Compyo pour un peintre.",
     scene:
       "Il est 19h35. Trois couches de sous-couche dans les bras, et un client qui hésite entre deux blancs. Le devis du séjour de la semaine dernière n'a toujours pas de réponse.",
@@ -559,7 +561,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   facadier: {
     titreMeta: "Logiciel de devis et factures pour façadier",
     descriptionMeta:
-      "Chiffrez un ravalement depuis vos photos et votre relevé : devis en lots, acompte avant démarrage, alerte météo sur les chantiers de façade.",
+      "Chiffrez un ravalement depuis votre relevé dicté : devis en lots, acompte avant démarrage, alerte météo sur les chantiers de façade.",
     titre: "Compyo pour un façadier.",
     scene:
       "Il est 18h30. Cent vingt mètres carrés de façade sur rue, des fissures à suivre du regard, un échafaudage à prévoir côté trottoir. Les photos sont prises ; le devis, pas encore.",
@@ -577,14 +579,14 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "Le ravalement, pas sous la pluie.",
         texte:
-          "Un chantier de façade planifié un jour de forte pluie ou de vent fort : Compyo vous prévient à l'avance, sur le planning.",
+          "Un chantier de façade planifié un jour de forte pluie ou de vent fort : le planning le signale à l'avance, d'après la météo de votre ville.",
       },
     ],
     faq: [
       {
         question: "Quel logiciel de devis pour un façadier ?",
         reponse:
-          "Compyo prépare le devis d'un façadier à partir de ses photos et de son relevé : lots clairs (échafaudage, préparation, traitement, finition), vos prix, signature en ligne et acompte depuis le devis ; le planning signale les jours de mauvais temps. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Compyo prépare le devis d'un façadier à partir de son relevé dicté, avec les photos rangées à côté : lots clairs (échafaudage, préparation, traitement, finition), vos prix, signature en ligne et acompte depuis le devis ; le planning signale les jours de mauvais temps. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "Quel taux de TVA pour un ravalement de façade ?",
@@ -594,7 +596,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Compyo prévient-il des jours de pluie ?",
         reponse:
-          "Oui. Pour les chantiers d'extérieur comme la façade, un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur votre planning.",
+          "Oui. Pour les chantiers d'extérieur comme la façade, un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance sur votre planning. La météo est celle de la ville de votre entreprise, pas celle de chaque chantier.",
       },
     ],
     proches: ["peintre", "macon", "couvreur"],
@@ -621,7 +623,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "Les engins, pas sous la pluie.",
         texte:
-          "Un terrassement planifié un jour de fortes pluies : Compyo vous prévient à l'avance. Et un créneau pris ne peut pas l'être deux fois.",
+          "Un terrassement planifié un jour de fortes pluies : le planning le signale à l'avance, d'après la météo de votre ville. Et un créneau pris ne peut pas l'être deux fois.",
       },
     ],
     faq: [
@@ -647,7 +649,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
   paysagiste: {
     titreMeta: "Logiciel de devis et factures pour paysagiste",
     descriptionMeta:
-      "Chiffrez une création de jardin depuis vos photos du terrain, relancez les devis et rappelez vos clients à chaque saison d'entretien.",
+      "Chiffrez une création de jardin depuis votre métré dicté, relancez les devis et programmez le rappel d'entretien de chaque client.",
     titre: "Compyo pour un paysagiste.",
     scene:
       "Il est 18h15, début novembre. Vingt mètres de haie à planter, la saison n'attend pas, et une dizaine de clients à rappeler pour la taille d'hiver.",
@@ -660,7 +662,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "Les rappels de saison, sans carnet.",
         texte:
-          "Taille, tonte, entretien : un rappel récurrent par client revient à la bonne période, avec l'historique de ce que vous avez fait chez lui.",
+          "Taille, tonte, entretien : programmez un rappel dans 3, 6 ou 12 mois depuis le projet du client. Le jour venu, vous retrouvez l'historique de ce que vous avez fait chez lui.",
       },
       {
         titre: "Le devis qui dort, relancé.",
@@ -672,7 +674,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Quel logiciel pour un paysagiste ?",
         reponse:
-          "Un paysagiste mêle créations chiffrées sur devis et entretiens qui reviennent chaque saison. Compyo range les photos et le métré du terrain, prépare le devis avec vos prix, le fait signer en ligne, relance les devis restés sans réponse et rappelle les entretiens saisonniers de chaque client. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Un paysagiste mêle créations chiffrées sur devis et entretiens qui reviennent chaque saison. Compyo range les photos et le métré du terrain, prépare le devis avec vos prix, le fait signer en ligne, prépare la relance des devis restés sans réponse et vous rappelle les entretiens que vous avez programmés. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "Quel taux de TVA pour des travaux de jardin ?",
@@ -682,12 +684,12 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Comment rappeler ses clients pour l'entretien saisonnier ?",
         reponse:
-          "Compyo garde un rappel d'entretien récurrent sur la fiche de chaque client. Vous le programmez une fois ; il revient à la saison suivante, avec l'adresse et l'historique des interventions.",
+          "L'intervention terminée, vous programmez un rappel dans le projet du client : dans 3 mois, 6 mois ou un an. Compyo vous le rappelle à cette date, avec l'historique des interventions. Il ne se répète pas tout seul : vous programmez le suivant après la visite.",
       },
       {
         question: "La météo est-elle prise en compte sur le planning ?",
         reponse:
-          "Oui, pour les travaux d'aménagement extérieur : un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance.",
+          "Oui, pour les travaux d'aménagement extérieur : un chantier planifié un jour de forte pluie ou de vent fort est signalé à l'avance. La météo est celle de la ville de votre entreprise, pas celle de chaque chantier.",
       },
     ],
     proches: ["pisciniste", "terrassier", "macon"],
@@ -704,7 +706,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         titre: "Remise en route et hivernage, rappelés à temps.",
         texte:
-          "Un rappel récurrent par client revient chaque saison, avec les dimensions du bassin, le matériel en place et l'historique des interventions.",
+          "Programmez un rappel dans 3, 6 ou 12 mois depuis le projet du client. Le jour venu, vous retrouvez vos notes sur le bassin et l'historique des interventions.",
       },
       {
         titre: "Un planning qui se remplit sans se chevaucher.",
@@ -721,7 +723,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Quel logiciel pour un pisciniste ?",
         reponse:
-          "Un pisciniste vit au rythme des saisons : remises en route au printemps, hivernages à l'automne, et des devis de réparation au milieu. Compyo rappelle chaque client à la bonne saison, tient un planning sans double réservation, prépare les devis avec vos prix et les fait signer en ligne. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Un pisciniste vit au rythme des saisons : remises en route au printemps, hivernages à l'automne, et des devis de réparation au milieu. Compyo vous rappelle les visites que vous avez programmées, tient un planning sans double réservation, prépare les devis avec vos prix et les fait signer en ligne. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "Quel taux de TVA pour l'entretien d'une piscine ?",
@@ -731,7 +733,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Comment ne plus oublier les hivernages de ses clients ?",
         reponse:
-          "Compyo garde un rappel récurrent par client : vous le programmez une fois, il revient chaque saison avec les informations du bassin et l'historique.",
+          "L'intervention terminée, vous programmez un rappel dans le projet du client : dans 3 mois, 6 mois ou un an. Compyo vous le rappelle à cette date, avec vos notes sur le bassin. Il ne se répète pas tout seul : vous programmez le suivant après la visite.",
       },
     ],
     proches: ["paysagiste", "terrassier", "plombier"],
@@ -809,7 +811,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
       {
         question: "Quel logiciel de devis pour un vitrier ?",
         reponse:
-          "Compyo prépare le devis d'un vitrier à partir des mesures dictées devant la fenêtre et de la photo prise sur place, avec vos prix ; le client le signe en ligne et la facture se fait depuis ce devis. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
+          "Compyo prépare le devis d'un vitrier à partir des mesures dictées devant la fenêtre, avec vos prix, et garde la photo dans le projet ; le client le signe en ligne et la facture se fait depuis ce devis. Il est en bêta gratuite : 20 places, et le compte s'ouvre dès l'inscription.",
       },
       {
         question: "Quel taux de TVA pour un remplacement de vitrage ?",

@@ -36,7 +36,7 @@ export default function InstallerPage() {
             <p className="mt-4 text-ink/60 leading-relaxed">
               Compyo s&apos;installe comme une application, sans passer par un magasin
               d&apos;applications et sans rien télécharger de lourd. Vous l&apos;ouvrez d&apos;un
-              appui, et il fonctionne même quand le réseau du chantier ne suit pas.
+              appui. Il lui faut du réseau pour afficher vos projets.
             </p>
           </Reveal>
         </div>

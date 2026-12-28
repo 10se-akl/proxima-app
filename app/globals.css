@@ -1027,12 +1027,9 @@ html:has([data-da="atelier"]) :is(.backdrop-blur, .backdrop-blur-sm, .backdrop-b
 }
 
 /* ============================================================
-   Site carnet (02/11/2026) — tout le site public prend les couleurs et les
-   polices du carnet de chantier de l'accueil (components/marketing/carnet/).
-   Les pages utilisent les jetons (bg-paper, text-ink, bg-signal…) : on les
-   redéfinit ici, toujours en clair, même si <html> porte encore « dark »
-   (navigation depuis l'application). Le bleu du cordeau remplace la
-   terracotta pour les actions ; la nuit reste pour les blocs sombres.
+   Les polices de l'application (02/11/2026, le carnet de chantier) :
+   utilisées par le bloc data-da="atelier" plus haut. Le site public a les
+   siennes, plus bas ; un fichier de police n'est téléchargé que s'il sert.
    ============================================================ */
 @font-face{font-family:"Bricolage Grotesque";src:url("/fonts/carnet/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url("/fonts/carnet/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -1042,113 +1039,102 @@ html:has([data-da="atelier"]) :is(.backdrop-blur, .backdrop-blur-sm, .backdrop-b
    chiffres passent à la police suivante, Inter (--font-app). */
 @font-face{font-family:"Atkinson Texte";src:url("/fonts/carnet/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-FFFF}
 @font-face{font-family:"Atkinson Texte";src:url("/fonts/carnet/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-FFFF}
-html.site-carnet,
-html.dark.site-carnet {
+
+/* ============================================================
+   Le site public : « Le fil » (28/12/2026) — docs/marque-site.md.
+   La page est une conversation. Trois couleurs, un sens chacune :
+     gris  = le client (ou l'artisan qui pose une question) ;
+     jaune = préparé par Compyo ;
+     vert  = envoyé par vous (et donc tous les boutons d'action).
+   Rien d'autre n'a de couleur ; le rouge ne sert qu'aux erreurs.
+   Les composants et leurs classes : components/marketing/fil/.
+   Ici, les jetons : la connexion, l'inscription et les pages qui utilisent
+   encore les classes Tailwind (bg-paper, text-ink…) suivent toutes seules.
+   ============================================================ */
+@font-face{font-family:"Gabarito";src:url("/fonts/site/gabarito-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+/* Atkinson Next sans ses chiffres (zéro barré, comme ci-dessus) : ils
+   viennent de Gabarito, la police suivante. */
+@font-face{font-family:"Atkinson Site";src:url("/fonts/site/atkinson-next-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-FFFF}
+@font-face{font-family:"Gabarito Secours";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:94%}
+html.site-fil {
   color-scheme: light;
-  --c-paper: 243 242 237;
-  --c-paper-warm: 234 232 225;
+  --fil-client: #e6eaed;
+  --fil-pret: #ffdc3e;
+  --fil-envoi: #0b7a3e;
+  --fil-envoi-n: #075c2e;
+  --fil-trait: #b8c0c6;
+  --fil-titre: "Gabarito", "Gabarito Secours", Arial, sans-serif;
+  --fil-texte: "Atkinson Site", "Gabarito", Verdana, sans-serif;
+  --c-paper: 255 255 255;
+  --c-paper-warm: 230 234 237;
   --c-surface: 255 255 255;
-  --c-ink: 28 30 33;
-  --c-steel: 70 75 82;
-  --c-gris-clair: 210 213 218;
-  --c-contour: 98 104 111;
-  --c-signal: 35 86 196; /* bleu du cordeau : les actions */
-  --c-signal-fonce: 23 62 150;
-  --c-signal-clair: 147 180 255;
-  --c-anthracite: 16 21 27; /* la nuit du carnet */
-  --c-nuit: 16 21 27;
-  --c-succes: 33 117 74;
+  --c-ink: 19 24 28;
+  --c-steel: 75 84 91;
+  --c-gris-clair: 230 234 237;
+  --c-contour: 98 107 114;
+  --c-signal: 179 38 30; /* sur le site : les erreurs, rien d'autre */
+  --c-signal-fonce: 179 38 30;
+  --c-signal-clair: 255 180 171;
+  --c-signal-fond: 253 236 234;
+  --c-anthracite: 19 24 28;
+  --c-nuit: 19 24 28;
+  --c-succes: 11 122 62;
   --c-alerte-orange: 122 70 0;
-  --c-bleu: 35 86 196;
-  --c-action: 35 86 196;
-  --c-action-ombre: 23 62 150;
+  --c-bleu: 75 84 91;
+  --c-action: 11 122 62;
+  --c-action-ombre: 7 92 46;
   --c-sur-action: 255 255 255;
-  --ombre-douce: 0 1px 2px rgb(28 30 33 / 0.06), 0 18px 36px -22px rgb(28 30 33 / 0.4);
+  --ombre-douce: 0 0 0 2px rgb(230 234 237);
 }
-/* L'ardoise du chantier (02/11) : le site en sombre, quand on le choisit
-   (bouton de thème de l'en-tête ; clair par défaut). */
-html.dark.site-carnet {
+/* Le site en sombre, quand on le choisit (clair par défaut). Le jaune et le
+   vert ne bougent pas : ce sont eux qui portent le sens. */
+html.dark.site-fil {
   color-scheme: dark;
-  --c-paper: 27 32 35;
-  --c-paper-warm: 35 42 46;
-  --c-surface: 37 44 49;
-  --c-ink: 236 237 233;
-  --c-steel: 188 193 191;
-  --c-gris-clair: 54 62 67;
-  --c-contour: 118 116 111;
-  --c-signal: 79 111 184; /* bleu plus soutenu : texte blanc dessus */
-  --c-signal-fonce: 142 176 255;
-  --c-signal-clair: 142 176 255;
-  --c-anthracite: 16 21 27;
-  --c-nuit: 16 21 27;
+  --fil-client: #2b343a;
+  --fil-trait: #5d6a72;
+  --c-paper: 19 24 28;
+  --c-paper-warm: 43 52 58;
+  --c-surface: 28 35 40;
+  --c-ink: 240 243 245;
+  --c-steel: 184 194 201;
+  --c-gris-clair: 43 52 58;
+  --c-contour: 132 144 152;
+  --c-signal: 255 180 171;
+  --c-signal-fonce: 255 180 171;
+  --c-signal-fond: 74 28 24;
   --c-succes: 114 209 154;
   --c-alerte-orange: 238 182 92;
-  --c-bleu: 142 176 255;
-  --c-action: 142 176 255;
-  --c-action-ombre: 79 111 184;
-  --c-sur-action: 12 20 36;
-  --ombre-douce: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --c-bleu: 184 194 201;
+  --ombre-douce: 0 0 0 2px rgb(43 52 58);
 }
-html.site-carnet body {
-  background-color: rgb(var(--c-paper));
-  background-image: linear-gradient(rgb(56 96 170 / 0.085) 1px, transparent 1px), linear-gradient(90deg, rgb(56 96 170 / 0.085) 1px, transparent 1px);
-  background-size: 24px 24px;
+html.site-fil body {
+  background: rgb(var(--c-paper));
   color: rgb(var(--c-ink));
-  font-family: "Atkinson Texte", var(--font-app), Verdana, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--fil-texte);
 }
-html.site-carnet .font-sans { font-family: "Atkinson Texte", var(--font-app), Verdana, "Segoe UI", system-ui, sans-serif; }
-html.site-carnet .font-display { font-family: "Bricolage Grotesque", "Arial Black", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.02em; }
-/* Les petites étiquettes « machine à écrire » en capitales espacées
-   deviennent des étiquettes du carnet : lisibles, en rouge crayon. */
-html.site-carnet .font-mono {
-  font-family: "Atkinson Texte", var(--font-app), Verdana, system-ui, sans-serif;
-}
-html.site-carnet .font-mono.uppercase:not(.tabular-nums) {
-  letter-spacing: 0.01em;
+html.site-fil :is(.font-sans, .font-mono) { font-family: var(--fil-texte); }
+html.site-fil .font-display { font-family: var(--fil-titre); letter-spacing: -0.01em; }
+html.site-fil .font-mono.uppercase:not(.tabular-nums) {
+  letter-spacing: 0;
   text-transform: none;
-  font-weight: 700;
-  color: rgb(181 55 34);
+  font-weight: 600;
 }
-/* ------------------------------------------------------------
-   Lisibilité du site (15/11/2026) — fiche de marque, docs/marque-site.md.
-   Les pages écrites en septembre (Fonctionnalités, Comment ça marche,
-   métiers, comparatif…) avaient un texte courant de 13 à 14 px en gris à
-   60-70 % : illisible au soleil pour l'artisan de référence. Plutôt que de
-   retoucher 12 pages une à une, on relève ici les tailles et les tons, pour
-   le site seulement (jamais l'application : elle n'a pas « site-carnet »).
-   Exclus : l'en-tête, le pied, l'accueil (.carnet, déjà réglé) et le
-   contenu des faux écrans ([data-maquette]), qui gardent leur échelle.
-   ------------------------------------------------------------ */
-html.site-carnet body :where(.text-sm, .text-\[14px\], .text-\[14\.5px\], .text-\[15px\], .text-\[15\.5px\]):not(:where(header, footer, nav, .carnet, [data-maquette]) *) {
+/* Lisibilité (15/11/2026) : sur le site, rien de courant sous 17 px et pas
+   de texte à moitié transparent. Sert aux écrans écrits avec Tailwind
+   (connexion, inscription, installation) ; les pages du fil ont leurs
+   propres tailles (fil.css). */
+html.site-fil body :where(.text-sm, .text-\[14px\], .text-\[15px\]) {
   font-size: 1.0625rem;
-  line-height: 1.55;
-}
-html.site-carnet body :where(.text-base, .text-\[16px\]):not(:where(header, footer, nav, .carnet, [data-maquette]) *) {
-  font-size: 1.125rem;
-  line-height: 1.55;
-}
-html.site-carnet body :where(.text-xs, .text-\[12px\], .text-\[12\.5px\], .text-\[13px\], .text-\[13\.5px\]):not(:where(header, footer, nav, .carnet, [data-maquette]) *) {
-  font-size: 0.95rem;
   line-height: 1.5;
 }
-html.site-carnet body :where(.text-\[9px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\]):not(:where(header, footer, nav, .carnet, [data-maquette]) *) {
-  font-size: 0.875rem;
-  line-height: 1.4;
+html.site-fil body :where(.text-base) {
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
-html.site-carnet body :where(.text-ink\/80, .text-ink\/75, .text-ink\/70, .text-ink\/65, .text-ink\/60, .text-ink\/55, .text-ink\/50):not(:where(.carnet, [data-maquette]) *) {
+html.site-fil body :where(.text-xs, .text-\[12px\], .text-\[13px\], .text-\[11px\], .text-\[10px\]) {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+html.site-fil body :where(.text-ink\/80, .text-ink\/75, .text-ink\/70, .text-ink\/65, .text-ink\/60, .text-ink\/55, .text-ink\/50, .text-ink\/45, .text-ink\/40) {
   color: rgb(var(--c-steel));
-}
-html.site-carnet body :where(.text-ink\/45, .text-ink\/40, .text-ink\/30):not(:where(.carnet, [data-maquette]) *) {
-  color: rgb(var(--c-contour));
-}
-html.site-carnet body :where(.text-white\/70, .text-white\/60, .text-white\/50, .text-white\/45):not(:where(.carnet, [data-maquette]) *) {
-  color: rgb(255 255 255 / 0.82);
-}
-html.dark.site-carnet body {
-  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-}
-html.dark.site-carnet .font-mono.uppercase:not(.tabular-nums) { color: rgb(255 159 135); }
-/* Sur un bloc de nuit ou une pastille bleue : le crayon éclairci. */
-html.site-carnet :where(.bg-anthracite, .bg-nuit, .bg-signal) .font-mono.uppercase:not(.tabular-nums) {
-  color: rgb(255 178 156);
 }

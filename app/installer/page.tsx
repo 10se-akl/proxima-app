@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { Header, Footer, Reveal, SectionLabel } from "@/components/marketing/Cadre";
+import { PageFil, TitrePage } from "@/components/marketing/fil/Fil";
 import { AssistantInstallation } from "@/components/pwa/AssistantInstallation";
 
 // ============================================================
@@ -23,30 +23,16 @@ export const metadata: Metadata = metaPage({
 
 export default function InstallerPage() {
   return (
-    <div>
-      <Header />
-
-      <section className="pt-16 sm:pt-24 pb-20 sm:pb-28">
-        <div className="mx-auto max-w-xl px-5 sm:px-8">
-          <Reveal>
-            <SectionLabel>Installation</SectionLabel>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight">
-              Compyo sur votre écran d&apos;accueil.
-            </h1>
-            <p className="mt-4 text-ink/60 leading-relaxed">
-              Compyo s&apos;installe comme une application, sans passer par un magasin
-              d&apos;applications et sans rien télécharger de lourd. Vous l&apos;ouvrez d&apos;un
-              appui. Il lui faut du réseau pour afficher vos projets.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="mt-10">
-          <AssistantInstallation />
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+    <PageFil appel={false}>
+      <TitrePage question="Ça s’installe comment ?" reponse="Depuis cette page, sans magasin d’applications.">
+        <p className="fil-accroche">
+          Rien de lourd à télécharger. Compyo s&apos;ouvre ensuite d&apos;un appui. Il lui faut du réseau pour afficher
+          vos projets.
+        </p>
+      </TitrePage>
+      <div style={{ paddingBlock: "20px 56px" }}>
+        <AssistantInstallation />
+      </div>
+    </PageFil>
   );
 }

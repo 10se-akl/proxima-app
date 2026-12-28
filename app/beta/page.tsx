@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { metaPage } from "@/lib/seo";
 import Link from "next/link";
-import { Header, Footer, Reveal, SectionLabel } from "@/components/marketing/Cadre";
+import { metaPage } from "@/lib/seo";
+import { INSCRIPTION, Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { VotesIdees } from "@/components/marketing/fil/VotesIdees";
+import { IDEES_VOTEES } from "@/lib/ideesVotees";
 
-// 25/09 — metaPage : adresse canonique et aperçu de partage propres à
-// la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
 export const metadata: Metadata = metaPage({
   titre: "La bêta gratuite",
   description:
@@ -12,139 +12,62 @@ export const metadata: Metadata = metaPage({
   chemin: "/beta",
 });
 
-// Page dédiée à la bêta privée — même logique que /fonctionnalites (voir
-// app/fonctionnalites/page.tsx) : l'accueil ne parle plus du tout de la
-// bêta en détail (il ne garde qu'un CTA "Demander un accès"), et c'est
-// ICI, via le lien "Bêta" du Header (pointant directement sur /beta), que
-// quelqu'un qui veut vraiment comprendre la démarche atterrit.
+// ============================================================
+// /beta (« Le fil », 28/12/2026) — ce que veut dire « bêta », sans le
+// cacher. Le vote sur les idées à venir était sur l'accueil : il est ici,
+// à côté de « votre avis compte ».
+// ============================================================
 export default function BetaPage() {
   return (
-    <div>
-      <Header />
+    <PageFil>
+      <TitrePage question="C’est gratuit, vraiment ?" reponse="Oui, pendant la bêta. 20 places.">
+        <p className="fil-accroche">
+          Sans carte bancaire. Le prix sera annoncé avant la fin de la bêta&nbsp;: vous déciderez à ce moment-là.
+        </p>
+        <div className="fil-aller">
+          <Link className="fil-bouton" href={INSCRIPTION}>
+            Essayer gratuitement
+          </Link>
+        </div>
+      </TitrePage>
 
-      <div className="bg-paper">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 pt-16 pb-4 sm:pt-24 sm:pb-6 text-center">
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-steel mb-3">
-            Bêta gratuite · 20 places
+      <Longues>
+        <Longue question="Pourquoi une bêta ?">
+          <p>
+            Pour construire avec de vrais artisans, plutôt que deviner seul. Ce qui semble une bonne idée sur le papier
+            ne tient pas toujours sur un chantier.
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-balance">
-            Compyo se construira avec ses premiers artisans, pas seul dans son coin.
-          </h1>
-          <p className="mt-6 text-lg text-ink/70 max-w-xl mx-auto leading-relaxed">
-            20 places, un compte qui s&apos;ouvre tout de suite, et un
-            produit qui évoluera avec les gens qui l&apos;utiliseront vraiment.
+        </Longue>
+        <Longue question="Pourquoi seulement 20 places ?">
+          <p>
+            Pour écouter chacun. Chaque nouvel inscrit est vu par une vraie personne, qui lui écrit pour l&apos;aider à
+            démarrer. Quand les 20 places sont prises, l&apos;inscription met sur une liste d&apos;attente.
           </p>
-        </div>
-      </div>
+        </Longue>
+        <Longue question="C’est fini, comme produit ?">
+          <p>
+            Non. Des écrans peuvent changer d&apos;une semaine à l&apos;autre, et tout n&apos;est pas encore parfaitement
+            rodé. Si vous cherchez un outil qui ne bouge plus, ce n&apos;est peut-être pas encore le bon moment.
+          </p>
+        </Longue>
+        <Longue question="Comment je m’inscris ?">
+          <p>
+            Votre nom, votre métier, votre téléphone, votre email et un mot de passe. Votre espace s&apos;ouvre aussitôt.
+            Si les places sont prises, vous êtes prévenu par email dès que votre compte s&apos;ouvre.
+          </p>
+        </Longue>
+      </Longues>
 
-      <section className="bg-paper">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <Reveal>
-            <SectionLabel>Pourquoi une bêta</SectionLabel>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-              Construire avec de vrais artisans, plutôt que deviner seul.
-            </h2>
-            <p className="mt-5 text-base text-ink/70 leading-relaxed">
-              Compyo n&apos;est pas parti d&apos;une étude de marché, mais d&apos;un besoin
-              observé de près : celui d&apos;artisans qui perdent du temps sur l&apos;administratif
-              plutôt que sur leurs chantiers. Le risque, avec ce genre de produit, c&apos;est de
-              construire dans son coin ce qu&apos;on imagine être utile — et de se tromper sur
-              des détails qui, pour un artisan, changent tout au quotidien.
-            </p>
-            <p className="mt-4 text-base text-ink/70 leading-relaxed">
-              Une bêta oblige à faire l&apos;inverse : mettre le produit entre les mains
-              d&apos;un petit nombre de personnes qui l&apos;utiliseront réellement, sur de vrais
-              chantiers, et ajuster en fonction de ce qui se passe concrètement plutôt que de ce
-              qui semblait une bonne idée sur le papier.
-            </p>
-          </Reveal>
-        </div>
+      <section className="fil-section fil-cadre" aria-labelledby="titre-idees">
+        <h2 id="titre-idees" className="fil-h2">
+          Pas encore dans Compyo. Vous en pensez quoi&nbsp;?
+        </h2>
+        <p style={{ marginTop: 10, maxWidth: "34em" }}>
+          Ces trois idées n&apos;existent pas encore. Un appui pour nous dire si elles vous serviraient, sans nom ni
+          e-mail.
+        </p>
+        <VotesIdees idees={IDEES_VOTEES} />
       </section>
-
-      <section className="bg-surface border-y border-ink/10">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <Reveal>
-            <SectionLabel>Pourquoi l&apos;accès est limité</SectionLabel>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-              Chaque retour compte vraiment, et fait évoluer le produit.
-            </h2>
-            <p className="mt-5 text-base text-ink/70 leading-relaxed">
-              Avec un grand nombre d&apos;utilisateurs dès le départ, les retours se noient : on
-              ne peut plus vraiment écouter chacun, encore moins agir dessus individuellement.
-              L&apos;accès à Compyo reste donc volontairement limité, pour que chaque personne qui
-              rejoint la bêta ait un poids réel sur ce que devient le produit — pas une voix
-              perdue dans un grand nombre.
-            </p>
-            <p className="mt-4 text-base text-ink/70 leading-relaxed">
-              Concrètement, la bêta a 20 places. Chaque nouvel inscrit est vu par une vraie
-              personne, qui lui écrit pour l&apos;aider à démarrer. Quand les 20 places sont
-              prises, l&apos;inscription met sur une liste d&apos;attente, et les comptes suivants
-              s&apos;ouvrent quand on peut les suivre correctement.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-paper">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <Reveal>
-            <SectionLabel>Ce que ça change pour vous</SectionLabel>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-              Un produit vivant, pas encore figé — et c&apos;est voulu.
-            </h2>
-            <p className="mt-5 text-base text-ink/70 leading-relaxed">
-              Rejoindre la bêta, c&apos;est rejoindre un produit qui bouge. Certaines
-              fonctionnalités évoluent vite, certains écrans peuvent encore changer d&apos;une
-              semaine à l&apos;autre, et tout n&apos;est pas encore parfaitement rodé. Compyo
-              n&apos;est pas un produit fini : c&apos;est une bêta, au sens plein du terme, et
-              ça n&apos;a pas vocation à être caché.
-            </p>
-            <p className="mt-4 text-base text-ink/70 leading-relaxed">
-              En échange, votre avis compte directement. Un message, une frustration, une
-              fonctionnalité qui manque — ça arrive à quelqu&apos;un qui peut réellement en
-              tenir compte, pas dans une file d&apos;attente de support noyée sous d&apos;autres
-              demandes. Si vous cherchez un outil totalement stabilisé, ce n&apos;est peut-être
-              pas encore le bon moment. Si vous voulez un outil qui se construit aussi un peu
-              autour de votre façon de travailler, c&apos;est exactement le but de cette bêta.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-surface border-y border-ink/10">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-          <Reveal>
-            <SectionLabel>Comment rejoindre</SectionLabel>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-              Un compte créé en deux minutes, ouvert tout de suite.
-            </h2>
-            <p className="mt-5 text-base text-ink/70 leading-relaxed">
-              Votre nom, votre métier, votre téléphone, votre email et un mot de passe : votre
-              espace s&apos;ouvre aussitôt, sans carte bancaire. Dans la semaine, vous recevez un
-              message pour vous aider à démarrer. Si les 20 places sont prises, vous êtes sur la
-              liste d&apos;attente et prévenu par email dès que votre compte s&apos;ouvre.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-anthracite">
-        <div className="max-w-2xl mx-auto px-5 sm:px-8 py-20 sm:py-24 text-center">
-          <Reveal>
-            <p className="font-display text-2xl sm:text-3xl text-white font-semibold leading-snug">
-              Envie de faire partie des premiers artisans à façonner Compyo&nbsp;?
-            </p>
-            <Link
-              href="/demander-acces"
-              className="mt-9 inline-flex items-center justify-center gap-2 rounded-full bg-signal text-white font-medium px-7 py-3.5 hover:bg-signal-fonce hover:scale-[1.03] active:scale-[0.97] transition-all shadow-sm shadow-signal/20"
-            >
-              Créer mon compte gratuit
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+    </PageFil>
   );
 }

@@ -1,3 +1,4 @@
+import { EMAIL_CONTACT } from "@/lib/contact";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -90,8 +91,10 @@ export const metadata: Metadata = {
 // (next/font télécharge Inter au build : plus d'aller-retour vers Google
 // sur le chemin critique de l'appli, et un repli calibré qui évite le saut
 // du texte au chargement). Inter variable : toutes les graisses dans un
-// seul fichier. Le site vitrine garde ses polices (lien plus bas).
-const inter = Inter({ subsets: ["latin"], variable: "--font-app", display: "swap" });
+// seul fichier. preload: false (28/12) : le site public a ses propres
+// polices (public/fonts/site/) et n'a pas à télécharger celle-ci ; dans
+// l'application, elle arrive dès que la feuille de style la demande.
+const inter = Inter({ subsets: ["latin"], variable: "--font-app", display: "swap", preload: false });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -149,7 +152,7 @@ const DONNEES_STRUCTUREES = {
         width: 512,
         height: 512,
       },
-      email: "proxima.saas@gmail.com",
+      email: EMAIL_CONTACT,
       description:
         "Compyo, le compagnon des artisans du bâtiment en France : du premier message du client à la facture réglée, chaque chantier reste rangé.",
       areaServed: { "@type": "Country", name: "France" },
@@ -280,18 +283,6 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_SUPABASE_URL && (
           <link rel="preconnect" href={process.env.NEXT_PUBLIC_SUPABASE_URL} crossOrigin="" />
         )}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        {/* fonts.gstatic.com sert les fichiers de police eux-mêmes (le
-            domaine ci-dessus ne sert que le CSS qui les référence) —
-            manquait jusqu'ici, ce qui retardait silencieusement le
-            chargement des polices d'un aller-retour DNS+TLS supplémentaire
-            à chaque première visite. crossOrigin requis car les polices
-            sont chargées en mode CORS. */}
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
         {/* Applique la classe .dark AVANT le premier rendu React, en
             bloquant (script synchrone, pas de "defer"/"async") — sans ça,
             la page peinturait d'abord en clair puis basculerait en sombre
@@ -309,9 +300,10 @@ export default function RootLayout({
             // Le site vitrine garde son sombre par défaut. La couleur de la
             // barre d'état suit le thème réellement affiché.
             // 02/11/2026 — le site public (tout sauf l'application, l'admin et
-            // le devis client) prend le carnet de chantier : toujours clair,
-            // marque « site-carnet » (components/ThemeSite.tsx la suit ensuite).
-            __html: `try{var p=location.pathname,c=localStorage.getItem("compyo-mode-sombre"),a=p.indexOf("/dashboard")===0||p.indexOf("/devis/")===0,w=!(a||p.indexOf("/admin")===0||p.indexOf("/apercu")===0),s=w?c==="1":(c==="1"||(c!=="0"&&(!a||matchMedia("(prefers-color-scheme: dark)").matches)));if(w){document.documentElement.classList.add("site-carnet")}if(s){document.documentElement.classList.add("dark")}if(a){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#1B2023":"#F3F2ED")})}if(w){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#1B2023":"#F3F2ED")})}}catch(e){}`,
+            // le devis client) a ses propres couleurs (« Le fil », 28/12) : clair,
+            // sauf si on a choisi le sombre,
+            // marque « site-fil » (components/ThemeSite.tsx la suit ensuite).
+            __html: `try{var p=location.pathname,c=localStorage.getItem("compyo-mode-sombre"),a=p.indexOf("/dashboard")===0||p.indexOf("/devis/")===0,w=!(a||p.indexOf("/admin")===0||p.indexOf("/apercu")===0),s=w?c==="1":(c==="1"||(c!=="0"&&(!a||matchMedia("(prefers-color-scheme: dark)").matches)));if(w){document.documentElement.classList.add("site-fil")}if(s){document.documentElement.classList.add("dark")}if(a){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#1B2023":"#F3F2ED")})}if(w){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#13181C":"#FFFFFF")})}}catch(e){}`,
           }}
         />
       </head>

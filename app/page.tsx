@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { AccueilCarnet } from "@/components/marketing/carnet/AccueilCarnet";
+import { Accueil } from "@/components/marketing/fil/Accueil";
 
 // ============================================================
 // Refonte navigation (Module 16, voir supabase/schema.sql) : Axel veut que
@@ -10,18 +10,10 @@ import { AccueilCarnet } from "@/components/marketing/carnet/AccueilCarnet";
 // détecte simplement la session et affiche "Dashboard" à la place de
 // "Connexion"/"Rejoindre la bêta".
 //
-// 24/09 — Nouvelle vitrine : l'histoire d'une journée d'artisan, voir
-// components/marketing/vitrine/Accueil.tsx. L'en-tête et le pied de page
-// partagés par tout le site sont dans components/marketing/Cadre.tsx.
+// 28/12/2026 — L'accueil est « Le fil » : components/marketing/fil/Accueil.tsx.
 // ============================================================
 
-// 24/09 — Le titre et la description suivent le nouveau message de
-// l'accueil. Titre « absolu » : le gabarit « %s — Compyo » du layout
-// l'aurait doublé.
-// 01/11/2026 — Nouvel accueil « carnet de chantier » : le look de la vitrine
-// expérience et le texte « vos clients n'attendent plus », gagnants des tests
-// du 01/11 (compyo/test-accueil-01-11/RESULTATS.md, hors dépôt). L'ancien
-// accueil (components/marketing/vitrine/Accueil.tsx) est gardé, non affiché.
+// Titre « absolu » : le gabarit « %s — Compyo » du layout l'aurait doublé.
 const TITRE = "Compyo — Devis, relances et factures pour artisans du bâtiment";
 const DESCRIPTION =
   "Compyo range les demandes de vos clients et prépare la réponse, le devis, la relance et la facture. Vous relisez, vous envoyez de votre téléphone : rien ne part sans vous. Bêta gratuite pour les artisans du bâtiment.";
@@ -29,5 +21,5 @@ const DESCRIPTION =
 export const metadata: Metadata = metaPage({ titre: TITRE, description: DESCRIPTION, chemin: "/", titreAbsolu: true });
 
 export default function HomePage() {
-  return <AccueilCarnet />;
+  return <Accueil />;
 }

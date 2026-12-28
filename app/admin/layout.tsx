@@ -14,6 +14,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-screen bg-paper">
+      {/* 28/12 — les polices de Google ne servent plus qu'ici (Manrope et IBM
+          Plex Mono, tailwind.config.ts) : avant, tout le site les attendait. */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      />
       <NavigationAdmin />
       {children}
     </div>

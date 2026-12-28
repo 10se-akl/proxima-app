@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card";
+import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
 
 // ============================================================
 // Mot de passe oublié (Module 43, 21/09).
@@ -50,48 +48,38 @@ export default function MotDePasseOubliePage() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-5">
-      <div className="w-full max-w-sm mb-4">
-        <Link href="/login" className="-ml-1 inline-flex min-h-11 items-center px-1 text-sm text-ink/60 transition-colors hover:text-ink">
-          ← Retour à la connexion
-        </Link>
-      </div>
-      <Card className="w-full max-w-sm p-8">
-        <p className="font-display font-semibold text-lg">Compyo</p>
-        <h1 className="mt-4 text-xl font-semibold">Mot de passe oublié</h1>
-
-        {envoye ? (
-          <div className="mt-4 space-y-3 text-sm text-ink/70 leading-relaxed">
-            <p>
-              Si un compte existe pour <span className="font-medium text-ink">{email}</span>, un email
-              vient de partir avec un lien pour choisir un nouveau mot de passe.
-            </p>
-            <p className="text-ink/55">
-              Ouvrez-le sur ce même téléphone ou ordinateur. Pensez à regarder dans les courriers
-              indésirables.
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={envoyer} className="mt-6 flex flex-col gap-4">
-            <p className="text-sm text-ink/60">
-              Indiquez l&apos;email de votre compte : vous recevrez un lien pour en choisir un
-              nouveau.
-            </p>
-            <Field
-              label="Email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            {erreur && <p className="text-sm text-signal">{erreur}</p>}
-            <Button type="submit" disabled={chargement} className="w-full mt-2">
-              {chargement ? "Envoi…" : "Recevoir un lien"}
-            </Button>
-          </form>
-        )}
-      </Card>
-    </main>
+    <CadreCompte titre="Mot de passe oublié" retour={{ href: "/login", texte: "Connexion" }}>
+      {envoye ? (
+        <div className="space-y-3">
+          <p>
+            Si un compte existe pour <span className="font-medium text-ink">{email}</span>, un email
+            vient de partir avec un lien pour choisir un nouveau mot de passe.
+          </p>
+          <p className="text-steel">
+            Ouvrez-le sur ce même téléphone ou ordinateur. Pensez à regarder dans les courriers
+            indésirables.
+          </p>
+        </div>
+      ) : (
+        <form onSubmit={envoyer} className="flex flex-col gap-5">
+          <p>
+            Indiquez l&apos;email de votre compte : vous recevrez un lien pour en choisir un
+            nouveau.
+          </p>
+          <Field
+            label="Email"
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          {erreur && <p className="font-semibold text-signal" role="alert">{erreur}</p>}
+          <button type="submit" disabled={chargement} className="fil-bouton w-full">
+            {chargement ? "Envoi…" : "Recevoir un lien"}
+          </button>
+        </form>
+      )}
+    </CadreCompte>
   );
 }

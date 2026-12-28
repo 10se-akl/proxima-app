@@ -30,8 +30,10 @@ export function ThemeToggle({ className }: { className?: string }) {
     document.documentElement.classList.toggle("dark", nouveau);
     localStorage.setItem(CLE_STOCKAGE, nouveau ? "1" : "0");
     // Design v3 : la barre d'état du téléphone suit, dans l'application.
-    // 02/11/2026 : le papier du carnet et l'ardoise, partout.
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", nouveau ? "#1B2023" : "#F3F2ED"));
+    // Le site public a ses propres couleurs (« Le fil », 28/12/2026).
+    const site = document.documentElement.classList.contains("site-fil");
+    const barre = site ? (nouveau ? "#13181C" : "#FFFFFF") : nouveau ? "#1B2023" : "#F3F2ED";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", barre));
   }
 
   // Évite un flash "mauvais état" avant que la préférence sauvegardée soit lue.

@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { sessionDepuisLien } from "@/lib/auth/sessionDepuisLien";
-import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card";
+import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
 import type { EtatRejoindre } from "@/lib/equipe/types";
 
 // Module 43 (21/09) — cette page sert désormais à deux choses : le lien
@@ -124,33 +123,35 @@ export default function DefinirMotDePassePage() {
       : "Votre compte Compyo est ouvert. Définissez votre mot de passe pour accéder à votre espace.";
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-5">
-      <Card className="w-full max-w-sm p-8">
-        <p className="font-display font-semibold text-lg">Compyo</p>
-        <h1 className="mt-4 text-xl font-semibold">{titre}</h1>
-        <p className="mt-2 text-sm text-ink/60">{texte}</p>
-
-        {pret ? (
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
-            <Field
-              label="Nouveau mot de passe"
-              type="password"
-              required
-              autoComplete="new-password"
-              // 8, comme à la demande d'accès (Module 43).
-              minLength={8}
-              value={motDePasse}
-              onChange={(e) => setMotDePasse(e.target.value)}
-            />
-            {erreur && <p className="text-sm text-signal-fonce dark:text-signal-clair">{erreur}</p>}
-            <Button type="submit" loading={chargement} className="w-full mt-2">
-              {invitation ? "Rejoindre l'équipe" : "Accéder à mon espace"}
-            </Button>
-          </form>
-        ) : (
-          <p className="mt-6 text-sm text-signal-fonce dark:text-signal-clair">{erreur ?? "Vérification du lien…"}</p>
-        )}
-      </Card>
-    </main>
+    <CadreCompte titre={titre} texte={texte} retour={null}>
+      {pret ? (
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <Field
+            label="Nouveau mot de passe"
+            type="password"
+            required
+            autoComplete="new-password"
+            // 8, comme à la demande d'accès (Module 43).
+            minLength={8}
+            value={motDePasse}
+            onChange={(e) => setMotDePasse(e.target.value)}
+          />
+          {erreur && (
+            <p className="font-semibold text-signal" role="alert">
+              {erreur}
+            </p>
+          )}
+          <button type="submit" disabled={chargement} className="fil-bouton w-full">
+            {chargement ? "Un instant…" : invitation ? "Rejoindre l'équipe" : "Accéder à mon espace"}
+          </button>
+        </form>
+      ) : erreur ? (
+        <p className="font-semibold text-signal" role="alert">
+          {erreur}
+        </p>
+      ) : (
+        <p role="status">Vérification du lien…</p>
+      )}
+    </CadreCompte>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header, Footer, Reveal } from "@/components/marketing/Cadre";
+import { Moment, PageFil, Questions, TitrePage, type QuestionReponse } from "@/components/marketing/fil/Fil";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPage, filAriane, metaPage } from "@/lib/seo";
 
@@ -26,9 +26,7 @@ export const metadata: Metadata = metaPage({
   chemin: "/questions-frequentes",
 });
 
-type Question = { question: string; reponse: string; lien?: { href: string; texte: string } };
-
-const THEMES: { id: string; titre: string; questions: Question[] }[] = [
+const THEMES: { id: string; titre: string; questions: QuestionReponse[] }[] = [
   {
     id: "en-bref",
     titre: "Compyo en bref",
@@ -112,7 +110,7 @@ const THEMES: { id: string; titre: string; questions: Question[] }[] = [
   },
   {
     id: "ia-controle",
-    titre: "L'IA, et qui décide",
+    titre: "Qui décide",
     questions: [
       {
         question: "L'IA fixe-t-elle les prix des devis ?",
@@ -144,7 +142,7 @@ const TOUTES = THEMES.flatMap((t) => t.questions);
 
 export default function PageQuestionsFrequentes() {
   return (
-    <div className="bg-paper text-ink">
+    <PageFil>
       <JsonLd
         donnees={filAriane([
           { nom: "Accueil", chemin: "/" },
@@ -152,88 +150,30 @@ export default function PageQuestionsFrequentes() {
         ])}
       />
       <JsonLd donnees={faqPage(TOUTES)} />
-      <Header />
-      <main className="px-5 sm:px-8">
-        <section className="mx-auto max-w-3xl pt-14 sm:pt-24">
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-steel">Questions fréquentes</p>
-            <h1 className="mt-6 text-balance font-display text-[2.4rem] font-semibold leading-[1.0] tracking-[-0.03em] text-ink sm:text-6xl">
-              Tout ce qu&apos;on nous demande sur Compyo.
-            </h1>
-            <p className="mt-7 text-[17px] leading-relaxed text-ink/70">
-              Des réponses courtes. Pour aller plus loin :{" "}
-              <Link href="/fonctionnalites" className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-signal">
-                les fonctionnalités
-              </Link>
-              ,{" "}
-              <Link href="/comparatif" className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-signal">
-                le comparatif
-              </Link>{" "}
-              ou{" "}
-              <Link href="/beta" className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-signal">
-                la bêta gratuite
-              </Link>
-              .
-            </p>
-            <nav aria-label="Thèmes" className="mt-8 flex flex-wrap gap-2">
-              {THEMES.map((t) => (
-                <a
-                  key={t.id}
-                  href={`#${t.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 py-2 text-[13.5px] font-medium text-ink/75 ring-1 ring-ink/10 transition hover:text-ink hover:ring-ink/25"
-                >
-                  {t.titre}
-                </a>
-              ))}
-            </nav>
-          </Reveal>
-        </section>
+      <TitrePage question="J’ai une question." reponse="Les réponses sont courtes.">
+        <nav aria-label="Thèmes" className="fil-puces" style={{ marginTop: 22 }}>
+          {THEMES.map((t) => (
+            <a key={t.id} href={`#${t.id}`} className="fil-puce">
+              {t.titre}
+            </a>
+          ))}
+        </nav>
+      </TitrePage>
 
-        {THEMES.map((theme) => (
-          <section key={theme.id} id={theme.id} aria-labelledby={`titre-${theme.id}`} className="mx-auto max-w-3xl scroll-mt-24 pt-20 sm:pt-28">
-            <h2 id={`titre-${theme.id}`} className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
-              {theme.titre}
-            </h2>
-            <div className="mt-6 divide-y divide-ink/10 border-t border-ink/10">
-              {theme.questions.map((q) => (
-                <Reveal key={q.question}>
-                  <div className="py-7">
-                    <h3 className="text-[17px] font-semibold leading-snug text-ink">{q.question}</h3>
-                    <p className="mt-3 text-[15.5px] leading-relaxed text-ink/70">{q.reponse}</p>
-                    {q.lien && (
-                      <Link
-                        href={q.lien.href}
-                        className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-signal"
-                      >
-                        {q.lien.texte} <span aria-hidden>→</span>
-                      </Link>
-                    )}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        ))}
-
-        <section className="mx-auto max-w-3xl py-24 text-center sm:py-32">
-          <h2 className="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-4xl">
-            Une autre question ?
-          </h2>
-          <p className="mt-4 text-[16px] text-ink/65">Chaque message est lu personnellement.</p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
-            <Link
-              href="/demander-acces"
-              className="inline-flex rounded-full bg-signal px-8 py-4 text-[15px] font-medium text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            >
-              Essayer gratuitement
-            </Link>
-            <Link href="/contact" className="inline-flex min-h-11 items-center text-[15px] font-medium text-ink underline decoration-ink/25 underline-offset-8 hover:decoration-ink">
-              Nous écrire
-            </Link>
-          </div>
+      {THEMES.map((theme) => (
+        <section key={theme.id} id={theme.id} className="fil-cadre fil-ancre" aria-label={theme.titre}>
+          <h2 className="fil-moment">{theme.titre}</h2>
+          <Questions liste={theme.questions} />
         </section>
-      </main>
-      <Footer />
-    </div>
+      ))}
+
+      <section className="fil-section fil-cadre">
+        <Moment>Autre chose&nbsp;?</Moment>
+        <p>
+          <Link href="/contact">Écrivez-nous</Link>, chaque message est lu. Ou voyez{" "}
+          <Link href="/comparatif">le comparatif des outils</Link> et <Link href="/confiance">où sont vos données</Link>.
+        </p>
+      </section>
+    </PageFil>
   );
 }

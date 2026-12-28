@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AnimationsCarnet } from "./AnimationsCarnet";
-import { VotesIdees } from "./VotesIdees";
+import { VotesIdees } from "@/components/marketing/fil/VotesIdees";
 import { IDEES_VOTEES } from "@/lib/ideesVotees";
 import { Header, Footer } from "@/components/marketing/Cadre";
 import "./carnet.css";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { Card } from "@/components/ui/Card";
+import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
 import { BoutonDeconnexionAttente } from "./BoutonDeconnexionAttente";
 
 // ============================================================
@@ -38,34 +38,24 @@ export default async function CandidatureEnCoursPage() {
   const prenom = typeof user.user_metadata?.prenom === "string" ? user.user_metadata.prenom : null;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-5 py-16">
-      <Card className="w-full max-w-md p-8 sm:p-10">
-        <p className="font-display text-lg font-semibold">Compyo</p>
-        {/* 12/11 — accès immédiat : on n'arrive ici que si la bêta est
-            complète (20 places, lib/candidatures/places.ts) ou si
-            l'ouverture automatique a raté. Axel ouvre le compte à la main. */}
-        <h1 className="mt-6 font-display text-2xl font-semibold leading-tight">
-          Vous êtes sur la liste d&apos;attente.
-        </h1>
-        <div className="mt-5 space-y-3 text-[15px] leading-relaxed text-steel">
-          <p>Merci{prenom ? `, ${prenom}` : ""} : votre compte est créé.</p>
-          <p>Les places de la bêta sont prises pour l&apos;instant. Dès qu&apos;une place s&apos;ouvre, votre compte est ouvert et vous recevez un email.</p>
-        </div>
-
-        <div className="mt-8 border-t border-ink/10 pt-6 text-sm text-ink/55">
-          <p>
-            Votre compte est déjà prêt : une fois ouvert, connectez-vous avec
-            <span className="font-medium text-ink/80"> {user.email} </span>
-            et le mot de passe que vous avez choisi.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <BoutonDeconnexionAttente />
-            <Link href="/" className="text-ink/55 underline hover:text-ink">
-              Retour à l&apos;accueil
-            </Link>
-          </div>
-        </div>
-      </Card>
-    </main>
+    // 12/11 — accès immédiat : on n'arrive ici que si la bêta est complète
+    // (20 places, lib/candidatures/places.ts) ou si l'ouverture automatique a
+    // raté. Axel ouvre le compte à la main.
+    <CadreCompte
+      titre="Vous êtes sur la liste d'attente."
+      texte={`Merci${prenom ? `, ${prenom}` : ""} : votre compte est créé.`}
+      retour={{ href: "/", texte: "Accueil" }}
+    >
+      <div className="space-y-4">
+        <p>
+          Les places de la bêta sont prises pour l&apos;instant. Dès qu&apos;une place s&apos;ouvre, votre compte est
+          ouvert et vous recevez un email.
+        </p>
+        <p className="break-words">
+          Vous vous connecterez alors avec <strong>{user.email}</strong> et le mot de passe que vous avez choisi.
+        </p>
+        <BoutonDeconnexionAttente />
+      </div>
+    </CadreCompte>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { lienEmail } from "@/lib/contact";
 import { useCallback, useEffect, useState } from "react";
 import {
   AIDE,
@@ -390,7 +391,7 @@ export function AssistantInstallation() {
           <button type="button" onClick={copierDiagnostic} className={BOUTON_CREUX}>
             {copie ? "Copié" : "Copier le diagnostic"}
           </button>
-          <a href="mailto:proxima.saas@gmail.com?subject=Installation%20Compyo" className={BOUTON_TEXTE}>
+          <a href={lienEmail("Installation Compyo")} className={BOUTON_TEXTE}>
             Nous l&apos;envoyer par mail
           </a>
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
-import { Header, Footer, Reveal, SectionLabel } from "@/components/marketing/Cadre";
+import { PageFil, TitrePage } from "@/components/marketing/fil/Fil";
 import { CarteMentale } from "@/components/carte-mentale/CarteMentale";
 import { CATEGORIES } from "@/lib/retours/taxonomie";
 
@@ -39,49 +39,22 @@ export default async function CarteMentalePage() {
   const estAdmin = Boolean(user && user.email === process.env.ADMIN_EMAIL);
 
   return (
-    <div>
-      <Header />
-
-      <div className="bg-paper">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 pt-16 pb-8 sm:pt-24 sm:pb-10 text-center">
-          <Reveal>
-            <SectionLabel>Vous construisez Compyo avec nous</SectionLabel>
-            <h1 className="mt-3 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-balance">
-              Ce qui comptera vraiment pour les artisans qui utiliseront Compyo.
-            </h1>
-            <p className="mt-6 text-lg text-ink/70 max-w-xl mx-auto leading-relaxed">
-              Chaque retour sera analysé, regroupé avec les retours similaires, et nous aidera à
-              décider des prochaines améliorations. Les informations des autres artisans resteront
-              toujours anonymes.
-            </p>
-          </Reveal>
-
-          {/* SEO/GEO (05/09) — le contenu réel de cette page (les bulles de
-              la carte mentale) est chargé côté client par CarteMentale.tsx
-              (fetch après montage) : un moteur de recherche ou une IA qui ne
-              lit que le HTML servi ne voit donc que ce paragraphe d'intro,
-              sans jamais savoir sur QUELS THÈMES portent les retours des
-              artisans — même problème identifié et corrigé sur l'accueil.
-              Les catégories, elles, sont une liste fixe (lib/retours/
-              taxonomie.ts, jamais générée par l'IA) : on peut donc citer les
-              vrais intitulés sans rien inventer, contrairement au contenu
-              des bulles elles-mêmes qui dépend des retours reçus. */}
-          <p className="sr-only">
-            Catégories de retours suivies sur cette carte mentale :{" "}
-            {CATEGORIES.map((c) => c.label).join(", ")}.
-          </p>
-        </div>
-      </div>
-
-      <section className="bg-paper pb-20 sm:pb-28">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <Reveal delay={100}>
-            <CarteMentale estAdmin={estAdmin} />
-          </Reveal>
-        </div>
+    <PageFil>
+      <TitrePage question="Qui décide de la suite ?" reponse="Vos retours.">
+        <p className="fil-accroche">
+          Chaque retour sera analysé, regroupé avec les retours similaires, et aidera à décider des prochaines
+          améliorations. Les informations des autres artisans resteront toujours anonymes.
+        </p>
+        {/* SEO/GEO (05/09) — les bulles sont chargées côté client : les
+            catégories, elles, sont une liste fixe (lib/retours/taxonomie.ts),
+            on peut donc les citer sans rien inventer. */}
+        <p className="sr-only">
+          Catégories de retours suivies sur cette carte mentale : {CATEGORIES.map((c) => c.label).join(", ")}.
+        </p>
+      </TitrePage>
+      <section className="fil-section fil-cadre">
+        <CarteMentale estAdmin={estAdmin} />
       </section>
-
-      <Footer />
-    </div>
+    </PageFil>
   );
 }

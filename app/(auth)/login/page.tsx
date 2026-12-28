@@ -4,9 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Input";
-import { Card } from "@/components/ui/Card";
+import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -47,56 +46,44 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-5">
-      <div className="w-full max-w-sm mb-4">
-        <Link href="/" className="-ml-1 inline-flex min-h-11 items-center px-1 text-sm text-ink/60 transition-colors hover:text-ink">
-          ← Retour à l&apos;accueil
+    <CadreCompte titre="Se connecter">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <Field
+          label="Email"
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Field
+          label="Mot de passe"
+          type="password"
+          required
+          autoComplete="current-password"
+          value={motDePasse}
+          onChange={(e) => setMotDePasse(e.target.value)}
+        />
+
+        {erreur && <p className="font-semibold text-signal" role="alert">{erreur}</p>}
+
+        <button type="submit" disabled={chargement} className="fil-bouton w-full">
+          {chargement ? "Connexion…" : "Se connecter"}
+        </button>
+        <Link href="/mot-de-passe-oublie" className="flex min-h-12 items-center justify-center font-semibold underline underline-offset-4">
+          Mot de passe oublié ?
         </Link>
-      </div>
-      <Card className="w-full max-w-sm p-8">
-        <Link href="/" className="inline-flex min-h-11 items-center font-display font-semibold text-lg hover:opacity-70 transition-opacity">
-          Compyo
+      </form>
+
+      <p className="mt-4 text-center">
+        Pas encore de compte ?{" "}
+        <Link
+          href="/demander-acces"
+          className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
+        >
+          Créer mon compte gratuit
         </Link>
-        <h1 className="mt-4 text-xl font-semibold">Se connecter</h1>
-
-        <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
-          <Field
-            label="Email"
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <Field
-            label="Mot de passe"
-            type="password"
-            required
-            autoComplete="current-password"
-            value={motDePasse}
-            onChange={(e) => setMotDePasse(e.target.value)}
-          />
-
-          {erreur && <p className="text-sm text-signal">{erreur}</p>}
-
-          <Button type="submit" disabled={chargement} className="w-full mt-2">
-            {chargement ? "Connexion…" : "Se connecter"}
-          </Button>
-          <Link href="/mot-de-passe-oublie" className="flex min-h-11 items-center justify-center text-sm text-ink/55 underline hover:text-ink">
-            Mot de passe oublié ?
-          </Link>
-        </form>
-
-        <p className="mt-6 text-sm text-ink/60 text-center">
-          Pas encore de compte ?{" "}
-          <Link
-            href="/demander-acces"
-            className="text-ink font-medium underline decoration-ink/30 underline-offset-2 transition-colors hover:text-signal hover:decoration-signal/50"
-          >
-            Créer mon compte gratuit
-          </Link>
-        </p>
-      </Card>
-    </main>
+      </p>
+    </CadreCompte>
   );
 }

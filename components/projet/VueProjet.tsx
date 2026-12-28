@@ -5,7 +5,7 @@ import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
 import { statutAffiche } from "@/lib/devis/statut";
 import { dateLongue } from "@/lib/devis/modeleDocument";
 import { BOUTON_CREUX_SUR_TEINTE } from "./Blocs";
-import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, CARTE, SECONDAIRE, TUILE_ICONE, euros } from "@/components/ui/recettes";
+import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, PANNEAU_VOUS, SECONDAIRE, TUILE_ICONE, euros } from "@/components/ui/recettes";
 import type { Devis, EvenementPlanning, EvenementProjet, Note, NoteVocale, Priorite, Projet } from "@/types";
 import { AFaire, ARetenir, Argent, BandeAjout, ListeConseils, Maintenant } from "./Blocs";
 import { Carnet, ID_RECHERCHE_CARNET, SEUIL_RECHERCHE_CARNET } from "./Carnet";
@@ -361,7 +361,7 @@ export function VueProjet({
     new Date(projet.derniere_modification_le as string) > new Date(devis.created_at);
 
   return (
-    <div className={`mx-auto w-full px-4 pb-28 pt-4 sm:px-8 sm:pb-16 sm:pt-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10 ${deuxColonnes ? "max-w-6xl" : "max-w-3xl"}`}>
+    <div className="px-2 pb-28 pt-1 sm:p-2 sm:pb-16">
       <EnTeteProjet
         nomClient={projet.nom_client}
         sousTitre={sousTitre}
@@ -383,6 +383,26 @@ export function VueProjet({
           setDemandeMessage(null);
           setMessageOuvert(true);
         }}
+        // Tant que rien n'est chiffré, ses mots restent sous les yeux ; après,
+        // ils sont la première bulle du Carnet.
+        citation={projet.statut === "nouveau" || projet.statut === "analyse" ? projet.description : null}
+        cote={
+          <Maintenant
+            point={point}
+            ton={
+              projet.statut === "devis_envoye" ? "vous" : projet.statut === "accepte" || projet.statut === "en_cours" ? "nuit" : projet.statut === "termine" ? "client" : "pret"
+            }
+            surAction={agir}
+            chargement={chargement}
+            erreur={erreur}
+            propositions={
+              <>
+                {rendus.propositionUrgence}
+                {rendus.apresMaintenant}
+              </>
+            }
+          />
+        }
       />
 
       {/* 23/10 — classé depuis l'accueil (« ça dort ») : il se reprend ici.
@@ -395,29 +415,12 @@ export function VueProjet({
         ) : null;
       })()}
 
-      {/* Téléphone : une colonne, dans l'ordre d'usage. Ordinateur : le
-          Point et le Carnet à gauche, le mémo et le dossier à droite, qui
-          restent sous les yeux pendant qu'on fait défiler le Carnet. */}
-      <div
-        className={`mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:gap-5 ${
-          deuxColonnes ? "xl:grid-cols-[minmax(0,1fr)_23rem] xl:grid-rows-[auto_auto_auto_1fr] xl:gap-x-8" : ""
-        }`}
-      >
+      {/* Téléphone : une colonne, dans l'ordre d'usage. Ordinateur : ce
+          qu'on ajoute, ce qui reste à faire et le Carnet à gauche ; le mémo et
+          l'argent à droite, qui restent sous les yeux. Sans mémo ni devis,
+          le Carnet passe à droite. */}
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] xl:grid-rows-[auto_auto_1fr]">
         <div className="xl:col-start-1 xl:row-start-1">
-          <Maintenant
-            point={point}
-            surAction={agir}
-            chargement={chargement}
-            erreur={erreur}
-            propositions={
-              <>
-                {rendus.propositionUrgence}
-                {rendus.apresMaintenant}
-              </>
-            }
-          />
-        </div>
-        <div className="xl:col-start-1 xl:row-start-2">
           <BandeAjout
             idChampPhoto={rendus.capture.idChamp}
             photoPleine={projet.statut === "en_cours" && !point.accuse}
@@ -442,7 +445,7 @@ export function VueProjet({
             />
           )}
         </div>
-        <div className="empty:hidden xl:col-start-1 xl:row-start-3">
+        <div className="empty:hidden xl:col-start-1 xl:row-start-2">
           <AFaire
             rdvAVenir={rdvAVenir}
             taches={taches}
@@ -451,7 +454,7 @@ export function VueProjet({
             proposition={rendus.propositionTaches}
           />
         </div>
-        <div className="space-y-4 empty:hidden sm:space-y-5 xl:sticky xl:top-6 xl:col-start-2 xl:row-span-4 xl:row-start-1 xl:self-start">
+        <div className="mt-6 space-y-2 empty:hidden xl:sticky xl:top-2 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:mt-0 xl:self-start">
           {memoOuvert && (
             <ARetenir
               memo={memo.valeur}
@@ -481,7 +484,7 @@ export function VueProjet({
             />
           )}
         </div>
-        <div className="pt-4 xl:col-start-1 xl:row-start-4 xl:pt-6">
+        <div className={`pt-6 sm:pt-8 ${deuxColonnes ? "xl:col-start-1 xl:row-start-3" : "xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:pt-3"}`}>
           <Carnet
             entrees={entrees}
             urlsPhotos={urlsPhotos}
@@ -521,11 +524,11 @@ export function VueProjet({
                 onClick={t.faire}
                 // Design v3 (24/10) : des cartes (sans contour), l'icône dans
                 // la tuile neutre commune.
-                className={`flex min-h-16 flex-col items-start gap-3 p-4 text-left active:bg-ink/10 motion-safe:transition-colors sm:hover:bg-ink/5 ${CARTE} ${FOCUS}`}
+                className={`flex min-h-36 flex-col items-start justify-between gap-4 rounded-[28px] rounded-bl-[8px] bg-surface p-5 text-left active:bg-ink/15 motion-safe:transition-colors sm:hover:bg-ink/10 ${FOCUS}`}
               >
-                <span className={`${TUILE_ICONE} h-11 w-11`}>{t.icone}</span>
+                <span className={TUILE_ICONE}>{t.icone}</span>
                 <span>
-                  <span className="block text-[17px] font-semibold text-ink">{t.libelle}</span>
+                  <span className="block font-display text-[22px] font-extrabold leading-tight text-ink">{t.libelle}</span>
                   <span className={`block ${SECONDAIRE}`}>{t.sous}</span>
                 </span>
               </button>
@@ -536,13 +539,13 @@ export function VueProjet({
                 setAjout(null);
                 setPlanifierOuvert(true);
               }}
-              className={`flex min-h-16 flex-col items-start gap-3 p-4 text-left active:bg-ink/10 motion-safe:transition-colors sm:hover:bg-ink/5 ${CARTE} ${FOCUS}`}
+              className={`flex min-h-36 flex-col items-start justify-between gap-4 rounded-[28px] rounded-bl-[8px] bg-surface p-5 text-left active:bg-ink/15 motion-safe:transition-colors sm:hover:bg-ink/10 ${FOCUS}`}
             >
-              <span className={`${TUILE_ICONE} h-11 w-11`}>
+              <span className={TUILE_ICONE}>
                 <IconeCalendrier className="h-6 w-6" />
               </span>
               <span>
-                <span className="block text-[17px] font-semibold text-ink">Rendez-vous</span>
+                <span className="block font-display text-[22px] font-extrabold leading-tight text-ink">Rendez-vous</span>
                 <span className={`block ${SECONDAIRE}`}>Demain, déjà rempli</span>
               </span>
             </button>
@@ -569,10 +572,10 @@ export function VueProjet({
       {/* Greffe C (duel D, lot 3) : la demande du client, puis ce que
           l'analyse et le métier conseillent de vérifier. */}
       <Feuille ouverte={conseilsOuverts} titre="À vérifier avant de chiffrer" surFermer={() => setConseilsOuverts(false)}>
-        <p className="text-[15px] font-semibold text-steel">La demande</p>
-        <p className="mt-1 whitespace-pre-line text-base leading-relaxed text-ink">{projet.description}</p>
+        <p className="sr-only">La demande</p>
+        <p className="sur-client whitespace-pre-line rounded-[24px] rounded-bl-[7px] bg-client px-5 py-4 text-[18px] leading-relaxed text-ink">{projet.description}</p>
         {conseils && (
-          <div className="mt-5 space-y-5 border-t border-gris-clair pt-5">
+          <div className="mt-7 space-y-7">
             {conseils.infos.length > 0 && <ListeConseils titre="Ce qui manque peut-être" lignes={conseils.infos} />}
             {conseils.questions.length > 0 && <ListeConseils titre="À demander au client" lignes={conseils.questions} />}
             {conseils.checklist.length > 0 && <ListeConseils titre="À vérifier sur place" lignes={conseils.checklist} />}
@@ -610,7 +613,7 @@ export function VueProjet({
       />
 
       <Feuille ouverte={confirmerFin} titre="Chantier terminé ?" surFermer={() => setConfirmerFin(false)}>
-        <p className="text-base text-steel">Le projet quitte la liste des chantiers en cours.</p>
+        <p className="text-[18px] text-steel">Le projet quitte la liste des chantiers en cours.</p>
         <div className="mt-5 flex flex-col gap-2">
           <button
             type="button"
@@ -649,17 +652,15 @@ export function RdvPlanifie({
   surFermer: () => void;
 }) {
   return (
-    // Design v3 (24/10) : la teinte de succès opaque, les gestes en creux
-    // posés en surface (visibles sur la teinte).
-    <div aria-live="polite" className="mt-3 rounded-[20px] bg-succes-fond p-4">
-      <p className="flex items-center gap-3 text-[15px] text-ink">
-        <IconeCoche className="h-5 w-5 shrink-0 text-succes" />
+    <div aria-live="polite" className={`arrive mt-2 ${PANNEAU_VOUS}`}>
+      <p className="flex items-center gap-3 font-display text-[21px] font-bold leading-tight">
+        <IconeCoche className="h-7 w-7 shrink-0" />
         <span className="min-w-0">{trace.replace(`${nomClient}, `, "")}</span>
       </p>
       {telephone ? (
         <>
-          <p className="mt-3 text-base font-semibold text-ink">Prévenir {nomClient} ?</p>
-          <div className="mt-2 grid grid-cols-[1fr_1fr_auto] gap-2">
+          <p className="mt-4 text-[18px]">Prévenir {nomClient} ?</p>
+          <div className="mt-3 grid grid-cols-[1fr_1fr_auto] gap-2">
             <button type="button" onClick={() => surPrevenir("sms")} className={`${BOUTON_CREUX_SUR_TEINTE} px-3`}>
               SMS
             </button>

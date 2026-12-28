@@ -2,25 +2,29 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
 import type { EvenementPlanning, ImportanceNote, Note } from "@/types";
 import type { Action, IdAction, ProchaineAction } from "./prochaineAction";
 import { dateRdv } from "./prochaineAction";
 import { IconeCalendrier, IconeChevron, IconeCoche, IconeCrayon, IconeMicro, IconePhoto } from "./icones";
 import {
   BOUTON_CREUX,
+  BOUTON_CREUX_LARGE,
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE as RECETTE_BOUTON_TEXTE,
-  CARTE_PLEINE,
-  CHAMP,
+  BULLE,
   COMPTEUR,
   ERREUR,
   ETIQUETTE,
   FOCUS as RECETTE_FOCUS,
   FORME_ETIQUETTE,
   MONTANT,
+  PANNEAU_CLIENT,
+  PANNEAU_NOTE,
+  PANNEAU_NUIT,
+  PANNEAU_PRET,
+  PANNEAU_VOUS,
   SECONDAIRE,
-  TITRE_CARTE,
+  TITRE_SECTION,
   TUILE_ACTION,
   TUILE_ACTION_PLEINE,
   BOUTON_CREUX_SURFACE,
@@ -41,6 +45,8 @@ import { dateEtHeure } from "@/lib/heure";
 // cible de 28 px (`min-h-0 py-1`) : tout ce qui se touche fait 48 px.
 // ============================================================
 
+const FORME_BLOC = "rounded-[28px] rounded-bl-[8px] p-5 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-7";
+
 /** Le focus se voit, en encre (règle 18). Design v3 (24/10) : la recette
  *  commune (components/ui/recettes.ts), nom gardé pour les importateurs. */
 export const FOCUS = RECETTE_FOCUS;
@@ -53,14 +59,23 @@ export const BOUTON_CONTOUR = BOUTON_CREUX;
 /** Le secondaire posé sur un fond déjà en creux ou teinté (encart,
  *  alerte) : en surface, pour rester visible. */
 export const BOUTON_CREUX_SUR_TEINTE = BOUTON_CREUX_SURFACE;
-/** Le bloc : une carte (surface, rayon 20, ombre douce, sans contour). */
-const BLOC = `${CARTE_PLEINE} sm:p-6`;
+/** Le panneau d'argent : neutre, le document en grand (29/12). */
+const BLOC = `${FORME_BLOC} bg-surface`;
+/** La couleur de « Maintenant » : jaune, Compyo a préparé ou prépare ; vert,
+ *  c'est chez le client ; noir, le chantier tourne ; neutre, c'est fini. */
+export type TonMaintenant = "pret" | "vous" | "nuit" | "client";
+const PANNEAU_MAINTENANT: Record<TonMaintenant, string> = {
+  pret: PANNEAU_PRET,
+  vous: PANNEAU_VOUS,
+  nuit: PANNEAU_NUIT,
+  client: PANNEAU_CLIENT,
+};
 
 // Design v3 (24/10) : le titre de carte et son compteur gris, sans pastille.
 function Titre({ children, compte, action }: { children: ReactNode; compte?: number; action?: ReactNode }) {
   return (
     <div className="flex min-h-8 items-center justify-between gap-3">
-      <h2 className={`flex items-baseline gap-2 ${TITRE_CARTE}`}>
+      <h2 className={`flex items-baseline gap-2 ${TITRE_SECTION}`}>
         {children}
         {compte !== undefined && compte > 0 && <span className={COMPTEUR}>{compte}</span>}
       </h2>
@@ -103,12 +118,12 @@ export function BandeAjout({
   // ordinateur, icône et mot sur une ligne. « Photo » reste pleine sur un
   // chantier en cours : c'est alors le seul bouton plein de l'écran
   // (« Maintenant » n'en a pas).
-  const disposition = "sm:min-h-12 sm:flex-row sm:gap-2 sm:px-5";
+  const disposition = "!min-h-[6.25rem] !text-[20px] sm:!min-h-[5.5rem] sm:flex-row sm:gap-3 sm:!text-[24px]";
   const tuile = `${TUILE_ACTION} ${disposition}`;
   // 25/10 — une vraie recette, plus de .replace() sur des classes.
   const tuilePleine = `${TUILE_ACTION_PLEINE} ${disposition}`;
   return (
-    <div role="group" aria-label="Ajouter au projet" className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+    <div role="group" aria-label="Ajouter au projet" className="grid grid-cols-3 gap-2">
       <label
         htmlFor={idChampPhoto}
         role="button"
@@ -121,15 +136,15 @@ export function BandeAjout({
         }}
         className={`${photoPleine ? tuilePleine : tuile} cursor-pointer ${envoiPhotos ? "pointer-events-none opacity-60" : ""}`}
       >
-        {envoiPhotos ? <Roue className="h-6 w-6 sm:h-5 sm:w-5" /> : <IconePhoto className="h-6 w-6 sm:h-5 sm:w-5" />}
+        {envoiPhotos ? <Roue className="h-8 w-8" /> : <IconePhoto className="h-8 w-8" />}
         Photo
       </label>
       <button type="button" onClick={surDicter} className={tuile}>
-        <IconeMicro className="h-6 w-6 sm:h-5 sm:w-5" />
+        <IconeMicro className="h-8 w-8" />
         Dicter
       </button>
       <button type="button" onClick={surNote} className={tuile}>
-        <IconeCrayon className="h-6 w-6 sm:h-5 sm:w-5" />
+        <IconeCrayon className="h-8 w-8" />
         Note
       </button>
     </div>
@@ -192,7 +207,9 @@ export function Maintenant({
   chargement,
   erreur,
   propositions,
+  ton = "pret",
 }: {
+  ton?: TonMaintenant;
   point: ProchaineAction;
   surAction: (id: IdAction) => void;
   chargement: Partial<Record<IdAction, boolean>>;
@@ -202,25 +219,28 @@ export function Maintenant({
 }) {
   const { principale, secondaire, alerte } = point;
   return (
-    <section aria-labelledby="titre-maintenant" className={BLOC}>
-      <h2 id="titre-maintenant" className="sr-only">
+    <section aria-labelledby="titre-maintenant" className={`flex h-full flex-col justify-between gap-7 ${PANNEAU_MAINTENANT[ton]}`}>
+      <div>
+      <h2 id="titre-maintenant" className="font-display text-[21px] font-bold leading-none text-steel">
         Maintenant
       </h2>
       {/* Design v3 (24/10) : la phrase et son détail passent à la ligne
           plutôt que d'être coupés. */}
-      <p className="font-display text-xl font-semibold leading-snug text-ink">{point.phrase}</p>
-      {point.details.length > 0 && <p className={`mt-1 ${SECONDAIRE}`}>{point.details.join(" · ")}</p>}
+      <p className="mt-4 font-display text-[clamp(2.5rem,11.5vw,3.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-ink [text-wrap:balance]">{point.phrase}</p>
+      {point.details.length > 0 && <p className="mt-3 text-[18px] leading-snug text-steel">{point.details.join(" · ")}</p>}
+      </div>
+      <div className="empty:hidden">
 
       {/* Refonte (03/10, duel D lot 3) — juste après une capture : « Bien
           reçu » en un appui, par SMS (plein) ou WhatsApp, au numéro du
           client ; le texte part dans la messagerie de l'artisan, qui
           envoie lui-même. */}
       {point.accuse && (
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => surAction("accuse_sms")} className={BOUTON_PLEIN_LARGE}>
             SMS
           </button>
-          <button type="button" onClick={() => surAction("accuse_whatsapp")} className={`${BOUTON_CREUX} min-h-14 w-full`}>
+          <button type="button" onClick={() => surAction("accuse_whatsapp")} className={BOUTON_CREUX_LARGE}>
             WhatsApp
           </button>
         </div>
@@ -229,18 +249,20 @@ export function Maintenant({
       {/* Au plus un bouton plein, sur toute la largeur et sous le pouce,
           et un bouton texte dessous (règle 5). Le reste est dans « … ». */}
       {(principale || secondaire) && (
-        <div className={`${point.accuse ? "mt-1" : "mt-4"} flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3`}>
+        <div className={`${point.accuse ? "mt-2" : ""} flex flex-col gap-1`}>
           {principale && (
-            <Button
+            <button
+              type="button"
               onClick={() => surAction(principale.id)}
-              loading={chargement[principale.id]}
-              className="min-h-14 w-full sm:w-auto"
+              disabled={chargement[principale.id]}
+              className={BOUTON_PLEIN_LARGE}
             >
+              {chargement[principale.id] && <Roue />}
               <LibelleAction libelle={principale.libelle} ia={principale.ia} />
-            </Button>
+            </button>
           )}
           {principale?.ia && CE_QUE_FAIT_L_IA[principale.id] && (
-            <p className="pt-1 text-center text-sm text-steel sm:order-last sm:w-full sm:pt-0 sm:text-left">
+            <p className="pt-1.5 text-center text-[17px] text-steel">
               {CE_QUE_FAIT_L_IA[principale.id]}
             </p>
           )}
@@ -250,7 +272,7 @@ export function Maintenant({
               genre={principale || point.accuse ? "texte" : "contour"}
               chargement={chargement[secondaire.id]}
               surAction={surAction}
-              className={principale || point.accuse ? "self-center sm:self-auto" : "w-full sm:w-auto"}
+              className={principale || point.accuse ? "self-center" : "!min-h-16 w-full !rounded-[32px] !text-[21px]"}
             />
           )}
         </div>
@@ -259,11 +281,8 @@ export function Maintenant({
       {/* Un point qui demande une décision : un point orange, une ligne, et
           son action en bouton texte. */}
       {alerte && (
-        <div className="mt-4 border-t border-gris-clair pt-3">
-          <p className="flex items-start gap-2 text-[15px] text-ink">
-            <span aria-hidden className="mt-[7px] h-2 w-2 shrink-0 rounded-full bg-alerte-orange" />
-            <span>{alerte.texte}</span>
-          </p>
+        <div className="mt-5 border-t-[2.5px] border-gris-clair pt-4">
+          <p className="font-display text-[19px] font-bold leading-snug text-ink">{alerte.texte}</p>
           <BoutonAction
             action={alerte.action}
             genre="texte"
@@ -278,6 +297,7 @@ export function Maintenant({
         {erreur && <p className={`mt-3 ${ERREUR}`}>{erreur}</p>}
       </div>
       {propositions}
+      </div>
     </section>
   );
 }
@@ -293,6 +313,7 @@ const POINT_IMPORTANCE: Partial<Record<ImportanceNote, string>> = {
   orange: "bg-alerte-orange",
 };
 
+/** Une tâche : une bulle de papier cerclée, son grand rond à cocher. */
 function LigneTache({ note, surCocher }: { note: Note; surCocher: () => void }) {
   const [ouverte, setOuverte] = useState(false);
   const enRetard = note.rappel_a ? new Date(note.rappel_a).getTime() < Date.now() : false;
@@ -300,12 +321,12 @@ function LigneTache({ note, surCocher }: { note: Note; surCocher: () => void }) 
   const contenu = (
     <>
       <span className="flex min-w-0 items-center gap-2">
-        {point && <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${point}`} />}
-        <span className="line-clamp-2 text-[17px] leading-snug text-ink">{note.titre}</span>
+        {point && <span aria-hidden className={`h-3 w-3 shrink-0 rounded-full ${point}`} />}
+        <span className="line-clamp-2 font-display text-[21px] font-bold leading-[1.1] text-ink">{note.titre}</span>
       </span>
       {note.rappel_a && (
-        <span className={`block ${SECONDAIRE}`}>
-          {enRetard ? <span className="font-semibold text-signal-fonce">Retard</span> : "Rappel"}
+        <span className="mt-1 block text-[16px] text-steel">
+          {enRetard ? <span className="font-bold text-signal-fonce">Retard</span> : "Rappel"}
           {" · "}
           {dateEtHeure(note.rappel_a, formatRappel)}
         </span>
@@ -313,17 +334,16 @@ function LigneTache({ note, surCocher }: { note: Note; surCocher: () => void }) 
     </>
   );
   return (
-    <li className="py-1">
-      <div className="flex items-center gap-1">
-        {/* Un rond de 24 px dans une cible de 48 (règle 17). */}
+    <li className={`${BULLE} rounded-br-[8px] bg-paper ring-[2.5px] ring-inset ring-ink`}>
+      <div className="flex min-h-[5rem] items-center gap-2 pl-3 pr-5">
         <button
           type="button"
           onClick={surCocher}
           aria-label={`Fait : ${note.titre}`}
-          className={`group -ml-3 grid h-12 w-12 shrink-0 place-items-center rounded-full ${FOCUS}`}
+          className={`group grid h-14 w-14 shrink-0 place-items-center rounded-full ${FOCUS}`}
         >
-          <span className="grid h-6 w-6 place-items-center rounded-full border-2 border-steel/60 text-transparent motion-safe:transition-colors group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes">
-            <IconeCoche className="h-3.5 w-3.5" />
+          <span className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink text-transparent motion-safe:transition-colors group-active:border-envoi group-active:bg-envoi group-active:text-white sm:group-hover:border-envoi sm:group-hover:bg-envoi sm:group-hover:text-white">
+            <IconeCoche className="h-5 w-5" />
           </span>
         </button>
         {note.description ? (
@@ -331,15 +351,15 @@ function LigneTache({ note, surCocher }: { note: Note; surCocher: () => void }) 
             type="button"
             onClick={() => setOuverte((v) => !v)}
             aria-expanded={ouverte}
-            className={`flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-[14px] py-1 text-left ${FOCUS}`}
+            className={`flex min-h-16 min-w-0 flex-1 flex-col justify-center rounded-[18px] py-2 text-left ${FOCUS}`}
           >
             {contenu}
           </button>
         ) : (
-          <div className="flex min-h-12 min-w-0 flex-1 flex-col justify-center py-1">{contenu}</div>
+          <div className="flex min-h-16 min-w-0 flex-1 flex-col justify-center py-2">{contenu}</div>
         )}
       </div>
-      {ouverte && note.description && <p className={`whitespace-pre-line pb-2 pl-11 ${SECONDAIRE}`}>{note.description}</p>}
+      {ouverte && note.description && <p className={`whitespace-pre-line px-6 pb-5 ${SECONDAIRE}`}>{note.description}</p>}
     </li>
   );
 }
@@ -383,63 +403,61 @@ export function AFaire({
   if (total === 0 && nbConseils === 0 && !cochee && !proposition) return null;
 
   return (
-    <section aria-label="À faire" className={BLOC}>
-      {(total > 0 || proposition || cochee) && <Titre compte={total}>À faire</Titre>}
+    <section aria-label="À faire" className="mt-6 sm:mt-8">
+      {(total > 0 || proposition || cochee) && (
+        <div className="px-3">
+          <Titre compte={total}>À faire</Titre>
+        </div>
+      )}
 
       {proposition}
 
-      {total > 0 && (
-        <ul className="mt-1 divide-y divide-gris-clair">
-          {rdvAVenir.map((r) => (
-            <li key={r.id} className="py-1">
-              <Link
-                href={`/dashboard/planning/nouveau?eventId=${r.id}`}
-                className={`flex min-h-12 items-center gap-1 rounded-[14px] py-1 active:bg-ink/10 sm:hover:bg-ink/5 ${FOCUS}`}
-              >
-                <span className="-ml-3 grid h-12 w-12 shrink-0 place-items-center">
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-paper-warm text-ink">
-                    <IconeCalendrier className="h-4 w-4" />
-                  </span>
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-2 block text-[17px] leading-snug text-ink">{r.titre}</span>
-                  <span className={`block ${SECONDAIRE}`}>{dateRdv(r.date_heure)}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-          {taches.map((n) => (
-            <LigneTache key={n.id} note={n} surCocher={() => cocher(n)} />
-          ))}
-        </ul>
-      )}
+      <ul className="mt-4 flex flex-col gap-2 empty:hidden">
+        {rdvAVenir.map((r) => (
+          <li key={r.id}>
+            <Link
+              href={`/dashboard/planning/nouveau?eventId=${r.id}`}
+              className={`${BULLE} flex min-h-[5rem] items-center gap-4 rounded-bl-[8px] bg-surface px-5 py-3 active:bg-ink/15 sm:hover:bg-ink/10 ${FOCUS}`}
+            >
+              <IconeCalendrier className="h-7 w-7 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 block font-display text-[21px] font-bold leading-[1.1] text-ink">{r.titre}</span>
+                <span className="mt-1 block text-[16px] text-steel">{dateRdv(r.date_heure)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+        {taches.map((n) => (
+          <LigneTache key={n.id} note={n} surCocher={() => cocher(n)} />
+        ))}
+        {/* Greffe C (duel D, lot 3) — « Avant de chiffrer » tient en une
+            ligne ; la feuille montre la demande puis les trois listes. Jaune :
+            c'est Compyo qui l'a préparé. */}
+        {aVerifier && nbConseils > 0 && (
+          <li>
+            <button
+              type="button"
+              onClick={aVerifier.surOuvrir}
+              className={`sur-pret ${BULLE} flex min-h-[5rem] w-full items-center gap-3 rounded-bl-[8px] bg-pret px-5 py-3 text-left active:brightness-95 ${FOCUS}`}
+            >
+              <span className="min-w-0 flex-1 font-display text-[21px] font-bold leading-[1.1] text-ink">À vérifier avant de chiffrer</span>
+              <span className="grid h-11 min-w-11 shrink-0 place-items-center rounded-full bg-ink px-3 font-display text-[19px] font-bold tabular-nums text-paper">{nbConseils}</span>
+            </button>
+          </li>
+        )}
+      </ul>
 
       <div aria-live="polite">
         {cochee && (
-          <div className="mt-2 flex min-h-12 items-center gap-3 rounded-[14px] bg-succes-fond pl-4 text-[15px] text-ink">
-            <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
-            <p className="line-clamp-2 min-w-0 flex-1 break-words py-1">Fait : {cochee.titre}</p>
+          <div className="sur-vous arrive mt-2 flex min-h-[4.5rem] items-center gap-3 rounded-[26px] rounded-br-[8px] bg-envoi py-2 pl-5 pr-2 text-white">
+            <IconeCoche className="h-6 w-6 shrink-0" />
+            <p className="line-clamp-2 min-w-0 flex-1 break-words py-1 font-display text-[19px] font-bold leading-tight">Fait : {cochee.titre}</p>
             <button type="button" onClick={annuler} className={`shrink-0 ${BOUTON_TEXTE}`}>
               Annuler
             </button>
           </div>
         )}
       </div>
-
-      {/* Greffe C (duel D, lot 3) — « Avant de chiffrer » tient en une
-          ligne ; la feuille montre la demande puis les trois listes. */}
-      {aVerifier && nbConseils > 0 && (
-        <button
-          type="button"
-          onClick={aVerifier.surOuvrir}
-          className={`${total > 0 || cochee ? "mt-2 border-t border-gris-clair" : "mt-1"} -mx-2 flex min-h-14 w-[calc(100%+1rem)] items-center gap-3 rounded-[14px] px-2 text-left active:bg-ink/10 sm:hover:bg-ink/5 ${FOCUS}`}
-        >
-          <span className="flex min-w-0 flex-1 items-baseline gap-2 text-[17px] font-semibold text-ink">
-            À vérifier avant de chiffrer <span className={COMPTEUR}>{nbConseils}</span>
-          </span>
-          <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
-        </button>
-      )}
     </section>
   );
 }
@@ -448,10 +466,10 @@ export function AFaire({
 export function ListeConseils({ titre, lignes }: { titre: string; lignes: string[] }) {
   return (
     <div>
-      <p className="text-[15px] font-semibold text-ink">{titre}</p>
-      <ul className="mt-1.5 space-y-1.5 text-base text-ink">
+      <p className="font-display text-[22px] font-extrabold leading-tight text-ink">{titre}</p>
+      <ul className="mt-3 flex flex-col gap-1.5 text-[17px] leading-snug text-ink">
         {lignes.map((l) => (
-          <li key={l}>· {l}</li>
+          <li key={l} className="rounded-[18px] rounded-bl-[5px] bg-surface px-4 py-3">{l}</li>
         ))}
       </ul>
     </div>
@@ -511,13 +529,13 @@ export function ARetenir({
   }, [memo]);
 
   return (
-    <section aria-label="À retenir" className={BLOC}>
+    <section aria-label="À retenir" className={`${PANNEAU_NOTE} focus-within:ring-[5px]`}>
       {/* Un succès s'écrit en encre, à côté d'une coche verte (règle 10). */}
       <Titre
         action={
           enregistre ? (
-            <span className="inline-flex items-center gap-1.5 text-[15px] text-steel" aria-live="polite">
-              <IconeCoche className="h-4 w-4 text-succes" /> Enregistré
+            <span className="inline-flex items-center gap-1.5 text-[16px] text-steel" aria-live="polite">
+              <IconeCoche className="h-5 w-5 text-succes" /> Enregistré
             </span>
           ) : undefined
         }
@@ -534,7 +552,7 @@ export function ARetenir({
           rows={2}
           placeholder="Code du portail, mesures, choix du client…"
           // Design v3 (24/10) : un champ = surface et contour fin (on voit où taper).
-          className={`${CHAMP} block resize-none py-3 leading-relaxed`}
+          className="block w-full resize-none bg-transparent font-display text-[22px] font-medium leading-[1.3] text-ink placeholder:text-steel focus:outline-none"
         />
       </label>
       {erreur}
@@ -544,24 +562,6 @@ export function ARetenir({
 }
 
 // ------------------------------------------------------------ Argent
-
-/** Une page de devis en miniature (CSS seul) : un en-tête, des lignes, un
- *  total. Décorative. */
-function MiniatureFeuille() {
-  return (
-    // Design v3 (24/10) : neutre (plus de trait saumon ni d'ombre maison),
-    // posée dans une tuile en creux comme les icônes du Carnet.
-    <span aria-hidden className="grid h-14 w-12 shrink-0 place-items-center rounded-[12px] bg-paper-warm">
-      <span className="flex h-10 w-8 flex-col gap-[3px] rounded-[4px] bg-surface p-1.5 ring-1 ring-gris-clair">
-        <span className="h-1 w-4 rounded-full bg-ink" />
-        <span className="mt-0.5 h-[2px] w-full rounded-full bg-gris-clair" />
-        <span className="h-[2px] w-4/5 rounded-full bg-gris-clair" />
-        <span className="h-[2px] w-full rounded-full bg-gris-clair" />
-        <span className="mt-auto h-1 w-3 self-end rounded-full bg-steel" />
-      </span>
-    </span>
-  );
-}
 
 /** Refonte (03/10, duel D lot 3) — le Dossier devient « Argent », le même
  *  mot que la 5e case (duel B) : la ligne du devis, puis la facturation
@@ -581,27 +581,23 @@ export function Argent({
   return (
     <section id="facturation" aria-label="Argent" className={`${BLOC} scroll-mt-20`}>
       <Titre>Argent</Titre>
+      {/* Le devis est un document que le client reçoit : une feuille blanche,
+          son total en affiche. */}
       <button
         type="button"
         onClick={surOuvrirDevis}
-        className={`-mx-2 mt-2 flex min-h-16 w-[calc(100%+1rem)] items-center gap-3 rounded-[14px] px-2 py-2 text-left active:bg-ink/10 sm:hover:bg-ink/5 ${FOCUS}`}
+        className={`panneau-lien mt-4 block w-full rounded-[24px] rounded-br-[7px] bg-paper px-5 pb-5 pt-4 text-left active:bg-ink/10 ${FOCUS}`}
       >
-        {/* 22/10 (panel) — une feuille en miniature plutôt qu'une icône :
-            le devis est un document que le client reçoit, il se voit. */}
-        <MiniatureFeuille />
-        {/* Design v3 (24/10) : le montant sur sa propre ligne, jamais coupé
-            (« 8 420,00 € TTC · Accepté · env… » ne tenait pas), le détail
-            sur deux lignes au plus, l'alerte en étiquette. */}
-        <span className="min-w-0 flex-1">
-          <span className="block text-[17px] font-semibold leading-snug text-ink">Devis {devis.numero}</span>
-          <span className={`block whitespace-nowrap text-base ${MONTANT}`}>{devis.montant}</span>
-          {devis.alerte ? (
-            <span className={`mt-1 ${FORME_ETIQUETTE} ${ETIQUETTE.attention} !whitespace-normal text-left`}>{devis.alerte}</span>
-          ) : (
-            devis.detail && <span className={`line-clamp-2 block ${SECONDAIRE}`}>{devis.detail}</span>
-          )}
+        <span className="flex items-center justify-between gap-3 font-display text-[19px] font-bold leading-tight text-ink">
+          Devis {devis.numero}
+          <IconeChevron className="h-6 w-6 shrink-0" />
         </span>
-        <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
+        <span className={`mt-2 block whitespace-nowrap text-[clamp(1.9rem,8.6vw,2.5rem)] leading-none tracking-[-0.045em] ${MONTANT}`}>{devis.montant}</span>
+        {devis.alerte ? (
+          <span className={`mt-3 ${FORME_ETIQUETTE} ${ETIQUETTE.attention} !whitespace-normal text-left`}>{devis.alerte}</span>
+        ) : (
+          devis.detail && <span className="mt-2 line-clamp-2 block text-[17px] text-steel">{devis.detail}</span>
+        )}
       </button>
       {factures}
     </section>

@@ -3,10 +3,9 @@
 import { useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { DemandeCard } from "@/components/dashboard/DemandeCard";
-import { IconeDossier } from "@/components/ui/Icones";
 import { BoutonCapture } from "@/components/accueil/BoutonCapture";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX, BOUTON_TEXTE, GROUPE, SECONDAIRE, CHAMP, TUILE_ICONE } from "@/components/ui/recettes";
+import { BOUTON_CREUX, BOUTON_TEXTE, CHAMP, PANNEAU_CLIENT } from "@/components/ui/recettes";
 import type { Projet } from "@/types";
 
 export function ListeProjetsRecherchable({
@@ -76,24 +75,22 @@ export function ListeProjetsRecherchable({
 
       {astuce && <div className="mt-4">{astuce}</div>}
 
-      {/* Refonte visuelle (04/10) : la liste dans une carte, comme Devis et
-          Factures. Design v3 (24/10) : la carte groupée des recettes. */}
-      <ul className={`mt-5 ${GROUPE}`}>
+      {/* 29/12 (« Le fil ») : une bulle par projet, à la couleur de qui c'est
+          le tour (ChantiersAccueil.tsx, tonDuProjet). Deux colonnes sur
+          ordinateur. */}
+      <ul className="mt-4 grid gap-2 xl:grid-cols-2">
         {filtres.length === 0 ? (
-          <li className="flex flex-col items-center px-5 py-10 text-center">
-            <span className={TUILE_ICONE} aria-hidden>
-              <IconeDossier taille={20} />
-            </span>
-            <p className={`mt-3 max-w-xs ${SECONDAIRE}`}>
+          <li className={`flex flex-col items-start xl:col-span-2 ${PANNEAU_CLIENT}`}>
+            <p className="max-w-[14em] font-display text-[clamp(2rem,9vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
               {projets.length === 0 ? "Aucun projet pour le moment." : "Aucun résultat pour cette recherche."}
             </p>
             {/* L'état vide ouvre la même feuille que le [+] de la navigation. */}
             {projets.length === 0 ? (
-              <div className="mt-4">
+              <div className="mt-6">
                 <BoutonCapture />
               </div>
             ) : recherche.trim() ? (
-              <button type="button" onClick={() => setRecherche("")} className={`mt-4 ${BOUTON_CREUX}`}>
+              <button type="button" onClick={() => setRecherche("")} className={`mt-6 ${BOUTON_CREUX}`}>
                 Effacer la recherche
               </button>
             ) : null}
@@ -109,7 +106,7 @@ export function ListeProjetsRecherchable({
         <button
           type="button"
           onClick={() => setAfficherTermines(!afficherTermines)}
-          className={`-ml-3 mt-2 ${BOUTON_TEXTE}`}
+          className={`mt-3 ${BOUTON_TEXTE}`}
         >
           {afficherTermines
             ? "Masquer les projets terminés"

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { reprendreProjet } from "@/lib/projetEnSommeil";
 import { vibrer, vibrerEchec } from "@/lib/retour";
-import { BOUTON_CREUX, CARTE, ERREUR } from "@/components/ui/recettes";
+import { BOUTON_CREUX, PANNEAU_NOTE, ERREUR } from "@/components/ui/recettes";
 
 // ============================================================
 // Un projet classé depuis l'accueil (« ça dort » → Classer, 23/10) : sa
@@ -35,8 +35,8 @@ export function BandeauClasse({ projetId, depuis, surRepris }: { projetId: strin
   return (
     // Design v3 (24/10) : une carte, et « Reprendre » en creux — le bouton
     // plein de l'écran reste celui de « Maintenant ».
-    <section aria-label="Projet rangé" className={`mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 ${CARTE}`}>
-      <p className="min-w-0 flex-1 text-base text-ink">
+    <section aria-label="Projet rangé" className={`mt-2 flex flex-wrap items-center gap-x-4 gap-y-3 ${PANNEAU_NOTE}`}>
+      <p className="min-w-0 flex-1 text-[18px] text-ink">
         <span className="font-semibold">Projet rangé</span>
         <span className="text-steel"> le {JOUR.format(new Date(depuis))} : il n&apos;apparaît plus sur l&apos;accueil.</span>
         <span role="alert" className={`${ERREUR} empty:hidden`}>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Cordeau } from "@/components/ui/Cordeau";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -14,7 +13,7 @@ import {
   FOCUS,
   GROUPE,
   LIBELLE,
-  TITRE_ECRAN,
+  PANNEAU_CLIENT,
   TUILE_ACTION,
   puce,
 } from "@/components/ui/recettes";
@@ -83,7 +82,7 @@ function Menu({ entrees }: { entrees: EntreeMenu[] }) {
     f();
   };
 
-  const ligne = `flex min-h-[3.25rem] w-full items-center px-4 text-left text-[17px] active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink disabled:opacity-60`;
+  const ligne = `flex min-h-[4rem] w-full items-center px-5 text-left font-display text-[20px] font-bold active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink disabled:opacity-60`;
 
   return (
     <>
@@ -161,7 +160,7 @@ function Menu({ entrees }: { entrees: EntreeMenu[] }) {
                       type="button"
                       disabled={e.desactive}
                       onClick={() => choisir(e.surChoisir)}
-                      className={`${ligne} ${e.attention ? "font-semibold text-signal-fonce" : "text-ink"}`}
+                      className={`${ligne} ${e.attention ? "text-signal-fonce" : "text-ink"}`}
                     >
                       {e.libelle}
                     </button>
@@ -186,7 +185,13 @@ export function EnTeteProjet({
   entreesMenu,
   surMessage,
   surChercher,
+  citation,
+  cote,
 }: {
+  /** 29/12 — les mots du client, tant qu'on n'a pas chiffré. */
+  citation?: string | null;
+  /** 29/12 — le panneau « Maintenant », à côté du client sur ordinateur. */
+  cote?: React.ReactNode;
   /** Refonte (03/10, duel D lot 3) — la loupe, seulement quand le Carnet
    *  a plus de cinq entrées : elle mène à sa recherche. */
   surChercher?: () => void;
@@ -208,11 +213,9 @@ export function EnTeteProjet({
   // liste. Le lien dit maintenant d'où l'on vient et y ramène ; d'ailleurs
   // (lien direct, notification), il reste « ‹ Projets ».
   const libelleRetour = useLibelleRetour();
-  const classeRetour = `-ml-2 inline-flex min-h-12 items-center gap-1 rounded-full pl-1 pr-3 text-base font-medium text-steel active:bg-ink/10 sm:hover:text-ink motion-safe:transition-colors ${FOCUS}`;
-  // Atelier (22/10) : les trois gestes en creux, posés sur le fond.
-  // Design v3 (24/10) : la tuile d'action commune (icône au-dessus, mot
-  // dessous, 64 px) ; sur ordinateur, icône et mot sur une ligne.
-  const tuile = `${TUILE_ACTION} py-2 sm:min-h-12 sm:flex-row sm:gap-2 sm:px-5`;
+  const classeRetour = `inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 font-display text-[18px] font-bold text-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper motion-safe:transition-colors ${FOCUS}`;
+  // 29/12 : les trois gestes, en grandes bulles blanches sur le gris du client.
+  const tuile = `${TUILE_ACTION} sm:min-h-16 sm:flex-row sm:gap-2.5 sm:px-6 sm:text-[20px]`;
   const etapeLisible = `Étape ${etape + 1} sur ${ETAPES.length}`;
 
   return (
@@ -227,49 +230,56 @@ export function EnTeteProjet({
             <IconeRetour className="h-5 w-5" /> Projets
           </Link>
         )}
-        <div className="-mr-2 flex items-center">
+        <div className="flex items-center">
           {surChercher && (
-            <button
-              type="button"
-              onClick={surChercher}
-              aria-label="Chercher dans ce projet"
-              className={BOUTON_ICONE}
-            >
-              <IconeLoupe className="h-6 w-6" />
+            <button type="button" onClick={surChercher} aria-label="Chercher dans ce projet" className={BOUTON_ICONE}>
+              <IconeLoupe className="h-7 w-7" />
             </button>
           )}
           <Menu entrees={entreesMenu} />
         </div>
       </div>
 
-      {/* Atelier (22/10) : qui, les trois gestes et l'avancement, posés sur
-          le fond (plus de carte bleu nuit à halos). */}
-      <div className="mt-2">
-        <div>
-          {/* Design v3 (24/10) : le nom passe à la ligne plutôt que d'être
-              coupé ; « quoi · où » aussi (deux lignes au plus). */}
-          <h1 className={`break-words ${TITRE_ECRAN}`}>{nomClient}</h1>
-          {(sousTitre || priorite !== "normal") && (
-            <p className="mt-1.5 flex min-w-0 items-start gap-2 text-[17px] leading-snug text-steel">
-              {/* 25/10 — la priorité s'écrit comme dans les listes : point + mot. */}
-              <MarquePriorite niveau={priorite} className="mt-0.5" />
-              <span className="line-clamp-2 min-w-0">{sousTitre}</span>
-            </p>
-          )}
+      {/* 29/12 (« Le fil ») — le haut de la fiche en deux panneaux : le
+          client en gris (son nom en affiche, ses mots, les trois gestes),
+          et à côté ce qu'il y a à faire maintenant. */}
+      <div className={`mt-2 grid gap-2 ${cote ? "xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]" : ""}`}>
+        <div className={`arrive flex flex-col justify-between gap-7 ${PANNEAU_CLIENT}`}>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`${ETAPES[etape].libelle}, ${etapeLisible.toLowerCase()}`}>
+              <span aria-hidden className="flex items-center gap-3 rounded-full bg-ink py-2.5 pl-4 pr-4 font-display text-[17px] font-bold leading-none text-paper">
+                {ETAPES[etape].libelle}
+                <span className="flex gap-1">
+                  {ETAPES.map((e, i) => (
+                    <span key={e.libelle} className={`h-2.5 w-2.5 rounded-full ${i <= etape ? "bg-pret" : "bg-paper/35"}`} />
+                  ))}
+                </span>
+              </span>
+              <MarquePriorite niveau={priorite} className="!px-4 !py-2.5 !text-[17px]" />
+            </div>
+            {/* Le nom passe à la ligne plutôt que d'être coupé. */}
+            <h1 className="mt-5 break-words font-display text-[clamp(3.25rem,16vw,7rem)] font-extrabold leading-[0.86] tracking-[-0.055em] text-ink sm:text-[clamp(3.75rem,7.5vw,7rem)] [text-wrap:balance]">
+              {nomClient}
+            </h1>
+            {sousTitre && <p className="mt-4 line-clamp-2 text-[18px] leading-snug text-steel sm:text-[20px]">{sousTitre}</p>}
+            {citation && (
+              // Ses mots, tels qu'il les a écrits.
+              <p className="mt-5 line-clamp-6 whitespace-pre-line rounded-[24px] rounded-bl-[6px] bg-paper px-5 py-4 text-[19px] leading-[1.4] text-ink">
+                {citation}
+              </p>
+            )}
+          </div>
 
-          {/* 27/09 — Sur téléphone, les trois gestes du chantier tiennent sur
-              une ligne, en trois boutons égaux (« Itinéraire » partait seul à
-              la ligne). */}
           {(telephone || adresse || surMessage) && (
-            <div className="mt-5 grid auto-cols-fr grid-flow-col gap-2 sm:flex sm:flex-wrap">
+            <div className="grid auto-cols-fr grid-flow-col gap-2 sm:flex sm:flex-wrap">
               {telephone && (
                 <a href={`tel:${telephone.replace(/\s/g, "")}`} className={tuile}>
-                  <IconeTelephone className="h-6 w-6 sm:h-5 sm:w-5" /> Appeler
+                  <IconeTelephone className="h-7 w-7 sm:h-6 sm:w-6" /> Appeler
                 </a>
               )}
               {surMessage && (
                 <button type="button" onClick={surMessage} className={tuile}>
-                  <IconeMessage className="h-6 w-6 sm:h-5 sm:w-5" /> Message
+                  <IconeMessage className="h-7 w-7 sm:h-6 sm:w-6" /> Message
                 </button>
               )}
               {adresse && (
@@ -279,32 +289,18 @@ export function EnTeteProjet({
                   rel="noopener noreferrer"
                   className={`${tuile} max-w-full`}
                 >
-                  <IconeLieu className="h-6 w-6 shrink-0 sm:h-5 sm:w-5" />
+                  <IconeLieu className="h-7 w-7 shrink-0 sm:h-6 sm:w-6" />
                   Itinéraire
                 </a>
               )}
             </div>
           )}
-
-          {/* La progression : cinq étapes, la courante nommée. */}
-          {/* Design v3 (24/10) : l'étape se lit en clair sous le cordeau
-              (« Chantier · étape 4 sur 5 ») ; sur ordinateur, les cinq
-              étapes nommées, la courante à l'encre. */}
-          <div className="mt-6" role="group" aria-label={`${ETAPES[etape].libelle}, ${etapeLisible.toLowerCase()}`}>
-            <Cordeau statut={statut} taille="grand" />
-            <div className="mt-2 hidden justify-between text-[15px] sm:flex" aria-hidden>
-              {ETAPES.map((e, i) => (
-                <span key={e.libelle} className={i === etape ? "font-semibold text-ink" : "text-steel"}>
-                  {e.libelle}
-                </span>
-              ))}
-            </div>
-            <p className="mt-2 text-[15px] sm:hidden" aria-hidden>
-              <span className="font-semibold text-ink">{ETAPES[etape].libelle}</span>
-              <span className="text-steel"> · {etapeLisible.toLowerCase()}</span>
-            </p>
-          </div>
         </div>
+        {cote && (
+          <div className="arrive min-w-0" style={{ "--i": 1 } as React.CSSProperties}>
+            {cote}
+          </div>
+        )}
       </div>
     </header>
   );

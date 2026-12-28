@@ -96,12 +96,12 @@ export function ChoisirChantier({
                 key={p.id}
                 type="button"
                 onClick={() => surChoisir(p)}
-                className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left motion-safe:transition-colors active:bg-ink/[0.06] sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                className="flex min-h-[4.75rem] w-full items-center gap-3 px-5 py-3 text-left motion-safe:transition-colors active:bg-ink/[0.06] sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block break-words text-[17px] font-semibold text-ink">{p.nom_client}</span>
+                  <span className="block break-words font-display text-[21px] font-bold leading-tight text-ink">{p.nom_client}</span>
                   {LABEL_TYPE_CHANTIER[p.type_chantier ?? "autre"] && (
-                    <span className="block text-[15px] text-steel">{LABEL_TYPE_CHANTIER[p.type_chantier ?? "autre"]}</span>
+                    <span className="mt-0.5 block text-[16px] text-steel">{LABEL_TYPE_CHANTIER[p.type_chantier ?? "autre"]}</span>
                   )}
                 </span>
                 <IconeChevron className="h-4 w-4 shrink-0 text-steel" />

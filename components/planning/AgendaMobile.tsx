@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { TYPES_CHANTIER_METEO_SENSIBLES, type RisqueMeteoJour } from "@/lib/meteo";
 import { FeuilleMessageClient } from "@/components/projet/FeuilleMessageClient";
-import { IconeCalendrier, IconeChevron, IconeCloche, IconeCoche, IconePlus } from "@/components/projet/icones";
-import { BOUTON_CREUX, BOUTON_ICONE, BOUTON_TEXTE, CARTE, FOCUS, TUILE_ICONE } from "@/components/ui/recettes";
+import { IconeChevron, IconeCoche, IconePlus } from "@/components/projet/icones";
+import { BOUTON_ICONE, BOUTON_PLEIN, BOUTON_TEXTE, FOCUS } from "@/components/ui/recettes";
 import { ActionsRendezVous } from "./ActionsRendezVous";
 import { ChoisirChantier } from "./ChoisirChantier";
 import { FeuillePlanifier, TracePlanifie, type ProjetAPlanifier } from "./FeuillePlanifier";
@@ -16,7 +16,6 @@ import {
   ajouterJours,
   cleParis,
   grouperParJour,
-  jourCourt,
   jourEnLettres,
   libelleFenetre,
   numeroDuJour,
@@ -98,84 +97,77 @@ export function AgendaMobile({
   return (
     <div>
       {/* Les sept jours d'avant, les sept jours d'après, et le retour à aujourd'hui. */}
-      <div className="flex items-center gap-1">
-        <Link
-          href={`/dashboard/planning?semaine=${offset - 1}`}
-          aria-label="Les sept jours précédents"
-          className={BOUTON_ICONE}
-        >
-          <IconeChevron className="h-5 w-5 rotate-180" />
+      <div className="flex items-center gap-1 rounded-full bg-surface p-1">
+        <Link href={`/dashboard/planning?semaine=${offset - 1}`} aria-label="Les sept jours précédents" className={BOUTON_ICONE}>
+          <IconeChevron className="h-6 w-6 rotate-180" />
         </Link>
-        <p className="min-w-0 flex-1 text-center text-[17px] font-semibold text-ink">
+        <p className="min-w-0 flex-1 text-center font-display text-[20px] font-bold leading-tight text-ink">
           {libelleFenetre(cles[0], cles[cles.length - 1])}
         </p>
-        <Link
-          href={`/dashboard/planning?semaine=${offset + 1}`}
-          aria-label="Les sept jours suivants"
-          className={BOUTON_ICONE}
-        >
-          <IconeChevron className="h-5 w-5" />
+        <Link href={`/dashboard/planning?semaine=${offset + 1}`} aria-label="Les sept jours suivants" className={BOUTON_ICONE}>
+          <IconeChevron className="h-6 w-6" />
         </Link>
       </div>
 
       {offset !== 0 && (
-        <Link href="/dashboard/planning" className={`-ml-3 ${BOUTON_TEXTE}`}>
+        <Link href="/dashboard/planning" className={`mt-1 ${BOUTON_TEXTE}`}>
           Revenir à aujourd&apos;hui
         </Link>
       )}
 
       <TracePlanifie texte={trace} />
 
-      <div className="mt-3 flex flex-col gap-3">
-        {groupes.map((g) => {
+      <div className="mt-2 flex flex-col gap-2">
+        {groupes.map((g, rang) => {
           const premier = g.cles[0];
           const vide = g.evenements.length === 0;
           const estAujourdhui = g.cles.includes(aujourdhui);
           const fondu = g.cles.length === 2;
-          const mot = fondu
-            ? `${jourCourt(g.cles[0]).replace(".", "")}–${jourCourt(g.cles[1]).replace(".", "")}`
-            : premier === aujourdhui
-            ? "Auj."
-            : premier === demain
-            ? // 22/10 (panel) — « Dem. » se lisait « dimanche ».
-              "Demain"
-            : capitale(jourCourt(premier));
           const numero = fondu ? `${numeroDuJour(g.cles[0])}–${numeroDuJour(g.cles[1])}` : String(numeroDuJour(premier));
           const libelle = fondu
             ? `${jourEnLettres(g.cles[0])} et ${jourEnLettres(g.cles[1])}`
             : `${premier === aujourdhui ? "Aujourd'hui, " : ""}${jourEnLettres(premier)}`;
+          // 29/12 (« Le fil ») : le jour s'écrit en toutes lettres, en
+          // affiche. Aujourd'hui est noir ; un jour libre, une ligne claire.
+          const enLettres = capitale(jourEnLettres(premier).split(" ")[0]);
+          const mot = fondu ? "Week-end" : premier === aujourdhui ? "Aujourd'hui" : premier === demain ? "Demain" : enLettres;
+
+          if (vide && !estAujourdhui)
+            return (
+              <section key={premier} aria-label={libelle}>
+                <LigneVide mot={mot} numero={numero} libelle={libelle} surPlanifier={() => setJourAPlanifier(g.cles[0])} />
+              </section>
+            );
 
           return (
-            // Design v3 (24/10) : la colonne du jour passe à 56 px, pour que
-            // « Demain » et « sam–dim » tiennent en 13 px (plus de 12 px).
-            <section key={premier} aria-label={libelle} className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2">
-              {/* Le repère du jour, à hauteur de la première ligne.
-                  Design v3 (25/10) : calé en haut (self-start) ; centré sur
-                  toute la hauteur, « Mar. 27 » flottait au milieu d'une
-                  carte haute, à l'écart des autres jours. */}
-              <div className={`flex flex-col items-center justify-center self-start ${vide ? "min-h-14" : "min-h-16"}`}>
-                <span className={`font-semibold text-steel ${mot.length > 4 ? "text-[13px]" : "text-sm"}`}>{mot}</span>
-                {/* Design v3 (25/10) : aujourd'hui, un rond à l'encre, la même
-                    forme que sur la grille de l'ordinateur (plus un carré
-                    arrondi ici et un rond là-bas). */}
-                <span
-                  className={`font-display font-semibold tabular-nums ${fondu ? "text-base" : "text-xl"} ${
-                    estAujourdhui ? "mt-0.5 inline-grid h-9 min-w-[2.25rem] place-items-center rounded-full bg-ink px-2 text-paper" : "text-ink"
-                  }`}
-                >
-                  {numero}
-                </span>
+            <section
+              key={premier}
+              aria-label={libelle}
+              style={{ "--i": Math.min(rang, 4) } as React.CSSProperties}
+              className={`arrive rounded-[28px] rounded-bl-[8px] p-2 ${estAujourdhui ? "sur-nuit bg-nuit text-white" : "sur-client bg-client text-ink"}`}
+            >
+              <div className="flex items-end justify-between gap-3 px-3 pb-4 pt-3">
+                <h2 className="font-display text-[clamp(2.4rem,11.5vw,3.5rem)] font-extrabold leading-[0.88] tracking-[-0.05em]">{mot}</h2>
+                <p className="shrink-0 font-display text-[clamp(2.4rem,11.5vw,3.5rem)] font-extrabold leading-[0.88] tracking-[-0.05em] tabular-nums">{numero}</p>
               </div>
-
               {vide ? (
-                <LigneVide libelle={libelle} surPlanifier={() => setJourAPlanifier(g.cles[0])} />
+                <button
+                  type="button"
+                  onClick={() => setJourAPlanifier(g.cles[0])}
+                  aria-label={`Planifier le ${libelle}`}
+                  className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-[22px] rounded-bl-[6px] bg-pret px-5 text-left font-display text-[20px] font-bold text-[#0e1512] ${FOCUS}`}
+                >
+                  Libre. Planifier un chantier
+                  <IconePlus className="h-6 w-6" />
+                </button>
               ) : (
-                <ul className="flex min-w-0 flex-col gap-2">
+                <ul className="flex min-w-0 flex-col gap-1.5">
                   {g.evenements.map((e) => (
                     <li key={e.id}>
                       <LigneRendezVous
                         evenement={e}
                         meteo={meteoDe(e)}
+                        nuit={estAujourdhui}
                         surOuvrir={() => setOuvert(e)}
                         surPrevenir={() => setAPrevenir(e)}
                       />
@@ -222,35 +214,39 @@ export function AgendaMobile({
   );
 }
 
-/** Un jour sans rien : une phrase et un « + ». Toute la ligne est la cible. */
-function LigneVide({ libelle, surPlanifier }: { libelle: string; surPlanifier: () => void }) {
+/** Un jour sans rien : son nom, et un « + ». Toute la ligne est la cible. */
+function LigneVide({ mot, numero, libelle, surPlanifier }: { mot: string; numero: string; libelle: string; surPlanifier: () => void }) {
   return (
     <button
       type="button"
       onClick={surPlanifier}
       aria-label={`Planifier le ${libelle}`}
-      // Design v3 : un jour libre se fait discret (une ligne légère, pas une
-      // carte) ; les vrais rendez-vous ressortent.
-      className={`flex min-h-12 w-full items-center gap-3 rounded-[14px] pl-4 pr-2 text-left active:bg-ink/[0.06] ${FOCUS}`}
+      className={`flex min-h-16 w-full items-center gap-3 rounded-[28px] rounded-bl-[8px] pl-5 pr-3 text-left ring-[2.5px] ring-inset ring-client active:bg-ink/10 ${FOCUS}`}
     >
-      <span className="min-w-0 flex-1 text-[15px] text-steel">Libre</span>
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper-warm text-ink">
-        <IconePlus className="h-5 w-5" />
+      <span className="font-display text-[24px] font-extrabold leading-none tracking-[-0.03em] text-ink">
+        {mot} <span className="tabular-nums">{numero}</span>
+      </span>
+      <span className="min-w-0 flex-1 text-[17px] text-steel">Libre</span>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-client text-ink">
+        <IconePlus className="h-6 w-6" />
       </span>
     </button>
   );
 }
 
-/** Une ligne : le client, puis l'heure, le quoi, le où. Toute la ligne ouvre
- *  le rendez-vous ; la météo à risque ajoute « Prévenir le client » dessous. */
+/** Un rendez-vous : l'heure en grand, le client, le quoi, le où. Toute la
+ *  bulle l'ouvre ; la météo à risque ajoute « Prévenir le client » dessous. */
 function LigneRendezVous({
   evenement: e,
   meteo,
+  nuit = false,
   surOuvrir,
   surPrevenir,
 }: {
   evenement: EvenementAvecProjet;
   meteo?: RisqueMeteoJour;
+  /** Posé sur le panneau noir d'aujourd'hui. */
+  nuit?: boolean;
   surOuvrir: () => void;
   surPrevenir: () => void;
 }) {
@@ -262,50 +258,41 @@ function LigneRendezVous({
   const detail = [quoi, e.demandes?.adresse_client].filter(Boolean).join(" · ");
 
   return (
-    <div className={`flex min-h-16 flex-col overflow-hidden ${CARTE}`}>
+    <div className={`overflow-hidden rounded-[22px] rounded-bl-[6px] ${fait ? "sur-vous bg-envoi text-white" : nuit ? "bg-paper-warm text-ink" : "bg-paper text-ink"}`}>
       <button
         type="button"
         onClick={surOuvrir}
-        className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left active:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+        className="flex w-full min-w-0 items-start gap-3 px-4 py-4 text-left active:bg-ink/10 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink"
       >
-        {/* Design v3 (24/10) : la tuile d'icône neutre ; la couleur reste
-            pour ce qui a un sens (la météo). */}
-        <span aria-hidden className={TUILE_ICONE}>
-          {e.type === "rendez_vous" ? <IconeCalendrier className="h-5 w-5" /> : <IconeCloche className="h-5 w-5" />}
+        <span className="w-[5.4rem] shrink-0 whitespace-nowrap font-display text-[27px] font-extrabold leading-[0.95] tracking-[-0.05em] tabular-nums text-ink">
+          {heure(e.date_heure)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`line-clamp-2 break-words text-[17px] font-semibold leading-snug text-ink [hyphens:none] ${fait ? "line-through" : ""}`}>
+          <span className={`line-clamp-2 break-words font-display text-[22px] font-bold leading-[1.08] text-ink [hyphens:none] ${fait ? "line-through decoration-2" : ""}`}>
             {sansCoupureAuTrait(qui ?? e.titre)}
           </span>
-          {/* Design v3 (24/10) : le quoi et le où sur deux lignes au plus,
-              plutôt qu'une ligne coupée (« Chantier toit… »). */}
-          <span className="line-clamp-2 text-[15px] text-steel">
-            <span className="tabular-nums text-ink">{heure(e.date_heure)}</span>
-            {fait && " · Fait"}
-            {detail && ` · ${detail}`}
-          </span>
-          {/* 22/10 (panel) — sur sa propre ligne : à côté de l'heure, il
-              finissait coupé (« Météo à risqu… »). */}
-          {risque && <span className="block text-[15px] font-semibold text-signal-fonce">Météo à risque</span>}
+          {detail && <span className="mt-1 line-clamp-2 text-[16px] leading-snug text-steel">{detail}</span>}
+          {fait && <span className="mt-1 block font-display text-[17px] font-bold">Fait</span>}
+          {risque && (
+            <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-pret px-3 py-1.5 font-display text-[16px] font-bold leading-none text-[#0e1512]">Météo à risque</span>
+          )}
         </span>
         {fait ? (
-          <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-succes-fond text-succes">
-            <IconeCoche className="h-4 w-4" />
+          <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-envoi">
+            <IconeCoche className="h-5 w-5" />
           </span>
         ) : (
-          <IconeChevron className="h-4 w-4 shrink-0 text-steel" />
+          <IconeChevron className="mt-1 h-5 w-5 shrink-0 text-ink" />
         )}
       </button>
-      {/* Design v3 (24/10) : « Prévenir le client » n'est plus une colonne à
-          filet vertical mais une pastille creuse sous le texte, alignée sur
-          lui. Deux cibles distinctes, jamais imbriquées. */}
+      {/* Deux cibles distinctes, jamais imbriquées. */}
       {risque && e.demande_id && (
-        <div className="pb-3 pl-[4.25rem] pr-4">
+        <div className="px-4 pb-4">
           <button
             type="button"
             onClick={surPrevenir}
             aria-label={`Prévenir le client${qui ? ` ${qui}` : ""} : météo à risque`}
-            className={BOUTON_CREUX}
+            className={`w-full ${BOUTON_PLEIN}`}
           >
             Prévenir le client
           </button>

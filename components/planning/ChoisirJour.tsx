@@ -105,12 +105,12 @@ export function ChoisirJour({
                 // Design v3 (24/10) : un choix se lit comme un champ (contour
                 // fin `contour` depuis le 25/10, à l'encre une fois choisi) ; le détail du jour
                 // tient sur deux lignes au plus au lieu d'être coupé.
-                className={`flex min-h-12 w-full items-center gap-3 rounded-[14px] bg-surface px-4 py-2 text-left motion-safe:transition-colors active:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                className={`flex min-h-[3.75rem] w-full items-center gap-3 rounded-[22px] rounded-bl-[6px] bg-surface px-5 py-2 text-left motion-safe:transition-colors active:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
                   choisi ? "ring-2 ring-inset ring-ink" : "ring-1 ring-inset ring-contour"
                 }`}
               >
-                <span className="w-24 shrink-0 text-base font-semibold text-ink">{libelleChoix(cle, aujourdhui)}</span>
-                <span className="line-clamp-2 min-w-0 flex-1 text-sm text-steel">
+                <span className="w-28 shrink-0 font-display text-[20px] font-bold leading-tight text-ink">{libelleChoix(cle, aujourdhui)}</span>
+                <span className="line-clamp-2 min-w-0 flex-1 text-[16px] leading-snug text-steel">
                   {pris === null ? (
                     <span aria-hidden className="block h-4 w-24 rounded-full bg-paper-warm" />
                   ) : gene ? (
@@ -123,11 +123,11 @@ export function ChoisirJour({
                 </span>
                 <span
                   aria-hidden
-                  className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${
+                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${
                     choisi ? "border-ink bg-ink" : "border-steel"
                   }`}
                 >
-                  {choisi && <span className="h-1.5 w-1.5 rounded-full bg-paper" />}
+                  {choisi && <span className="h-2.5 w-2.5 rounded-full bg-paper" />}
                 </span>
               </button>
             </li>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { EnTetePage } from "@/components/ui/EnTetePage";
+import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
 import { BOUTON_CREUX, BOUTON_ICONE, BOUTON_PLEIN } from "@/components/ui/recettes";
 import { IconeChevron, IconeCoche } from "@/components/projet/icones";
 import { GrilleAgenda } from "@/components/planning/GrilleAgenda";
@@ -105,13 +105,13 @@ export default async function PlanningPage({
   const libelleSemaine = `${numeroDuJour(premier)}\u00a0${nomDuMois(premier)} —\u00a0${numeroDuJour(dernier)}\u00a0${nomDuMois(dernier)}`;
 
   return (
-    <div className="mx-auto px-4 pt-5 pb-8 sm:p-8 max-w-5xl lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
+    <div className={CLASSE_PAGE_LARGE}>
       <PlanifierDepuisLien projet={projetAPlanifier} />
 
       {searchParams.rdvCree === "1" && (
         // Design v3 (24/10) : teinte opaque (succes-fond), plus de contour ni d'encre pâlie.
-        <div className="mb-4 flex items-start gap-3 rounded-[20px] bg-succes-fond px-4 py-3 text-[15px] text-ink">
-          <IconeCoche className="mt-0.5 h-5 w-5 shrink-0 text-succes" />
+        <div className="sur-vous mb-3 flex items-start gap-3 rounded-[26px] rounded-br-[7px] bg-envoi px-5 py-4 font-display text-[19px] font-bold leading-snug text-white">
+          <IconeCoche className="mt-0.5 h-6 w-6 shrink-0" />
           <p>Un rendez-vous a été ajouté au planning à partir du message du client.</p>
         </div>
       )}
@@ -131,7 +131,7 @@ export default async function PlanningPage({
               aria-label="Semaine précédente"
               className={`hidden lg:grid ${BOUTON_ICONE}`}
             >
-              <IconeChevron className="h-5 w-5 rotate-180" />
+              <IconeChevron className="h-6 w-6 rotate-180" />
             </Link>
             <Link href="/dashboard/planning" className={`hidden lg:inline-flex ${BOUTON_CREUX}`}>
               Aujourd&apos;hui
@@ -141,7 +141,7 @@ export default async function PlanningPage({
               aria-label="Semaine suivante"
               className={`hidden lg:grid ${BOUTON_ICONE}`}
             >
-              <IconeChevron className="h-5 w-5" />
+              <IconeChevron className="h-6 w-6" />
             </Link>
             <Link href="/dashboard/planning/nouveau" className={BOUTON_PLEIN}>
               + Ajouter
@@ -155,7 +155,7 @@ export default async function PlanningPage({
           13/10 — à partir de 1024 px : en dessous, avec la barre latérale,
           chaque jour de la grille n'avait que 60 à 100 px de large. */}
       <div className="lg:hidden">
-        <div className="mt-3">
+        <div className="-mx-1 mt-3">
           <AgendaMobile key={offset} jours={joursGlissants} evenements={dans(glissante)} meteoParJour={alertesMeteo} offset={offset} />
         </div>
       </div>
@@ -166,8 +166,8 @@ export default async function PlanningPage({
             (GrilleAgenda, LEGENDE, en jetons) et ne prenait pas les mêmes
             couleurs : retirée. Reste la phrase météo, quand elle sert. */}
         {Object.values(alertesMeteo).some((m) => m.risque) && (
-          <p className="mt-5 text-[15px] text-steel">
-            <span className="font-semibold text-signal-fonce">Météo à risque</span> sur un chantier extérieur&nbsp;:
+          <p className="mt-4 inline-block rounded-[24px] rounded-bl-[7px] bg-pret px-5 py-3 text-[17px] text-[#0e1512]">
+            <span className="font-display font-bold">Météo à risque</span> sur un chantier extérieur&nbsp;:
             cliquez le rendez-vous pour prévenir le client.
           </p>
         )}
@@ -177,7 +177,7 @@ export default async function PlanningPage({
             totalement nue sans confirmer que c'est bien "rien de prévu" et
             pas un chargement raté. */}
         {evenementsSemaine.length === 0 && (
-          <p className="mt-4 text-[15px] text-steel">Rien de prévu cette semaine.</p>
+          <p className="mt-4 font-display text-[21px] font-bold text-steel">Rien de prévu cette semaine.</p>
         )}
 
         <div className="mt-5">

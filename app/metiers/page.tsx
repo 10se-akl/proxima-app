@@ -1,7 +1,7 @@
 import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
 import Link from "@/components/marketing/fil/Lien";
-import { PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
+import { PageFil, Plan, Questions, TitrePage } from "@/components/marketing/fil/Fil";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FICHE_PAR_SLUG } from "@/lib/metiersPages";
 import { faqPage, filAriane, metaPage } from "@/lib/seo";
@@ -128,30 +128,30 @@ export default function PageMetiers() {
         </p>
       </TitrePage>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-familles">
-        <h2 id="titre-familles" className="fil-h2">
+      <section aria-labelledby="titre-familles">
+        <h2 id="titre-familles" className="sr-only">
           Choisissez le vôtre
         </h2>
         <div className="fil-familles">
           {FAMILLES.map((famille) => (
-            <div key={famille.nom}>
-              <h3 className="fil-petit">{famille.nom}</h3>
-              <p className="fil-puces">
+            <Plan key={famille.nom} de="client">
+              <h3>{famille.nom}</h3>
+              <ul className="fil-index">
                 {famille.slugs.map((slug) => (
-                  <Link key={slug} href={`/metiers/${slug}`} className="fil-puce">
-                    {FICHE_PAR_SLUG[slug].nom}
-                  </Link>
+                  <li key={slug}>
+                    <Link href={`/metiers/${slug}`}>{FICHE_PAR_SLUG[slug].nom}</Link>
+                  </li>
                 ))}
-              </p>
-            </div>
+              </ul>
+            </Plan>
           ))}
         </div>
-        <p style={{ marginTop: 20 }}>
+        <p style={{ padding: "26px var(--fil-px)" }}>
           Votre métier n’y est pas&nbsp;? <Link href="/contact">Dites-le-nous</Link>.
         </p>
       </section>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-change">
+      <Plan de="compyo" etiquette="titre-change">
         <h2 id="titre-change" className="fil-h2">
           Ce qui change d’un métier à l’autre
         </h2>
@@ -163,9 +163,9 @@ export default function PageMetiers() {
             </div>
           ))}
         </div>
-      </section>
+      </Plan>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-faq">
+      <section className="fil-scene" aria-labelledby="titre-faq">
         <h2 id="titre-faq" className="fil-moment">
           À vous de demander
         </h2>

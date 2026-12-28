@@ -291,19 +291,35 @@ export function Questions({ liste, ouvertes = 0 }: { liste: readonly QuestionRep
   );
 }
 
-/** Une question en bulle grise, et une réponse posée sur la page : pour les
- *  réponses trop longues pour une bulle verte (données, bêta, à propos). */
+/** Une question à la taille de l'écran, et une réponse à lire à côté : pour
+ *  les pages où la réponse demande plus d'une phrase. */
 export function Longue({ question, children }: { question: string; children: React.ReactNode }) {
   return (
-    <div className="fil-longue">
-      <h2 className="fil-bulle fil-client fil-dit">{fr(question)}</h2>
+    <section className="fil-plan client fil-longue">
+      <h2 className="fil-grand">{fr(question)}</h2>
       <div className="fil-longue-texte">{children}</div>
-    </div>
+    </section>
   );
 }
 
 export function Longues({ children }: { children: React.ReactNode }) {
-  return <section className="fil-section fil-cadre fil-longues">{children}</section>;
+  return <div className="fil-pile">{children}</div>;
+}
+
+/** Une question du client et la réponse, côte à côte sur ordinateur. */
+export function Echange({ question, children }: { question: string; children: React.ReactNode }) {
+  return (
+    <div className="fil-duo egal">
+      <Plan de="client">
+        <div className="fil-dans">
+          <h2 className="fil-grand">{fr(question)}</h2>
+        </div>
+      </Plan>
+      <Plan de="vous">
+        <div className="fil-dans fil-lire">{children}</div>
+      </Plan>
+    </div>
+  );
 }
 
 /** Une section de texte à lire, sans bulle. */

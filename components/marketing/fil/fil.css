@@ -151,7 +151,7 @@
 
 /* ---- le titre d'une page : la question, à la taille de l'écran ---- */
 .fil-tete{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fil-g)}
-.fil-tete .fil-plan.client{min-height:min(58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-block:18px clamp(24px,3.6vw,60px)}
+.fil-tete .fil-plan.client{min-height:clamp(270px,44svh,620px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-block:18px clamp(24px,3.6vw,60px)}
 .fil-tete .fil-question{font:800 clamp(46px,13.4vw,72px)/.92 var(--fil-titre);letter-spacing:-.042em;text-wrap:balance;max-width:11em}
 .fil-tete .fil-plan.vous{margin-left:clamp(0px,14vw,300px);padding-block:clamp(22px,3vw,52px) clamp(26px,3.4vw,58px)}
 .fil-tete .fil-reponse{font:800 clamp(33px,9vw,46px)/.98 var(--fil-titre);letter-spacing:-.034em;text-wrap:balance;display:block}
@@ -169,7 +169,8 @@
 .fil-page :is(.fil-prose,.fil-grille) h3{font-size:clamp(25px,2.2vw,36px);line-height:1.05}
 .fil-grille{display:grid;gap:var(--fil-g);margin-top:clamp(20px,3vw,44px)}
 .fil-grille>*{border-radius:clamp(26px,2.8vw,42px) clamp(26px,2.8vw,42px) clamp(26px,2.8vw,42px) 9px;background:var(--fil-client);padding:clamp(22px,2.6vw,42px)}
-.fil-grille p{margin-top:10px}
+.fil-grille p{margin-top:10px;font-size:clamp(18px,1.5vw,24px)}
+.fil-plan.compyo .fil-grille>*{background:#fff;color:#101613}
 .fil-page .fil-lien-seul{display:inline-flex;align-items:center;min-height:48px;font-weight:600}
 
 /* ---- des réponses à ouvrir : la question grise, la réponse verte ---- */
@@ -223,10 +224,12 @@
 .fil-familles{display:grid;gap:var(--fil-g)}
 
 /* ---- une question, et une réponse trop longue pour une bulle ---- */
-.fil-longues{display:grid;gap:clamp(44px,6vw,110px)}
-.fil-longue{display:grid;gap:18px}
-.fil-longue-texte{display:grid;gap:16px;max-width:42rem;margin-left:clamp(4px,2.6vw,34px)}
+.fil-pile{display:flex;flex-direction:column;gap:var(--fil-g)}
+.fil-longue{display:grid;gap:22px clamp(30px,6vw,110px);align-items:start}
+.fil-longue-texte{display:grid;gap:16px;max-width:27em;font-size:clamp(19px,1.75vw,28px);line-height:1.44}
 .fil-longue-texte ul{display:grid;gap:8px;padding-left:1.2em;list-style:disc}
+.fil-lire{font-size:clamp(21px,2.2vw,36px);line-height:1.34}
+.fil-liste.fil-lire{font-size:clamp(20px,1.75vw,28px)}
 .fil-page h2.fil-dit{font-weight:800;font-size:var(--fil-moyen);line-height:1.02}
 
 /* ---- un compte : créer, se connecter, mot de passe ---- */
@@ -268,6 +271,7 @@ button.fil-jour.libre:hover{background:rgb(255 255 255/.5)}
  .fil-idees{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:900px){
+ .fil-tete .fil-plan.client{min-height:min(58svh,620px)}
  .fil-page .fil-phrase{font-size:clamp(54px,6.6vw,118px);line-height:1.03}
  .fil-affiche{grid-template-rows:repeat(3,1fr);min-height:min(calc(100svh - 76px),1000px)}
  .fil-affiche .fil-plan{flex-direction:row;align-items:center;gap:clamp(24px,3vw,60px)}
@@ -295,8 +299,8 @@ button.fil-jour.libre:hover{background:rgb(255 255 255/.5)}
  .fil-saisie-barre .fil-bouton{min-height:76px;padding-inline:40px;font-size:25px;border-radius:40px 40px 10px 40px}
  .fil-haut-de-page .fil-saisie-barre{transform:none}
  .fil-coupe{display:block}
- .fil-longue{grid-template-columns:minmax(0,1fr) minmax(0,42rem);gap:14px 70px;align-items:start}
- .fil-page .fil-longue-texte{margin:14px 0 0}
+ .fil-longue{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fil-page .fil-longue-texte{margin-top:10px}
  .fil-grille.trois{grid-template-columns:repeat(3,1fr)}
  .fil-compte.deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--fil-g)}
  .fil-compte.deux>.fil-entete{grid-column:1/-1}
@@ -338,3 +342,37 @@ button.fil-jour.libre:hover{background:rgb(255 255 255/.5)}
 .fil-plan.geste.parti{color:#fff;border-bottom-left-radius:var(--fil-r);border-bottom-right-radius:10px}
 .fil-plan.geste.parti::before{clip-path:circle(150% at var(--x,20%) var(--y,80%))}
 @media(prefers-reduced-motion:no-preference){.fil-plan.geste.parti::before{transition:clip-path .65s cubic-bezier(.3,.6,.2,1)}}
+/* ---- fonctionnalités : la phrase de l'artisan, puis l'écran ---- */
+.fil-fonction{display:grid;gap:var(--fil-g);scroll-margin-top:76px}
+.fil-fonction ul{display:grid;gap:10px;padding-left:1.1em;list-style:disc;max-width:30em}
+.fil-fonction .fil-plan.compyo{padding-bottom:0}
+.fil-fonction .fil-cote{align-items:end}
+.fil-fonction .fil-dans{padding-bottom:clamp(8px,6vw,104px);align-content:start;align-self:start}
+.fil-fonction .fil-ecran{margin-bottom:0;height:clamp(420px,42vw,660px);border-radius:clamp(26px,2.6vw,40px) clamp(26px,2.6vw,40px) 0 0}
+.fil-fonction .fil-ecran.bas{height:auto;align-self:center;border-radius:clamp(26px,2.6vw,40px);margin-bottom:clamp(30px,6vw,104px);padding:0}
+/* ---- les listes en très grand (métiers, outils) ---- */
+.fil-index{list-style:none;padding:0;margin:0}
+.fil-page .fil-index a{display:flex;align-items:center;min-height:56px;padding-block:4px;font:800 clamp(35px,9.4vw,52px)/1.04 var(--fil-titre);letter-spacing:-.038em;text-decoration:none;transition:transform .2s ease}
+.fil-page .fil-index a:hover{transform:translateX(14px);text-decoration:none}
+.fil-familles .fil-plan{padding-block:clamp(26px,3.6vw,60px)}
+.fil-familles .fil-plan:hover{background:var(--fil-pret);color:#101613}
+.fil-familles h3{font:600 clamp(17px,1.4vw,21px)/1.4 var(--fil-texte)!important;letter-spacing:0!important;margin-bottom:14px}
+.fil-outil-corps{display:grid;gap:16px clamp(24px,4vw,70px)}
+.fil-outil-corps b{display:block;margin-bottom:4px;font:700 clamp(21px,1.7vw,27px)/1.2 var(--fil-titre)}
+.fil-chiffre{font:800 clamp(120px,40vw,200px)/.8 var(--fil-titre);letter-spacing:-.06em}
+@media(min-width:900px){
+ .fil-chiffre{font-size:clamp(200px,24vw,440px)}
+ .fil-page .fil-index a{font-size:clamp(46px,4.5vw,82px);min-height:0;padding-block:2px}
+ .fil-familles{grid-template-columns:1fr 1fr}
+ .fil-familles .fil-plan:last-child:nth-child(odd){grid-column:1/-1}
+ .fil-outil-corps{grid-template-columns:1.2fr 1fr 1fr;align-items:start}
+ .fil-duo.trois{grid-template-columns:repeat(3,1fr)}
+ .fil-fonction{grid-template-columns:5fr 8fr}
+ .fil-fonction:nth-child(even){grid-template-columns:8fr 5fr}
+ .fil-fonction:nth-child(even)>.client{order:2}
+ .fil-fonction>.client .fil-dans{position:sticky;top:110px;align-content:start;height:auto}
+ .fil-fonction>.client{overflow:visible}
+ .fil-fonction .fil-cote{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+}
+.fil-installe{max-width:none;padding:0}
+.fil-installe>div,.fil-installe>details{border:0;box-shadow:none;border-radius:clamp(26px,2.8vw,42px)}

@@ -2,7 +2,7 @@ import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
 import Link from "@/components/marketing/fil/Lien";
 import { notFound } from "next/navigation";
-import { Bulle, Dit, Fil, INSCRIPTION, Moment, PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
+import { INSCRIPTION, PageFil, Plan, Questions, Scene, TitrePage } from "@/components/marketing/fil/Fil";
 import { CONTENUS_METIERS } from "@/components/marketing/metiers/contenusMetiers";
 import { DevisExemple } from "@/components/marketing/fil/DevisExemple";
 import { EXEMPLES_METIERS } from "@/components/marketing/metiers/exemplesMetiers";
@@ -125,42 +125,52 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
         </div>
       </TitrePage>
 
-      <Fil etiquette="Un chantier, message après message">
-        <Moment>{heure ? fr(heure) : "Un exemple"}</Moment>
-        <Bulle de="client" qui="Un client">
-          <Dit>{fr(MESSAGES_METIERS[fiche.id])}</Dit>
-        </Bulle>
-        {vitrine && (
-          <Bulle de="note" qui="Sur place, vous dictez">
-            <p>«&nbsp;{fr(vitrine.dictee)}&nbsp;»</p>
-          </Bulle>
-        )}
+      <Scene quand={heure || "Un exemple"}>
+        <div className={vitrine ? "fil-duo inverse" : "fil-pile"}>
+          <Plan de="client">
+            <div className="fil-dans">
+              <span className="fil-qui">Un client</span>
+              <p className="fil-grand">{fr(MESSAGES_METIERS[fiche.id])}</p>
+            </div>
+          </Plan>
+          {vitrine && (
+            <Plan de="note">
+              <div className="fil-dans">
+                <span className="fil-qui">Sur place, vous dictez</span>
+                <p className="fil-moyen">«&nbsp;{fr(vitrine.dictee)}&nbsp;»</p>
+              </div>
+            </Plan>
+          )}
+        </div>
         {exemple && (
-          <>
-            <Bulle de="compyo" large>
-              <h2>Avant de chiffrer, Compyo vous rappelle de vérifier&nbsp;:</h2>
-              <ul>
-                {exemple.checklist.map((question) => (
-                  <li key={question}>{fr(question)}</li>
-                ))}
-              </ul>
-            </Bulle>
-            <Bulle de="compyo" large>
-              <h2>Le devis est préparé. Les&nbsp;prix, ce sont les vôtres.</h2>
-              <p>{fr(exemple.chantier)}</p>
-              <DevisExemple lignes={exemple.lignes} tvaPct={exemple.tvaPct} />
-              <p>Un exemple, pas un tarif&nbsp;: dans Compyo, vous réglez vos prix.</p>
-            </Bulle>
-          </>
+          <div className="fil-duo egal">
+            <Plan de="compyo">
+              <div className="fil-dans" style={{ alignContent: "start" }}>
+                <h2 className="fil-grand">Avant de chiffrer, Compyo vous rappelle de vérifier&nbsp;:</h2>
+                <ul className="fil-liste fil-lire">
+                  {exemple.checklist.map((question) => (
+                    <li key={question}>{fr(question)}</li>
+                  ))}
+                </ul>
+              </div>
+            </Plan>
+            <Plan de="compyo">
+              <div className="fil-dans" style={{ alignContent: "start" }}>
+                <h2 className="fil-grand">Le devis est préparé. Les&nbsp;prix, ce sont les vôtres.</h2>
+                <DevisExemple titre="Devis" pour={fr(exemple.chantier)} lignes={exemple.lignes} tvaPct={exemple.tvaPct} />
+                <p>Un exemple, pas un tarif&nbsp;: dans Compyo, vous réglez vos prix.</p>
+              </div>
+            </Plan>
+          </div>
         )}
-        <Bulle de="vous">
-          <h2>Vous relisez. Vous envoyez.</h2>
-        </Bulle>
-      </Fil>
+        <Plan de="vous">
+          <h2 className="fil-geant">Vous relisez. Vous envoyez.</h2>
+        </Plan>
+      </Scene>
 
       {contenu && (
-        <section className="fil-section fil-cadre" aria-labelledby="titre-change">
-          <h2 id="titre-change" className="fil-h2">
+        <section className="fil-section" aria-labelledby="titre-change">
+          <h2 id="titre-change" className="fil-h2" style={{ paddingInline: "var(--fil-px)" }}>
             Ce que ça change
           </h2>
           <div className="fil-grille trois">
@@ -175,8 +185,8 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
       )}
 
       {contenu && (
-        <section className="fil-section fil-cadre" aria-labelledby="titre-faq">
-          <h2 id="titre-faq" className="fil-moment">
+        <section className="fil-scene" aria-labelledby="titre-faq">
+          <h2 id="titre-faq" className="fil-moment" style={{ marginTop: 0 }}>
             À vous de demander
           </h2>
           <Questions liste={contenu.faq} />

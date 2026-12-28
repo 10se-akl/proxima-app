@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { PageFil, Plan, TitrePage } from "@/components/marketing/fil/Fil";
 import { AssistantInstallation } from "@/components/pwa/AssistantInstallation";
 
 // ============================================================
@@ -30,9 +30,9 @@ export default function InstallerPage() {
           vos projets.
         </p>
       </TitrePage>
-      <div style={{ paddingBlock: "20px 56px" }}>
+      <Plan de="compyo">
         <AssistantInstallation />
-      </div>
+      </Plan>
     </PageFil>
   );
 }

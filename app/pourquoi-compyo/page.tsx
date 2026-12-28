@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { Bulle, Dit, Fil, Moment, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { Echange, PageFil, Photo, Plan, Scene, TitrePage } from "@/components/marketing/fil/Fil";
 
 export const metadata: Metadata = metaPage({
   titre: "Pourquoi Compyo ? Pas pour vous remplacer",
@@ -43,50 +43,46 @@ export default function PourquoiCompyoPage() {
         <p className="fil-accroche">Compyo travaille avec les artisans. Pas à leur place.</p>
       </TitrePage>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-ennuis">
-        <h2 id="titre-ennuis" className="fil-h2">
-          Ce n’est pas le métier qui est dur. C’est tout ce qui l’entoure.
-        </h2>
-        <div className="fil-grille">
-          {ENNUIS.map((e) => (
-            <div key={e.titre}>
-              <h3>{e.titre}</h3>
-              <p>{e.texte}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="fil-duo">
+        <Photo nom="depart" grand={1000} cadrage="50% 20%" alt="Un artisan descend de sa camionnette, le matin." />
+        <Plan de="nuit" etiquette="titre-ennuis">
+          <div className="fil-dans">
+            <h2 id="titre-ennuis" className="fil-geant">
+              Ce n’est pas le métier qui est dur.
+            </h2>
+            <p className="fil-moyen">C’est tout ce qui l’entoure.</p>
+          </div>
+        </Plan>
+      </div>
+      <div className="fil-grille" style={{ marginTop: 0 }}>
+        {ENNUIS.map((e) => (
+          <div key={e.titre}>
+            <h3>{e.titre}</h3>
+            <p>{e.texte}</p>
+          </div>
+        ))}
+      </div>
 
-      <Fil etiquette="Ce que Compyo ne décide jamais">
-        <Moment>Ce que Compyo ne décide jamais</Moment>
-        <Bulle de="client">
-          <Dit>Le prix, c’est l’IA qui le fixe&nbsp;?</Dit>
-        </Bulle>
-        <Bulle de="vous">
+      <Scene quand="Ce que Compyo ne décide jamais">
+        <Echange question="Le prix, c’est l’IA qui le fixe ?">
           <p>
-            Non. Les prix sortent d’un calcul fixe, à partir des postes et des règles que vous définissez. L’IA
-            propose les postes, jamais leur montant.
+            Non. Les prix sortent d’un calcul fixe, à partir des postes et des règles que vous définissez. L’IA propose
+            les postes, jamais leur montant.
           </p>
-        </Bulle>
-        <Bulle de="client">
-          <Dit>Et si elle se trompe&nbsp;?</Dit>
-        </Bulle>
-        <Bulle de="vous">
+        </Echange>
+        <Echange question="Et si elle se trompe ?">
           <p>
             Vous le voyez avant le client. Devis, messages, résumés&nbsp;: tout reste une proposition que vous corrigez,
             ajustez ou refusez avant l’envoi.
           </p>
-        </Bulle>
-        <Bulle de="client">
-          <Dit>Alors il me reste quoi&nbsp;?</Dit>
-        </Bulle>
-        <Bulle de="vous">
+        </Echange>
+        <Echange question="Alors il me reste quoi ?">
           <p>
-            Votre métier. Lire un chantier, parler au client, décider. Compyo s’occupe de ressaisir, de retrouver et
-            de se souvenir.
+            Votre métier. Lire un chantier, parler au client, décider. Compyo s’occupe de ressaisir, de retrouver et de
+            se souvenir.
           </p>
-        </Bulle>
-      </Fil>
+        </Echange>
+      </Scene>
     </PageFil>
   );
 }

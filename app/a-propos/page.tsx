@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import Link from "@/components/marketing/fil/Lien";
-import { Bulle, Fil, Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { Longue, Longues, PageFil, Plan, TitrePage } from "@/components/marketing/fil/Fil";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
@@ -50,13 +50,12 @@ export default function AProposPage() {
         </Longue>
       </Longues>
 
-      <Fil etiquette="La devise de Compyo">
-        <Bulle de="vous">
-          <h2>
-            Je ne veux pas remplacer les artisans. Je veux supprimer les tâches répétitives.
-          </h2>
-        </Bulle>
-      </Fil>
+      <Plan de="nuit">
+        <h2 className="fil-geant">Je ne veux pas remplacer les artisans.</h2>
+        <p className="fil-moyen" style={{ marginTop: 26 }}>
+          Je veux supprimer les tâches répétitives.
+        </p>
+      </Plan>
     </PageFil>
   );
 }

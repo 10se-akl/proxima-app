@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/marketing/fil/Lien";
 import { metaPage } from "@/lib/seo";
-import { INSCRIPTION, Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { INSCRIPTION, Longue, Longues, PageFil, Plan, TitrePage } from "@/components/marketing/fil/Fil";
 import { VotesIdees } from "@/components/marketing/fil/VotesIdees";
 import { IDEES_VOTEES } from "@/lib/ideesVotees";
 
@@ -31,6 +31,21 @@ export default function BetaPage() {
         </div>
       </TitrePage>
 
+      <div className="fil-duo egal">
+        <Plan de="compyo">
+          <div className="fil-dans">
+            <p className="fil-chiffre">0&nbsp;€</p>
+            <p className="fil-moyen">Pendant toute la bêta. Rien à résilier&nbsp;: sans carte, rien ne peut être prélevé.</p>
+          </div>
+        </Plan>
+        <Plan de="client">
+          <div className="fil-dans">
+            <p className="fil-chiffre">20</p>
+            <p className="fil-moyen">places, pas une de plus. Ensuite, une liste d’attente.</p>
+          </div>
+        </Plan>
+      </div>
+
       <Longues>
         <Longue question="Pourquoi une bêta ?">
           <p>
@@ -58,14 +73,15 @@ export default function BetaPage() {
         </Longue>
       </Longues>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-idees">
-        <h2 id="titre-idees" className="fil-h2">
-          Pas encore dans Compyo. Vous en pensez quoi&nbsp;?
-        </h2>
-        <p style={{ marginTop: 10, maxWidth: "34em" }}>
-          Ces trois idées n’existent pas encore. Un appui pour nous dire si elles vous serviraient, sans nom ni
-          e-mail.
-        </p>
+      <section className="fil-section" aria-labelledby="titre-idees">
+        <div style={{ paddingInline: "var(--fil-px)" }}>
+          <h2 id="titre-idees" className="fil-h2">
+            Pas encore dans Compyo. Vous en pensez quoi&nbsp;?
+          </h2>
+          <p style={{ marginTop: 14, maxWidth: "34em" }}>
+            Ces trois idées n’existent pas encore. Un appui pour nous dire si elles vous serviraient, sans nom ni e-mail.
+          </p>
+        </div>
         <VotesIdees idees={IDEES_VOTEES} />
       </section>
     </PageFil>

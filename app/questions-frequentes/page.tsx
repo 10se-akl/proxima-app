@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/marketing/fil/Lien";
-import { Moment, PageFil, Questions, TitrePage, type QuestionReponse } from "@/components/marketing/fil/Fil";
+import { PageFil, Plan, Questions, TitrePage, type QuestionReponse } from "@/components/marketing/fil/Fil";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPage, filAriane, metaPage } from "@/lib/seo";
 
@@ -176,19 +176,22 @@ export default function PageQuestionsFrequentes() {
       </TitrePage>
 
       {THEMES.map((theme) => (
-        <section key={theme.id} id={theme.id} className="fil-cadre fil-ancre" aria-label={theme.titre}>
+        <section key={theme.id} id={theme.id} className="fil-scene fil-ancre" aria-label={theme.titre}>
           <h2 className="fil-moment">{theme.titre}</h2>
           <Questions liste={theme.questions} />
         </section>
       ))}
 
-      <section className="fil-section fil-cadre">
-        <Moment>Autre chose&nbsp;?</Moment>
-        <p>
-          <Link href="/contact">Écrivez-nous</Link>, chaque message est lu. Ou voyez{" "}
-          <Link href="/comparatif">le comparatif des outils</Link> et <Link href="/confiance">où sont vos données</Link>.
-        </p>
-      </section>
+      <Plan de="client">
+        <div className="fil-dans">
+          <h2 className="fil-grand">Autre chose&nbsp;?</h2>
+          <p>
+            <Link href="/contact">Écrivez-nous</Link>, chaque message est lu. Ou voyez{" "}
+            <Link href="/comparatif">le comparatif des outils</Link> et{" "}
+            <Link href="/confiance">où sont vos données</Link>.
+          </p>
+        </div>
+      </Plan>
     </PageFil>
   );
 }

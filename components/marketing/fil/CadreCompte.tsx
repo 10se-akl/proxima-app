@@ -9,20 +9,23 @@ export function CadreCompte({
   titre,
   texte,
   retour = { href: "/", texte: "Retour" },
+  de = "compyo",
   children,
 }: {
+  /** La couleur du panneau : jaune par défaut. */
+  de?: "compyo" | "vous" | "client";
   titre: string;
   texte?: React.ReactNode;
   retour?: { href: string; texte: string } | null;
   children: React.ReactNode;
 }) {
   return (
-    <div className="fil-compte">
+    <div className="fil-compte deux">
       <PolicesSite />
       <header className="fil-entete">
         <div className="fil-cadre fil-barre">
           <Link href="/" className="fil-logo" aria-label="Compyo, accueil">
-            <CompyoMark taille={32} />
+            <CompyoMark taille={36} variante="mono" />
             <span aria-hidden="true">Compyo</span>
           </Link>
           {retour && (
@@ -32,10 +35,12 @@ export function CadreCompte({
           )}
         </div>
       </header>
-      <main id="contenu" className="fil-compte-corps">
+      <div className={`fil-plan ${de}`}>
         <h1>{titre}</h1>
-        {texte && <p className="fil-accroche" style={{ marginTop: 12 }}>{texte}</p>}
-        <div className="fil-compte-forme">{children}</div>
+        {texte && <p className="fil-accroche">{texte}</p>}
+      </div>
+      <main id="contenu" className="fil-compte-corps">
+        {children}
       </main>
     </div>
   );

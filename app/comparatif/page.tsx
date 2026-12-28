@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { faqPage, metaPage } from "@/lib/seo";
 import Link from "@/components/marketing/fil/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Bulle, Dit, Fil, Moment, PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
+import { Echange, Moment, PageFil, Plan, Questions, Scene, TitrePage } from "@/components/marketing/fil/Fil";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
@@ -95,42 +95,34 @@ export default function ComparatifPage() {
         reponse="Ça dépend de ce qui|vous fait perdre du temps."
       />
 
-      <Fil etiquette="Selon votre situation">
-        {CAS.map((cas) => (
-          <div key={cas.question} className="fil-fil">
-            <Bulle de="client">
-              <Dit>{fr(cas.question)}</Dit>
-            </Bulle>
-            <Bulle de="vous">
-              <p>{fr(cas.reponse)}</p>
-            </Bulle>
-          </div>
-        ))}
-      </Fil>
+      {CAS.map((cas) => (
+        <Echange key={cas.question} question={cas.question}>
+          <p>{fr(cas.reponse)}</p>
+        </Echange>
+      ))}
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-outils">
-        <h2 id="titre-outils" className="fil-h2">
-          Chaque outil a un vrai avantage. Et une vraie limite.
-        </h2>
-        <dl className="fil-fiche">
-          {OUTILS.map((o) => (
-            <div key={o.nom}>
-              <dt>{o.nom}</dt>
-              <dd>
-                <p>{fr(o.pour)}</p>
-                <p style={{ marginTop: 4 }}>
-                  <strong>Mais&nbsp;:</strong> {fr(o.limite.charAt(0).toLowerCase() + o.limite.slice(1))}
-                </p>
-              </dd>
+      <Scene quand="Chaque outil a un avantage, et une limite">
+        {OUTILS.map((o) => (
+          <Plan key={o.nom} de={o.nom === "Compyo" ? "compyo" : "client"}>
+            <div className="fil-outil-corps">
+              <h2 className="fil-grand">{o.nom}</h2>
+              <p>
+                <b>Pour</b>
+                {fr(o.pour)}
+              </p>
+              <p>
+                <b>Mais</b>
+                {fr(o.limite)}
+              </p>
             </div>
-          ))}
-        </dl>
-        <p style={{ marginTop: 18 }}>
-          Pour vous faire une idée précise&nbsp;: <Link href="/fonctionnalites">ce que fait Compyo, écran par écran</Link>.
-        </p>
-      </section>
+          </Plan>
+        ))}
+      </Scene>
+      <p style={{ padding: "26px var(--fil-px)" }}>
+        Pour vous faire une idée précise&nbsp;: <Link href="/fonctionnalites">ce que fait Compyo, écran par écran</Link>.
+      </p>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-faq">
+      <section className="fil-scene" aria-labelledby="titre-faq">
         <Moment id="titre-faq">À vous de demander</Moment>
         <Questions liste={FAQ} />
       </section>

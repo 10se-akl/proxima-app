@@ -51,10 +51,10 @@ export default function ContactPage() {
         </div>
       </TitrePage>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-faq">
+      <section className="fil-scene" aria-labelledby="titre-faq">
         <Moment id="titre-faq">La réponse est peut-être déjà ici</Moment>
         <Questions liste={FAQ} />
-        <p style={{ marginTop: 28 }}>
+        <p style={{ padding: "22px var(--fil-px)" }}>
           Une question juridique&nbsp;? <Link href="/mentions-legales">Mentions légales</Link>,{" "}
           <Link href="/politique-de-confidentialite">confidentialité</Link> et <Link href="/cgu">CGU</Link>.
         </p>

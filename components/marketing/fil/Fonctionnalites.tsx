@@ -1,6 +1,6 @@
 import Link from "@/components/marketing/fil/Lien";
 import { fr } from "./fr";
-import { Bulle, Dit, Ecran, Fil, Moment, PageFil, TitrePage } from "./Fil";
+import { Echange, Ecran, PageFil, Plan, TitrePage } from "./Fil";
 
 // ============================================================
 // « Ce que ça fait » (/fonctionnalites). Chaque fonction part de ce que
@@ -141,31 +141,38 @@ export function Fonctionnalites() {
     <PageFil>
       <TitrePage question="Ça fait quoi, exactement ?" reponse="Du premier message|à la facture payée." />
 
-      <Fil etiquette="Les fonctions">
+      <div className="fil-pile">
         {FONCTIONS.map((f) => (
-          <div key={f.id} id={f.id} className="fil-fil fil-ancre">
-            <Bulle de="client">
-              <Dit>{fr(f.dit)}</Dit>
-            </Bulle>
-            <Bulle de="compyo" ecran={<Ecran {...f.ecran} />}>
-              <h2>{fr(f.titre)}</h2>
-              <p>{fr(f.texte)}</p>
-              <ul>
-                {f.points.map((p) => (
-                  <li key={p}>{fr(p)}</li>
-                ))}
-              </ul>
-            </Bulle>
-          </div>
+          <section key={f.id} id={f.id} className="fil-fonction" aria-label={fr(f.titre)}>
+            <Plan de="client">
+              <div className="fil-dans">
+                <p className="fil-grand">{fr(f.dit)}</p>
+              </div>
+            </Plan>
+            <Plan de="compyo">
+              <div className="fil-cote">
+                <div className="fil-dans">
+                  <h2 className="fil-moyen">{fr(f.titre)}</h2>
+                  <p>{fr(f.texte)}</p>
+                  <ul>
+                    {f.points.map((p) => (
+                      <li key={p}>{fr(p)}</li>
+                    ))}
+                  </ul>
+                </div>
+                <Ecran {...f.ecran} />
+              </div>
+            </Plan>
+          </section>
         ))}
-        <Bulle de="vous">
-          <h2>Vous relisez. Vous envoyez.</h2>
-        </Bulle>
-      </Fil>
+      </div>
+      <Plan de="vous">
+        <h2 className="fil-geant">Vous relisez. Vous envoyez.</h2>
+      </Plan>
 
       <section className="fil-section fil-cadre" aria-labelledby="titre-fiche">
         <h2 id="titre-fiche" className="fil-h2">
-          Le reste de la fiche
+          Et tout ça aussi.
         </h2>
         <dl className="fil-fiche">
           {FICHE.map(([nom, texte]) => (
@@ -184,21 +191,13 @@ export function Fonctionnalites() {
         </dl>
       </section>
 
-      <section className="fil-fil fil-cadre fil-section" aria-labelledby="titre-pas">
-        <Moment>Pour être franc</Moment>
-        <Bulle de="client">
-          <h2 id="titre-pas" className="fil-dit">
-            Et ce que ça ne fait pas&nbsp;?
-          </h2>
-        </Bulle>
-        <Bulle de="vous">
-          <ul className="fil-liste">
-            {PAS_ENCORE.map((p) => (
-              <li key={p}>{fr(p)}</li>
-            ))}
-          </ul>
-        </Bulle>
-      </section>
+      <Echange question="Et ce que ça ne fait pas ?">
+        <ul className="fil-liste">
+          {PAS_ENCORE.map((p) => (
+            <li key={p}>{fr(p)}</li>
+          ))}
+        </ul>
+      </Echange>
     </PageFil>
   );
 }

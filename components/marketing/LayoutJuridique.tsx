@@ -14,9 +14,9 @@ export function LayoutJuridique({
 }) {
   return (
     <PageFil appel={false}>
-      <div className="fil-cadre fil-haut">
+      <div className="fil-plan client">
         <h1 className="fil-h1-simple">{titre}</h1>
-        <p className="fil-petit">Dernière mise à jour : {misAJour}</p>
+        <p>Dernière mise à jour&nbsp;: {misAJour}</p>
       </div>
       <div className="fil-section fil-cadre">
         <div className="fil-prose fil-legal">{children}</div>

@@ -166,7 +166,7 @@ export const CONTENUS_METIERS: Record<string, ContenuMetier> = {
           "État du support existant, emplacements de prises et d’interrupteurs à prévoir, hauteur sous plafond : posées avant, pas découvertes le jour de la pose.",
       },
       {
-        titre: "Des lots quand le chantier l’impose.",
+        titre: "Un gros chantier ? Le devis se découpe.",
         texte:
           "Cloisons, plafonds, finitions : un devis en lots reste lisible pour le client, qui comprend ce qu’il paie. Il le signe en ligne, et vous savez quand il l’a ouvert.",
       },

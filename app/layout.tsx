@@ -161,7 +161,7 @@ const DONNEES_STRUCTUREES = {
       "@type": "Person",
       "@id": `${URL_SITE}/#fondateur`,
       name: "Axel Thfoin",
-      jobTitle: "Développeur indépendant",
+      jobTitle: "Développeur",
       worksFor: { "@id": `${URL_SITE}/#organisation` },
       url: `${URL_SITE}/a-propos`,
     },

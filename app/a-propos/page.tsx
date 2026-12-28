@@ -8,7 +8,7 @@ import { Bulle, Fil, Longue, Longues, PageFil, TitrePage } from "@/components/ma
 export const metadata: Metadata = metaPage({
   titre: "À propos",
   description:
-    "Compyo est développé par Axel Thfoin, développeur indépendant de 16 ans, en bêta gratuite, construit pour les artisans du bâtiment.",
+    "Compyo est développé par Axel Thfoin, 16 ans, seul. Une bêta gratuite, construite pour les artisans du bâtiment.",
   chemin: "/a-propos",
 });
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = metaPage({
 export default function AProposPage() {
   return (
     <PageFil>
-      <TitrePage question="C’est qui, derrière Compyo ?" reponse="Axel Thfoin, 16 ans.|Seul, en indépendant.">
+      <TitrePage question="C’est qui, derrière Compyo ?" reponse="Axel Thfoin, 16 ans.|Seul.">
         <p className="fil-accroche">Pas de levée de fonds, pas d’équipe commerciale, pas d’histoire enjolivée.</p>
       </TitrePage>
 
@@ -53,7 +53,7 @@ export default function AProposPage() {
       <Fil etiquette="La devise de Compyo">
         <Bulle de="vous">
           <h2>
-            Nous ne voulons pas remplacer les artisans. Nous voulons supprimer les tâches répétitives.
+            Je ne veux pas remplacer les artisans. Je veux supprimer les tâches répétitives.
           </h2>
         </Bulle>
       </Fil>

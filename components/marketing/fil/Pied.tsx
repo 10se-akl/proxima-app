@@ -15,7 +15,7 @@ const LIENS = [
   { href: "/questions-frequentes", label: "Questions" },
   { href: "/pourquoi-compyo", label: "Pourquoi Compyo" },
   { href: "/comparatif", label: "Comparer" },
-  { href: "/beta", label: "La bêta" },
+  { href: "/beta", label: "Prix et bêta" },
   { href: "/confiance", label: "Vos données" },
   { href: "/a-propos", label: "Qui est derrière" },
   { href: "/installer", label: "Installer" },

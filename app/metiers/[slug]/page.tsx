@@ -4,12 +4,8 @@ import Link from "@/components/marketing/fil/Lien";
 import { notFound } from "next/navigation";
 import { Bulle, Dit, Fil, INSCRIPTION, Moment, PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
 import { CONTENUS_METIERS } from "@/components/marketing/metiers/contenusMetiers";
-import {
-  EXEMPLES_METIERS,
-  totalLigne,
-  totaux,
-  type ExempleMetier,
-} from "@/components/marketing/metiers/exemplesMetiers";
+import { DevisExemple } from "@/components/marketing/fil/DevisExemple";
+import { EXEMPLES_METIERS } from "@/components/marketing/metiers/exemplesMetiers";
 import { MESSAGES_METIERS } from "@/components/marketing/metiers/messagesMetiers";
 import { METIERS_VITRINE } from "@/components/marketing/vitrine/metiers/donnees";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -65,35 +61,10 @@ function pluriel(nom: string) {
   return nom.includes(" de ") ? nom.replace(" de ", "s de ") : `${nom}s`;
 }
 
-function euros(n: number): string {
-  const [entier, centimes] = n.toFixed(2).split(".");
-  return `${entier.replace(/\B(?=(\d{3})+(?!\d))/g, " ")},${centimes} €`;
-}
-
 /** « Il est 20h05. Vous sortez… » → l'heure, puis la scène. */
 function heureEtScene(scene: string): [string, string] {
   const fin = scene.indexOf(". ");
   return [scene.slice(0, fin + 1), scene.slice(fin + 2)];
-}
-
-function DevisExemple({ metier }: { metier: ExempleMetier }) {
-  const somme = totaux(metier);
-  return (
-    <div className="fil-feuille" style={{ whiteSpace: "normal" }}>
-      <ul className="fil-lignes">
-        {metier.lignes.map((l) => (
-          <li key={l.designation}>
-            <span>{fr(l.designation)}</span>
-            <span>{euros(totalLigne(l))}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="fil-total">
-        <small>Total TTC, TVA {String(metier.tvaPct).replace(".", ",")} %</small>
-        <span>{euros(somme.ttc)}</span>
-      </p>
-    </div>
-  );
 }
 
 export default function PageMetier({ params }: { params: { slug: string } }) {
@@ -167,7 +138,7 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
         {exemple && (
           <>
             <Bulle de="compyo" large>
-              <h2>Avant de chiffrer, Compyo vous demande&nbsp;:</h2>
+              <h2>Avant de chiffrer, Compyo vous rappelle de vérifier&nbsp;:</h2>
               <ul>
                 {exemple.checklist.map((question) => (
                   <li key={question}>{fr(question)}</li>
@@ -175,10 +146,10 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
               </ul>
             </Bulle>
             <Bulle de="compyo" large>
-              <h2>Le devis est préparé. Les prix, ce sont les vôtres.</h2>
+              <h2>Le devis est préparé. Les&nbsp;prix, ce sont les vôtres.</h2>
               <p>{fr(exemple.chantier)}</p>
-              <DevisExemple metier={exemple} />
-              <p>Un exemple de structure, pas un tarif&nbsp;: dans Compyo, les montants viennent de vos prix.</p>
+              <DevisExemple lignes={exemple.lignes} tvaPct={exemple.tvaPct} />
+              <p>Un exemple, pas un tarif&nbsp;: dans Compyo, vous réglez vos prix.</p>
             </Bulle>
           </>
         )}

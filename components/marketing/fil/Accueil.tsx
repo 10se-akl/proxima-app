@@ -1,4 +1,5 @@
 import Link from "@/components/marketing/fil/Lien";
+import { DevisExemple } from "./DevisExemple";
 import { FICHES_METIERS } from "@/lib/metiersPages";
 import { Bulle, Dit, Ecran, Fil, INSCRIPTION, Moment, PageFil } from "./Fil";
 import { ReponsePrete } from "./ReponsePrete";
@@ -33,6 +34,14 @@ function PhraseMetiers() {
   );
 }
 
+// Un dépannage crédible ; inventé, comme tous les exemples du site (pied de page).
+const DEVIS_FUITE = [
+  { designation: "Déplacement", quantite: 1, unite: "u", prixUnitaire: 35 },
+  { designation: "Recherche de fuite et réparation", quantite: 2, unite: "h", prixUnitaire: 55 },
+  { designation: "Siphon et joints neufs", quantite: 1, unite: "u", prixUnitaire: 42 },
+  { designation: "Flexible d’arrivée d’eau", quantite: 2, unite: "u", prixUnitaire: 14 },
+];
+
 export function Accueil() {
   return (
     <PageFil>
@@ -44,7 +53,8 @@ export function Accueil() {
         </h1>
         <div className="fil-suite">
           <p className="fil-accroche">
-            Réponses, devis, relances et factures pour les artisans du bâtiment. Sur votre téléphone.
+            L’application qui prépare vos réponses, devis, relances et factures. Pour les artisans du bâtiment, sur
+            téléphone et ordinateur.
           </p>
           <div className="fil-aller">
             <Link className="fil-bouton" href={INSCRIPTION}>
@@ -60,6 +70,10 @@ export function Accueil() {
         <Bulle de="client" qui="Mme Dupont">
           <Dit>Bonjour, j’ai une fuite sous l’évier. Vous pouvez passer cette semaine&nbsp;? 12 rue Garibaldi, à Lyon.</Dit>
         </Bulle>
+        <Bulle de="vous">
+          <h2>Vous partagez son message à Compyo.</h2>
+          <p>Compyo ne lit pas vos SMS tout seul&nbsp;: c’est vous qui choisissez.</p>
+        </Bulle>
         <ReponsePrete />
 
         <Moment>Le soir</Moment>
@@ -69,18 +83,13 @@ export function Accueil() {
         <Bulle
           de="compyo"
           ecran={
-            <Ecran
-              nom="devis-ia"
-              hauteur={392}
-              format="bas"
-              alt="Écran de Compyo : un projet pas encore chiffré, avec le bouton « Préparer le devis » et la mention « Vous relisez avant l’envoi »."
-            />
+            <DevisExemple lignes={DEVIS_FUITE} tvaPct={10} />
           }
         >
-          <h2>Les lignes du devis sont proposées. Les prix, ce sont les vôtres.</h2>
+          <h2>Les lignes du devis sont proposées. Les&nbsp;prix, ce sont les vôtres.</h2>
           <p>
             Compyo part de la demande et de vos notes dictées. Il calcule avec vos tarifs, ou un tarif de référence que
-            vous ajustez. Vous corrigez ce que vous voulez.
+            vous ajustez. Vous corrigez ce que vous voulez, puis le client signe en ligne.
           </p>
         </Bulle>
         <Bulle de="vous">
@@ -96,18 +105,19 @@ export function Accueil() {
           </p>
         </Bulle>
         <Bulle de="client" qui="Mme Dupont">
-          <Dit>Ah oui, pardon&nbsp;! Je viens de signer. On peut commencer jeudi&nbsp;?</Dit>
+          <Dit>Ah oui, pardon&nbsp;! Je viens de signer. Vous pouvez venir vendredi&nbsp;?</Dit>
         </Bulle>
         <Bulle
           de="compyo"
           ecran={
             <Ecran
               nom="planning-semaine"
-              alt="Écran de Compyo : le planning de la semaine, avec les rendez-vous et une alerte météo."
+              format="fin"
+              alt="Écran de Compyo : dans le planning de la semaine, jeudi est pris, avec une alerte météo, et vendredi est libre."
             />
           }
         >
-          <h2>Jeudi est libre. Vous posez le rendez-vous.</h2>
+          <h2>Vendredi est libre. Vous posez le rendez-vous.</h2>
           <p>Elle a signé au doigt, sur son téléphone. Vous l’avez su aussitôt.</p>
           <p>
             Deux rendez-vous à la même heure&nbsp;: Compyo vous arrête. Vous travaillez dehors et la pluie arrive sur
@@ -140,7 +150,10 @@ export function Accueil() {
           <Dit>C’est combien&nbsp;?</Dit>
         </Bulle>
         <Bulle de="vous">
-          <p>Gratuit pendant la bêta, sans carte bancaire. Le prix sera annoncé avant la fin.</p>
+          <p>
+            Rien pour l’instant. Compyo est en bêta&nbsp;: une période d’essai, sans carte bancaire. Le prix sera
+            annoncé avant la fin, et <Link href="/beta">vous direz oui ou non</Link>.
+          </p>
         </Bulle>
         <Bulle de="client">
           <Dit>Ça envoie des messages tout seul&nbsp;?</Dit>
@@ -152,15 +165,24 @@ export function Accueil() {
           <Dit>Ça remplace mon comptable&nbsp;?</Dit>
         </Bulle>
         <Bulle de="vous">
-          <p>Non. Compyo sort un export pour lui. Il ne fait pas la comptabilité.</p>
+          <p>Non, il ne fait pas la comptabilité. Il sort un fichier de vos factures, à lui envoyer.</p>
         </Bulle>
         <Bulle de="client">
-          <Dit>Et sur iPhone&nbsp;?</Dit>
+          <Dit>Ça marche sur mon téléphone&nbsp;?</Dit>
         </Bulle>
         <Bulle de="vous">
           <p>
-            Oui, et sur Android et ordinateur. Sur Android, vous partagez le message à Compyo. Sur iPhone, vous le
-            copiez, ou vous envoyez une capture d’écran.
+            Oui&nbsp;: Android, iPhone, et l’ordinateur. Sur Android, vous partagez le message à Compyo. Sur iPhone,
+            vous le copiez, ou vous envoyez une capture d’écran.
+          </p>
+        </Bulle>
+        <Bulle de="client">
+          <Dit>On est deux à faire les papiers.</Dit>
+        </Bulle>
+        <Bulle de="vous">
+          <p>
+            Invitez l’autre&nbsp;: chacun son accès, au téléphone ou à l’ordinateur. Vous voyez les mêmes projets, les
+            mêmes devis, les mêmes factures.
           </p>
         </Bulle>
         <Bulle de="client">
@@ -169,7 +191,7 @@ export function Accueil() {
         <Bulle de="vous">
           <p>
             <Link href="/a-propos">Axel Thfoin</Link>, qui développe Compyo seul. Vos données ne sont pas vendues&nbsp;:
-            voici <Link href="/confiance">où elles sont et qui y a accès</Link>.
+            voici <Link href="/confiance">où elles sont, qui y a accès et comment repartir avec</Link>.
           </p>
         </Bulle>
       </section>

@@ -27,6 +27,7 @@ const NAV = [
 const MENU = [
   { href: "/", label: "Accueil" },
   ...NAV,
+  { href: "/beta", label: "Prix et bêta" },
   { href: "/a-propos", label: "Qui est derrière" },
   { href: "/installer", label: "Installer" },
   { href: "/contact", label: "Contact" },

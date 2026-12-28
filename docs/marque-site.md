@@ -56,7 +56,10 @@ inventés, ce qui n'existe pas encore est rangé à part (`/beta`).
 ## Images
 
 De **vraies captures de l'application** (`public/guide/`), à refaire à chaque changement de design
-de l'application. Jamais de téléphone dessiné, d'illustration au trait, d'emoji en guise d'icône,
+de l'application. Un devis se montre en vrai texte
+(`DevisExemple.tsx` : quantité, prix unitaire, HT, TVA, TTC), pas en capture. **Le texte à côté d'une
+capture doit dire ce qu'elle montre** : « Jeudi est libre » a été en place au-dessus d'un jeudi
+occupé, et les deux relecteurs l'ont vu. Jamais de téléphone dessiné, d'illustration au trait, d'emoji en guise d'icône,
 ni d'image générée payante sans l'accord d'Axel.
 
 ## Mouvement
@@ -80,6 +83,11 @@ que se pose l'artisan (« Ça va faire mon métier à ma place ? »), et la rép
 - L'espace de l'artisan a besoin de réseau.
 - Compyo n'est pas une plateforme agréée de facturation électronique, ni une comptabilité.
 - Le partage direct marche sur Android ; sur iPhone, on copie le message ou une capture.
+  Compyo ne lit pas les SMS tout seul : le dire, c'est la première crainte.
+- À plusieurs : chacun son accès, et tout le monde voit tout (devis, prix, factures).
+- On repart avec ses devis et factures en PDF, un par un, et la liste des factures en fichier pour
+  tableur. Pas d'export complet.
+- Compyo n'est pas encore une société : ne pas écrire « développeur indépendant ».
 
 ## Interdits
 

@@ -111,7 +111,7 @@ const FONCTIONS: Fonction[] = [
     texte: "Le rendez-vous en cours, ce qui reste à encaisser, les devis à relancer et vos rappels.",
     points: [
       "Le mois en trois chiffres : signé, encaissé, à encaisser.",
-      "En équipe : apprenti, associé ou conjoint partagent les mêmes projets.",
+      "À deux ou en équipe : chacun son accès, au téléphone ou à l’ordinateur, et les mêmes projets.",
     ],
     ecran: {
       nom: "journee-maintenant",
@@ -131,7 +131,7 @@ const FICHE: Array<[string, string]> = [
 
 const PAS_ENCORE: string[] = [
   "Pas de comptabilité : un export pour votre comptable.",
-  "Pas encore une plateforme agréée pour la facture électronique.",
+  "Pas encore une plateforme agréée pour la facture électronique : il vous en faut une à côté.",
   "Pas d’utilisation complète sans réseau.",
   "Pas de gestion de stock ni de pointage des heures.",
 ];

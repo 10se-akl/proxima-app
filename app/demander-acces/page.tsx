@@ -172,7 +172,7 @@ function FormulaireInscription() {
   return (
     <CadreCompte
       titre="Créez votre compte Compyo"
-      texte="Gratuit pendant la bêta, sans carte bancaire. Votre espace s’ouvre tout de suite."
+      texte={`Gratuit pendant la bêta, sans carte bancaire. ${PLACES_BETA} places : s’il en reste une, votre espace s’ouvre tout de suite. Sinon, vous êtes sur la liste d’attente.`}
     >
       <form onFocus={preparerConnexion} onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -277,8 +277,7 @@ function FormulaireInscription() {
         </button>
 
         <p className="text-sm text-steel">
-          {PLACES_BETA} places pour cette bêta. Quand elles sont prises, l’inscription vous met sur la liste
-          d’attente. En créant votre compte, vous acceptez nos{" "}
+          En créant votre compte, vous acceptez nos{" "}
           <Link href="/cgu" className="underline">
             CGU
           </Link>{" "}

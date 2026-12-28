@@ -125,8 +125,13 @@
 .fil-lignes{display:grid;list-style:none;padding:0;margin:0}
 .fil-lignes li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:10px;border-bottom:2px solid #e6eaed}
 .fil-lignes li>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
-.fil-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding-top:12px;font:700 26px/1.2 var(--fil-titre)}
-.fil-total small{font:600 16px/1.4 var(--fil-texte)}
+.fil-bulle:not(.fil-large)>h2+p{margin-top:8px}
+.fil-feuille.fil-devis{white-space:normal;width:100%}
+.fil-lignes small{display:block;font:400 16px/1.4 var(--fil-texte);color:#4d5860}
+.fil-totaux{display:grid;gap:4px;padding-top:12px;margin:0;font-variant-numeric:tabular-nums}
+.fil-totaux div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px}
+.fil-totaux dd{margin:0}
+.fil-totaux .ttc{margin-top:6px;font:700 24px/1.2 var(--fil-titre)}
 
 /* ---- la fiche technique : tout ce que ça fait, en lignes ---- */
 .fil-fiche{margin-top:18px;border-top:3px solid rgb(var(--c-ink))}
@@ -158,7 +163,7 @@
  .fil-large.deux>.fil-ecran{align-self:end}
  .fil-large.deux>.fil-ecran.bas{align-self:center}
  .fil-ecran.coupe{height:440px}
- .fil-large.deux>.fil-ecran.fin{align-self:center}
+ .fil-large.deux>:is(.fil-ecran.fin,.fil-devis){align-self:center}
 }
 @media(min-width:1024px){.fil-nav{display:flex}.fil-ouvrir{display:none}}
 .fil-page .fil-large h2:focus{outline:none}

@@ -254,7 +254,7 @@ export function Appel() {
           <span aria-hidden="true">Le dernier message d’un client…</span>
           <b className="fil-bouton">Essayer gratuitement</b>
         </Link>
-        <p className="fil-petit">Gratuit pendant la bêta, sans carte bancaire. 20&nbsp;places, votre espace s’ouvre tout de suite.</p>
+        <p className="fil-petit">Vous créez votre compte, puis vous donnez le message à Compyo. Gratuit pendant la bêta, sans carte bancaire.</p>
       </div>
     </section>
   );

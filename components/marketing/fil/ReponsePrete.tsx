@@ -34,7 +34,7 @@ export function ReponsePrete() {
           >
             Envoyer
           </button>
-          <span className="fil-aide">Appuyez pour voir.</span>
+          <span className="fil-aide">C’est un essai&nbsp;: rien ne part.</span>
         </div>
       )}
       <p>Son nom, son adresse et son besoin sont rangés dans un projet. Vous relisez avant de le créer.</p>

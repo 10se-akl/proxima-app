@@ -29,20 +29,26 @@ const REPONSES: Reponse[] = [
   {
     question: "Qui a fait Compyo ?",
     reponse:
-      "Compyo est développé par Axel Thfoin, 16 ans, seul, en indépendant. Un développeur, nommément, pas une entité floue.",
+      "Compyo est développé par Axel Thfoin, 16 ans, seul. Il n’y a pas d’équipe derrière.",
     lien: { href: "/a-propos", texte: "L’histoire du projet" },
   },
   {
     question: "Où sont mes données ?",
     reponse:
       "Le site et l’application sont chez Vercel. La base de données, avec vos données et celles de vos clients, est chez Supabase, dans l’Union européenne (région de Stockholm, en Suède). Elles sont chiffrées pendant leur transport et à leur stockage.",
-    suite: "L’analyse par l’IA passe par Anthropic, aux États-Unis.",
+    suite:
+      "Quand Compyo prépare un projet, une réponse ou un devis, le message, la capture ou les notes sont envoyés à Anthropic, aux États-Unis, dont l’IA fait la lecture. Le nom du client peut y figurer.",
   },
   {
     question: "Qui peut les voir ?",
     reponse:
-      "Votre entreprise, et elle seule : chacune ne voit que ses propres projets, clients et devis. Un seul compte administrateur, celui d’Axel, a un accès technique à la base. Vos données ne sont ni vendues, ni partagées à des fins commerciales, et peuvent être supprimées sur simple demande.",
+      "Votre entreprise, et Axel. Chaque entreprise ne voit que ses propres projets, clients et devis. Axel a un accès technique à la base, avec un seul compte administrateur. Vos données ne sont ni vendues, ni partagées à des fins commerciales, et peuvent être supprimées sur simple demande.",
     lien: { href: "/politique-de-confidentialite", texte: "La politique de confidentialité" },
+  },
+  {
+    question: "Et si j’arrête Compyo ?",
+    reponse:
+      "Vos devis et vos factures s’enregistrent en PDF, un par un, et la liste de vos factures sort dans un fichier pour tableur. Il n’y a pas encore de bouton pour tout récupérer d’un coup. Le plus sûr : gardez une copie de chaque devis signé et de chaque facture.",
   },
   {
     question: "C’est impossible à pirater ?",

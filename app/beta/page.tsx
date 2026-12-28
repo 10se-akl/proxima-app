@@ -52,8 +52,8 @@ export default function BetaPage() {
         </Longue>
         <Longue question="Comment je m’inscris ?">
           <p>
-            Votre nom, votre métier, votre téléphone, votre email et un mot de passe. Votre espace s’ouvre aussitôt.
-            Si les places sont prises, vous êtes prévenu par email dès que votre compte s’ouvre.
+            Votre nom, votre métier, votre téléphone, votre email et un mot de passe. S’il reste une place, votre
+            espace s’ouvre aussitôt. Sinon, vous êtes prévenu par email dès que votre compte s’ouvre.
           </p>
         </Longue>
       </Longues>

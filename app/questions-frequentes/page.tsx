@@ -70,6 +70,11 @@ const THEMES: { id: string; titre: string; questions: QuestionReponse[] }[] = [
           "Oui. Une note vocale dictée sur place est transcrite et rangée dans le projet du client, avec les photos prises au même moment. Le soir, tout est au même endroit pour chiffrer.",
       },
       {
+        question: "Peut-on être plusieurs sur Compyo ?",
+        reponse:
+          "Oui. Depuis les paramètres, vous invitez votre conjoint, un associé ou un salarié. Chacun a son accès, au téléphone ou à l’ordinateur, et tout le monde voit tout : les projets, les devis, les prix et les factures.",
+      },
+      {
         question: "Faut-il installer une application depuis un store ?",
         reponse:
           "Non. Compyo s’installe depuis le site, sur l’écran d’accueil du téléphone ou de l’ordinateur, et s’ouvre ensuite comme une application. Il fonctionne sur Android, iPhone, tablette et ordinateur, avec les mêmes données partout.",
@@ -95,6 +100,11 @@ const THEMES: { id: string; titre: string; questions: QuestionReponse[] }[] = [
         question: "Les mentions obligatoires figurent-elles sur les devis et les factures ?",
         reponse:
           "Oui, depuis vos paramètres : taux de TVA ou mention de franchise (« TVA non applicable, art. 293 B du CGI »), délai de validité, assurance décennale et responsabilité civile professionnelle, médiateur de la consommation. Compyo signale ce qui manque avant l’envoi.",
+      },
+      {
+        question: "Et la facture électronique ?",
+        reponse:
+          "Compyo n’est pas une plateforme agréée. Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques ; les petites entreprises devront en émettre à partir du 1er septembre 2027. Il vous faut donc une plateforme agréée à côté de Compyo. Votre comptable peut vous aider à la choisir.",
       },
       {
         question: "Le client peut-il signer le devis en ligne ?",
@@ -127,6 +137,11 @@ const THEMES: { id: string; titre: string; questions: QuestionReponse[] }[] = [
         reponse:
           "Non. Il n’y a pas de fenêtre où poser des questions à une IA. Vous lui donnez un message de client, une note dictée ou une photo : il range, prépare et rappelle. Vous décidez.",
         lien: { href: "/pourquoi-compyo", texte: "Ce que Compyo ne décide jamais" },
+      },
+      {
+        question: "Et si j’arrête Compyo ?",
+        reponse:
+          "Vos devis et vos factures s’enregistrent en PDF, un par un, et la liste de vos factures sort dans un fichier pour tableur. Il n’y a pas encore de bouton pour tout récupérer d’un coup. Le plus sûr : gardez une copie de chaque devis signé et de chaque facture.",
       },
       {
         question: "Où sont hébergées les données ?",

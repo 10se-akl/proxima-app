@@ -233,9 +233,10 @@ const BRUTS: Brut[] = [
       { libelle: "Durée", valeur: "4 jours" },
     ],
     lignes: [
-      { designation: "Cloison 72/48 sur ossature", quantite: 25, unite: "m²", prixUnitaire: 42 },
+      { designation: "Cloison 72/48, BA13 deux faces", quantite: 25, unite: "m²", prixUnitaire: 42 },
       { designation: "Doublage isolé 10 + 80", quantite: 30, unite: "m²", prixUnitaire: 48 },
-      { designation: "Bandes, enduit et ponçage", quantite: 55, unite: "m²", prixUnitaire: 9 },
+      // Deux faces de cloison (2 × 25) et une de doublage (30).
+      { designation: "Bandes, enduit et ponçage", quantite: 80, unite: "m²", prixUnitaire: 9 },
     ],
     tvaPct: 10,
   },
@@ -353,7 +354,7 @@ export function totalLigne(l: LigneExemple): number {
   return centimes(l.quantite * l.prixUnitaire) / 100;
 }
 
-export function totaux(m: ExempleMetier): { ht: number; tva: number; ttc: number } {
+export function totaux(m: Pick<ExempleMetier, "lignes" | "tvaPct">): { ht: number; tva: number; ttc: number } {
   const ht = m.lignes.reduce((s, l) => s + centimes(totalLigne(l)), 0) / 100;
   const tva = centimes((ht * m.tvaPct) / 100) / 100;
   return { ht, tva, ttc: (centimes(ht) + centimes(tva)) / 100 };

@@ -351,7 +351,7 @@ export function FormulaireNote({
       : "Enregistrer";
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-7">
       {!projetIdFixe && (
         <div>
           <label htmlFor={idProjet} className={LIBELLE}>
@@ -412,9 +412,9 @@ export function FormulaireNote({
               <button
                 type="button"
                 onClick={arreterDictee}
-                className={`absolute bottom-2 right-2 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal-fond px-4 text-base font-semibold text-signal-fonce ${FOCUS}`}
+                className={`absolute bottom-2 right-2 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal px-5 font-display text-[18px] font-bold text-white ${FOCUS}`}
               >
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-signal" />
+                <span aria-hidden className="h-3 w-3 rounded-full bg-white" />
                 J&apos;ai fini
               </button>
             ))}

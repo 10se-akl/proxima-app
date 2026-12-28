@@ -144,19 +144,19 @@ export function FenetreRappel({
       aria-modal="true"
       aria-label="Rappel"
     >
-      <div className="w-full rounded-t-[28px] bg-surface p-6 ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-sm sm:rounded-[28px] sm:[padding-bottom:1.5rem]">
+      <div className="w-full sur-pret rounded-t-[36px] bg-pret p-7 [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[36px] sm:rounded-bl-[8px] sm:[padding-bottom:1.5rem]">
         {/* 08/10 (passe de finition) — le langage de l'application : un
             surtitre en acier, le rappel en titre de feuille, le client
             en détail, sans « Projet : ». */}
-        <p className="mb-1 flex flex-wrap items-center gap-2 text-[15px] text-steel">
+        <p className="mb-3 flex flex-wrap items-center gap-2 font-display text-[19px] font-bold text-ink">
           <span>Rappel{note.demandes?.nom_client ? ` · ${note.demandes.nom_client}` : ""}</span>
           {etiquette && <span className={`${FORME_ETIQUETTE} ${etiquette}`}>Important</span>}
         </p>
-        <p className="break-words font-display text-xl font-semibold text-ink [text-wrap:balance]">{note.titre}</p>
-        {note.description && <p className="mt-2 whitespace-pre-wrap text-base text-ink [text-wrap:pretty]">{note.description}</p>}
+        <p className="break-words font-display text-[clamp(2rem,9vw,2.9rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink [text-wrap:balance]">{note.titre}</p>
+        {note.description && <p className="mt-4 whitespace-pre-wrap text-[18px] leading-snug text-ink [text-wrap:pretty]">{note.description}</p>}
 
         {reste > 0 && (
-          <p className="mt-4 text-[15px] text-steel">
+          <p className="mt-4 text-[17px] text-steel">
             Puis {reste} autre{reste > 1 ? "s" : ""} rappel{reste > 1 ? "s" : ""}.
           </p>
         )}
@@ -167,7 +167,7 @@ export function FenetreRappel({
           </p>
         )}
 
-        <div className="mt-5 grid grid-cols-2 gap-2">
+        <div className="mt-7 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => {

@@ -237,7 +237,7 @@ export function EquipeSection() {
   if (chargement) {
     return (
       // Design v3 (24/10) : les lignes de membres, vidées.
-      <div aria-busy="true" aria-label="Chargement de l'équipe" className="flex flex-col divide-y divide-gris-clair">
+      <div aria-busy="true" aria-label="Chargement de l'équipe" className="flex flex-col divide-y-[3px] divide-paper">
         {[0, 1].map((i) => (
           <div key={i} className="flex min-h-16 flex-col justify-center gap-2 py-2">
             <Skeleton className="h-4 w-40 rounded-full" />
@@ -264,11 +264,11 @@ export function EquipeSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      <ul className="divide-y divide-gris-clair" aria-label="Équipe">
+      <ul className="divide-y-[3px] divide-paper" aria-label="Équipe">
         {membres.map((m) => (
-          <li key={m.userId} className="flex min-h-16 items-center gap-3 py-2">
+          <li key={m.userId} className="flex min-h-[5rem] items-center gap-3 py-3">
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words text-[17px] font-semibold text-ink">
+              <p className="line-clamp-2 break-words font-display text-[21px] font-bold leading-tight text-ink">
                 {m.nom}
                 {m.estMoi ? ", vous" : ""}
               </p>
@@ -289,9 +289,9 @@ export function EquipeSection() {
           </li>
         ))}
         {invitations.map((i) => (
-          <li key={i.id} className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 py-2">
+          <li key={i.id} className="flex min-h-[5rem] flex-wrap items-center gap-x-3 gap-y-1 py-3">
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words text-[17px] font-semibold text-ink">
+              <p className="line-clamp-2 break-words font-display text-[21px] font-bold leading-tight text-ink">
                 {premierMot(i.prenom)}, {i.expiree ? "invitation expirée" : "en attente"}
               </p>
               <p className={`truncate ${SECONDAIRE}`}>{i.email}</p>
@@ -318,7 +318,7 @@ export function EquipeSection() {
             )}
             <div aria-live="polite" className="w-full empty:hidden">
               {retourInvitation?.id === i.id && (
-                <p className={retourInvitation.erreur ? CLASSE_ALERTE : "text-[15px] font-semibold text-succes"}>{retourInvitation.texte}</p>
+                <p className={retourInvitation.erreur ? CLASSE_ALERTE : "font-display text-[18px] font-bold text-succes"}>{retourInvitation.texte}</p>
               )}
             </div>
           </li>
@@ -326,8 +326,8 @@ export function EquipeSection() {
       </ul>
 
       {peutGerer && (
-        <form onSubmit={inviter} className="flex flex-col gap-4 border-t border-gris-clair pt-5">
-          <h3 className="text-[17px] font-semibold text-ink">Inviter quelqu&apos;un</h3>
+        <form onSubmit={inviter} className="flex flex-col gap-4 border-t-[3px] border-paper pt-7">
+          <h3 className="font-display text-[21px] font-bold leading-tight text-ink">Inviter quelqu&apos;un</h3>
           <Field
             label="Prénom et nom"
             required

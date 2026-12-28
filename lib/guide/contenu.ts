@@ -112,7 +112,7 @@ export const SECTIONS: SectionGuide[] = [
         capture: "devis-ia",
         alt: "La carte « Maintenant » d'un nouveau projet et le bouton pour préparer le devis.",
         texte:
-          "Dans le projet, « Préparer le devis » : Compyo écrit les lignes à partir de la demande, de vos notes et de vos photos. Les prix viennent de vos tarifs, jamais d'une estimation.",
+          "Dans le projet, « Préparer le devis » : Compyo écrit les lignes à partir de la demande et de vos notes. Les prix viennent de vos tarifs, jamais d'une estimation.",
       },
       {
         texte:

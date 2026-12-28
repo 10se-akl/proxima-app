@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { IconeCoche } from "@/components/projet/icones";
-import { ETIQUETTE, FOCUS, FORME_ETIQUETTE } from "@/components/ui/recettes";
+import { BULLE, ETIQUETTE, FOCUS, FORME_ETIQUETTE } from "@/components/ui/recettes";
 import type { ImportanceNote, Note } from "@/types";
 import { dateEtHeure } from "@/lib/heure";
 
@@ -38,12 +38,24 @@ function quandRappel(iso: string): string {
   return dateEtHeure(iso, formatRappel);
 }
 
+export type TonNote = "neutre" | "note" | "pret" | "client" | "retard";
+const FOND: Record<TonNote, string> = {
+  neutre: "",
+  note: `${BULLE} rounded-br-[8px] bg-paper ring-[2.5px] ring-inset ring-ink`,
+  pret: `sur-pret ${BULLE} rounded-bl-[8px] bg-pret text-ink`,
+  client: `sur-client ${BULLE} rounded-bl-[8px] bg-client`,
+  retard: `${BULLE} rounded-bl-[8px] bg-signal-fond`,
+};
+
 export function NoteCard({
+  ton = "neutre",
   note,
   afficherProjet = true,
   onTerminer,
   className = "",
 }: {
+  /** Le fond de la bulle ; « neutre » : posée dans un bloc qui a le sien. */
+  ton?: TonNote;
   note: Note;
   afficherProjet?: boolean;
   onTerminer?: (noteId: string, terminee: boolean) => void;
@@ -58,22 +70,22 @@ export function NoteCard({
 
   const texte = (
     <>
-      <span className={`block break-words text-[17px] leading-snug text-ink [text-wrap:pretty] ${estTerminee ? "line-through" : ""}`}>{note.titre}</span>
+      <span className={`block break-words font-display text-[21px] font-bold leading-[1.15] text-ink [text-wrap:pretty] ${estTerminee ? "line-through" : ""}`}>{note.titre}</span>
       {(etiquette || detail) && (
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
           {etiquette && <span className={`${FORME_ETIQUETTE} ${etiquette}`}>Important</span>}
-          {detail && <span className="break-words text-[15px] text-steel [hyphens:none]">{detail}</span>}
+          {detail && <span className="break-words text-[16px] leading-snug text-steel [hyphens:none]">{detail}</span>}
         </span>
       )}
-      {note.description && <span className="mt-0.5 line-clamp-2 whitespace-pre-line text-[15px] text-steel">{note.description}</span>}
+      {note.description && <span className="mt-1.5 line-clamp-2 whitespace-pre-line text-[16px] leading-snug text-steel">{note.description}</span>}
     </>
   );
-  const classeTexte = "flex min-h-14 min-w-0 flex-1 flex-col justify-center py-2.5 pr-4";
+  const classeTexte = "flex min-h-16 min-w-0 flex-1 flex-col justify-center py-4 pr-5";
 
   return (
-    <div className={`flex items-center gap-1 ${className}`}>
+    <div className={`flex items-center gap-1 ${FOND[ton]} ${className}`}>
       {onTerminer ? (
-        // Un rond de 24 px dans une cible de 48.
+        // Un rond de 34 px dans une cible de 56.
         <button
           type="button"
           onClick={() => {
@@ -81,18 +93,18 @@ export function NoteCard({
             onTerminer(note.id, !estTerminee);
           }}
           aria-label={estTerminee ? `Pas fait : ${note.titre}` : `Fait : ${note.titre}`}
-          className={`group ml-1 mt-1 grid h-12 w-12 shrink-0 place-items-center self-start rounded-full ${FOCUS}`}
+          className={`group ml-2 mt-1.5 grid h-14 w-14 shrink-0 place-items-center self-start rounded-full ${FOCUS}`}
         >
           {/* Design v3 (24/10) : le rond au trait acier (8:1), plus l'encre
               à 40 % qui passait sous 3:1. */}
           <span
-            className={`grid h-6 w-6 place-items-center rounded-full border-2 motion-safe:transition-colors ${
+            className={`grid h-[34px] w-[34px] place-items-center rounded-full border-[3px] motion-safe:transition-colors ${
               estTerminee
                 ? "border-succes bg-succes text-white dark:text-nuit"
-                : "border-steel text-transparent group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes"
+                : "border-ink text-transparent group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes"
             }`}
           >
-            <IconeCoche className="h-3.5 w-3.5" />
+            <IconeCoche className="h-5 w-5" />
           </span>
         </button>
       ) : (
@@ -101,7 +113,7 @@ export function NoteCard({
       {note.demande_id ? (
         <Link
           href={`/dashboard/demandes/${note.demande_id}`}
-          className={`${classeTexte} rounded-[14px] pl-1 active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
+          className={`${classeTexte} rounded-[22px] pl-1 active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
         >
           {texte}
         </Link>

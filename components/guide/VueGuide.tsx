@@ -2,8 +2,8 @@ import Link from "next/link";
 import { SECTIONS, lireCapture } from "@/lib/guide/contenu";
 import { CaptureAnnotee } from "./CaptureAnnotee";
 import { BoutonRevoirTuto } from "./BoutonRevoirTuto";
-import { CLASSE_PAGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX_LARGE, BOUTON_TEXTE, CARTE, CREUX, SECONDAIRE, TITRE_SECTION } from "@/components/ui/recettes";
+import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
+import { BOUTON_CREUX_LARGE, BOUTON_TEXTE, FOCUS, PANNEAU_CLIENT, PANNEAU_NUIT, PANNEAU_PRET } from "@/components/ui/recettes";
 
 // ============================================================
 // Le guide (27/09) — « comment l'utiliser, avec des flèches, des images »
@@ -24,7 +24,7 @@ import { BOUTON_CREUX_LARGE, BOUTON_TEXTE, CARTE, CREUX, SECONDAIRE, TITRE_SECTI
 
 export function VueGuide() {
   return (
-    <div className={`${CLASSE_PAGE} max-w-3xl`}>
+    <div className={CLASSE_PAGE_LARGE}>
       <div id="sommaire" className="scroll-mt-16">
         <EnTetePage
           titre={`Compyo en ${SECTIONS.length} moments`}
@@ -35,19 +35,17 @@ export function VueGuide() {
       </div>
 
       <nav aria-label="Sommaire du guide" className="mt-6">
-        <ol className="grid gap-3 sm:grid-cols-2">
+        <ol className="-mx-1 grid gap-2 sm:mx-0 sm:grid-cols-2 xl:grid-cols-4">
           {SECTIONS.map((s, i) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className={`flex h-full min-h-[4.25rem] items-center gap-3 px-4 py-3 ${CARTE} active:bg-ink/[0.03] sm:hover:bg-ink/[0.02] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink`}
+                className={`panneau-lien flex h-full items-center gap-5 sm:min-h-[15rem] sm:flex-col sm:items-start sm:justify-between ${i === 0 ? PANNEAU_PRET : PANNEAU_CLIENT} ${FOCUS}`}
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-paper-warm text-base font-semibold tabular-nums text-ink">
-                  {i + 1}
-                </span>
+                <span className="min-w-[2.6rem] shrink-0 font-display text-[60px] font-extrabold leading-[0.8] tracking-[-0.06em] tabular-nums sm:text-[92px]">{i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block text-[17px] font-semibold leading-snug text-ink">{s.titre}</span>
-                  <span className={`block ${SECONDAIRE}`}>{s.resume}</span>
+                  <span className="block font-display text-[23px] font-extrabold leading-[1.02] tracking-[-0.025em] sm:text-[27px]">{s.titre}</span>
+                  <span className="mt-1 block text-[16px] leading-snug text-steel">{s.resume}</span>
                 </span>
               </a>
             </li>
@@ -56,26 +54,28 @@ export function VueGuide() {
       </nav>
 
       {SECTIONS.map((s, i) => (
-        <section key={s.id} id={s.id} aria-labelledby={`titre-${s.id}`} className="mt-14 scroll-mt-16">
-          <p className={SECONDAIRE}>
-            {i + 1} sur {SECTIONS.length}
-          </p>
-          <h2 id={`titre-${s.id}`} className={`mt-1 ${TITRE_SECTION}`}>
-            {s.titre}
-          </h2>
-          <p className={`mt-1 ${SECONDAIRE}`}>{s.resume}</p>
+        <section key={s.id} id={s.id} aria-labelledby={`titre-${s.id}`} className="-mx-1 mt-14 scroll-mt-2 sm:mx-0">
+          <header className={PANNEAU_NUIT}>
+            <p className="font-display text-[19px] font-bold">
+              {i + 1} sur {SECTIONS.length}
+            </p>
+            <h2 id={`titre-${s.id}`} className="mt-6 font-display text-[clamp(2.5rem,12vw,5.5rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]">
+              {s.titre}
+            </h2>
+            <p className="mt-3 text-[19px] leading-snug text-steel">{s.resume}</p>
+          </header>
 
-          <ol className="mt-6 flex flex-col gap-10">
+          <ol className="mt-2 flex flex-col gap-2">
             {s.etapes.map((e, j) => {
               const telephone = e.capture ? lireCapture(e.capture, "telephone") : null;
               const ordinateur = e.capture ? lireCapture(e.capture, "ordinateur") : null;
               return (
-                <li key={j} className="flex flex-col gap-4">
-                  <div className="flex gap-3">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-paper-warm text-[15px] font-semibold tabular-nums text-ink">
+                <li key={j} className={`sur-client grid items-center gap-6 rounded-[28px] rounded-bl-[8px] bg-client p-5 text-ink sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-8 ${ordinateur ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-10" : ""}`}>
+                  <div className={`flex items-start gap-4 ${ordinateur ? "lg:flex-col" : ""}`}>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink font-display text-[24px] font-extrabold tabular-nums text-paper">
                       {j + 1}
                     </span>
-                    <p className="pt-0.5 text-base text-ink">
+                    <p className="pt-1.5 font-display text-[22px] font-bold leading-[1.18] lg:pt-0 lg:text-[27px]">
                       <span className={e.texteOrdinateur ? "sm:hidden" : undefined}>{e.texte}</span>
                       {e.texteOrdinateur && <span className="hidden sm:inline">{e.texteOrdinateur}</span>}
                     </p>
@@ -86,7 +86,7 @@ export function VueGuide() {
                     </div>
                   )}
                   {e.capture && ordinateur && (
-                    <div className="hidden pl-11 sm:block">
+                    <div className="hidden sm:block">
                       <CaptureAnnotee id={e.capture} appareil="ordinateur" capture={ordinateur} alt={e.alt ?? ""} />
                     </div>
                   )}
@@ -96,15 +96,15 @@ export function VueGuide() {
           </ol>
 
           {s.astuce && (
-            <p className={`mt-8 px-4 py-3.5 text-base text-ink ${CREUX}`}>
-              <span className="font-semibold">Astuce · </span>
+            <p className="sur-pret mt-2 rounded-[28px] rounded-bl-[8px] bg-pret px-6 py-5 text-[18px] leading-snug text-ink">
+              <span className="font-display font-bold">Astuce · </span>
               {s.astuce}
             </p>
           )}
           {s.lien && (
             <Link
               href={s.lien.href}
-              className={`mt-8 ${BOUTON_CREUX_LARGE}`}
+              className={`mt-3 ${BOUTON_CREUX_LARGE}`}
             >
               {s.lien.libelle}
             </Link>
@@ -112,7 +112,7 @@ export function VueGuide() {
 
           <a
             href="#sommaire"
-            className={`-ml-3 mt-4 ${BOUTON_TEXTE} font-medium`}
+            className={`mt-3 ${BOUTON_TEXTE}`}
           >
             Revenir au sommaire
           </a>

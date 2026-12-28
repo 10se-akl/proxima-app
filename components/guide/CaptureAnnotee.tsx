@@ -72,8 +72,8 @@ export function CaptureAnnotee({
     <figure
       // Design v3 (24/10) : l'ombre douce des cartes et un filet, plus
       // d'ombre sur mesure.
-      className={`relative w-full overflow-hidden bg-paper ombre-douce ring-1 ring-gris-clair ${
-        appareil === "telephone" ? "mx-auto max-w-[330px] rounded-[1.4rem]" : "max-w-[720px] rounded-[20px]"
+      className={`relative w-full overflow-hidden bg-paper ${
+        appareil === "telephone" ? "mx-auto max-w-[330px] rounded-[26px] rounded-bl-[8px]" : "rounded-[26px] rounded-bl-[8px]"
       }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

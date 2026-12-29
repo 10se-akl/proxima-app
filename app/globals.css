@@ -81,39 +81,6 @@
   --c-nuit: 10 17 31;
 }
 
-/* Audit sécurité/bugs (05/09) — 🟠 corrigé : l'accueil (LandingImmersive,
-   voir components/marketing/LandingImmersive.tsx) est une direction
-   artistique volontairement TOUJOURS sombre ("café/atelier"), pas un thème
-   qui doit suivre le réglage clair/sombre du visiteur. Il réutilise
-   pourtant Header/Footer (components/marketing/LandingPage.tsx), qui,
-   eux, suivent ce réglage global via .dark sur <html> — un visiteur en
-   mode clair voyait donc un bandeau d'en-tête presque blanc posé sur un
-   fond sombre codé en dur juste en dessous.
-   Cette classe réapplique exactement les mêmes valeurs que .dark, mais sur
-   un conteneur plus proche dans l'arbre que <html> : la résolution des
-   variables CSS personnalisées prend toujours la définition la plus
-   proche, donc ce bloc gagne systématiquement sur .theme-sombre-fixe,
-   que .dark soit présent sur <html> ou non — sans jamais modifier la
-   préférence globale du visiteur (stockée séparément, voir
-   ThemeToggle.tsx) qui continue de s'appliquer normalement au reste du
-   site (dashboard, autres pages marketing) en dehors de ce conteneur. */
-.theme-sombre-fixe {
-  --c-paper: 24 20 18;
-  --c-paper-warm: 33 27 23;
-  --c-ink: 245 243 240;
-  --c-steel: 168 156 145;
-  --c-gris-clair: 50 42 36;
-  --c-contour: 118 116 111;
-  --c-surface: 36 30 26;
-}
-
-/* Animations discrètes pour la landing page — implémentées en CSS pur
-   plutôt qu'avec Framer Motion : le bac à sable de développement n'a pas
-   accès au registre npm pour installer une nouvelle dépendance de façon
-   fiable, et une transition CSS déclenchée par IntersectionObserver
-   produit le même résultat visuel (un léger fondu + glissement au
-   défilement) sans ajouter de poids ni de risque de build. Voir le hook
-   useRevealOnScroll dans components/marketing/LandingPage.tsx. */
 /* Animation d'entrée de la landing page (voir IntroAnimation.tsx) — version
    2, refonte "premium" (référence Apple / Linear / Raycast / Vercel).
    100% CSS/SVG : pas de nouvelle dépendance (Framer Motion envisagé mais
@@ -122,154 +89,11 @@
    une fois complet, le nom glisse à côté avec un flou-vers-net, puis tout
    le groupe se réduit et glisse jusqu'au vrai logo de l'en-tête pendant
    que le site apparaît derrière. */
-@media (prefers-reduced-motion: no-preference) {
-  /* --- Fond : très sombre, presque sans mouvement ("silence visuel") --- */
-  .intro-fond-2 {
-    transition: opacity 780ms ease;
-  }
-  .intro-fond-2--sortie {
-    opacity: 0;
-  }
-  .intro-vignette-2 {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 48%, transparent 35%, rgba(0, 0, 0, 0.6) 100%);
-  }
-  .intro-halo-2 {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at 50% 48%,
-      rgba(201, 107, 74, 0.38),
-      rgba(201, 107, 74, 0.1) 30%,
-      transparent 58%
-    );
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity 900ms ease;
-  }
-  .intro-halo-2--visible {
-    opacity: 0.75;
-  }
-  .intro-halo-2--respire {
-    animation: intro2-respirer-halo 2.4s ease-in-out infinite;
-  }
-  @keyframes intro2-respirer-halo {
-    0%,
-    100% {
-      opacity: 0.75;
-    }
-    50% {
-      opacity: 0.95;
-    }
-  }
-
-  /* --- Étincelles le long de l'arc : discrètes, pas "gaming" --- */
-  .intro-etincelle-2 {
-    animation: intro2-etincelle 0.5s ease-out forwards;
-  }
-  @keyframes intro2-etincelle {
-    0% {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    45% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(0.7);
-    }
-  }
-
-  /* --- Arc : se dessine en 650ms --- */
-  .intro-arc-2 {
-    filter: drop-shadow(0 0 10px rgba(201, 107, 74, 0.5));
-    animation: intro2-dessiner-arc 650ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  }
-  @keyframes intro2-dessiner-arc {
-    from {
-      stroke-dashoffset: 100;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  /* --- Cœur : apparaît sur la fin du tracé de l'arc, sans rebond --- */
-  .intro-coeur-2 {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: intro2-apparaitre-coeur 350ms ease-out 450ms forwards;
-  }
-  @keyframes intro2-apparaitre-coeur {
-    from {
-      opacity: 0;
-      transform: scale(0.55);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  /* --- Respiration : le symbole complet "vit" un instant --- */
-  .intro-symbole-2--respire {
-    animation: intro2-respirer-symbole 2.4s ease-in-out infinite;
-    transform-origin: center;
-  }
-  @keyframes intro2-respirer-symbole {
-    0%,
-    100% {
-      transform: scale(1);
-      filter: drop-shadow(0 0 10px rgba(201, 107, 74, 0.45));
-    }
-    50% {
-      transform: scale(1.022);
-      filter: drop-shadow(0 0 18px rgba(201, 107, 74, 0.65));
-    }
-  }
-
-  /* --- Nom : glissement + flou-vers-net, pas un simple fondu --- */
-  .intro-nom-2 {
-    animation: intro2-apparaitre-nom 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes intro2-apparaitre-nom {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-      filter: blur(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-  }
-
-  /* --- Transition finale : le groupe se réduit et rejoint le logo de
-     l'en-tête (--intro-dx/--intro-dy/--intro-echelle posés en JS via
-     getBoundingClientRect, voir IntroAnimation.tsx). Le transform démarre
-     immédiatement ; l'opacité, elle, ne bouge qu'après le délai de 780ms
-     (une fois arrivé exactement à destination), pour un raccord invisible
-     avec le vrai logo déjà présent dessous. --- */
-  .intro-groupe-2--transition {
-    transform: translate(var(--intro-dx, 0), var(--intro-dy, 0)) scale(var(--intro-echelle, 1));
-    opacity: 0;
-    transition:
-      transform 780ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms ease 780ms;
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   /* 25/09 — masqué seulement une fois la page prête (.reveal-pret, posé
      par components/marketing/Cadre.tsx) : sans JavaScript, ou avant son
      chargement, tout le contenu est visible. */
-  .reveal {
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
   .reveal-pret .reveal:not(.is-visible) {
     opacity: 0;
     transform: translateY(14px);
@@ -354,38 +178,11 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Animation du contenu du mockup interactif de l'accueil (voir
-     DemoInteractif.tsx) — se déclenche à chaque changement d'onglet grâce
-     au `key={actif}` sur le conteneur React, qui force un remontage donc
-     un rejeu de cette animation. Léger fondu + glissement, jamais un
-     "wow" — cohérent avec la consigne d'Axel sur les micro-interactions. */
-  .anim-contenu-demo {
-    animation: contenu-demo-apparait 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes contenu-demo-apparait {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
 /* Cache/révèle le reste du site pendant l'animation d'entrée (voir
    IntroAnimation.tsx). La classe n'est ajoutée que par JavaScript, et
    seulement si l'animation va réellement jouer — donc par défaut (JS
    désactivé, animation déjà vue dans la session, ou prefers-reduced-motion)
    le site est visible immédiatement, sans dépendre de cette règle. */
-#compyo-site.intro-masque {
-  opacity: 0;
-  filter: blur(22px);
-  transform: scale(0.985);
-  pointer-events: none;
-}
 #compyo-site {
   opacity: 1;
   filter: blur(0);
@@ -411,23 +208,6 @@
 #planning,
 #notes-vocales {
   scroll-margin-top: 4.5rem;
-}
-
-/* "Atténuer la luminosité" — pas un vrai mode sombre (ça demanderait de
-   revoir la couleur de chaque écran individuellement), juste un voile
-   semi-transparent au-dessus de toute l'app pour travailler discrètement
-   dans le noir. Activé/désactivé par ModeNuitToggle, mémorisé en local. */
-.mode-nuit {
-  position: relative;
-}
-.mode-nuit::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: #000;
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 9999;
 }
 
 /* Règles d'impression pour l'export du devis en PDF (voir DevisPreview).
@@ -484,12 +264,6 @@
     -webkit-print-color-adjust: exact;
   }
 
-  /* Le voile de "atténuer la luminosité" ne doit jamais apparaître sur un
-     PDF exporté — sans quoi le devis envoyé au client serait assombri. */
-  .mode-nuit::after {
-    display: none;
-  }
-
   /* Visible à l'écran pour l'artisan, absent du document remis au client.
      Ajouté le 13/09 après avoir constaté que la ligne "Marge" du devis
      partait telle quelle dans le PDF envoyé au client. "display: none"
@@ -504,7 +278,7 @@
 
 /* Le devis (components/devis/DocumentDevis.tsx) reste un document papier
    en mode sombre aussi : mêmes valeurs que :root, redéclarées au plus près
-   pour l'emporter sur .dark (même principe que .theme-sombre-fixe). */
+   pour l'emporter sur .dark. */
 /* Design v3 (24/10) : le document reste une page blanche à l'encre, dans
    les deux thèmes, avec les valeurs claires du design v3. */
 .document-papier {
@@ -567,24 +341,6 @@
     to { opacity: 1; transform: translateX(0); }
   }
 
-  .fr-carte {
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .fr-carte:hover {
-    transform: translateY(-3px) scale(1.02);
-  }
-  .fr-carte:active {
-    transform: translateY(-1px) scale(0.98);
-  }
-  .fr-carte-selectionnee {
-    animation: fr-pulser 0.4s ease-out;
-  }
-  @keyframes fr-pulser {
-    0% { transform: scale(1); }
-    45% { transform: scale(0.95); }
-    100% { transform: scale(1); }
-  }
-
   .fr-check-pop {
     animation: fr-pop 0.5s cubic-bezier(0.22, 1.4, 0.36, 1);
   }
@@ -636,103 +392,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Curseur d'importance : piste dégradée (calme → signal), gros pouce
-   circulaire — le natif input[type=range] stylé plutôt qu'un composant
-   dédié, pour rester en CSS pur. */
-.fr-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(to right, rgb(var(--c-signal-clair)), rgb(var(--c-signal)));
-  outline: none;
-}
-.fr-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: rgb(var(--c-surface));
-  border: 3px solid rgb(var(--c-signal));
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-.fr-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-.fr-slider::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: rgb(var(--c-surface));
-  border: 3px solid rgb(var(--c-signal));
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-
-/* ============================================================
-   Accueil refondu (20/09) — le mouvement permanent.
-
-   Ce qui sépare un site figé d'un site vivant n'est pas un effet
-   spectaculaire, c'est qu'il y ait TOUJOURS quelque chose qui bouge très
-   lentement : imperceptible si on le cherche, ressenti si on ne le
-   cherche pas. Tout est ici en transformation CSS (composite GPU,
-   aucun recalcul de mise en page), et tout disparaît sous
-   prefers-reduced-motion — pas d'exception.
-   ============================================================ */
-@media (prefers-reduced-motion: no-preference) {
-  /* La dérive des dessins métier : 10 px sur 19 secondes. Personne ne la
-     voit bouger ; tout le monde voit que la page respire. */
-  .derive-lente {
-    animation: derive-lente 19s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-  @keyframes derive-lente {
-    from {
-      transform: translate3d(0, 0, 0) rotate(-0.4deg);
-    }
-    to {
-      transform: translate3d(0, -10px, 0) rotate(0.4deg);
-    }
-  }
-
-  /* Le niveau sonore de la maquette "note vocale" : des barres qui
-     respirent, pas un vumètre qui saute. */
-  .onde-son {
-    animation: onde-son 2.6s ease-in-out infinite;
-    transform-origin: bottom;
-  }
-  @keyframes onde-son {
-    0%,
-    100% {
-      transform: scaleY(0.5);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-  }
-
-  /* Les lignes du devis qui se posent l'une après l'autre, une seule fois
-     à l'affichage — le geste du produit, pas une boucle. */
-  .ligne-devis {
-    opacity: 0;
-    animation: ligne-devis 0.5s ease-out forwards;
-  }
-  @keyframes ligne-devis {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-
 /* Fiche projet (24/09) — l’ouverture des feuilles (components/projet/
    Feuille.tsx) : un fondu pour le voile, une montée courte pour le
    panneau. Rien pour qui a demandé moins de mouvement. */
@@ -753,24 +412,6 @@
   from {
     opacity: 0;
     transform: translateY(28px);
-  }
-}
-
-/* Le menu du site sur téléphone (components/marketing/Cadre.tsx, 25/09) :
-   le panneau apparaît, puis ses liens montent l'un après l'autre. */
-@media (prefers-reduced-motion: no-preference) {
-  .menu-mobile {
-    animation: feuille-fondu 0.25s ease-out;
-  }
-  .menu-mobile-lien {
-    animation: menu-lien 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--i, 0) * 35ms + 40ms);
-  }
-}
-@keyframes menu-lien {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
   }
 }
 
@@ -1066,20 +707,6 @@ html:has([data-da="atelier"]) :is(.backdrop-blur, .backdrop-blur-sm, .backdrop-b
     transform: none;
   }
 }
-
-/* ============================================================
-   Les polices de l'application (02/11/2026, le carnet de chantier) :
-   utilisées par le bloc data-da="atelier" plus haut. Le site public a les
-   siennes, plus bas ; un fichier de police n'est téléchargé que s'il sert.
-   ============================================================ */
-@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/carnet/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible";src:url("/fonts/carnet/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible";src:url("/fonts/carnet/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-/* « Atkinson Texte » : Atkinson pour les lettres, mais pas pour les chiffres
-   (son zéro barré, « 2 137,Ø8 € », déroutait sur les montants) : les
-   chiffres passent à la police suivante, Inter (--font-app). */
-@font-face{font-family:"Atkinson Texte";src:url("/fonts/carnet/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-FFFF}
-@font-face{font-family:"Atkinson Texte";src:url("/fonts/carnet/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-FFFF}
 
 /* ============================================================
    Le site public : « Le fil » (28/12/2026) — docs/marque-site.md.

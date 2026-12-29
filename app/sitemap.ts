@@ -14,6 +14,7 @@ import { FICHES_REDIGEES } from "@/lib/metiersPages";
 // quand le texte d'une page change.
 // 28/12 — nouveau site (« Le fil ») : les textes de presque toutes les pages ont changé.
 const MAJ_28_12 = "2026-12-28";
+const MAJ_29_12 = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
@@ -30,14 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/questions-frequentes`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/comment-ca-fonctionne`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/comparatif`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/confiance`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/confiance`, lastModified: MAJ_29_12, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/pourquoi-compyo`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/beta`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/demander-acces`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/a-propos`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/contact`, lastModified: MAJ_28_12, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${base}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${base}/politique-de-confidentialite`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${base}/cgu`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${base}/mentions-legales`, lastModified: MAJ_29_12, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${base}/politique-de-confidentialite`, lastModified: MAJ_29_12, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${base}/cgu`, lastModified: MAJ_29_12, changeFrequency: "yearly", priority: 0.2 },
   ];
 }

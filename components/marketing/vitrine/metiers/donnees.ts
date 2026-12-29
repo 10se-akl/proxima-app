@@ -21,7 +21,7 @@ import { FICHE_PAR_ID, type FicheMetier } from "@/lib/metiersPages";
 //
 // Pour ajouter un métier : une entrée ici, un exemple dans
 // exemplesMetiers.ts, une fiche dans lib/metiersPages.ts. Une photo
-// exclusive, plus tard : components/marketing/vitrine/photos.ts.
+// exclusive, plus tard.
 // ============================================================
 
 type ContenuVitrine = {

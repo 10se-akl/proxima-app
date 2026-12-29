@@ -818,10 +818,9 @@ export default function DetailDemandePage({
     setReponseGardee(false);
   }
 
-  // Sprint "Relance suggérée" (06/09) — le résumé de fin de journée détecte
-  // déjà les devis envoyés sans réponse depuis plusieurs jours (voir
-  // app/api/ai/resume-journee/route.ts), mais ne proposait jusqu'ici aucune
-  // action directe. Réutilise /api/ai/generer-reponse (déjà existant, déjà
+  // Sprint "Relance suggérée" (06/09) — les devis envoyés sans réponse depuis
+  // plusieurs jours sont repérés par app/api/cron/relance-devis/route.ts ;
+  // ici, l'action directe. Réutilise /api/ai/generer-reponse (déjà existant, déjà
   // validé par l'artisan avant tout envoi) avec un contexte de relance
   // plutôt que de dupliquer un nouvel appel IA — même philosophie que le
   // reste du produit : l'IA propose, l'artisan décide et envoie lui-même.

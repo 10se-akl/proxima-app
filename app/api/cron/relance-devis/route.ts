@@ -14,8 +14,7 @@ import {
 // Cron de relance sur les devis envoyés sans réponse — voir Module 36,
 // supabase/schema.sql.
 //
-// Recherche terrain (09/09) : le résumé de fin de journée
-// (app/api/ai/resume-journee/route.ts) détecte déjà ces devis, et le
+// Recherche terrain (09/09) : le
 // bouton "Suggérer une relance" sur la fiche projet (app/dashboard/
 // demandes/[id]/page.tsx, genererRelance) rédige déjà le message par IA —
 // mais tout ça restait PASSIF : rien ne poussait l'info vers l'artisan, il
@@ -51,7 +50,7 @@ export const maxDuration = 60;
 
 // "demandes(nom_client)" est typé par Supabase comme un tableau (relation
 // jointe), même si demande_id ne pointe jamais vers plus d'un projet —
-// même flatten que resume-journee/route.ts.
+// on aplatit.
 const PROJET_DEJA_ACCEPTE = ["accepte", "en_cours", "termine"];
 
 function statutProjetDe(item: unknown): string | undefined {

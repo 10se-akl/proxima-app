@@ -258,7 +258,7 @@ function LigneRendezVous({
   const detail = [quoi, e.demandes?.adresse_client].filter(Boolean).join(" · ");
 
   return (
-    <div className={`overflow-hidden rounded-[22px] rounded-bl-[6px] ${fait ? "sur-vous bg-envoi text-white" : nuit ? "bg-paper-warm text-ink" : "bg-paper text-ink"}`}>
+    <div data-ligne-meteo={risque || undefined} className={`overflow-hidden rounded-[22px] rounded-bl-[6px] ${fait ? "sur-vous bg-envoi text-white" : nuit ? "bg-paper-warm text-ink" : "bg-paper text-ink"}`}>
       <button
         type="button"
         onClick={surOuvrir}

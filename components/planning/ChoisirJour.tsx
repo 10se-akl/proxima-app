@@ -12,7 +12,7 @@ import {
   type CleJour,
 } from "./semaine";
 import { heure } from "@/lib/heure";
-import { BOUTON_TEXTE, CHAMP, LIBELLE } from "@/components/ui/recettes";
+import { CHAMP, LIBELLE } from "@/components/ui/recettes";
 
 // ============================================================
 // Choisir le jour : les sept jours qui viennent, avec ce qui est déjà pris
@@ -86,7 +86,10 @@ export function ChoisirJour({
 
   return (
     <div>
-      <ul role="radiogroup" aria-label="Jour" className="flex flex-col gap-1.5">
+      {/* 29/12 — deux colonnes de tuiles : les sept jours tiennent sans
+          pousser le moment et l'heure hors de l'écran. Le jour choisi est
+          noir, un jour qui gênerait le créneau le dit en rouge. */}
+      <ul role="radiogroup" aria-label="Jour" className="grid grid-cols-2 gap-2">
         {cles.map((cle) => {
           const choisi = cle === jour && !horsSemaine;
           const duJour = (pris ?? []).filter((p) => cleParis(p.date_heure) === cle);
@@ -102,40 +105,40 @@ export function ChoisirJour({
                   setAutreOuvert(false);
                   surChoisir(cle);
                 }}
-                // Design v3 (24/10) : un choix se lit comme un champ (contour
-                // fin `contour` depuis le 25/10, à l'encre une fois choisi) ; le détail du jour
-                // tient sur deux lignes au plus au lieu d'être coupé.
-                className={`flex min-h-[3.75rem] w-full items-center gap-3 rounded-[22px] rounded-bl-[6px] bg-surface px-5 py-2 text-left motion-safe:transition-colors active:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
-                  choisi ? "ring-2 ring-inset ring-ink" : "ring-1 ring-inset ring-contour"
+                className={`flex h-full min-h-[4.75rem] w-full flex-col justify-center gap-1 rounded-[22px] rounded-bl-[6px] px-4 py-3 text-left motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                  choisi ? "sur-nuit bg-[#0e1512] dark:ring-2 dark:ring-inset dark:ring-white" : "bg-paper-warm active:bg-ink/10"
                 }`}
               >
-                <span className="w-28 shrink-0 font-display text-[20px] font-bold leading-tight text-ink">{libelleChoix(cle, aujourdhui)}</span>
-                <span className="line-clamp-2 min-w-0 flex-1 text-[16px] leading-snug text-steel">
+                <span className="font-display text-[21px] font-bold leading-none tracking-[-0.02em] text-ink">{libelleChoix(cle, aujourdhui)}</span>
+                <span className="line-clamp-2 text-[16px] leading-snug text-steel">
                   {pris === null ? (
-                    <span aria-hidden className="block h-4 w-24 rounded-full bg-paper-warm" />
+                    <span aria-hidden className="block h-4 w-20 rounded-full bg-ink/10" />
                   ) : gene ? (
-                    <span className="font-semibold text-signal-fonce">Heure déjà prise</span>
+                    <span className={`font-bold ${choisi ? "text-pret" : "text-signal-fonce"}`}>Heure déjà prise</span>
                   ) : visibles.length === 0 ? (
                     "Rien de prévu"
                   ) : (
                     visibles.map((p) => `${heure(p.date_heure)} ${nomDe(p)}`).join(" · ")
                   )}
                 </span>
-                <span
-                  aria-hidden
-                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${
-                    choisi ? "border-ink bg-ink" : "border-steel"
-                  }`}
-                >
-                  {choisi && <span className="h-2.5 w-2.5 rounded-full bg-paper" />}
-                </span>
               </button>
             </li>
           );
         })}
+        {!autreOuvert && !horsSemaine && (
+          <li>
+            <button
+              type="button"
+              onClick={() => setAutreOuvert(true)}
+              className="flex h-full min-h-[4.75rem] w-full items-center rounded-[22px] rounded-bl-[6px] px-4 py-3 text-left font-display text-[19px] font-bold leading-tight text-ink ring-2 ring-inset ring-ink motion-safe:transition-colors active:bg-ink/10 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink"
+            >
+              Un autre jour…
+            </button>
+          </li>
+        )}
       </ul>
 
-      {autreOuvert || horsSemaine ? (
+      {(autreOuvert || horsSemaine) && (
         <label className="mt-3 block">
           <span className={LIBELLE}>Un autre jour</span>
           <input
@@ -146,10 +149,6 @@ export function ChoisirJour({
             className={CHAMP}
           />
         </label>
-      ) : (
-        <button type="button" onClick={() => setAutreOuvert(true)} className={`-ml-3 mt-1 ${BOUTON_TEXTE}`}>
-          Un autre jour…
-        </button>
       )}
     </div>
   );

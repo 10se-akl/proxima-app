@@ -392,7 +392,7 @@ export function FormulaireNote({
             onChange={(e) => setTexte(e.target.value)}
             rows={3}
             placeholder="Ex : commander les deux robinets noirs"
-            className={`${CHAMP} resize-none py-3 ${ClasseReconnaissance ? "pb-16" : ""}`}
+            className={`block ${CHAMP} resize-none py-3 ${ClasseReconnaissance ? "pb-16" : ""}`}
           />
           {ClasseReconnaissance &&
             (!enregistrement ? (
@@ -400,7 +400,7 @@ export function FormulaireNote({
                 type="button"
                 onClick={dicter}
                 disabled={dicteeEnCours}
-                className={`absolute bottom-2 right-2 ${BOUTON_CREUX}`}
+                className={`absolute bottom-2.5 right-2.5 ${BOUTON_CREUX}`}
               >
                 <IconeMicro className="h-5 w-5" />
                 {dicteeEnCours ? "Un instant…" : "Dicter"}
@@ -412,7 +412,7 @@ export function FormulaireNote({
               <button
                 type="button"
                 onClick={arreterDictee}
-                className={`absolute bottom-2 right-2 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal px-5 font-display text-[18px] font-bold text-white ${FOCUS}`}
+                className={`absolute bottom-2.5 right-2.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal px-5 font-display text-[18px] font-bold text-white ${FOCUS}`}
               >
                 <span aria-hidden className="h-3 w-3 rounded-full bg-white" />
                 J&apos;ai fini

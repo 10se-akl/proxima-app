@@ -67,9 +67,9 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "devis-ia",
-      hauteur: 392,
+      hauteur: 622,
       format: "bas",
-      alt: "Écran de Compyo : sur un projet pas encore chiffré, le bouton « Préparer le devis » et la mention « Vous relisez avant l’envoi ».",
+      alt: "Écran de Compyo : « Visite prévue », sur un projet pas encore chiffré, le bouton « Préparer le devis » et la mention « Vous relisez avant l’envoi ».",
     },
   },
   {
@@ -85,9 +85,9 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "devis-relance",
-      hauteur: 444,
+      hauteur: 978,
       format: "bas",
-      alt: "Écran de Compyo : « Devis sans réponse, envoyé il y a 6 jours », avec le bouton « Préparer une relance ».",
+      alt: "Écran de Compyo : « Devis sans réponse, envoyé il y a 7 jours », avec le bouton « Préparer une relance ».",
     },
   },
   {
@@ -101,7 +101,7 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "planning-semaine",
-      alt: "Écran de Compyo : le planning de la semaine, avec une alerte « Météo à risque » et le bouton « Prévenir le client ».",
+      alt: "Écran de Compyo : le planning jour par jour, avec les trois rendez-vous d’aujourd’hui en noir, puis ceux de demain.",
     },
   },
   {
@@ -115,7 +115,9 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "journee-maintenant",
-      alt: "Écran de Compyo : « Aujourd’hui », avec le rendez-vous en cours, le montant à encaisser et la journée.",
+      hauteur: 2000,
+      format: "fin",
+      alt: "Écran de Compyo : « Aujourd’hui », avec le prochain rendez-vous en grand, 10 h chez M. Bernard, et le bouton « Y aller ».",
     },
   },
 ];

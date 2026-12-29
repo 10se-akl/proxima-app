@@ -1,3 +1,4 @@
+import { palierRelance } from "@/lib/relances/palier";
 import { estRemplace, type VersionDevis } from "@/lib/devis/versions";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -47,9 +48,6 @@ import {
 // 12/11 — jamais figé au build : un cron mis en cache ne tournerait plus.
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
-
-const JOURS_PALIER_1 = 5;
-const JOURS_PALIER_2 = 10;
 
 // "demandes(nom_client)" est typé par Supabase comme un tableau (relation
 // jointe), même si demande_id ne pointe jamais vers plus d'un projet —
@@ -131,12 +129,7 @@ export async function GET(request: NextRequest) {
       const joursDepuis = Math.floor(
         (maintenant - new Date(devis.envoye_le as string).getTime()) / 86400000
       );
-      let palier: 5 | 10 | null = null;
-      if (joursDepuis >= JOURS_PALIER_2 && !devis.notifie_relance_j10_le) {
-        palier = 10;
-      } else if (joursDepuis >= JOURS_PALIER_1 && !devis.notifie_relance_j5_le) {
-        palier = 5;
-      }
+      const palier = palierRelance(devis, joursDepuis);
       return palier ? { devis, joursDepuis, palier } : null;
     })
     .filter((item): item is { devis: (typeof enAttente)[number]; joursDepuis: number; palier: 5 | 10 } => item !== null);

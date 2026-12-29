@@ -40,6 +40,15 @@ export function createAdminClient() {
   return createSupabaseClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { autoRefreshToken: false, persistSession: false } }
+    {
+      auth: { autoRefreshToken: false, persistSession: false },
+      // 29/12 — Toujours relire la base. Next.js 14 garde en mémoire les
+      // lectures (fetch GET) d'une route qui ne touche ni aux cookies ni aux
+      // en-têtes par ses fonctions à lui, même en « force-dynamic » : les
+      // crons relisaient donc la toute première réponse, sans fin. Un devis
+      // déjà relancé l'était de nouveau à chaque passage, et un nouveau devis
+      // ne l'était jamais. Test : lib/supabase/admin.test.mjs.
+      global: { fetch: (cible, options) => fetch(cible, { ...options, cache: "no-store" }) },
+    }
   );
 }

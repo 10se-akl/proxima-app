@@ -11,7 +11,7 @@ import { euros } from "@/components/ui/recettes";
 // .document-papier dans app/globals.css) — un devis est un document, pas
 // un écran de l'application.
 //
-// Design v3 (24/10) : une typographie d'impression, à l'encre seule. Plus
+// 24/10 : une typographie d'impression, à l'encre seule. Plus
 // de couleur décorative (titre orange, filet en dégradé, liserés de lots,
 // bandeau sombre du total), plus de capitales espacées ni de gris par
 // transparence : le secondaire est en `steel`. Le total TTC se lit en gros
@@ -20,11 +20,11 @@ import { euros } from "@/components/ui/recettes";
 // (le plancher de 13 px de l'application l'épargne, voir globals.css).
 // ============================================================
 
-// Design v3 (25/10) : les étiquettes de section sont des titres (h3, sous
+// 25/10 : les étiquettes de section sont des titres (h3, sous
 // le « Devis » en h2) pour qu'un lecteur d'écran puisse sauter de l'une à
 // l'autre ; l'apparence ne change pas.
 function Etiquette({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-[13px] font-semibold text-steel">{children}</h3>;
+  return <h3 className="text-[14px] print:text-[13px] font-semibold text-steel">{children}</h3>;
 }
 
 // Un montant de document : avec centimes, espace insécable lisible entre
@@ -82,7 +82,7 @@ export function DocumentDevis({
           </div>
         </div>
         <div className="shrink-0 sm:text-right">
-          <h2 className="font-display text-[28px] font-bold leading-none tracking-[-0.02em] text-ink">Devis</h2>
+          <h2 className="font-display text-[26px] font-bold leading-none tracking-[-0.02em] text-ink">Devis</h2>
           <p className="mt-2.5 text-steel">
             N° <span className="font-semibold tabular-nums text-ink">{modele.numero}</span>
           </p>
@@ -120,7 +120,7 @@ export function DocumentDevis({
         <table className="hidden w-full border-collapse sm:table">
           <caption className="sr-only">Détail chiffré</caption>
           <thead>
-            <tr className="border-b border-ink text-[13px] text-steel">
+            <tr className="border-b border-ink text-[14px] print:text-[13px] text-steel">
               <th scope="col" className="py-2 pr-3 text-left font-semibold">Désignation</th>
               <th scope="col" className="w-14 px-2 py-2 text-right font-semibold">Qté</th>
               <th scope="col" className="w-20 px-2 py-2 text-left font-semibold">Unité</th>
@@ -143,7 +143,7 @@ export function DocumentDevis({
                     <td className="break-words py-3 pr-3 text-ink">
                       {insecables(ligne.description)}
                       {ligne.explication && (
-                        <span className="mt-0.5 block text-[13px] leading-snug text-steel">
+                        <span className="mt-0.5 block text-[14px] print:text-[13px] leading-snug text-steel">
                           {insecables(ligne.explication)}
                         </span>
                       )}
@@ -160,7 +160,7 @@ export function DocumentDevis({
                 ))}
                 {groupe.sousTotal !== null && (
                   <tr className="break-inside-avoid">
-                    <td colSpan={4} className="py-2.5 pr-2 text-right text-[13px] text-steel">
+                    <td colSpan={4} className="py-2.5 pr-2 text-right text-[14px] print:text-[13px] text-steel">
                       Sous-total {groupe.nom}
                     </td>
                     <td className="whitespace-nowrap py-2.5 pl-2 text-right font-semibold tabular-nums text-ink">
@@ -192,9 +192,9 @@ export function DocumentDevis({
                       </p>
                     </div>
                     {ligne.explication && (
-                      <p className="mt-0.5 text-[13px] leading-snug text-steel">{insecables(ligne.explication)}</p>
+                      <p className="mt-0.5 text-[14px] print:text-[13px] leading-snug text-steel">{insecables(ligne.explication)}</p>
                     )}
-                    <p className="mt-1 text-[13px] tabular-nums text-steel">
+                    <p className="mt-1 text-[14px] print:text-[13px] tabular-nums text-steel">
                       {insecables(formatQuantite(ligne.quantite))}{"\u00a0"}{ligne.unite} × {montant(ligne.prix_unitaire)}{"\u00a0"}HT
                     </p>
                   </li>
@@ -222,11 +222,11 @@ export function DocumentDevis({
               <span className="text-steel">Total HT</span>
               <span className="whitespace-nowrap tabular-nums text-ink">{montant(totaux.totalHt)}</span>
             </div>
-            {/* Design v3 (25/10) : le détail « dont … » se lit APRÈS le total
+            {/* 25/10 : le détail « dont … » se lit APRÈS le total
                 HT qu'il décompose (à l'écran comme au lecteur d'écran), en
                 retrait. Mêmes valeurs qu'avant. */}
             {modele.sousTotaux.length > 0 && (
-              <div className="space-y-1 pb-1 pl-4 text-[13px] text-steel">
+              <div className="space-y-1 pb-1 pl-4 text-[14px] print:text-[13px] text-steel">
                 {modele.sousTotaux.map((st) => (
                   <div key={st.libelle} className="flex justify-between gap-4">
                     <span>dont {st.libelle.toLowerCase()}</span>
@@ -241,7 +241,7 @@ export function DocumentDevis({
                 <span className="whitespace-nowrap tabular-nums text-ink">{montant(totaux.tva.montant)}</span>
               </div>
             ) : (
-              <p className="text-[13px] text-steel">TVA non applicable, art. 293 B du CGI</p>
+              <p className="text-[14px] print:text-[13px] text-steel">TVA non applicable, art. 293 B du CGI</p>
             )}
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-4 border-t-2 border-ink pt-3">
@@ -254,7 +254,7 @@ export function DocumentDevis({
       </section>
 
       {modele.mentionTva && (
-        <p className="mt-4 text-[13px] leading-relaxed text-steel [text-wrap:pretty]">{insecables(modele.mentionTva)}</p>
+        <p className="mt-4 text-[14px] print:text-[13px] leading-relaxed text-steel [text-wrap:pretty]">{insecables(modele.mentionTva)}</p>
       )}
 
       {(modele.conditions.length > 0 || modele.coordonneesBancaires) && (
@@ -272,7 +272,7 @@ export function DocumentDevis({
             ))}
           </dl>
           {modele.coordonneesBancaires && (
-            <p className="mt-2.5 break-words text-[13px] text-steel">
+            <p className="mt-2.5 break-words text-[14px] print:text-[13px] text-steel">
               Règlement par virement{"\u00a0"}:{" "}
               {[
                 modele.coordonneesBancaires.iban && `IBAN ${modele.coordonneesBancaires.iban}`,
@@ -316,7 +316,7 @@ export function DocumentDevis({
             )}
           </div>
           <div className="flex min-h-[132px] flex-col rounded-[8px] border border-steel px-4 py-3">
-            <p className="text-[13px] text-steel">Date et signature du client</p>
+            <p className="text-[14px] print:text-[13px] text-steel">Date et signature du client</p>
             {signature?.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={signature.image} alt="Signature du client" className="mt-2 h-20 w-auto self-start object-contain" />
@@ -326,8 +326,8 @@ export function DocumentDevis({
       </div>
 
       {/* Mentions légales : en pied de document, comme sur papier. */}
-      {/* Design v3 (25/10) : 13 px à l'écran, 12 px sur papier. */}
-      <footer className="mt-12 space-y-1.5 border-t border-gris-clair pt-5 text-[13px] leading-relaxed text-steel [text-wrap:pretty] print:text-[12px]">
+      {/* 25/10 : 14 px à l'écran, 12 px sur papier. */}
+      <footer className="mt-12 space-y-1.5 border-t border-gris-clair pt-5 text-[14px] leading-relaxed text-steel [text-wrap:pretty] print:text-[12px]">
         {emetteur.identite.length > 0 && <p>{[emetteur.nom, ...emetteur.identite].join(" · ")}</p>}
         {modele.assurances.map((a) => (
           <p key={a}>{insecables(a)}</p>

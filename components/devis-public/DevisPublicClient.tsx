@@ -268,7 +268,7 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
   const acompte = modele?.conditions.find((c) => c.libelle === "Acompte à la signature") ?? null;
 
   return (
-    <div data-da="atelier" className="min-h-screen bg-paper px-4 pb-10 pt-6 text-ink sm:px-8 sm:pt-10">
+    <div className="min-h-screen bg-paper px-4 pb-10 pt-6 text-ink sm:px-8 sm:pt-10">
       <main className="mx-auto max-w-[52rem]">
         {chargement && (
           <p role="status" className="py-16 text-center text-base text-steel">
@@ -308,7 +308,7 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                   )}
                   {(remplace || autreSignee) && <span className={`${FORME_ETIQUETTE} ${ETIQUETTE.neutre}`}>Remplacé</span>}
                 </p>
-                <p className="mt-1 whitespace-nowrap text-titre font-bold tabular-nums">{euros(modele.totaux.totalTtc, true)}</p>
+                <p className="mt-1 whitespace-nowrap text-section font-semibold tabular-nums">{euros(modele.totaux.totalTtc, true)}</p>
                 <p className="text-base text-steel">{modele.totaux.libelleTotal}</p>
                 {(validite || acompte) && (
                   <dl className="mt-5 grid gap-x-8 gap-y-3 border-t border-gris-clair pt-4 sm:grid-cols-2">

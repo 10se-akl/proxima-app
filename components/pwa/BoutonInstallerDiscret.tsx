@@ -59,7 +59,7 @@ export function BoutonInstallerDiscret({
         onClick={() => demanderAffichageManuel()}
         title="Installer l'application"
         aria-label="Installer l'application"
-        // Design v3 (24/10) : plus de blanc translucide hérité de la barre
+        // 24/10 : plus de blanc translucide hérité de la barre
         // bleu nuit ; par défaut, le bouton icône des recettes en gris lisible.
         className={className || BOUTON_ICONE}
       >

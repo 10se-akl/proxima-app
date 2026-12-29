@@ -477,7 +477,7 @@ export function VueProjet({
             <Argent
               devis={{
                 numero: devis.numero,
-                // Design v3 (24/10) : espaces insécables, le montant ne se coupe pas.
+                // 24/10 : espaces insécables, le montant ne se coupe pas.
                 montant: `${euros(devis.total_estime, true)} TTC`,
                 detail: [
                   statutDevis?.texte,

@@ -382,7 +382,7 @@ export function VueEspaceDevis({
             <div className="min-w-0">
               <span className={`${FORME_ETIQUETTE} ${ETIQUETTE[statut.ton]}`}>{statut.texte}</span>
               <h1 className={`mt-1 ${TITRE_CARTE}`}>Devis n°&nbsp;{devis.numero}</h1>
-              <p className="mt-3 whitespace-nowrap text-titre font-semibold tabular-nums text-ink">{euros(totalAffiche, true)}</p>
+              <p className="mt-3 whitespace-nowrap text-section font-semibold tabular-nums text-ink">{euros(totalAffiche, true)}</p>
               <p className="mt-1 text-base text-steel">TTC · {projet.nom_client}</p>
               {versions.length > 0 && (
                 <p className="mt-1 text-base text-steel">

@@ -258,7 +258,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
         {badge?.genre === "chiffre" && (
           <span
             aria-hidden
-            className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-alerte-orange px-1 text-xs font-semibold text-white tabular-nums ring-2 ring-paper"
+            className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-alerte-orange px-1 text-sm font-semibold text-surface tabular-nums ring-2 ring-paper"
           >
             {badge.texte}
           </span>

@@ -30,7 +30,7 @@ export default async function DevisPage({ searchParams }: { searchParams?: { sta
   }));
 
   return (
-    // Design v3 (24/10) : la grille commune des écrans de liste.
+    // 24/10 : la grille commune des écrans de liste.
     <div className={CLASSE_PAGE_LARGE}>
       {/* L'en-tête vit dans la liste : la recherche et les filtres y sont
           posés. */}

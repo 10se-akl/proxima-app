@@ -22,7 +22,7 @@ import {
   type Ton,
 } from "@/components/ui/recettes";
 
-// Design v3 (24/10) : les montants passent par euros() (espaces
+// 24/10 : les montants passent par euros() (espaces
 // insécables : « 1 250,00 € » ne se coupe jamais).
 function formatEuros(n: number) {
   return euros(n, true);
@@ -34,7 +34,7 @@ const LIBELLE_TYPE: Record<Facture["type"], string> = {
   avoir: "Avoir",
 };
 
-// Design v3 (24/10) — l'état d'une facture en étiquette : payée en vert
+// 24/10 : l'état d'une facture en étiquette : payée en vert
 // (l'argent est rentré), à encaisser en « à faire », annulée en neutre.
 const LIBELLE_STATUT: Record<Facture["statut"], { texte: string; ton: Ton }> = {
   emise: { texte: "À encaisser", ton: "attention" },

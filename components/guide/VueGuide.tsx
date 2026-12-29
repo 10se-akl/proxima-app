@@ -28,7 +28,7 @@ import {
 // la capture de l'ordinateur et « Cliquez ». Seules les images de
 // l'appareil (et du thème) affiché sont téléchargées.
 //
-// Design v3 (24/10) : la grille commune ; des cartes calmes (surface, ombre
+// 24/10 : la grille commune ; des cartes calmes (surface, ombre
 // douce, sans contour) ; des numéros sobres, en creux et à l'encre (plus de
 // ronds orange ni de ronds pleins) ; aucun bouton plein sur la page.
 // ============================================================

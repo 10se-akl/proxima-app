@@ -19,7 +19,7 @@
    Les couleurs sont des triplets RGB, pour que Tailwind y applique une
    opacité (tailwind.config.ts). Le mode sombre ne change QUE ces valeurs.
    Classes à composer : components/ui/recettes.ts (application) et
-   components/marketing/calme/calme.css (site). Le pourquoi :
+   components/marketing/site/site.css (site). Le pourquoi :
    docs/design-app.md et docs/marque-site.md.
    ============================================================ */
 :root {
@@ -403,9 +403,6 @@ svg[aria-label="Compyo"] g > path {
 
 .ombre-carte {
   box-shadow: var(--ombre-carte);
-}
-.ombre-feuille {
-  box-shadow: var(--ombre-feuille);
 }
 
 /* Ouvrir une fiche « pousse » l'écran : 180 ms, opacité et 8 px de

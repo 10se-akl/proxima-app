@@ -28,7 +28,7 @@ import { lienPartageWhatsApp, messageInvitationEquipe } from "@/lib/messagesClie
 type Membre = { userId: string; nom: string; email: string; estProprietaire: boolean; estMoi: boolean };
 type InvitationEnCours = { id: string; prenom: string; email: string; expiree: boolean };
 
-// Design v3 (24/10) : les recettes (ERREUR, BOUTON_TEXTE).
+// 24/10 : les recettes (ERREUR, BOUTON_TEXTE).
 const CLASSE_ALERTE = `!mt-0 ${ERREUR}`;
 const CLASSE_TEXTE_BOUTON = `${BOUTON_TEXTE} disabled:opacity-60`;
 // La phrase validée par le fondateur (03/10) : c'est une promesse.
@@ -236,7 +236,7 @@ export function EquipeSection() {
 
   if (chargement) {
     return (
-      // Design v3 (24/10) : les lignes de membres, vidées.
+      // 24/10 : les lignes de membres, vidées.
       <div aria-busy="true" aria-label="Chargement de l'équipe" className="flex flex-col divide-y divide-gris-clair">
         {[0, 1].map((i) => (
           <div key={i} className="flex min-h-16 flex-col justify-center gap-2 py-2">

@@ -31,15 +31,15 @@ export const TRACE_COEUR =
 export type VarianteMark = "couleur" | "mono" | "blanc" | "noir";
 
 const COULEURS: Record<VarianteMark, { arc: string; forme: string }> = {
-  couleur: { arc: "#C96B4A", forme: "#E8C5B6" },
+  couleur: { arc: "#14213D", forme: "#14213D" },
   // 29/12 : la couleur du texte voisin, pour rester visible en mode sombre.
   mono: { arc: "currentColor", forme: "currentColor" },
   blanc: { arc: "#FFFFFF", forme: "#FFFFFF" },
-  noir: { arc: "#1F2937", forme: "#1F2937" },
+  noir: { arc: "#14213D", forme: "#14213D" },
 };
 
 export function CompyoMark({
-  variante = "couleur",
+  variante = "mono",
   className,
   taille = 32,
 }: {
@@ -52,7 +52,7 @@ export function CompyoMark({
   // pour garder la distinction visuelle entre les deux éléments même
   // sans le contraste de couleur — sinon le symbole redevient un simple
   // anneau plein en une seule teinte.
-  const opaciteForme = variante === "couleur" ? 1 : variante === "blanc" ? 0.55 : 0.7;
+  const opaciteForme = variante === "blanc" ? 0.55 : 0.7;
 
   return (
     <svg
@@ -82,7 +82,7 @@ export function CompyoMark({
 
 // Symbole + nom, dans les deux compositions demandées.
 export function CompyoLogo({
-  variante = "couleur",
+  variante = "mono",
   orientation = "horizontal",
   className,
   tailleMark = 34,
@@ -92,7 +92,7 @@ export function CompyoLogo({
   className?: string;
   tailleMark?: number;
 }) {
-  const couleurTexte = variante === "blanc" ? "#FFFFFF" : "#1F2937";
+  const couleurTexte = variante === "blanc" ? "#FFFFFF" : "#14213D";
 
   return (
     <div

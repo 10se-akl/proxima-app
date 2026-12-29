@@ -744,11 +744,11 @@
   margin-top: 0.25rem;
 }
 .k-pistes li + li {
-  margin-top: 1.25rem;
+  margin-top: 0.75rem;
 }
 .k-pistes a {
   display: inline-flex;
-  min-height: 2rem;
+  min-height: 3rem;
   align-items: center;
   color: rgb(var(--c-lien));
   font-weight: 600;

@@ -39,7 +39,7 @@ export default async function FacturesPage({ searchParams }: { searchParams?: { 
   }));
 
   return (
-    // Design v3 (24/10) : la grille commune des écrans de liste.
+    // 24/10 : la grille commune des écrans de liste.
     <div className={CLASSE_PAGE_LARGE}>
       {/* L'en-tête vit dans la liste : la recherche, les filtres et
           l'export comptable y sont posés. */}

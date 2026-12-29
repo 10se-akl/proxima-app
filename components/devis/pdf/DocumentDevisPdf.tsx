@@ -86,7 +86,7 @@ const s = StyleSheet.create({
   },
   tableLigne: { flexDirection: "row", borderBottomWidth: 0.5, borderBottomColor: C.trait10, paddingVertical: 6 },
   // Lots : un bandeau clair, pour que le client repère d'un coup d'œil
-  // chaque partie du chantier (Design v3 : sans liseré orange).
+  // chaque partie du chantier (Sans liseré orange).
   titreLot: {
     marginTop: 14,
     marginBottom: 2,
@@ -152,7 +152,7 @@ const sansFine = (texte: string) => texte.replace(/\u202f/g, "\u00a0");
 const formatMontant = (n: number) => sansFine(formatMontantEcran(n));
 const formatQuantite = (n: number) => sansFine(formatQuantiteEcran(n));
 
-// Design v3 (25/10) : l'étiquette garde sa casse (plus de capitales
+// 25/10 : l'étiquette garde sa casse (plus de capitales
 // espacées), comme sur la version web.
 function Etiquette({ children }: { children: string }) {
   return <Text style={s.etiquette}>{children}</Text>;
@@ -275,7 +275,7 @@ export function DocumentDevisPdf({
             <Text>Total HT</Text>
             <Text>{formatMontant(totaux.totalHt)}</Text>
           </View>
-          {/* Design v3 (25/10) : le détail « dont … » se lit APRÈS le total
+          {/* 25/10 : le détail « dont … » se lit APRÈS le total
               HT qu'il décompose (même ordre que la version web). */}
           {modele.sousTotaux.length > 0 && (
             <View style={{ paddingLeft: 8, marginBottom: 2 }}>

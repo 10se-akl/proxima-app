@@ -49,12 +49,12 @@ import { lignesADoute, type EvaluationDevis, type PointQualite } from "@/lib/dev
 
 const LIGNES_AU_PREMIER_ECRAN = 5;
 
-// Design v3 (24/10) : les montants passent par euros() (espaces
+// 24/10 : les montants passent par euros() (espaces
 // insécables) ; l'orange d'alerte est un jeton qui change avec le thème.
 const formatEuros = (n: number) => euros(n, true);
 
 const ALERTE = "font-medium text-alerte-orange";
-// Design v3 (25/10) : « Prix Compyo » n'est pas une erreur (un prix de
+// 25/10 : « Prix Compyo » n'est pas une erreur (un prix de
 // référence à ajuster) : en steel, pas dans la couleur d'alerte.
 const classeSignal = (id: string) => (id === "prix_compyo" ? "font-medium text-steel" : ALERTE);
 
@@ -210,7 +210,7 @@ export function RevueDevis({
       {/* Un appui montre comment on arrive du prix au total. */}
       <section className={CARTE_PLEINE}>
         <p className="text-base text-steel">Devis n°&nbsp;{numero}</p>
-        <p className="mt-1 whitespace-nowrap text-titre font-semibold tabular-nums">
+        <p className="mt-1 whitespace-nowrap text-section font-semibold tabular-nums">
           {formatEuros(totaux.total_ttc)}
         </p>
         <button

@@ -188,7 +188,7 @@ export function FeuilleMessageClient({
       {erreur && <p className="text-base text-steel">Le projet n&apos;a pas pu être chargé. Réessayez.</p>}
       {/* Refonte (03/10) — règle 11 : la forme vide d'un message, pas « … ». */}
       {!charge && !erreur && (
-        // Design v3 (24/10) : la forme vide, immobile (pas d'animation en
+        // 24/10 : la forme vide, immobile (pas d'animation en
         // boucle), aux couleurs du creux.
         <div aria-busy="true" aria-label="Chargement" className="flex flex-col gap-3">
           {[0, 1].map((i) => (

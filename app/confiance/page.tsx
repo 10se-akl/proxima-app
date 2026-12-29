@@ -19,7 +19,7 @@ export const metadata: Metadata = metaPage({
 // pourquoi pas de société ? » (demande d'Axel, 02/09). Ton factuel, sans
 // réassurance vague, limites comprises.
 //
-// 28/12/2026 (« Le fil ») : les questions affichées et celles décrites aux
+// 28/12/2026 : les questions affichées et celles décrites aux
 // moteurs (FAQPage) sont la même liste ; avant, les réponses balisées
 // n'étaient pas dans la page.
 // ============================================================

@@ -226,7 +226,7 @@ export function InstallPWA() {
   // et sur iOS, où cet événement n'existe pas.
   const enUnGeste = !echecInstallation && (installationDirecte || (!modeIOS && !moteurRestreint));
 
-  // Design v3 (24/10) : une carte (surface, ombre des feuilles, sans
+  // 24/10 : une carte (surface, ombre des feuilles, sans
   // contour), la tuile d'icône neutre au lieu du saumon et de l'émoji, des
   // textes à 15 px au moins, un bouton plein et un « Plus tard » en creux.
   return (

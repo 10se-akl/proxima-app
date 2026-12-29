@@ -1294,7 +1294,7 @@ export default function DetailDemandePage({
               onAnnuler={fermer}
             />
           ),
-          // Design v3 (24/10) : les champs communs (libellé au-dessus,
+          // 24/10 : les champs communs (libellé au-dessus,
           // surface et contour fin), les mêmes valeurs et les mêmes gestes.
           infos: (fermer) => (
             <div className="grid gap-4 sm:grid-cols-2">
@@ -1387,7 +1387,7 @@ export default function DetailDemandePage({
           // 48 px, un succès écrit en encre à côté d'une coche verte.
           propositionTaches:
             tachesProposees && tachesProposees.length > 0 ? (
-              // Design v3 (24/10) : l'encart en creux, « Oui » en creux posé
+              // 24/10 : l'encart en creux, « Oui » en creux posé
               // en surface (visible sur l'encart).
               <div className="mt-3 rounded-[10px] border border-gris-clair bg-paper p-4">
                 <p className="text-base font-semibold text-ink">

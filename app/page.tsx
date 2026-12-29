@@ -11,7 +11,7 @@ import { Accueil } from "@/components/marketing/site/Accueil";
 // détecte simplement la session et affiche "Dashboard" à la place de
 // "Connexion"/"Rejoindre la bêta".
 //
-// 29/12/2026 — L'accueil passe au style calme : components/marketing/calme/.
+// 29/12/2026 — L'accueil passe au style calme : components/marketing/site/.
 // ============================================================
 
 // Titre « absolu » : le gabarit « %s — Compyo » du layout l'aurait doublé.

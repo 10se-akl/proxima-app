@@ -11,7 +11,7 @@ import { aujourdhuiParis, minuitParis, moisCourant, nomMois } from "@/lib/moisPa
 import { chiffresDuMoisEnCours } from "@/lib/activite";
 import type { ChiffresDuMois } from "@/components/accueil/ChiffresMois";
 import { aplatirClient, calculerArgent, JOURS_PAUSE_RELANCE } from "@/lib/argent";
-// Design v3 : un montant ne se coupe jamais (espaces insécables).
+// Un montant ne se coupe jamais (espaces insécables).
 import { euros } from "@/components/ui/recettes";
 import {
   JOURS_A_PLANIFIER,
@@ -80,7 +80,7 @@ function quand(iso: string, maintenant: Date): string {
   return DATE_COURTE.format(d);
 }
 
-// Design v3 : trois chantiers sur l'accueil ; les autres sont dans Projets.
+// Trois chantiers sur l'accueil ; les autres sont dans Projets.
 const CHANTIERS_VISIBLES = 3;
 /** « Ça dort » : pas plus de trois questions à la fois sur l'accueil. */
 const DORMANTS_MAX = 3;
@@ -524,7 +524,7 @@ export default async function DashboardHome() {
         id: l.id,
         jours: l.jours,
         principal: l.nom,
-        // Design v3 : le montant en jeu se lit sur la ligne (« Devis sans réponse · 4 820 € »).
+        // Le montant en jeu se lit sur la ligne (« Devis sans réponse · 4 820 € »).
         secondaire: parAuteur(
           [l.genre === "devis" ? expiration(l.id) ?? l.quoi : l.quoi, l.montant ? euros(l.montant) : null].filter(Boolean).join(" · "),
           l.artisanId
@@ -701,7 +701,7 @@ export default async function DashboardHome() {
     <VueAccueil
       dateDuJour={dateDuJour}
       titre={premierProjet ? "Bienvenue sur Compyo." : `${estLeSoir ? "Bonsoir" : "Bonjour"} ${premierPrenom}`.trim()}
-      // Design v3 : plus de phrase sous le bonjour (elle répétait les titres
+      // Plus de phrase sous le bonjour (elle répétait les titres
       // des blocs) ; la carte du haut et l'argent disent l'essentiel.
       sousTitre={premierProjet ? "Votre premier projet commence ici." : undefined}
       premierProjet={premierProjet}

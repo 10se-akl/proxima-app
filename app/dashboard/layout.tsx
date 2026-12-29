@@ -69,8 +69,8 @@ export default async function DashboardLayout({
     : { count: 0 };
 
   return (
-    <div data-da="atelier" className="flex flex-col sm:flex-row">
-      {/* Design v3 : le thème suit le téléphone tant qu'on n'a rien choisi. */}
+    <div className="flex flex-col sm:flex-row">
+      {/* Le thème suit le téléphone tant qu'on n'a rien choisi. */}
       <ThemeAppli />
       <Sidebar nomArtisan={profil?.nom ?? user.email ?? ""} nbEnRetard={nbEnRetard ?? 0} />
       {/* pb : sur téléphone, le contenu ne passe jamais sous la barre du

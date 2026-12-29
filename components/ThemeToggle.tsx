@@ -29,7 +29,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     setActif(nouveau);
     document.documentElement.classList.toggle("dark", nouveau);
     localStorage.setItem(CLE_STOCKAGE, nouveau ? "1" : "0");
-    // Design v3 : la barre d'état du téléphone suit, dans l'application.
+    // La barre d'état du téléphone suit, dans l'application.
     const barre = nouveau ? "#0D1526" : "#F7F8FA";
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", barre));
   }

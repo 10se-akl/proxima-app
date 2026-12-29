@@ -10,7 +10,7 @@ import { CLASSE_PAGE_ETROITE } from "@/components/ui/EnTetePage";
 // tombait sur la page d'erreur générique de Next : plus de barre de
 // navigation, aucun moyen de réessayer. Ici, la barre reste (le layout
 // n'est pas touché) et « Réessayer » relance seulement l'écran.
-// Design v3 (24/10) : dans la grille commune, posé dans une carte calme.
+// 24/10 : dans la grille commune, posé dans une carte calme.
 export default function ErreurTableauDeBord({
   error,
   reset,

@@ -8,7 +8,7 @@ import { BOUTON_CLAIR, CHAMP, ERREUR, LIBELLE, SELECT, CASE as CASE_A_COCHER } f
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import { METIERS } from "@/lib/metiers";
 
-// Design v3 (24/10) — les briques de mise en page des sections.
+// 24/10 : les briques de mise en page des sections.
 const SECTION = "py-6 first:pt-0 last:pb-0";
 const TITRE = "mb-1 text-carte font-semibold text-ink";
 const TEXTE = "mb-3 text-base text-steel";
@@ -211,7 +211,7 @@ export function MonCompte() {
     return <EtatErreur message={erreurChargement} onReessayer={charger} />;
   }
 
-  // Design v3 (24/10) : Mon compte s'ouvre DANS la carte des Paramètres —
+  // 24/10 : Mon compte s'ouvre DANS la carte des Paramètres —
   // plus de cartes dans la carte : des sections séparées d'un filet, un
   // titre de 17 px, les champs des recettes. Le seul bouton plein est
   // « Enregistrer » du profil ; les autres gestes sont en creux.

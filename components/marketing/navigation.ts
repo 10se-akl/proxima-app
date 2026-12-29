@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-// Ce que les deux en-têtes du site partagent (« Le fil » et le style calme) :
+// Ce que les deux en-têtes du site partagent (les pages publiques et celles du compte) :
 // les mêmes liens, le même repère de connexion, la même page préparée.
 
 export const NAV = [

@@ -3,8 +3,8 @@
 import { BOUTON_CLAIR } from "@/components/ui/recettes";
 
 // Relance le mini-tuto du premier lancement (components/onboarding/
-// TutoPremierProjet.tsx), monté dans le tableau de bord. Design v3
-// (24/10) : en creux — le guide se lit, il n'a pas d'action principale.
+// TutoPremierProjet.tsx), monté dans le tableau de bord.
+// En creux — le guide se lit, il n'a pas d'action principale.
 export function BoutonRevoirTuto() {
   return (
     <button

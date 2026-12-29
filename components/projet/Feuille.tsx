@@ -38,7 +38,7 @@ export function Feuille({
   const retourFocus = useRef<HTMLElement | null>(null);
   const ouverteA = useRef(0);
   const fermer = useRef(surFermer);
-  // Design v3 : le geste « tirer vers le bas » en cours (voir debutGlisser).
+  // Le geste « tirer vers le bas » en cours (voir debutGlisser).
   const glisse = useRef<{ y: number; t: number; dy: number } | null>(null);
   fermer.current = surFermer;
 
@@ -93,7 +93,7 @@ export function Feuille({
 
   if (!ouverte) return null;
 
-  // Design v3 (23/10) — tirer la poignée (ou le titre) vers le bas ferme la
+  // 23/10 : tirer la poignée (ou le titre) vers le bas ferme la
   // feuille, comme une feuille native : au-delà de 80 px, ou d'un geste
   // rapide. Seulement au doigt ou au stylet, et jamais depuis le contenu
   // (son défilement reste libre).

@@ -36,7 +36,7 @@ export default async function BilanPage({ searchParams }: { searchParams: { mois
 
   if (!organisationId) {
     return (
-      // Design v3 (24/10) : la grille commune.
+      // 24/10 : la grille commune.
       <div className={CLASSE_PAGE_ETROITE}>
         <p className="text-sm text-steel">Aucune organisation associée à ce compte.</p>
       </div>

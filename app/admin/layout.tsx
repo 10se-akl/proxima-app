@@ -8,7 +8,7 @@ import { NavigationAdmin } from "@/components/admin/NavigationAdmin";
 // vérification resterait quand même fermée.
 //
 // 29/12/2026 : les couleurs et les polices de l'application
-// (data-da="atelier", app/globals.css). Plus aucune police de Google.
+// (app/globals.css). Plus aucune police de Google.
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const {
     data: { user },
@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!user || user.email !== process.env.ADMIN_EMAIL) redirect("/login");
 
   return (
-    <div data-da="atelier" className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-paper text-ink">
       <NavigationAdmin />
       {children}
     </div>

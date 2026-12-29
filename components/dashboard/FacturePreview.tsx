@@ -4,13 +4,13 @@ import { formatQuantite } from "@/lib/devis/modeleDocument";
 import { euros } from "@/components/ui/recettes";
 import type { Facture } from "@/types";
 
-// Design v3 (25/10) : un montant de document, avec centimes, par euros()
+// 25/10 : un montant de document, avec centimes, par euros()
 // des recettes (espace insécable lisible entre les milliers, jamais coupé).
 function formatEuros(n: number) {
   return euros(n, true);
 }
 
-// Design v3 (24/10) : en minuscules, comme le titre « Devis » du devis —
+// 24/10 : en minuscules, comme le titre « Devis » du devis —
 // plus de capitales qui crient.
 const LIBELLE_TYPE: Record<Facture["type"], string> = {
   facture: "Facture",
@@ -39,7 +39,7 @@ const LIBELLE_TYPE: Record<Facture["type"], string> = {
 // électronique conforme à la réforme 2026 (PDP/PPF) — voir le rapport
 // livré à Axel pour ce qui reste à faire côté partenariat externe.
 //
-// Design v3 (24/10) : la facture devient un document papier, comme le
+// 24/10 : la facture devient un document papier, comme le
 // devis (.document-papier : blanc et encre, même en mode sombre) — encre
 // seule, secondaire en `steel` (plus de gris par transparence ni de
 // chasse fixe), total TTC en gros sous un trait d'encre, mentions en
@@ -88,9 +88,9 @@ export function FacturePreview({
               {/* 17/09 — mêmes mentions, même formulation que le devis
                   (lib/devis/mentionsLegales.ts) : RCS, capital, RM, RC Pro
                   et zone de couverture de la décennale manquaient. */}
-              <p className="mt-1.5 text-[13px] leading-relaxed text-steel print:text-[12px]">{identiteJuridique(m).join(" · ")}</p>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-steel print:text-[12px]">{identiteJuridique(m).join(" · ")}</p>
               {mentionsAssurances(m).map((ligne) => (
-                <p key={ligne} className="mt-0.5 text-[13px] leading-relaxed text-steel print:text-[12px]">
+                <p key={ligne} className="mt-0.5 text-[14px] leading-relaxed text-steel print:text-[12px]">
                   {ligne}
                 </p>
               ))}
@@ -147,13 +147,13 @@ export function FacturePreview({
                 </span>
               </div>
               {/* Quantité et prix unitaire HT : obligatoires sur une facture. */}
-              <p className="mt-1 text-[13px] tabular-nums text-steel">
+              <p className="mt-1 text-[14px] print:text-[13px] tabular-nums text-steel">
                 {formatQuantite(ligne.quantite).replace(/\u202f/g, "\u00a0")}{"\u00a0"}{ligne.unite} × {formatEuros(ligne.prix_unitaire)}{"\u00a0"}HT
               </p>
               {/* Note de calcul interne (anciennes factures) : visible par
                   l'artisan, jamais imprimée pour le client. */}
               {ligne.detail_calcul && (
-                <p className="masquer-impression mt-0.5 text-[13px] text-steel">{ligne.detail_calcul}</p>
+                <p className="masquer-impression mt-0.5 text-[14px] print:text-[13px] text-steel">{ligne.detail_calcul}</p>
               )}
             </div>
           ))}
@@ -174,7 +174,7 @@ export function FacturePreview({
               {m.mention_tva_non_applicable && facture.tva_pct === 0 ? (
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="text-steel">TVA</span>
-                  <span className="text-right text-[13px] text-steel">Non applicable, art. 293 B du CGI</span>
+                  <span className="text-right text-[14px] print:text-[13px] text-steel">Non applicable, art. 293 B du CGI</span>
                 </div>
               ) : (
                 <div className="flex items-baseline justify-between gap-4">
@@ -193,7 +193,7 @@ export function FacturePreview({
         </div>
 
         {!estAvoir && (m.iban || m.bic) && (
-          <div className="mt-6 break-inside-avoid break-words text-[13px] text-steel">
+          <div className="mt-6 break-inside-avoid break-words text-[14px] print:text-[13px] text-steel">
             <p className="font-semibold text-ink">Coordonnées de paiement</p>
             {m.iban && <p className="tabular-nums">IBAN{"\u00a0"}: {m.iban}</p>}
             {m.bic && <p>BIC{"\u00a0"}: {m.bic}</p>}
@@ -201,7 +201,7 @@ export function FacturePreview({
         )}
 
         {(m.mention_tva_reduite || !estAvoir) && (
-          <footer className="mt-8 space-y-2 border-t border-gris-clair pt-4 text-[13px] leading-relaxed text-steel [text-wrap:pretty] print:text-[12px]">
+          <footer className="mt-8 space-y-2 border-t border-gris-clair pt-4 text-[14px] leading-relaxed text-steel [text-wrap:pretty] print:text-[12px]">
             {m.mention_tva_reduite && <p>{m.mention_tva_reduite}</p>}
             {!estAvoir && (
               <p>

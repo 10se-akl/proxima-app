@@ -110,7 +110,7 @@ export default function ParametresPage() {
   }, [charger]);
 
   if (erreur) {
-    // Design v3 (24/10) : dans la grille commune, posé dans une carte calme.
+    // 24/10 : dans la grille commune, posé dans une carte calme.
     return (
       <div className={CLASSE_PAGE_ETROITE}>
         <div className={CARTE}>

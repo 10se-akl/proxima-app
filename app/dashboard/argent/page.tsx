@@ -99,7 +99,7 @@ export default async function ArgentPage() {
           <h2 className="text-base text-steel">On vous doit</h2>
           {aEncaisser.nombre > 0 ? (
             <>
-              <p className="mt-1 whitespace-nowrap text-titre font-semibold tabular-nums text-ink">{euros(Math.round(aEncaisser.total))}</p>
+              <p className="mt-1 whitespace-nowrap text-section font-semibold tabular-nums text-ink">{euros(Math.round(aEncaisser.total))}</p>
               <p className="mt-1 text-sm text-steel">
                 TTC, sur {aEncaisser.nombre} {aEncaisser.nombre > 1 ? "factures émises" : "facture émise"}
               </p>

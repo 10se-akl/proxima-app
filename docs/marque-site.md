@@ -1,13 +1,27 @@
-# La fiche de marque du site Compyo : « Le fil »
+# La fiche de marque du site Compyo : un style calme
 
-Écrite le 14/11/2026, réécrite le 28/12/2026 quand Axel a choisi « Le fil », **poussée à fond le
-29/12/2026** : la bulle est devenue l'écran. **À lire avant toute retouche du site.** L'application
-parle la même langue : `docs/design-app.md`.
+Réécrite le 30/12/2026. Elle remplace « Le fil » et ses panneaux de couleur, qu'Axel a refusés le
+29/12. **À lire avant toute retouche du site.** L'application suit les mêmes règles :
+`docs/design-app.md`.
 
-## L'idée
+## La demande d'Axel, mot pour mot
 
-Le site est une conversation. Un artisan lit des messages toute la journée : il sait déjà
-comment ça marche. On comprend qui écrit, qui prépare et qui envoie rien qu'avec les couleurs.
+> Je veux un style calme, propre et professionnel, comme un bon logiciel, pas une affiche.
+
+**Couleurs (site et application) :**
+- fond `#F7F8FA`, cartes `#FFFFFF`, bordures `#E5E7EB`
+- texte `#14213D`, texte secondaire `#4B5563`
+- une seule couleur d'action : bleu `#1D4ED8`
+- vert `#15803D` seulement pour « validé / payé », ambre `#B45309` seulement pour « à faire / en retard »
+- pas d'autre couleur, pas de grands aplats vifs, pas de dégradés
+
+**Tailles :**
+- texte : 16-17 px, jamais sous 14 px
+- titre principal : 34 px sur téléphone, 52 px au plus sur ordinateur
+- titres de section : 26 px sur téléphone, 36 px au plus sur ordinateur
+- graisse 600-700, pas d'extra-gras, pas de titres en majuscules
+
+**Aérer :** plus d'espace entre les blocs, moins d'éléments par écran, des ombres très légères.
 
 **La promesse, la même partout :** « Le client écrit. Compyo prépare. Vous envoyez. »
 Elle est écrite une seule fois dans le code (`PROMESSE`, `lib/site.ts`). Pas d'autre signature.
@@ -28,53 +42,30 @@ inventés, ce qui n'existe pas encore est rangé à part (`/beta`).
 **Le test des cinq secondes :** on cache l'écran, la personne doit dire « c'est pour les artisans,
 ça prépare les réponses, les devis et les factures ».
 
-## Une forme : le panneau. Un sens par couleur
+## La mise en page
 
-Une page est une pile de panneaux géants, bord à bord, à 8 px les uns des autres et du bord de
-l'écran. Chaque panneau est une bulle de message agrandie jusqu'à prendre toute la largeur, avec un
-seul coin pointu, du côté de celui qui parle.
+- Une colonne claire, des sections séparées par un filet et de l'air, un titre par section.
+- Une carte est blanche, avec un filet et une ombre à peine visible. Pas de carte dans une carte.
+- Un seul bouton bleu plein par écran. Les autres sont blancs, avec un filet et un texte bleu.
+- Le vert et l'ambre sont des mots ou des points, jamais un fond. Un état est toujours aussi écrit.
+- Site clair par défaut ; le mode sombre (bleu nuit) se choisit dans le menu.
 
-| Panneau | Couleur | Ce qu'il veut dire | Coin pointu |
-|---|---|---|---|
-| `client` | gris `#DBE3E6` | le client écrit, ou le visiteur pose sa question | bas gauche |
-| `compyo` | jaune `#FFD61F` | Compyo l'a préparé, ce n'est pas parti | bas gauche |
-| `vous` | vert `#067A3C`, texte blanc | vous l'envoyez, ou le site répond | bas droite |
-| `nuit` | noir `#0E1512`, texte blanc | le pied de page, la promesse | bas gauche |
-| `note` | contour noir | ce que l'artisan dicte | bas droite |
+## Police
 
-- **Le vert est aussi la couleur du bouton** : appuyer, c'est envoyer. Jamais de vert pour décorer.
-- Le jaune ne sert qu'à ce que Compyo prépare. Le rouge (`--c-signal`) ne sert qu'aux erreurs.
-- Un panneau porte une phrase géante (`fil-geant` : de 60 à 190 px ; `fil-grand` : de 39 à 106 px)
-  et peu de texte. Si ça ne tient pas, on coupe le texte, pas la taille.
-- Fond blanc : c'est ce qui se lit le mieux au soleil. Le mode sombre existe, il ne s'impose pas.
-
-## Polices
-
-- Titres, chiffres, boutons : **Gabarito**.
-- Texte : **Atkinson Hyperlegible Next**, 18 px au minimum pour ce qui se lit, 16 px pour les
-  mentions. Ses chiffres sont remplacés par ceux de Gabarito (Axel n'aime pas le zéro barré).
-- Deux fichiers servis par le site (`public/fonts/site/`), demandés dès le début : rien ne saute.
-- Typographie française : passer les textes venus d'une liste par `fr()` (apostrophe courbe,
-  espaces insécables). Dans un titre de page, `|` coupe la ligne sur ordinateur.
+Inter, seule, servie par le site. 600 pour les titres et les boutons, 400 pour le texte. Typographie
+française : passer les textes venus d'une liste par `fr()` (apostrophe courbe, espaces insécables).
 
 ## Images
 
-De **vraies captures de l'application** (`public/guide/`), à refaire à chaque changement de design
-de l'application. Un devis se montre en vrai texte
-(`DevisExemple.tsx` : quantité, prix unitaire, HT, TVA, TTC), pas en capture. **Le texte à côté d'une
-capture doit dire ce qu'elle montre** : « Jeudi est libre » a été en place au-dessus d'un jeudi
-occupé, et les deux relecteurs l'ont vu. Jamais de téléphone dessiné, d'illustration au trait, d'emoji en guise d'icône,
-ni d'image générée payante sans l'accord d'Axel.
-
-L'accueil a aussi des **photos libres** (Pexels, `public/site/`) : un artisan au volant, au chantier, le
-soir à table. Elles montrent un moment, jamais un client de Compyo : ne rien écrire qui le laisse
-croire. Pas de photo sur « À propos ».
+De **vraies captures de l'application** (`public/guide/`, `public/site/`), à refaire à chaque
+changement de design. Un devis se montre en vrai texte (`DevisExemple.tsx`), pas en capture. **Le
+texte à côté d'une capture dit ce qu'elle montre.** Jamais d'illustration au trait, d'emoji en guise
+d'icône, ni d'image générée payante sans l'accord d'Axel. L'icône de l'application, les écrans de
+démarrage et l'image de partage sont à l'encre `#14213D` sur blanc.
 
 ## Mouvement
 
-- À l'ouverture, les panneaux du premier écran montent l'un après l'autre (0,6 s en tout).
-- Ensuite, une bulle encore sous l'écran arrive quand on descend (0,3 s, une fois, `Arrivees.tsx`).
-- Rien ne bouge avec `prefers-reduced-motion`, et rien n'est caché sans JavaScript ni à l'impression.
+Presque rien : le survol d'un bouton, l'ouverture d'une question. Rien n'arrive en glissant.
 
 ## Texte
 
@@ -102,31 +93,26 @@ que se pose l'artisan (« Ça va faire mon métier à ma place ? »), et la rép
 - Un avis, un chiffre d'utilisateurs ou un logo de client qui n'existe pas.
 - « Solution innovante », « révolutionnaire », « boostez », « IA » en titre.
 - Les phrases qu'on ne peut pas tenir (« plus rien à faire », « réponse sous 24 h »).
-- Une quatrième couleur, un dégradé, un halo, du verre dépoli, un texte long centré.
+- Une couleur hors de la liste (pas de rouge non plus), un dégradé, un halo, un grand aplat vif.
+- Un titre plus gros que les tailles ci-dessus, un titre en majuscules, un texte long centré.
 - Un deuxième bouton plein à côté du premier.
-- Changer tout d'un coup : une couche à la fois, un commit par couche.
 
 ## Comment c'est construit
 
-Tout est dans `components/marketing/fil/` ; les couleurs sont dans `app/globals.css`, bloc
-« Le site public » (`html.site-fil`).
+Tout est dans `components/marketing/site/` ; les couleurs sont dans `app/globals.css`, les mêmes que
+celles de l'application.
 
-- `Accueil.tsx` : l'accueil. `Fil.tsx` : `PageFil` (la page entière), `TitrePage`, `Plan` (un
-  panneau), `Photo`, `Scene`, `Bulle`, `Ecran`, `Questions`, `Longue`, `Prose`, `Appel` (la fin).
-- `fil.css` : les formes et les tailles (`--fil-geant`, `--fil-grand`, `--fil-moyen`).
-- `CadreCompte.tsx` : connexion, inscription, mot de passe.
+- `Accueil.tsx` : l'accueil. `Page.tsx` : la page, sa tête, ses sections, ses questions, l'appel final.
+- `site.css` : les formes et les tailles (classes `k-`).
+- `Entete.tsx`, `Pied.tsx`, `CadreCompte.tsx` (connexion, inscription, mot de passe).
 - `Lien.tsx` : **toujours ce lien-là sur le site**, pas `next/link`, qui télécharge d'avance
-  toutes les pages visées et faisait tomber la note de vitesse de 96 à 90.
+  toutes les pages visées et faisait tomber la note de vitesse.
 - Une nouvelle page publique passe par `metaPage()` et s'ajoute à `app/sitemap.ts`.
 - Une question donnée à Google (données structurées) doit être visible sur la page, mot pour mot.
 
 ## Avant de publier
 
 1. `npx tsc --noEmit`, les tests, `npm run build`.
-2. Les pages touchées à 360, 390, 768 et 1440 px, en clair et en sombre : aucun débordement,
-   cibles de 48 px de haut, contraste de 4,5:1.
-3. Lighthouse mobile : 95 ou plus. Au 29/12/2026 : accueil 97, fonctionnalités 95, plombier 96,
-   inscription 96, installer 96.
-4. La grille, sans complaisance (fort, moyen, absent) : un point de vue ; la typographie ; la
-   couleur (un sens chacune) ; la hiérarchie ; les images vraies ; le texte court et vrai ; le
-   mouvement ; le téléphone pensé à 360 px.
+2. Les pages touchées à 360, 390, 768 et 1440 px, en clair et en sombre : aucun débordement, cibles
+   de 48 px de haut, contraste de 4,5:1, aucune couleur ni taille hors de la liste.
+3. Lighthouse mobile : 95 ou plus.

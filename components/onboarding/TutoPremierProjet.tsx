@@ -36,8 +36,7 @@ import {
 // (événement compyo:tuto-termine).
 //
 // Rien ne pulse : ce qu'il faut toucher porte un anneau bleu fixe. Le tuto
-// porte lui-même data-da="atelier" : c'est le premier écran vu après
-// l'inscription, même hors du tableau de bord (banc d'aperçu).
+// est le premier écran vu après l'inscription.
 // ============================================================
 
 /** L'anneau qui montre où toucher (fixe, sans pulsation). */
@@ -110,7 +109,7 @@ export function TutoPremierProjet() {
 
   return (
     <div
-      data-da="atelier"
+     
       role="dialog"
       aria-modal="true"
       aria-label="Tuto : créer un projet"

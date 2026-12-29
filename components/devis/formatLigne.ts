@@ -8,7 +8,7 @@ import { euros } from "@/components/ui/recettes";
 // 20) qu'aucune règle ne signale : elle doit se lire sans effort.
 // ============================================================
 
-// Design v3 (25/10) : euros() de recettes — « 1 579,00 € » ne se coupe
+// 25/10 : euros() de recettes — « 1 579,00 € » ne se coupe
 // jamais (espaces insécables), centimes sur une ligne de devis.
 export const formatEuros = (n: number) => euros(n, true);
 

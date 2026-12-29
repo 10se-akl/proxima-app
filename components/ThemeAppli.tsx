@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // ============================================================
-// Design v3 (23/10) — dans l'application, le thème suit le téléphone tant
+// 23/10 : dans l'application, le thème suit le téléphone tant
 // que l'artisan n'a rien choisi (ThemeToggle écrit « 1 » sombre, « 0 »
 // clair). Le script de app/layout.tsx le fait au chargement d'une page ;
 // ce composant le refait quand on ENTRE dans l'application sans recharger

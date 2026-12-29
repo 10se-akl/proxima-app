@@ -36,7 +36,7 @@ function effacerDonneesLocales() {
 
 function Cadre({ children }: { children: ReactNode }) {
   return (
-    <main data-da="atelier" className="min-h-screen bg-paper px-4 pb-10 pt-6 text-ink sm:pt-16">
+    <main className="min-h-screen bg-paper px-4 pb-10 pt-6 text-ink sm:pt-16">
       <div className="mx-auto max-w-[28rem]">
         <p className="flex items-center gap-2 text-carte font-semibold">
           <CompyoMark variante="mono" taille={22} /> Compyo

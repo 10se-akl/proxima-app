@@ -35,7 +35,7 @@ import { useEditionDevis, valeurPositive } from "@/components/devis/useEditionDe
 import type { EvaluationDevis } from "@/lib/devis/qualite";
 import type { Devis, ParametresEntreprise } from "@/types";
 
-// Design v3 (24/10) : un montant ne se coupe jamais (espaces insécables).
+// 24/10 : un montant ne se coupe jamais (espaces insécables).
 const formatEuros = (n: number) => euros(n, true);
 
 // Le bouton « Valider » : le seul plein de l'écran. Sur téléphone, il porte
@@ -362,7 +362,7 @@ export function ValiderDevis({
               Recalculé en direct (useMemo totaux) à chaque modification. */}
           <div className={`${CARTE_PLEINE} sm:hidden`}>
             <p className="text-base text-steel">Total TTC&nbsp;· mis à jour en direct</p>
-            <p className="mt-1 whitespace-nowrap text-titre font-semibold tabular-nums">
+            <p className="mt-1 whitespace-nowrap text-section font-semibold tabular-nums">
               {formatEuros(totaux.total_ttc)}
             </p>
           </div>

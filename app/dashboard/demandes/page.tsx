@@ -54,7 +54,7 @@ export default async function ProjetsPage() {
   }
 
   return (
-    // Design v3 (24/10) : la grille commune des écrans de liste.
+    // 24/10 : la grille commune des écrans de liste.
     <div className={CLASSE_PAGE_LARGE}>
       {/* 26/09 (lot C) — plus de bouton « Nouveau projet » ici : le [+] de
           la navigation est la seule porte d'entrée, partout. L'en-tête et

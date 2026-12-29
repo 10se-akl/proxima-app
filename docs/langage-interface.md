@@ -1,7 +1,7 @@
 # Langage de l'interface
 
-> **29/12/2026 : pour les couleurs, les formes et les tailles, la référence est `docs/design-app.md`
-> (« Le fil »).** Les règles d'ici sur la densité, les mots et les gestes restent valables ; ses
+> **30/12/2026 : pour les couleurs, les formes et les tailles, la référence est `docs/design-app.md`
+> (style calme).** Les règles d'ici sur la densité, les mots et les gestes restent valables ; ses
 > exemples de classes et de couleurs décrivent l'ancienne application.
 
 > Ces règles valent pour tout écran de l'application connectée. Elles viennent de l'arbitrage du duel H (`refonte-maquettes/duel-H/arbitrage.md`).
@@ -86,17 +86,9 @@
 
 ## Couleurs et accent
 
-**9. Le terracotta est rare : trois apparitions par écran au plus.** Le terracotta plein, c'est le « + », et rien d'autre. En texte, il ne sert qu'au mot d'alerte (« Retard », « Pas enregistré »). Les icônes sont en `text-ink`. Le texte blanc n'est admis que sur `signal` et sur `anthracite`.
-- Bon : `components/accueil/Blocs.tsx:66` (« Retard » en `text-signal-fonce dark:text-signal-clair`) ; `components/dashboard/Sidebar.tsx:230` (le « + »).
-- Mauvais : la fiche projet en montre au moins sept au premier écran : `components/projet/EnTeteProjet.tsx:190` (Urgent), `:211,220,230` (trois icônes), `components/projet/Blocs.tsx:98` (le bouton), `:264` (le calendrier), plus le « + ».
-- Classes : alerte `text-signal-fonce dark:text-signal-clair` ; « + » `bg-signal text-white` ; icône `text-ink`.
+**9. Le bleu se touche, et il est seul.** Un seul bouton bleu plein par carte. Pas de rouge, pas de fond de couleur : voir le tableau de `docs/design-app.md`.
 
-**10. Une couleur, un sens ; aucun code hexadécimal.**
-- `succes` sert à la coche et à sa pastille, `alerte-orange` à un point. Ni l'une ni l'autre ne sert pour du texte : elles n'atteignent que 3,8:1 et 2,7:1.
-- Un succès s'écrit en `text-ink`, à côté d'une coche verte.
-- Interdits : les `#…`, `bg-white`, et `text-signal` pour du texte (3,5:1).
-- Bon : `components/accueil/FermerJournee.tsx:142-146` (pastille `bg-succes/10 text-succes`, phrase en `text-ink`).
-- Mauvais : `components/projet/Blocs.tsx:399` (« Enregistré » en `text-succes`, 12,5 px) ; `lib/notes/index.ts:194-196` et `components/planning/GrilleAgenda.tsx:30-32` (feux tricolores en hex, dont un rouge `#C23B22` hors palette) ; `components/ui/Avatar.tsx:9-12` (un violet et un bleu hors palette).
+**10. Une couleur, un sens ; aucun code hexadécimal dans un composant.** Vert : validé ou payé. Ambre : à faire, en retard ou une erreur. Un état est aussi écrit en toutes lettres. Prendre la recette (`components/ui/recettes.ts`) plutôt que des classes à la main.
 
 ## États
 

@@ -86,7 +86,7 @@ export const metadata: Metadata = {
 // theme_color en deux variantes claire/sombre : c'est ce qui teinte la
 // barre de statut Android et le cadre de fenêtre, cohérent avec le mode
 // sombre déjà présent dans l'app plutôt qu'une couleur fixe.
-// Design v3 (23/10) — la police de l'application, servie par le site
+// 23/10 : la police de l'application, servie par le site
 // (next/font télécharge Inter au build : plus d'aller-retour vers Google
 // sur le chemin critique de l'appli, et un repli calibré qui évite le saut
 // du texte au chargement). Inter variable : toutes les graisses dans un
@@ -290,7 +290,7 @@ export default function RootLayout({
             démarre donc en sombre, pas en clair. */}
         <script
           dangerouslySetInnerHTML={{
-            // Design v3 (23/10) — dans l'application (/dashboard), le thème
+            // 23/10 : dans l'application (/dashboard), le thème
             // suit le téléphone tant qu'on n'a rien choisi (« 1 » sombre,
             // « 0 » clair) : Gérard a le clair au soleil, le sombre le soir.
             // Le site vitrine garde son sombre par défaut. La couleur de la

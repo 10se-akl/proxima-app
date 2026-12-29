@@ -1,10 +1,10 @@
 # Identité visuelle Compyo
 
-Version 2 — remplace la simple lettre "C" utilisée jusqu'ici.
+Version 3 (30/12/2026) — le même symbole, en une seule couleur.
 
 ## Le symbole
 
-Un arc ouvert (terracotta principal) et une forme pleine (terracotta clair) qui vient se loger dans son ouverture. Ensemble, ils se lisent comme un C. Séparément, ils racontent l'idée du produit : deux éléments — l'artisan et Compyo — qui travaillent ensemble, jamais l'un à la place de l'autre.
+Un arc ouvert et un petit cœur, de la même encre (le cœur à 70 %), qui vient se loger dans son ouverture. Ensemble, ils se lisent comme un C. Séparément, ils racontent l'idée du produit : deux éléments — l'artisan et Compyo — qui travaillent ensemble, jamais l'un à la place de l'autre.
 
 Volontairement écarté : marteau, clé à molette, maison, casque de chantier, robot, cerveau IA. Le symbole doit pouvoir représenter n'importe quel indépendant — artisan du bâtiment aujourd'hui, potentiellement un autre métier demain — sans jamais paraître réservé au BTP.
 
@@ -14,7 +14,7 @@ Source de vérité dans le code : `components/marketing/CompyoMark.tsx` (composa
 
 | Fichier | Usage |
 |---|---|
-| `icone.svg` | Symbole seul, couleur, fond clair |
+| `icone.svg` | Symbole seul, encre, fond clair |
 | `icone-monochrome.svg` | Symbole seul, anthracite uni |
 | `icone-blanc.svg` | Symbole seul, pour fond sombre |
 | `icone-noir.svg` | Symbole seul, noir pur (impression 1 couleur) |
@@ -24,31 +24,28 @@ Source de vérité dans le code : `components/marketing/CompyoMark.tsx` (composa
 | `logo-noir.svg` | Version horizontale complète, noire, impression 1 couleur |
 | `logo-monochrome.svg` | Version horizontale complète, anthracite uni |
 
-Le favicon (`app/icon.tsx`) et l'image de partage sur les réseaux (`app/opengraph-image.tsx`) utilisent la même construction, régénérés automatiquement par Next.js — rien à maintenir séparément.
+Le favicon (`app/icon.tsx`), les icônes (`public/icons/`), les écrans de démarrage (`public/splash/`) et l'image de partage (`app/opengraph-image.png`) reprennent la même construction. Au 30/12/2026, ils sont à l'encre sur blanc.
 
-## Palette officielle
+## Couleurs et police (30/12/2026)
+
+Le terracotta, le blanc cassé et Manrope ne servent plus. Les couleurs et les tailles, demandées par
+Axel, sont en tête de `docs/marque-site.md` :
 
 | Nom | Hex | Usage |
 |---|---|---|
-| Terracotta principal | `#C96B4A` | Couleur de marque — symbole, bouton « + » de la barre du bas, accents rares. Les boutons d'action de l'application sont en anthracite (refonte du 03/10, voir docs/langage-interface.md) |
-| Terracotta clair | `#E8C5B6` | Second plan du symbole, fonds d'accent très légers |
-| Blanc cassé | `#FAF8F5` | Fond principal de l'app et du site |
-| Anthracite | `#1F2937` | Texte, fonds sombres (pied de page, sections contrastées) |
-| Gris clair | `#E8E8E8` | Bordures discrètes, séparateurs |
+| Encre | `#14213D` | Le symbole, le mot « Compyo », le texte |
+| Bleu | `#1D4ED8` | La seule couleur d'action |
+| Fond, cartes, bordures | `#F7F8FA`, `#FFFFFF`, `#E5E7EB` | Tout le reste |
+| Vert, ambre | `#15803D`, `#B45309` | Validé ou payé ; à faire ou en retard. Jamais dans la marque |
 
-Dans le code, ces couleurs sont les tokens Tailwind `signal`, `signal-clair`, `paper`, `ink`, `gris-clair` (voir `tailwind.config.ts`) — ne jamais écrire un code hexadécimal en dur dans un composant, toujours passer par ces noms pour que toute l'app reste cohérente si la palette évolue.
-
-## Typographie
-
-- **Titres** (`font-display`) : Manrope, graisses 600/700/800. Le mot "Compyo" s'écrit toujours en 600 (semi-bold), jamais en gras total ni en fin.
-- **Texte courant** (`font-sans`) : Inter.
-- **Labels techniques, mono** (`font-mono`) : IBM Plex Mono — réservé aux petites étiquettes en majuscules espacées (ex. "BÊTA PRIVÉE"), jamais pour un titre ou un paragraphe.
+Dans le code, ce sont des jetons Tailwind (`app/globals.css`, `tailwind.config.ts`) : ne pas écrire
+un code hexadécimal dans un composant. La police est **Inter**, seule. « Compyo » s'écrit en 600.
 
 ## Règles d'utilisation
 
 1. **Zone de respiration minimale** : laisser autour du symbole un espace au moins égal à la moitié de sa largeur, de tous les côtés. Ne jamais l'accoler à un bord ou à un autre élément.
 2. **Taille minimale** : le symbole seul reste identifiable à partir de 20-24 px (favicon, icône d'app). En dessous, utiliser uniquement le symbole, jamais la version avec texte.
-3. **Couleurs** : sur fond clair (blanc cassé, blanc, gris clair), utiliser la version couleur. Sur fond sombre ou photo, utiliser la version blanche. La version noire est réservée à l'impression en une seule couleur (facture, tampon).
+3. **Couleurs** : sur fond clair, utiliser la version à l'encre. Sur fond sombre ou photo, utiliser la version blanche. La version noire est réservée à l'impression en une seule couleur (facture, tampon).
 4. **Ne jamais** : changer les proportions du symbole indépendamment (étirer, aplatir), le faire pivoter, ajouter une ombre portée, un dégradé, un contour, ou recolorer l'arc et la forme pleine dans des couleurs hors palette.
 5. **Le mot "Compyo"** s'écrit toujours avec un C majuscule et le reste en minuscules — jamais "COMPYO" en capitales, jamais "compyo" tout en minuscules dans un contexte de marque (titres, logo). Les minuscules restent acceptables dans une URL ou une adresse email.
 

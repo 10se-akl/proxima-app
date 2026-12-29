@@ -1,6 +1,5 @@
 // ============================================================
-// Le premier message d'un client, métier par métier (« Le fil »,
-// 28/12/2026) : ce qui ouvre la conversation de chaque page /metiers/[slug].
+// Le premier message d'un client, métier par métier (28/12/2026) : ce qui ouvre la conversation de chaque page /metiers/[slug].
 //
 // Des exemples inventés, dits comme tels sur le site. Chacun colle à la
 // dictée (vitrine/metiers/donnees.ts) et au devis d'exemple

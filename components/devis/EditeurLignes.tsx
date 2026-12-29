@@ -79,7 +79,7 @@ export function avecLotParDefaut(ligne: LigneEditee, lots: LotDevis[]): LigneEdi
 // sur téléphone ; on les ré-exporte ici pour les écrans qui les importaient.
 export { lignesAvecValeur, lignesSansLigne };
 
-// Design v3 (24/10) : les montants passent par euros() (espaces insécables,
+// 24/10 : les montants passent par euros() (espaces insécables,
 // « 1 234,50 € » ne se coupe jamais) ; les champs et boutons par les
 // recettes. Les champs des trois colonnes (quantité, unité, prix) gardent
 // 12 px de marge intérieure au lieu de 16 : à 390 px, chaque colonne fait

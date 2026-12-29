@@ -22,7 +22,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
   // rounded-xl par défaut, et pas rounded-full : dans la feuille générée par
   // Tailwind, « full » passe après « 2xl » et écraserait l'arrondi demandé
   // par l'appelant. Les barres de texte passent rounded-full elles-mêmes.
-  // Design v3 : l'arrondi par défaut ne s'ajoute que si l'appelant n'en
+  // L'arrondi par défaut ne s'ajoute que si l'appelant n'en
   // donne pas (deux arrondis se disputeraient l'ordre de la feuille).
   const arrondi = /(^|\s)rounded/.test(className) ? "" : "rounded-xl";
   return <div className={`${PULSATION} ${arrondi} bg-paper-warm ${className}`} />;

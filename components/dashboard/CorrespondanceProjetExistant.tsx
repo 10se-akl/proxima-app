@@ -59,7 +59,7 @@ export function CorrespondanceProjetExistant({
 }) {
   const seul = correspondances.length === 1 ? correspondances[0] : null;
   const nom = correspondances[0]?.nom_client ?? "";
-  // Design v3 (24/10) : une étiquette sobre « Client reconnu », le titre
+  // 24/10 : une étiquette sobre « Client reconnu », le titre
   // d'écran sans coupure, le message en creux, les projets en liste groupée
   // (lignes de 64 px), un seul bouton plein, l'autre choix en bouton texte.
   return (

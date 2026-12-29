@@ -8,7 +8,7 @@ import { CATEGORIES } from "@/lib/retours/taxonomie";
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
 export const metadata: Metadata = metaPage({
-  titre: "Carte mentale",
+  titre: "Les retours des artisans",
   description:
     "Les grands thèmes que remonteront les artisans qui utiliseront Compyo, regroupés sans jamais révéler qui a dit quoi.",
   chemin: "/carte-mentale",
@@ -49,7 +49,7 @@ export default async function CarteMentalePage() {
             catégories, elles, sont une liste fixe (lib/retours/taxonomie.ts),
             on peut donc les citer sans rien inventer. */}
         <p className="sr-only">
-          Catégories de retours suivies sur cette carte mentale : {CATEGORIES.map((c) => c.label).join(", ")}.
+          Catégories de retours suivies ici : {CATEGORIES.map((c) => c.label).join(", ")}.
         </p>
       </TitrePage>
       <section className="fil-section fil-cadre">

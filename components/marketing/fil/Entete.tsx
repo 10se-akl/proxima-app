@@ -103,7 +103,7 @@ export function Entete() {
           ))}
         </nav>
         {connecte ? (
-          <Link className="fil-bouton petit" href="/dashboard">
+          <Link className="fil-bouton petit fil-espace" href="/dashboard">
             Mon espace
           </Link>
         ) : (

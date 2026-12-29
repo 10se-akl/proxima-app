@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/Button";
+import { BOUTON_ALERTE, BOUTON_PLEIN, ERREUR } from "@/components/ui/recettes";
 import type { Candidature } from "@/types";
 
 export function ActionsCandidature({ candidature }: { candidature: Candidature }) {
@@ -63,39 +63,24 @@ export function ActionsCandidature({ candidature }: { candidature: Candidature }
     router.refresh();
   }
 
-  if (candidature.statut !== "pending") {
-    return (
-      <div className="flex max-w-xs flex-col items-end gap-1.5 text-right">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-ink/40">
-          {candidature.statut === "accepted" ? "Acceptée" : "Refusée"}
-        </span>
-        {info && (
-          <p role="status" className="rounded-lg bg-alerte-orange/10 px-2.5 py-1.5 text-xs text-ink/80">
-            {info}
-          </p>
-        )}
-      </div>
-    );
-  }
+  // La carte n'affiche ces boutons que pour une inscription en attente.
+  if (candidature.statut !== "pending") return info ? <p role="status">{info}</p> : null;
 
   return (
-    <div className="flex items-center gap-2">
-      {erreur && <p className="text-xs text-signal">{erreur}</p>}
-      <Button
-        variant="ghost"
-        onClick={() => agir("refuser")}
-        disabled={chargement !== null}
-        className="!px-3 !py-1.5 text-xs"
-      >
-        {chargement === "refuser" ? "…" : "Refuser"}
-      </Button>
-      <Button
-        onClick={() => agir("accepter")}
-        disabled={chargement !== null}
-        className="!px-3 !py-1.5 text-xs"
-      >
-        {chargement === "accepter" ? "…" : "Accepter"}
-      </Button>
+    <div className="mt-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => agir("accepter")} disabled={chargement !== null} className={BOUTON_PLEIN}>
+          {chargement === "accepter" ? "Ouverture…" : "Ouvrir son compte"}
+        </button>
+        <button type="button" onClick={() => agir("refuser")} disabled={chargement !== null} className={BOUTON_ALERTE}>
+          {chargement === "refuser" ? "Refus…" : "Refuser"}
+        </button>
+      </div>
+      {erreur && (
+        <p role="alert" className={ERREUR}>
+          {erreur}
+        </p>
+      )}
     </div>
   );
 }

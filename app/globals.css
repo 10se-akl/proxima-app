@@ -550,38 +550,6 @@
 }
 
 /* ============================================================
-   Carte mentale ("le cerveau de Compyo", Module 20/21, voir
-   supabase/schema.sql) — v2 : le rendu vivant (cœur qui respire, planètes,
-   connexions qui ondulent, particules de flux/ambiantes, dérive
-   indépendante) est entièrement porté par le <canvas> de
-   components/carte-mentale/CarteMentale.tsx, pas par des animations CSS
-   sur des éléments DOM comme dans la première version. Il ne reste ici que
-   la transition d'entrée du panneau de détail, qui glisse depuis la droite
-   sur desktop (panneau ancré à droite) et depuis le bas sur mobile (feuille
-   qui remonte) — géré en CSS car c'est une vraie transition de composant
-   React, pas une boucle d'animation continue.
-   ============================================================ */
-@media (prefers-reduced-motion: no-preference) {
-  .cm-panneau-glisse {
-    animation: cm-glisser-bas 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes cm-glisser-bas {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (min-width: 640px) {
-    .cm-panneau-glisse {
-      animation-name: cm-glisser-droite;
-    }
-    @keyframes cm-glisser-droite {
-      from { opacity: 0; transform: translateX(24px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-  }
-}
-
-/* ============================================================
    Parcours "Faire un retour" (refonte, voir components/dashboard/
    BoutonRetour.tsx + lib/retours/taxonomie.ts) — 4 étapes (catégorie,
    sous-catégorie, importance, précisions) pensées comme une mini-
@@ -870,6 +838,10 @@ html:has([data-da="atelier"]) {
   --c-alerte-orange: 92 68 0; /* à relire, à compléter */
   --c-bleu: 40 54 60; /* chez le client */
   --c-violet: 40 54 60;
+  /* Graphiques de l'administration seulement : deux teintes de plus que le
+     sens (gris, jaune, vert, noir, rouge), pour distinguer des courbes. */
+  --c-graph-bleu: 28 92 184;
+  --c-graph-ambre: 168 98 0;
   /* Teintes d'étiquettes, opaques. */
   --c-succes-fond: 190 232 206;
   --c-alerte-fond: 255 214 31;
@@ -903,6 +875,8 @@ html.dark:has([data-da="atelier"]) {
   --c-alerte-orange: 255 214 31;
   --c-bleu: 214 223 227;
   --c-violet: 214 223 227;
+  --c-graph-bleu: 130 180 255;
+  --c-graph-ambre: 255 176 64;
   --c-succes-fond: 22 66 42;
   --c-alerte-fond: 70 59 8;
   --c-bleu-fond: 58 71 77;

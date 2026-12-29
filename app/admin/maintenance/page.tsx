@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { Card } from "@/components/ui/Card";
+import { PageAdmin } from "@/components/admin/Cadre";
 import { ToggleMaintenance } from "@/components/admin/ToggleMaintenance";
+
+export const metadata: Metadata = {
+  title: "Maintenance",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminMaintenancePage() {
   const supabase = createClient();
@@ -22,38 +28,13 @@ export default async function AdminMaintenancePage() {
     .maybeSingle();
 
   return (
-    <div className="min-h-screen bg-paper p-8 max-w-4xl mx-auto">
-      <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-steel mb-2">
-        Administration
-      </p>
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <h1 className="font-display text-2xl font-semibold">Écran de maintenance</h1>
-        <div className="flex items-center gap-4">
-          <a
-            href="/admin/logs"
-            className="text-sm text-ink/60 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-ink hover:decoration-ink/50"
-          >
-            Logs
-          </a>
-          <a
-            href="/admin/candidatures"
-            className="text-sm text-ink/60 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-ink hover:decoration-ink/50"
-          >
-            Candidatures
-          </a>
-        </div>
-      </div>
-
-      <p className="mt-4 text-sm text-ink/60 max-w-xl">
-        À activer avant une modification risquée (déploiement, migration en direct) pour
-        éviter qu&apos;un beta testeur ne tombe sur une erreur brute. Toi seul continues à voir
-        le site normalement pendant que c&apos;est activé — tout le monde d&apos;autre voit
-        l&apos;écran de maintenance, avec effet immédiat.
-      </p>
-
-      <Card className="mt-6 p-6 max-w-xl">
+    <PageAdmin
+      titre="Maintenance"
+      phrase="À fermer avant une modification risquée, pour que personne ne tombe sur une erreur. Toi seul continues à voir le site."
+    >
+      <div className="mt-8">
         <ToggleMaintenance actifInitial={data?.valeur ?? false} />
-      </Card>
-    </div>
+      </div>
+    </PageAdmin>
   );
 }

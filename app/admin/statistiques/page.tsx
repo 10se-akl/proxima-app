@@ -14,7 +14,7 @@ import { VueStatistiques } from "@/components/admin/stats/VueStatistiques";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Statistiques",
+  title: "Chiffres",
   robots: { index: false, follow: false },
 };
 

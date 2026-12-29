@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CLE_NE_PAS_MESURER } from "@/components/MesureAudience";
+import { BOUTON_CREUX, BOUTON_TEXTE_DISCRET, ERREUR, TITRE_CARTE } from "@/components/ui/recettes";
 
 // ============================================================
 // Les deux réglages de /admin/statistiques (22/09) — pour que les tests
@@ -25,7 +26,7 @@ export function InterrupteurExclusion({
   const [erreur, setErreur] = useState(false);
 
   if (verrouille) {
-    return <span className="text-xs text-ink/45">Toujours exclu (ton compte)</span>;
+    return <span className="text-base text-steel">Toujours exclu (ton compte)</span>;
   }
 
   async function basculer() {
@@ -45,17 +46,13 @@ export function InterrupteurExclusion({
   }
 
   return (
-    <span className="flex items-center gap-2">
-      {erreur && <span className="text-xs text-signal">Échec, réessaie</span>}
+    <span className="flex flex-wrap items-center gap-x-3">
+      {erreur && <span role="alert" className={`${ERREUR} !mt-0`}>Échec, réessaie</span>}
       <button
         type="button"
         onClick={basculer}
         disabled={enCours}
-        className={`rounded-lg border px-2.5 py-1 text-xs transition-colors disabled:opacity-50 ${
-          exclu
-            ? "border-ink/15 text-ink/60 hover:border-ink/30 hover:text-ink"
-            : "border-signal/30 text-signal hover:bg-signal/10"
-        }`}
+        className={BOUTON_TEXTE_DISCRET}
       >
         {enCours ? "…" : exclu ? "Réintégrer" : "Exclure (compte de test)"}
       </button>
@@ -88,20 +85,15 @@ export function InterrupteurAppareil() {
 
   if (exclu === null) return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-sm text-ink/70">
-        {exclu
-          ? "Cet appareil n'est pas compté dans les visites."
-          : "Cet appareil est compté dans les visites."}
-        <span className="block text-xs text-ink/45">
-          Tes visites connecté sont déjà ignorées. Ce réglage couvre celles où tu n&apos;es pas
-          connecté, sur ce navigateur précisément.
-        </span>
+    <div>
+      <p className={TITRE_CARTE}>{exclu ? "Cet appareil n'est pas compté." : "Cet appareil est compté."}</p>
+      <p className="mb-5 mt-1.5 text-[17px] leading-snug text-steel">
+        Quand tu es connecté, tes visites sont déjà ignorées. Ce réglage couvre celles où tu ne l&apos;es pas, sur ce navigateur précisément.
       </p>
       <button
         type="button"
         onClick={basculer}
-        className="rounded-lg border border-ink/15 px-3 py-1.5 text-sm transition-colors hover:border-ink/30"
+        className={BOUTON_CREUX}
       >
         {exclu ? "Compter à nouveau" : "Ne plus compter cet appareil"}
       </button>

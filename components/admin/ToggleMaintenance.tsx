@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { BOUTON_CREUX, BOUTON_PLEIN, ERREUR, PANNEAU_NUIT, PANNEAU_VOUS } from "@/components/ui/recettes";
 
 // ============================================================
 // Bouton on/off pour l'écran de maintenance (voir app/api/admin/maintenance
@@ -46,34 +46,31 @@ export function ToggleMaintenance({ actifInitial }: { actifInitial: boolean }) {
 
   return (
     <div>
-      <div className="flex items-center gap-3">
-        <span
-          className={`w-2.5 h-2.5 rounded-full ${actif ? "bg-signal animate-pulse" : "bg-emerald-500"}`}
-        />
-        <p className="text-sm text-ink/80">
-          {actif
-            ? "Le site affiche actuellement l'écran de maintenance à tout le monde sauf toi."
-            : "Le site est accessible normalement à tous les visiteurs."}
+      <div className={actif ? PANNEAU_NUIT : PANNEAU_VOUS}>
+        <p role="status" className="font-display text-[clamp(2.25rem,9vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.03em]">
+          {actif ? "Compyo est fermé." : "Compyo est ouvert."}
         </p>
+        <p className="mt-3 text-[19px]">
+          {actif ? "Tout le monde, sauf toi, voit l'écran de maintenance." : "Tout le monde y accède normalement."}
+        </p>
+        <button type="button" onClick={basculer} disabled={enCours} className={`mt-6 ${actif ? BOUTON_PLEIN : BOUTON_CREUX}`}>
+          {enCours ? "Un instant…" : actif ? "Rouvrir Compyo" : "Fermer pour maintenance"}
+        </button>
       </div>
-      <Button
-        variant={actif ? "ghost" : "danger"}
-        onClick={basculer}
-        disabled={enCours}
-        className="mt-4"
-      >
-        {enCours ? "…" : actif ? "Désactiver la maintenance" : "Activer la maintenance"}
-      </Button>
       {erreur === "session" ? (
-        <p className="mt-2 text-xs text-signal">
+        <p role="alert" className={ERREUR}>
           Ta session n&apos;est plus reconnue sur cet appareil.{" "}
           <a href="/login" className="underline underline-offset-2">
             Reconnecte-toi
           </a>{" "}
-          (la page de connexion reste accessible pendant la maintenance), puis réessaie.
+          (la page de connexion reste ouverte pendant la maintenance), puis réessaie.
         </p>
       ) : (
-        erreur && <p className="mt-2 text-xs text-signal">{erreur}</p>
+        erreur && (
+          <p role="alert" className={ERREUR}>
+            {erreur}
+          </p>
+        )
       )}
     </div>
   );

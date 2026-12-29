@@ -1,13 +1,14 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Card } from "@/components/ui/Card";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { Bloc, PageAdmin, Partie } from "@/components/admin/Cadre";
+import { BULLE, FOCUS, MONTANT, PANNEAU_NUIT } from "@/components/ui/recettes";
 import {
   HORIZON_MAX, MARCHES_DEFAUT, REGLAGES_DEFAUT, SCENARIOS, apportDesLeviers, dateDuJour, libelleMois, moisDuJour, nbJoursPour, projeter,
   relireReglages, scenarioAjuste, type IdScenario, type Periode, type Reglages,
 } from "@/lib/projection/moteur";
 import { GraphiqueTemps, Navigateur, bornerPlage, type Plage } from "./GraphiqueTemps";
-import { BoutonPetit, CHAMP, nouvelId } from "./Controles";
+import { BoutonPetit, CHAMP, choix, nouvelId } from "./Controles";
 import { PanneauEquipe, PanneauLeviers, PanneauMonde, PanneauOffre, PanneauPonctuels, PanneauRealisme, PanneauScenario, PanneauToi } from "./Panneaux";
 
 // ============================================================
@@ -28,22 +29,22 @@ const CLE_SAUVEGARDES = "compyo-admin-projection-sauvegardes";
 type Sauvegarde = { id: string; nom: string; scenario: IdScenario; reglages: Reglages; le: string };
 
 const COULEUR_SCENARIO: Record<IdScenario, string> = {
-  pire: "rgb(var(--c-alerte-orange))",
-  prudent: "rgb(var(--c-bleu))",
+  pire: "rgb(var(--c-graph-ambre))",
+  prudent: "rgb(var(--c-ink))",
   reussite: "rgb(var(--c-succes))",
-  meilleur: "rgb(var(--c-violet))",
+  meilleur: "rgb(var(--c-graph-bleu))",
 };
 const COULEURS_CANAUX = {
-  bao: "rgb(var(--c-signal))",
-  demarchage: "rgb(var(--c-ink) / 0.7)",
-  internet: "rgb(var(--c-steel))",
-  pub: "rgb(var(--c-signal-clair))",
+  bao: "rgb(var(--c-succes))",
+  demarchage: "rgb(var(--c-pret))",
+  internet: "rgb(var(--c-graph-bleu))",
+  pub: "rgb(var(--c-graph-ambre))",
 };
 // Une couleur par marché, dans l'ordre de MARCHES_DEFAUT.
 const COULEURS_MARCHES = [
-  "rgb(var(--c-ink) / 0.75)", "rgb(var(--c-signal))", "rgb(var(--c-bleu))", "rgb(var(--c-violet))", "rgb(var(--c-succes))",
-  "rgb(var(--c-alerte-orange))", "rgb(var(--c-steel))", "rgb(var(--c-signal-clair))", "rgb(var(--c-bleu) / 0.5)",
-  "rgb(var(--c-violet) / 0.5)", "rgb(var(--c-succes) / 0.5)",
+  "rgb(var(--c-ink) / 0.8)", "rgb(var(--c-pret))", "rgb(var(--c-graph-bleu))", "rgb(var(--c-succes))", "rgb(var(--c-graph-ambre))",
+  "rgb(var(--c-signal))", "rgb(var(--c-steel))", "rgb(var(--c-graph-bleu) / 0.5)", "rgb(var(--c-succes) / 0.5)",
+  "rgb(var(--c-graph-ambre) / 0.5)", "rgb(var(--c-ink) / 0.35)",
 ];
 
 const fmt = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
@@ -105,27 +106,12 @@ function regrouper(mois: Periode[], taille: number): Periode[] {
   return out;
 }
 
-function Bloc({ titre, sousTitre, droite, children }: { titre: string; sousTitre?: ReactNode; droite?: ReactNode; children: ReactNode }) {
-  return (
-    <Card className="p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="font-display text-base font-semibold">{titre}</h2>
-          {sousTitre && <p className="mt-0.5 max-w-3xl text-xs text-ink/55">{sousTitre}</p>}
-        </div>
-        {droite}
-      </div>
-      <div className="mt-4">{children}</div>
-    </Card>
-  );
-}
-
 function Legende({ items }: { items: { nom: string; couleur: string; aire?: boolean }[] }) {
   return (
-    <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/60">
+    <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1.5 text-base text-ink">
       {items.map((i) => (
         <li key={i.nom} className="flex items-center gap-1.5">
-          <span aria-hidden className={i.aire ? "h-2.5 w-2.5 rounded-sm" : "h-0.5 w-3.5 rounded"} style={{ background: i.couleur }} />
+          <span aria-hidden className={i.aire ? "h-4 w-4 rounded-[5px]" : "h-1 w-5 rounded"} style={{ background: i.couleur }} />
           {i.nom}
         </li>
       ))}
@@ -228,19 +214,13 @@ export function VueProjection() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 p-5 sm:p-8">
-      <header className="space-y-4">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-steel">Projection · nov. 2026 → {finLibelle}</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">Compyo sur {duree(r.horizon)}, jour par jour</h1>
-          <p className="mt-1 max-w-2xl text-sm text-ink/55">
-            Clients, chiffre d&apos;affaires, bénéfice, trésorerie et ce qui arrive dans ta poche, du pire au meilleur cas. Tout est réglable plus bas ; ce sont des
-            hypothèses, pas une promesse.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-ink/55">Durée</span>
-          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Durée de la projection">
+    <PageAdmin
+      large
+      titre={`Compyo sur ${duree(r.horizon)}`}
+      phrase={`Jour par jour, de novembre 2026 à ${finLibelle}. Des hypothèses, pas une promesse.`}
+      actions={
+        <>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Durée de la projection">
             {HORIZONS.map((h) => (
               <button
                 key={h}
@@ -248,39 +228,42 @@ export function VueProjection() {
                 role="radio"
                 aria-checked={reglages.horizon === h}
                 onClick={() => maj((x) => ({ ...x, horizon: h }))}
-                className={`min-h-11 rounded-lg px-3 text-sm transition-colors ${reglages.horizon === h ? "bg-ink text-paper" : "border border-ink/15 bg-surface hover:border-ink/40"}`}
+                className={choix(reglages.horizon === h)}
               >
                 {duree(h)}
               </button>
             ))}
           </div>
-          <label className="ml-1 flex items-center gap-2 text-xs text-ink/55">
+          <label className="flex items-center gap-2 text-[17px] text-ink">
             ou
-            <input
-              type="number"
-              min={1}
-              max={HORIZON_MAX}
-              value={reglages.horizon}
-              onChange={(e) => maj((x) => ({ ...x, horizon: Math.max(1, Math.min(HORIZON_MAX, Math.round(Number(e.target.value) || 1))) }))}
-              className={`${CHAMP} w-20`}
-              aria-label="Durée en années"
-            />
+            <span className="w-20">
+              <input
+                type="number"
+                min={1}
+                max={HORIZON_MAX}
+                value={reglages.horizon}
+                onChange={(e) => maj((x) => ({ ...x, horizon: Math.max(1, Math.min(HORIZON_MAX, Math.round(Number(e.target.value) || 1))) }))}
+                className={CHAMP}
+                aria-label="Durée en années"
+              />
+            </span>
             ans
           </label>
-        </div>
-      </header>
-
+        </>
+      }
+    >
+      <div className="mt-8 flex flex-col gap-2">
       {/* L'alerte : la société manquerait d'argent */}
       {p.premierJourNegatif !== null && (
-        <div role="alert" className="rounded-2xl border border-signal/40 bg-signal/[0.07] p-4">
-          <p className="font-display text-base font-semibold">
+        <div role="alert" className="rounded-[28px] !rounded-bl-[8px] bg-signal-fond p-5 sm:p-7">
+          <p className="max-w-4xl font-display text-[clamp(1.6rem,5vw,2.25rem)] font-extrabold leading-[1.02] text-signal-fonce">
             Scénario « {sc.label} » : la société n&apos;a plus d&apos;argent le {dateCourte(p.premierJourNegatif)}.
           </p>
-          <p className="mt-1 text-sm text-ink/70">
+          <p className="mt-3 max-w-3xl text-[17px] leading-snug text-ink">
             Au plus bas, il manque {eur(-p.tresorerieMin)} (le {dateCourte(p.jourTresorerieMin)}). En vrai, il faudrait trouver environ {eur(besoin)} avant : une levée de
             fonds, un prêt, moins de dépenses ou plus tard.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <BoutonPetit
               plein
               onClick={() =>
@@ -306,8 +289,8 @@ export function VueProjection() {
         </div>
       )}
 
-      {/* Les quatre scénarios */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Scénario">
+      {/* Les quatre scénarios : l'actif est à l'encre. */}
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label="Scénario">
         {projections.map(({ sc: s, p: ps }) => {
           const actif = s.id === idScenario;
           const ajuste = Object.keys(reglages.ajustements[s.id] ?? {}).length > 0;
@@ -318,34 +301,23 @@ export function VueProjection() {
               role="radio"
               aria-checked={actif}
               onClick={() => setIdScenario(s.id)}
-              className={`min-h-12 rounded-2xl border p-4 text-left transition-colors ${actif ? "border-ink bg-surface shadow-sm ring-1 ring-ink" : "border-ink/10 bg-surface hover:border-ink/30"}`}
+              className={`flex flex-col p-5 text-left motion-safe:transition-colors ${FOCUS} ${actif ? `${PANNEAU_NUIT} !p-5` : `${BULLE} bg-surface text-ink sm:hover:bg-ink/10`}`}
             >
-              <span className="flex items-center gap-2 font-display text-sm font-semibold">
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: COULEUR_SCENARIO[s.id] }} />
+              <span className="flex flex-wrap items-center gap-2 font-display text-[24px] font-extrabold leading-none">
+                <span aria-hidden className="h-4 w-4 rounded-full ring-2 ring-inset ring-current" style={{ background: COULEUR_SCENARIO[s.id] }} />
                 {s.label}
-                {ajuste && <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-normal text-ink/60">ajusté</span>}
-                {ps.premierJourNegatif !== null && <span className="rounded-full bg-signal/15 px-2 py-0.5 text-[10px] font-normal text-signal-fonce dark:text-signal-clair">à court</span>}
+                {ajuste && <span className="text-[15px] font-bold text-steel">ajusté</span>}
+                {ps.premierJourNegatif !== null && <span className="rounded-full bg-signal-fond px-3 py-1 text-[15px] font-bold text-[#A81C14] dark:text-signal-fonce">à court</span>}
               </span>
-              <span className="mt-1 block text-xs leading-snug text-ink/55">{s.resume}</span>
-              <span className="mt-3 flex items-end justify-between gap-2">
-                <span>
-                  <span className="block font-display text-xl font-semibold tabular-nums">{nb(ps.clients[ps.nbJours - 1])}</span>
-                  <span className="block text-[11px] text-ink/50">clients en {finLibelle}</span>
-                </span>
-                <span className="text-right">
-                  <span className="block font-display text-xl font-semibold tabular-nums">{compact(ps.totalPoche)}</span>
-                  <span className="block text-[11px] text-ink/50">dans ta poche</span>
-                </span>
+              <span className="mt-2 block text-base leading-snug text-steel">{s.resume.replace(/(\d) (\d)/g, "$1\u00a0$2")}</span>
+              <span className="mt-auto block pt-5">
+                <span className={`block text-[40px] leading-none ${MONTANT}`}>{compact(ps.totalPoche)}</span>
+                <span className="mt-1 block text-base text-steel">dans ta poche</span>
               </span>
-              <span className="mt-3 flex items-end justify-between gap-2 border-t border-ink/10 pt-3">
-                <span>
-                  <span className="block font-display text-base font-semibold tabular-nums">{compact(ps.caCumul[ps.nbJours - 1])}</span>
-                  <span className="block text-[11px] text-ink/50">chiffre d&apos;affaires en {duree(r.horizon)}</span>
-                </span>
-                <span className="text-right">
-                  <span className="block font-display text-base font-semibold tabular-nums">{compact(ps.resultatCumul[ps.nbJours - 1])}</span>
-                  <span className="block text-[11px] text-ink/50">bénéfice en {duree(r.horizon)}</span>
-                </span>
+              <span className="mt-4 grid gap-1 text-base text-steel">
+                <span><strong className="text-ink">{nb(ps.clients[ps.nbJours - 1])}</strong> clients en {finLibelle}</span>
+                <span><strong className="text-ink">{compact(ps.caCumul[ps.nbJours - 1])}</strong> de chiffre d&apos;affaires</span>
+                <span><strong className="text-ink">{compact(ps.resultatCumul[ps.nbJours - 1])}</strong> de bénéfice</span>
               </span>
             </button>
           );
@@ -353,30 +325,27 @@ export function VueProjection() {
       </div>
 
       {/* Chiffres clés du scénario choisi */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <dl className="grid gap-x-8 gap-y-6 rounded-[28px] bg-surface p-5 sm:grid-cols-2 sm:p-7 xl:grid-cols-4">
         {chiffres.map((c) => (
-          <Card key={c.t} className={`p-4 ${c.fort ? "border-signal/50 bg-signal/[0.06]" : ""} ${c.alerte ? "border-signal/40" : ""}`}>
-            <p className="text-xs text-ink/55">{c.t}</p>
-            <p className={`mt-1 font-display text-2xl font-semibold first-letter:uppercase ${c.alerte ? "text-signal-fonce dark:text-signal-clair" : ""}`}>{c.v}</p>
-            <p className="mt-0.5 text-xs text-ink/45">{c.d}</p>
-          </Card>
+          <div key={c.t} className="min-w-0">
+            <dt className="text-base leading-snug text-steel">{c.t}</dt>
+            <dd className={`mt-1 break-words text-[30px] leading-none first-letter:uppercase ${MONTANT} ${c.alerte ? "!text-signal-fonce" : c.fort ? "!text-succes" : ""}`}>{c.v}</dd>
+            <dd className="mt-1.5 text-base leading-snug text-steel">{c.d}</dd>
+          </div>
         ))}
+      </dl>
       </div>
 
       {/* Les réglages */}
-      <section aria-labelledby="titre-reglages" className="space-y-3">
-        <div className="space-y-2">
-          <div>
-            <h2 id="titre-reglages" className="font-display text-lg font-semibold">Réglages</h2>
-            <p className="text-xs text-ink/55">Ils s&apos;appliquent aux quatre scénarios, sauf le dernier bloc (le scénario choisi). Sauvegarde un jeu de réglages pour le retrouver.</p>
-          </div>
+      <Partie titre="Réglages" phrase="Ils s'appliquent aux quatre scénarios, sauf le dernier bloc. Ils restent dans ce navigateur.">
+        <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <input
               value={nomSauvegarde}
               onChange={(e) => setNomSauvegarde(e.target.value)}
               placeholder="Nom de la sauvegarde"
               aria-label="Nom de la sauvegarde"
-              className={`${CHAMP} w-48`}
+              className={`${CHAMP} sm:!w-64`}
             />
             <BoutonPetit
               plein
@@ -390,56 +359,57 @@ export function VueProjection() {
             </BoutonPetit>
             <BoutonPetit onClick={() => { setReglages(REGLAGES_DEFAUT); }}>Tout remettre par défaut</BoutonPetit>
           </div>
-        </div>
         {sauvegardes.length > 0 && (
           <ul className="flex flex-wrap gap-2">
             {sauvegardes.map((s) => (
-              <li key={s.id} className="flex items-center overflow-hidden rounded-lg border border-ink/15 bg-surface text-xs">
-                <button type="button" onClick={() => { setReglages(relireReglages(s.reglages)); setIdScenario(s.scenario); }} className="min-h-10 px-3 hover:bg-ink/5">
+              <li key={s.id} className="flex items-center overflow-hidden rounded-full bg-surface font-display text-[17px] font-bold">
+                <button type="button" onClick={() => { setReglages(relireReglages(s.reglages)); setIdScenario(s.scenario); }} className="min-h-12 pl-5 pr-3 hover:bg-ink/10">
                   {s.nom}
                 </button>
-                <button type="button" aria-label={`Supprimer ${s.nom}`} onClick={() => ecrireSauvegardes(sauvegardes.filter((x) => x.id !== s.id))} className="min-h-10 border-l border-ink/10 px-2.5 text-ink/50 hover:bg-ink/5 hover:text-ink">
+                <button type="button" aria-label={`Supprimer ${s.nom}`} onClick={() => ecrireSauvegardes(sauvegardes.filter((x) => x.id !== s.id))} className="min-h-12 min-w-12 text-[22px] text-steel hover:bg-ink/10 hover:text-ink">
                   ×
                 </button>
               </li>
             ))}
           </ul>
         )}
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="mt-2 grid items-start gap-2 lg:grid-cols-2">
           <PanneauOffre r={reglages} maj={maj} />
           <PanneauToi r={reglages} maj={maj} nbMois={nbMois} />
         </div>
         <PanneauEquipe r={reglages} maj={maj} nbMois={nbMois} />
         <PanneauPonctuels r={reglages} maj={maj} nbMois={nbMois} />
         <PanneauMonde r={reglages} maj={maj} p={p} jourEnMois={moisAnnee} />
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid items-start gap-2 lg:grid-cols-2">
           <PanneauRealisme r={reglages} maj={maj} />
           <PanneauLeviers r={reglages} maj={maj} />
         </div>
         <PanneauScenario r={reglages} maj={maj} sc={choisi.brut} />
-      </section>
+        </div>
+      </Partie>
 
+      <div className="mt-12 flex flex-col gap-2">
       <Bloc
         titre="Ce qui rapporte le plus"
         sousTitre={`Scénario « ${sc.label} » : ce que chaque levier ajoute dans ta poche en ${duree(r.horizon)} (la même projection avec et sans lui).`}
         droite={!voirApports ? <BoutonPetit plein onClick={() => setVoirApports(true)}>Calculer</BoutonPetit> : <BoutonPetit onClick={() => setVoirApports(false)}>Masquer</BoutonPetit>}
       >
         {!voirApports ? (
-          <p className="text-sm text-ink/55">Seize projections de plus : calculées à la demande, pour que les réglages restent fluides.</p>
+          <p className="text-[17px] text-steel">Seize projections de plus : calculées à la demande, pour que les réglages restent fluides.</p>
         ) : (
-          <ul className="space-y-2.5">
+          <ul className="space-y-4">
             {apports.map((x) => (
               <li key={x.levier.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_auto]">
-                <span className="min-w-0 text-sm">
+                <span className="min-w-0 text-[17px]">
                   {x.levier.label}
-                  <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] ${x.actif ? "bg-succes/15 text-succes" : "bg-ink/5 text-ink/50"}`}>{x.actif ? "allumé" : "éteint"}</span>
+                  <span className={`ml-2 font-bold ${x.actif ? "text-succes" : "text-steel"}`}>{x.actif ? "allumé" : "éteint"}</span>
                 </span>
-                <span className="order-3 col-span-2 h-3 overflow-hidden rounded-full bg-ink/5 sm:order-none sm:col-span-1">
-                  <span className="block h-full rounded-full" style={{ width: `${Math.max(1, (Math.max(0, x.poche) / maxApport) * 100)}%`, background: x.actif ? "rgb(var(--c-signal))" : "rgb(var(--c-signal) / 0.4)" }} />
+                <span className="order-3 col-span-2 h-5 overflow-hidden rounded-full bg-paper sm:order-none sm:col-span-1">
+                  <span className="block h-full rounded-full" style={{ width: `${Math.max(1, (Math.max(0, x.poche) / maxApport) * 100)}%`, background: x.actif ? "rgb(var(--c-envoi))" : "rgb(var(--c-steel) / 0.55)" }} />
                 </span>
-                <span className="text-right text-sm tabular-nums">
+                <span className="text-right text-[17px] tabular-nums">
                   <strong>{x.poche >= 0 ? "+" : ""}{compact(x.poche)}</strong>
-                  <span className="block text-[11px] text-ink/50">{x.clients >= 0 ? "+" : ""}{nb(x.clients)} clients en {finLibelle}</span>
+                  <span className="block text-[15px] text-steel">{x.clients >= 0 ? "+" : ""}{nb(x.clients)} clients en {finLibelle}</span>
                 </span>
               </li>
             ))}
@@ -448,19 +418,19 @@ export function VueProjection() {
       </Bloc>
 
       {/* Le zoom, commun à tous les graphiques */}
-      <div className="sticky top-0 z-20 -mx-5 border-b border-ink/10 bg-paper/95 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+      <div className="sticky top-0 z-20 -mx-3 mt-10 bg-paper px-3 py-3 sm:-mx-6 sm:px-6 xl:-mx-8 xl:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium">
+          <p className="font-display text-[20px] font-extrabold leading-tight text-ink">
             Du {dateCourte(plageSure[0])} au {dateCourte(plageSure[1])}
-            <span className="ml-2 text-xs font-normal text-ink/50">{nb(plageSure[1] - plageSure[0] + 1)} jours</span>
+            <span className="ml-2 whitespace-nowrap font-sans text-base font-normal text-steel">{nb(plageSure[1] - plageSure[0] + 1)} jours</span>
           </p>
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Zoom">
+          <div className="-mx-3 flex max-w-[100vw] gap-1.5 overflow-x-auto px-3 sm:mx-0 sm:px-0" role="group" aria-label="Zoom">
             {ZOOMS.filter((z) => z.jours === Infinity || z.jours < fin).map((z) => (
               <button
                 key={z.label}
                 type="button"
                 onClick={() => (z.jours === Infinity ? setPlage([0, fin]) : zoomSur(survol ?? (plageSure[0] + plageSure[1]) / 2, z.jours))}
-                className={`min-h-11 rounded-lg px-3 text-xs transition-colors ${plageSure[1] - plageSure[0] === Math.min(z.jours, fin) ? "bg-ink text-paper" : "bg-surface text-ink/70 hover:bg-ink/5"}`}
+                className={`shrink-0 whitespace-nowrap ${choix(plageSure[1] - plageSure[0] === Math.min(z.jours, fin))}`}
               >
                 {z.label}
               </button>
@@ -470,10 +440,10 @@ export function VueProjection() {
         <div className="mt-2">
           <Navigateur valeurs={p.clients} couleur={couleur} plage={plageSure} total={N} onPlage={setPlage} />
         </div>
-        <p className="mt-1.5 text-[11px] text-ink/45">Glisse un graphique pour te déplacer · double-clic ou Ctrl + molette pour zoomer · un clic choisit le jour détaillé plus bas</p>
+        <p className="mt-2 hidden text-[15px] text-steel sm:block">Glisse un graphique pour te déplacer · double-clic ou Ctrl + molette pour zoomer · un clic choisit le jour détaillé plus bas</p>
       </div>
 
-      <Bloc titre="Clients payants" sousTitre="Les quatre scénarios, entreprises abonnées ce jour-là (pendant la bêta : les testeurs). Les traits terracotta marquent les étapes du scénario choisi.">
+      <Bloc titre="Clients payants" sousTitre="Les quatre scénarios, entreprises abonnées ce jour-là (pendant la bêta : les testeurs). Les traits verticaux marquent les étapes du scénario choisi.">
         <Legende items={SCENARIOS.map((s) => ({ nom: s.label, couleur: COULEUR_SCENARIO[s.id] }))} />
         <GraphiqueTemps
           {...commun}
@@ -502,17 +472,17 @@ export function VueProjection() {
 
       <Bloc titre="L'argent, cumulé depuis le début" sousTitre={`Scénario « ${sc.label} ». Ce qui est entré dans la société, ce qu'elle a gagné, et ce qui est arrivé dans ta poche (salaire chaque fin de mois, dividendes chaque fin d'exercice).`}>
         <Legende items={[
-          { nom: "Chiffre d'affaires cumulé", couleur: "rgb(var(--c-ink) / 0.35)" },
-          { nom: "Bénéfice cumulé (avant impôt)", couleur: "rgb(var(--c-steel))" },
-          { nom: "Dans ta poche", couleur: "rgb(var(--c-signal))", aire: true },
+          { nom: "Chiffre d'affaires cumulé", couleur: "rgb(var(--c-ink) / 0.55)" },
+          { nom: "Bénéfice cumulé (avant impôt)", couleur: "rgb(var(--c-graph-bleu))" },
+          { nom: "Dans ta poche", couleur: "rgb(var(--c-succes))", aire: true },
         ]} />
         <GraphiqueTemps
           {...commun}
           titre="Chiffre d'affaires, bénéfice et poche cumulés"
           series={[
-            { nom: "Chiffre d'affaires cumulé", couleur: "rgb(var(--c-ink) / 0.35)", valeurs: p.caCumul },
-            { nom: "Bénéfice cumulé", couleur: "rgb(var(--c-steel))", valeurs: p.resultatCumul },
-            { nom: "Dans ta poche", couleur: "rgb(var(--c-signal))", valeurs: p.pocheCumul, forme: "aire", epaisseur: 2.5 },
+            { nom: "Chiffre d'affaires cumulé", couleur: "rgb(var(--c-ink) / 0.55)", valeurs: p.caCumul },
+            { nom: "Bénéfice cumulé", couleur: "rgb(var(--c-graph-bleu))", valeurs: p.resultatCumul },
+            { nom: "Dans ta poche", couleur: "rgb(var(--c-succes))", valeurs: p.pocheCumul, forme: "aire", epaisseur: 2.5 },
           ]}
           format={eur}
           formatAxe={(v) => compact(v)}
@@ -534,15 +504,15 @@ export function VueProjection() {
         </Bloc>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-2 lg:grid-cols-2">
         <Bloc titre="Chaque jour : ce qui rentre et ce qui sort" sousTitre="Chiffre d'affaires du jour (abonnements ramenés au jour) et toutes les charges du jour. Un pic : une dépense ou une recette ponctuelle.">
-          <Legende items={[{ nom: "Rentre", couleur, aire: true }, { nom: "Sort", couleur: "rgb(var(--c-ink) / 0.6)" }]} />
+          <Legende items={[{ nom: "Rentre", couleur, aire: true }, { nom: "Sort", couleur: "rgb(var(--c-graph-ambre))" }]} />
           <GraphiqueTemps
             {...commun}
             titre="Chiffre d'affaires et charges par jour"
             series={[
               { nom: "Rentre", couleur, valeurs: p.ca, forme: "aire" },
-              { nom: "Sort", couleur: "rgb(var(--c-ink) / 0.6)", valeurs: p.charges },
+              { nom: "Sort", couleur: "rgb(var(--c-graph-ambre))", valeurs: p.charges },
             ]}
             format={eur}
             formatAxe={(v) => compact(v)}
@@ -586,15 +556,13 @@ export function VueProjection() {
                 const t = Date.parse(`${e.target.value}T00:00:00Z`);
                 if (!Number.isNaN(t)) choisir(Math.round((t - dateDuJour(0).getTime()) / 86400000));
               }}
-              className="min-h-11 rounded-xl border border-ink/15 bg-paper px-3 text-sm"
+              className={`${CHAMP} !w-auto`}
             />
-            <button type="button" onClick={() => zoomSur(j, 30)} className="min-h-11 rounded-xl bg-ink px-3 text-sm text-paper">
-              Zoomer sur ce jour
-            </button>
+            <BoutonPetit onClick={() => zoomSur(j, 30)}>Zoomer sur ce jour</BoutonPetit>
           </div>
         }
       >
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
           {[
             ["Clients", nb(p.clients[j])],
             ["Nouveaux ce jour", nb1(p.nouveaux.bao[j] + p.nouveaux.demarchage[j] + p.nouveaux.internet[j] + p.nouveaux.pub[j])],
@@ -605,13 +573,13 @@ export function VueProjection() {
             ["Chiffre d'affaires depuis le début", eur(p.caCumul[j])],
             ["Dans ta poche depuis le début", eur(p.pocheCumul[j])],
           ].map(([t, v]) => (
-            <div key={t} className="rounded-xl bg-ink/[0.03] p-3">
-              <dt className="text-xs text-ink/55">{t}</dt>
-              <dd className="mt-0.5 font-display text-lg font-semibold tabular-nums">{v}</dd>
+            <div key={t} className="min-w-0">
+              <dt className="text-base leading-snug text-steel">{t}</dt>
+              <dd className="mt-1 break-words font-display text-[26px] font-extrabold leading-none tabular-nums text-ink">{v}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-xs text-ink/50">
+        <p className="mt-5 text-base text-steel">
           Équipe ce jour-là : {p.effectif[j] ? `${p.effectif[j]} salarié${p.effectif[j] > 1 ? "s" : ""}` : "toi seul"}
           {p.etranger[j] >= 1 ? ` · ${nb(p.etranger[j])} clients à l'étranger` : ""}
         </p>
@@ -624,9 +592,9 @@ export function VueProjection() {
               <button
                 type="button"
                 onClick={() => { zoomSur(e.jour, Math.min(120, fin)); choisir(e.jour); }}
-                className={`min-h-11 rounded-full border px-3 text-left text-xs hover:border-signal/50 ${e.type === "alerte" ? "border-signal/50 bg-signal/10" : "border-ink/10 bg-surface"}`}
+                className={`min-h-12 rounded-[24px] px-4 py-2 text-left text-base leading-snug ${FOCUS} ${e.type === "alerte" ? "bg-signal-fond text-signal-fonce" : "bg-paper text-ink sm:hover:bg-ink/15"}`}
               >
-                <span className="font-semibold">{dateCourte(e.jour)}</span> · {e.texte}
+                <span className="font-bold">{dateCourte(e.jour)}</span> {e.texte}
               </button>
             </li>
           ))}
@@ -637,9 +605,9 @@ export function VueProjection() {
         titre="Période par période : où va l'argent"
         sousTitre="Exercices de novembre à octobre. Les flux s'additionnent ; clients, équipe et trésorerie sont ceux de la fin de la période."
         droite={
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-2">
             {(["mois", "trimestre", "exercice"] as Granularite[]).map((g) => (
-              <button key={g} type="button" onClick={() => setGranularite(g)} className={`min-h-10 rounded-lg px-3 text-xs ${granularite === g ? "bg-ink text-paper" : "border border-ink/15 bg-surface"}`}>
+              <button key={g} type="button" onClick={() => setGranularite(g)} className={choix(granularite === g)}>
                 {g === "mois" ? "Par mois" : g === "trimestre" ? "Par trimestre" : "Par exercice"}
               </button>
             ))}
@@ -647,12 +615,12 @@ export function VueProjection() {
           </div>
         }
       >
-        <div className="max-h-[32rem] overflow-auto">
-          <table className="w-full text-right text-sm tabular-nums">
+        <div className="max-h-[36rem] overflow-auto rounded-[16px]">
+          <table className="w-full text-right text-base tabular-nums">
             <thead className="sticky top-0 bg-surface">
-              <tr className="text-xs text-ink/55">
+              <tr className="text-[15px] text-steel">
                 {["Période", "Clients", "Nouveaux", "Départs", "Équipe", "Rentre", "Ton salaire (coût)", "Équipe (coût)", "Pub et acquisition", "IA et hébergement", "Étranger", "Le reste", "Ponctuel", "Bénéfice", "Impôt", "Levées et prêts", "Trésorerie", "Dans ta poche", "Par mois"].map((h, i) => (
-                  <th key={h} scope="col" className={`whitespace-nowrap px-2 pb-2 font-medium ${i === 0 ? "text-left" : ""}`}>{h}</th>
+                  <th key={h} scope="col" className={`whitespace-nowrap px-2.5 pb-3 font-bold ${i === 0 ? "text-left" : ""}`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -665,30 +633,30 @@ export function VueProjection() {
                     ? `T${i + 1} · ${libelleMois(moisDuJour(y.debut))}`
                     : libelleMois(moisDuJour(y.debut));
                 return (
-                  <tr key={`${granularite}-${y.debut}`} className="border-t border-ink/10 hover:bg-signal/[0.04]">
-                    <td className="whitespace-nowrap px-2 py-2 text-left">
-                      <button type="button" onClick={() => setPlage(bornerPlage([y.debut, y.fin], N))} className="min-h-10 underline decoration-ink/20 underline-offset-4 hover:decoration-signal">
+                  <tr key={`${granularite}-${y.debut}`} className="border-t-2 border-paper hover:bg-ink/[0.06]">
+                    <td className="whitespace-nowrap px-2.5 py-2 text-left">
+                      <button type="button" onClick={() => setPlage(bornerPlage([y.debut, y.fin], N))} className="min-h-12 font-bold underline decoration-2 underline-offset-4">
                         {titre}
                       </button>
                     </td>
-                    <td className="px-2">{nb(y.clientsFin)}</td>
-                    <td className="px-2">{nb(y.nouveaux.bao + y.nouveaux.demarchage + y.nouveaux.internet + y.nouveaux.pub)}</td>
-                    <td className="px-2">{nb(y.departs)}</td>
-                    <td className="px-2">{y.effectifFin || "—"}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.ca)}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.charges.toi)}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.charges.equipe)}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.charges.pub)}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.charges.ia)}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.charges.international)}</td>
-                    <td className="whitespace-nowrap px-2">{compact(y.charges.reste)}</td>
-                    <td className="whitespace-nowrap px-2">{y.charges.ponctuel ? compact(y.charges.ponctuel) : "—"}</td>
-                    <td className={`whitespace-nowrap px-2 ${y.resultat < 0 ? "text-signal-fonce dark:text-signal-clair" : ""}`}>{compact(y.resultat)}</td>
-                    <td className="whitespace-nowrap px-2">{y.is ? compact(y.is) : "—"}</td>
-                    <td className="whitespace-nowrap px-2">{y.apports ? compact(y.apports) : "—"}</td>
-                    <td className={`whitespace-nowrap px-2 ${y.tresorerieFin < 0 ? "text-signal-fonce dark:text-signal-clair" : ""}`}>{compact(y.tresorerieFin)}</td>
-                    <td className="whitespace-nowrap px-2 font-semibold">{compact(y.poche)}</td>
-                    <td className="whitespace-nowrap px-2">{eur(y.poche / nbMoisPeriode)}</td>
+                    <td className="px-2.5">{nb(y.clientsFin)}</td>
+                    <td className="px-2.5">{nb(y.nouveaux.bao + y.nouveaux.demarchage + y.nouveaux.internet + y.nouveaux.pub)}</td>
+                    <td className="px-2.5">{nb(y.departs)}</td>
+                    <td className="px-2.5">{y.effectifFin || "—"}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.ca)}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.charges.toi)}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.charges.equipe)}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.charges.pub)}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.charges.ia)}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.charges.international)}</td>
+                    <td className="whitespace-nowrap px-2.5">{compact(y.charges.reste)}</td>
+                    <td className="whitespace-nowrap px-2.5">{y.charges.ponctuel ? compact(y.charges.ponctuel) : "—"}</td>
+                    <td className={`whitespace-nowrap px-2.5 ${y.resultat < 0 ? "font-bold text-signal-fonce" : ""}`}>{compact(y.resultat)}</td>
+                    <td className="whitespace-nowrap px-2.5">{y.is ? compact(y.is) : "—"}</td>
+                    <td className="whitespace-nowrap px-2.5">{y.apports ? compact(y.apports) : "—"}</td>
+                    <td className={`whitespace-nowrap px-2.5 ${y.tresorerieFin < 0 ? "font-bold text-signal-fonce" : ""}`}>{compact(y.tresorerieFin)}</td>
+                    <td className="whitespace-nowrap px-2.5 font-bold">{compact(y.poche)}</td>
+                    <td className="whitespace-nowrap px-2.5">{eur(y.poche / nbMoisPeriode)}</td>
                   </tr>
                 );
               })}
@@ -697,9 +665,9 @@ export function VueProjection() {
         </div>
       </Bloc>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-2 md:grid-cols-2">
         <Bloc titre="Les hypothèses">
-          <ul className="list-disc space-y-1.5 pl-4 text-sm text-ink/65">
+          <ul className="list-disc space-y-2.5 pl-5 text-[17px] leading-snug text-ink">
             <li>La bêta, gratuite, dès le premier mois : ton démarchage (une fois et demie plus facile qu&apos;en payant), le bouche-à-oreille et un début de Google. À la création de la SASU ({libelleMois(r.mois16)}), {r.conversionBeta} % des testeurs encore actifs passent à {r.prixTesteurs} €/mois à vie.</li>
             <li>Bouche-à-oreille : chaque mois, une part des clients fait venir un collègue. Ton démarchage double dès que les premiers clients restent (entre 20 et 150 clients), puis passe au niveau « plein temps » à tes 18 ans ({libelleMois(r.mois18)}).</li>
             <li>Effet boule de neige : plus il y a de clients, mieux chaque démarchage, chaque recherche et chaque publicité convertit (jusqu&apos;à +60 % vers 500 clients).</li>
@@ -710,7 +678,7 @@ export function VueProjection() {
           </ul>
         </Bloc>
         <Bloc titre="Ce que ça ne dit pas">
-          <ul className="list-disc space-y-1.5 pl-4 text-sm text-ink/65">
+          <ul className="list-disc space-y-2.5 pl-5 text-[17px] leading-snug text-ink">
             <li>Les effets des leviers et des chocs sont des ordres de grandeur, pas des mesures : les 10 premiers artisans donneront les vrais.</li>
             <li>Les tailles de marché à l&apos;étranger, les coûts de lancement et les prix locaux sont à vérifier pays par pays (TVA, facture électronique, langue, droit du travail).</li>
             <li>Une société à court d&apos;argent ne continue pas comme si de rien n&apos;était : la projection continue pour montrer l&apos;écart, la réalité s&apos;arrête.</li>
@@ -720,6 +688,7 @@ export function VueProjection() {
           </ul>
         </Bloc>
       </div>
-    </div>
+      </div>
+    </PageAdmin>
   );
 }

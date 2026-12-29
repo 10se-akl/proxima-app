@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { Card } from "@/components/ui/Card";
+import { PageAdmin, Partie } from "@/components/admin/Cadre";
+import { ERREUR, ETIQUETTE, FORME_ETIQUETTE, GROUPE, SECONDAIRE } from "@/components/ui/recettes";
+
+export const metadata: Metadata = {
+  title: "Journal",
+  robots: { index: false, follow: false },
+};
 
 // "profils(nom)" est typé par Supabase comme un tableau (relation jointe),
 // même si un log n'appartient jamais qu'à un seul artisan — on passe par
@@ -13,12 +20,20 @@ function nomArtisanDe(log: unknown): string {
   return profil?.nom ?? "Artisan inconnu";
 }
 
-const STYLE_TYPE: Record<string, string> = {
-  erreur_ia: "text-signal",
-  analyse_ia: "text-steel",
-  devis_genere: "text-steel",
-  reponse_generee: "text-steel",
+const LIBELLE_TYPE: Record<string, string> = {
+  erreur_ia: "Erreur de l'IA",
+  analyse_ia: "Message lu",
+  devis_genere: "Devis préparé",
+  reponse_generee: "Réponse préparée",
+  note_dictee: "Note dictée",
+  retour_produit: "Avis envoyé",
+  import_captures: "Captures lues",
+  resume_journee: "Résumé du jour",
 };
+
+const quand = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+type Log = { id: string; type: string; contexte: string | null; details: Record<string, unknown> | null; created_at: string };
 
 export default async function AdminLogsPage() {
   const supabase = createClient();
@@ -31,70 +46,62 @@ export default async function AdminLogsPage() {
   }
 
   const admin = createAdminClient();
-  const { data: logs } = await admin
+  const { data, error } = await admin
     .from("logs")
     .select("*, profils(nom)")
     .order("created_at", { ascending: false })
     .limit(100);
 
-  return (
-    <div className="min-h-screen bg-paper p-8 max-w-4xl mx-auto">
-      <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-steel mb-2">
-        Administration
-      </p>
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <h1 className="font-display text-2xl font-semibold">
-          Logs (100 derniers événements)
-        </h1>
-        <div className="flex items-center gap-4">
-          <a
-            href="/admin/candidatures"
-            className="text-sm text-ink/60 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-ink hover:decoration-ink/50"
-          >
-            ← Candidatures
-          </a>
-          <a
-            href="/admin/maintenance"
-            className="text-sm text-ink/60 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-ink hover:decoration-ink/50"
-          >
-            Maintenance
-          </a>
-        </div>
-      </div>
+  const logs = (data ?? []) as Log[];
+  const erreurs = logs.filter((l) => l.type === "erreur_ia");
 
-      <div className="mt-8 flex flex-col gap-2">
-        {(!logs || logs.length === 0) && (
-          <p className="text-sm text-ink/40">Aucun événement pour le moment.</p>
-        )}
-        {logs?.map((log) => (
-          <Card
-            key={log.id}
-            className="p-4 transition-colors duration-200 hover:border-ink/20"
-          >
-            <div className="flex items-center justify-between">
-              <span
-                className={`font-mono text-[10px] uppercase tracking-wider ${
-                  STYLE_TYPE[log.type] ?? "text-ink/50"
-                }`}
-              >
-                {log.type}
-              </span>
-              <span className="font-mono text-[10px] text-ink/40">
-                {new Date(log.created_at).toLocaleString("fr-FR")}
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-ink/60">
-              {nomArtisanDe(log)}
-              {log.contexte && ` · projet ${log.contexte.slice(0, 8)}`}
-            </p>
-            {log.details && (
-              <pre className="mt-2 text-[10px] font-mono text-ink/40 whitespace-pre-wrap break-all">
-                {JSON.stringify(log.details)}
-              </pre>
-            )}
-          </Card>
-        ))}
-      </div>
-    </div>
+  return (
+    <PageAdmin
+      titre="Journal"
+      phrase={
+        logs.length === 0
+          ? "Rien pour le moment."
+          : `Les ${logs.length} derniers événements, ${erreurs.length === 0 ? "sans aucune erreur." : `dont ${erreurs.length} erreur${erreurs.length > 1 ? "s" : ""}.`}`
+      }
+    >
+      {error && <p className={`${ERREUR} px-1`}>Le journal n&apos;a pas pu être lu. Recharge la page.</p>}
+      {erreurs.length > 0 && (
+        <Partie titre="Les erreurs">
+          <Lignes logs={erreurs} />
+        </Partie>
+      )}
+      {logs.length > erreurs.length && (
+        <Partie titre="Le reste">
+          <Lignes logs={logs.filter((l) => l.type !== "erreur_ia")} />
+        </Partie>
+      )}
+    </PageAdmin>
+  );
+}
+
+function Lignes({ logs }: { logs: Log[] }) {
+  return (
+    <ul className={GROUPE}>
+      {logs.map((log) => (
+        <li key={log.id} className="px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <span className={`${FORME_ETIQUETTE} ${log.type === "erreur_ia" ? ETIQUETTE.urgent : ETIQUETTE.neutre}`}>
+              {LIBELLE_TYPE[log.type] ?? log.type}
+            </span>
+            <span className={`${SECONDAIRE} tabular-nums`}>{quand.format(new Date(log.created_at))}</span>
+          </div>
+          <p className="mt-2 text-[17px] text-ink">
+            {nomArtisanDe(log)}
+            {log.contexte && `, projet ${log.contexte.slice(0, 8)}`}
+          </p>
+          {log.details && (
+            <details className="mt-1">
+              <summary className="inline-flex min-h-12 cursor-pointer items-center text-[17px] text-steel underline underline-offset-4">Détail</summary>
+              <pre className="whitespace-pre-wrap break-all pb-2 text-[15px] text-steel">{JSON.stringify(log.details, null, 1)}</pre>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }

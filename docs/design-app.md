@@ -64,10 +64,12 @@ les feuilles qui montent. Le mouvement (`.arrive`) sert une fois, à l'ouverture
 
 ## Avant de publier
 
-1. `npx tsc --noEmit`, les 54 tests, `npm run build`.
+1. `npx tsc --noEmit`, les tests (`node --test`), `npm run build`.
 2. Chaque écran touché à 360, 390, 768 et 1440 px, en clair et en sombre, avec des données
    inventées : pas de débordement, contraste 4,5:1. Et le même écran avec un compte vide.
 3. Si l'écran est montré dans le guide ou sur le site, refaire sa capture (`public/guide/`) et la
    place des boutons entourés (`lib/guide/captures.json`).
 
-**Pas encore refait :** l'espace administrateur (`components/admin/`).
+**L'espace administrateur** (`components/admin/`, refait le 29/12) suit les mêmes règles :
+`components/admin/Cadre.tsx` donne la page, la partie et le bloc. Ses graphiques ont deux teintes de
+plus (`--c-graph-bleu`, `--c-graph-ambre`), réservées aux courbes : ailleurs, une couleur a un sens.

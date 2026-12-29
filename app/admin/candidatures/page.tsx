@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { Card } from "@/components/ui/Card";
 import { ActionsCandidature } from "@/components/admin/ActionsCandidature";
+import { PageAdmin, Partie } from "@/components/admin/Cadre";
+import { BOUTON_CREUX, BULLE, ERREUR, PANNEAU_PRET, SECONDAIRE } from "@/components/ui/recettes";
 import type { Candidature } from "@/types";
+
+export const metadata: Metadata = {
+  title: "Inscrits",
+  robots: { index: false, follow: false },
+};
+
+const jour = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric" });
 
 export default async function AdminCandidaturesPage() {
   const supabase = createClient();
@@ -16,89 +25,95 @@ export default async function AdminCandidaturesPage() {
   }
 
   const admin = createAdminClient();
-  const { data: candidatures } = await admin
+  const { data: candidatures, error } = await admin
     .from("candidatures")
     .select("*")
     .order("created_at", { ascending: false });
 
   const liste = (candidatures as Candidature[] | null) ?? [];
   const enAttente = liste.filter((c) => c.statut === "pending");
-  const traitees = liste.filter((c) => c.statut !== "pending");
+  const ouvertes = liste.filter((c) => c.statut === "accepted");
+  const refusees = liste.filter((c) => c.statut === "rejected");
 
   return (
-    <div className="min-h-screen bg-paper p-8 max-w-4xl mx-auto">
-      <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-steel mb-2">
-        Administration
-      </p>
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <h1 className="font-display text-2xl font-semibold">Candidatures bêta privée</h1>
-        <a
-          href="/admin/logs"
-          className="text-sm text-ink/60 underline decoration-ink/30 underline-offset-2 transition-colors hover:text-ink hover:decoration-ink/50"
-        >
-          Voir les logs →
-        </a>
-      </div>
+    <PageAdmin
+      titre="Inscrits"
+      phrase={`${ouvertes.length} compte${ouvertes.length > 1 ? "s" : ""} ouvert${ouvertes.length > 1 ? "s" : ""}. Le site promet un message à chacun dans la semaine.`}
+    >
+      {/* Une lecture ratée ne doit pas passer pour « personne ». */}
+      {error && <p className={`${ERREUR} px-1`}>La liste n&apos;a pas pu être lue. Recharge la page.</p>}
 
-      <h2 className="mt-10 text-sm font-semibold text-ink/70">
-        En attente ({enAttente.length})
-      </h2>
-      <div className="mt-4 flex flex-col gap-3">
-        {enAttente.length === 0 && (
-          <p className="text-sm text-ink/40">Aucune candidature en attente.</p>
-        )}
-        {enAttente.map((c) => (
-          <CandidatureCard key={c.id} candidature={c} />
-        ))}
-      </div>
+      <Partie titre={enAttente.length ? `À toi de répondre : ${enAttente.length}` : "Personne n'attend"}>
+        <ul className="flex flex-col gap-2">
+          {enAttente.map((c) => (
+            <li key={c.id} className={PANNEAU_PRET}>
+              <Personne candidature={c} grand />
+              <ActionsCandidature candidature={c} />
+            </li>
+          ))}
+        </ul>
+      </Partie>
 
-      {traitees.length > 0 && (
-        <>
-          <h2 className="mt-12 text-sm font-semibold text-ink/70">Traitées</h2>
-          <div className="mt-4 flex flex-col gap-3">
-            {traitees.map((c) => (
-              <CandidatureCard key={c.id} candidature={c} />
+      {ouvertes.length > 0 && (
+        <Partie titre="Comptes ouverts">
+          <ul className="grid gap-2 lg:grid-cols-2">
+            {ouvertes.map((c) => (
+              <li key={c.id} className={`${BULLE} bg-surface p-5`}>
+                <Personne candidature={c} />
+              </li>
             ))}
-          </div>
-        </>
+          </ul>
+        </Partie>
       )}
-    </div>
+
+      {refusees.length > 0 && (
+        <Partie titre="Refusés">
+          <ul className="flex flex-col gap-1">
+            {refusees.map((c) => (
+              <li key={c.id} className={`px-1 ${SECONDAIRE}`}>
+                {c.prenom} {c.nom}, {c.metier}, le {jour.format(new Date(c.created_at))}
+              </li>
+            ))}
+          </ul>
+        </Partie>
+      )}
+    </PageAdmin>
   );
 }
 
-function CandidatureCard({ candidature }: { candidature: Candidature }) {
+function Personne({ candidature: c, grand = false }: { candidature: Candidature; grand?: boolean }) {
+  const details = [
+    c.nb_employes && `${c.nb_employes} salarié(s)`,
+    c.devis_par_semaine && `${c.devis_par_semaine} devis par semaine`,
+    c.decouverte && `connu par ${c.decouverte}`,
+    // Module 43 : deux parcours. Compte déjà créé (accepter l'ouvre) ou
+    // ancienne inscription (accepter envoie une invitation).
+    c.statut === "pending" && (c.user_id ? "compte déjà créé" : "sans compte"),
+  ].filter(Boolean);
   return (
-    <Card className="p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-ink/[0.06] hover:border-signal/20">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="font-semibold text-sm">
-            {candidature.prenom} {candidature.nom} — {candidature.metier}
-            {/* Module 43 — distinguer d'un coup d'œil les deux parcours :
-                compte déjà créé (accepter l'ouvre) ou ancienne candidature
-                (accepter envoie une invitation). */}
-            {candidature.statut === "pending" && (
-              <span className="ml-2 rounded-full bg-ink/5 px-2 py-0.5 align-middle font-mono text-[10px] font-normal uppercase tracking-wider text-ink/50">
-                {candidature.user_id ? "compte créé" : "sans compte"}
-              </span>
-            )}
-          </p>
-          <p className="text-xs text-ink/50 mt-0.5">
-            {candidature.entreprise ?? "Sans entreprise renseignée"} · {candidature.email} ·{" "}
-            {candidature.telephone}
-          </p>
-        </div>
-        <ActionsCandidature candidature={candidature} />
+    <div className="min-w-0">
+      <p
+        className={`break-words font-display font-extrabold leading-[0.95] tracking-[-0.03em] text-ink ${
+          grand ? "text-[clamp(2rem,8vw,3.25rem)]" : "text-[28px]"
+        }`}
+      >
+        {c.prenom} {c.nom}
+      </p>
+      <p className="mt-2 text-[19px] text-ink">
+        <span className="first-letter:uppercase">{c.metier}</span>
+        {c.entreprise && `, ${c.entreprise}`}
+      </p>
+      <p className={`mt-1 ${SECONDAIRE}`}>Inscrit le {jour.format(new Date(c.created_at))}</p>
+      {details.length > 0 && <p className={SECONDAIRE}>{details.join(" · ")}</p>}
+      {c.probleme_principal && <p className="mt-3 text-[19px] text-ink">« {c.probleme_principal} »</p>}
+      <div className="mt-4 flex flex-wrap gap-2">
+        <a href={`tel:${c.telephone.replace(/[^\d+]/g, "")}`} className={BOUTON_CREUX} aria-label={`Appeler ${c.prenom} ${c.nom}`}>
+          {c.telephone}
+        </a>
+        <a href={`mailto:${c.email}`} className={`${BOUTON_CREUX} min-w-0 max-w-full`} aria-label={`Écrire à ${c.prenom} ${c.nom}`}>
+          <span className="min-w-0 break-all">{c.email}</span>
+        </a>
       </div>
-
-      <p className="mt-3 text-sm text-ink/70">{candidature.probleme_principal}</p>
-
-      <div className="mt-3 flex gap-4 font-mono text-[10px] text-ink/40">
-        {candidature.nb_employes && <span>{candidature.nb_employes} employé(s)</span>}
-        {candidature.devis_par_semaine && (
-          <span>{candidature.devis_par_semaine} devis/semaine</span>
-        )}
-        {candidature.decouverte && <span>Via {candidature.decouverte}</span>}
-      </div>
-    </Card>
+    </div>
   );
 }

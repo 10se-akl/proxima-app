@@ -72,6 +72,24 @@ function reperesTemps(a: number, b: number): { jour: number; texte: string; fort
   return out;
 }
 
+/** Les dates qui se chevaucheraient ne s'écrivent pas (téléphone) : une date
+ *  forte (1er janvier) passe devant une date ordinaire. */
+function espacer<R extends { jour: number; texte: string; fort: boolean }>(reperes: R[], X: (j: number) => number): (R & { lisible: boolean })[] {
+  const pris: [number, number][] = [];
+  const garde = new Set<number>();
+  for (const fort of [true, false]) {
+    for (const r of reperes) {
+      if (r.fort !== fort) continue;
+      const demi = r.texte.length * 4.4 + 5;
+      const x = X(r.jour);
+      if (pris.some(([de, a]) => x - demi < a && x + demi > de)) continue;
+      pris.push([x - demi, x + demi]);
+      garde.add(r.jour);
+    }
+  }
+  return reperes.map((r) => ({ ...r, lisible: garde.has(r.jour) }));
+}
+
 export function GraphiqueTemps({
   titre,
   series,
@@ -116,7 +134,7 @@ export function GraphiqueTemps({
     return () => ro.disconnect();
   }, []);
 
-  const mg = { h: 10, d: 12, b: 26, g: 58 };
+  const mg = { h: 12, d: 14, b: 32, g: 78 };
   const [a, b] = plage;
   const zoneL = largeur - mg.g - mg.d;
   const X = (j: number) => mg.g + ((j - a) / (b - a)) * zoneL;
@@ -185,7 +203,7 @@ export function GraphiqueTemps({
     <div className="relative" ref={boite}>
       <svg
         viewBox={`0 0 ${largeur} ${hauteur}`}
-        className="block h-auto w-full touch-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-signal/50"
+        className="block h-auto w-full touch-none select-none focus:outline-none rounded-[12px] focus-visible:ring-[3px] focus-visible:ring-ink"
         role="img"
         aria-label={`${titre}. Glisser pour se déplacer, double-cliquer ou Ctrl + molette pour zoomer.`}
         tabIndex={0}
@@ -255,23 +273,25 @@ export function GraphiqueTemps({
         {ticks.map((t) => (
           <g key={t}>
             <line x1={mg.g} x2={largeur - mg.d} y1={Y(t)} y2={Y(t)} stroke={t === 0 ? "rgb(var(--c-ink) / 0.25)" : "rgb(var(--c-ink) / 0.07)"} />
-            <text x={mg.g - 8} y={Y(t) + 4} textAnchor="end" fontSize={11} fill="rgb(var(--c-ink) / 0.5)" className="tabular-nums">
+            <text x={mg.g - 8} y={Y(t) + 4} textAnchor="end" fontSize={15} fill="rgb(var(--c-steel))" className="tabular-nums">
               {(formatAxe ?? format)(t)}
             </text>
           </g>
         ))}
         {/* Axe du temps */}
-        {reperesTemps(a, b).map((r) => (
+        {espacer(reperesTemps(a, b), X).map((r) => (
           <g key={r.jour}>
             <line x1={X(r.jour)} x2={X(r.jour)} y1={mg.h} y2={hauteur - mg.b} stroke={r.fort ? "rgb(var(--c-ink) / 0.1)" : "rgb(var(--c-ink) / 0.04)"} />
-            <text x={X(r.jour)} y={hauteur - 8} textAnchor="middle" fontSize={11} fill="rgb(var(--c-ink) / 0.5)" fontWeight={r.fort ? 600 : 400}>
-              {r.texte}
-            </text>
+            {r.lisible && (
+              <text x={X(r.jour)} y={hauteur - 8} textAnchor="middle" fontSize={15} fill="rgb(var(--c-steel))" fontWeight={r.fort ? 700 : 400}>
+                {r.texte}
+              </text>
+            )}
           </g>
         ))}
         {/* Événements (lancement, embauches, étranger…) */}
         {reperes.filter((r) => r.jour >= a && r.jour <= b).map((r) => (
-          <line key={`${r.jour}-${r.texte}`} x1={X(r.jour)} x2={X(r.jour)} y1={mg.h} y2={hauteur - mg.b} stroke="rgb(var(--c-signal) / 0.45)" strokeDasharray="0" strokeWidth={1}>
+          <line key={`${r.jour}-${r.texte}`} x1={X(r.jour)} x2={X(r.jour)} y1={mg.h} y2={hauteur - mg.b} stroke="rgb(var(--c-ink) / 0.28)" strokeDasharray="0" strokeWidth={1}>
             <title>{r.texte}</title>
           </line>
         ))}
@@ -308,15 +328,15 @@ export function GraphiqueTemps({
       </svg>
       {jourSurvole !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-10 min-w-[12rem] rounded-xl border border-ink/10 bg-surface px-3 py-2 text-xs shadow-lg shadow-ink/10"
+          className="pointer-events-none absolute top-2 z-10 min-w-[12rem] rounded-[16px] bg-paper px-4 py-3 text-[15px] text-ink ring-2 ring-ink"
           style={(X(jourSurvole) / largeur) > 0.6 ? { right: `${(1 - X(jourSurvole) / largeur) * 100 + 2}%` } : { left: `${(X(jourSurvole) / largeur) * 100 + 2}%` }}
         >
-          <p className="mb-1 text-ink/55">
+          <p className="mb-1 text-steel">
             {dateDuJour(jourSurvole).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
           </p>
           {[...series].reverse().map((s) => (
             <p key={s.nom} className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-2 text-ink/65">
+              <span className="flex items-center gap-2 text-ink">
                 <span aria-hidden className="inline-block h-0.5 w-3.5 rounded" style={{ background: s.couleur }} />
                 {s.nom}
               </span>
@@ -387,7 +407,7 @@ export function Navigateur({
           if (j < a || j > b) onPlage(bornerPlage([j - (b - a) / 2, j + (b - a) / 2], total));
         }}
       >
-        <rect x={0} y={0} width={largeur} height={h} rx={10} fill="rgb(var(--c-ink) / 0.04)" />
+        <rect x={0} y={0} width={largeur} height={h} rx={10} fill="rgb(var(--c-ink) / 0.07)" />
         <path d={d} fill="none" stroke={couleur} strokeWidth={1.5} />
         <rect x={0} y={0} width={X(a)} height={h} fill="rgb(var(--c-paper) / 0.65)" />
         <rect x={X(b)} y={0} width={largeur - X(b)} height={h} fill="rgb(var(--c-paper) / 0.65)" />
@@ -400,7 +420,7 @@ export function Navigateur({
         aria-valuemax={total - 1}
         aria-valuenow={a}
         aria-valuetext={`du ${dateDuJour(a).toLocaleDateString("fr-FR", { timeZone: "UTC" })} au ${dateDuJour(b).toLocaleDateString("fr-FR", { timeZone: "UTC" })}`}
-        className="absolute top-0 h-[54px] cursor-grab rounded-[10px] border-2 border-signal bg-signal/[0.06] active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-signal/50"
+        className="absolute top-0 h-[54px] cursor-grab rounded-[12px] border-[3px] border-ink bg-ink/[0.06] active:cursor-grabbing focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         style={{ left: `${(a / (total - 1)) * 100}%`, width: `${Math.max(1.5, ((b - a) / (total - 1)) * 100)}%` }}
         onKeyDown={(e) => {
           const pasJours = Math.max(1, Math.round((b - a) / 5));
@@ -421,7 +441,7 @@ export function Navigateur({
           <span
             key={cote}
             aria-hidden
-            className={`absolute top-1/2 h-8 w-3 -translate-y-1/2 cursor-ew-resize rounded-full bg-signal ${cote === "gauche" ? "-left-1.5" : "-right-1.5"}`}
+            className={`absolute top-1/2 h-8 w-3 -translate-y-1/2 cursor-ew-resize rounded-full bg-ink ${cote === "gauche" ? "-left-1.5" : "-right-1.5"}`}
             onPointerDown={(e) => {
               e.stopPropagation();
               (e.target as Element).setPointerCapture(e.pointerId);

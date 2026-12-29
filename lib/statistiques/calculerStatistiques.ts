@@ -48,7 +48,7 @@ const PAGES_CONNUES: Record<string, string> = {
   "/pourquoi-compyo": "Pourquoi Compyo",
   "/comparatif": "Comparatif",
   "/confiance": "Sécurité & transparence",
-  "/carte-mentale": "Carte mentale",
+  "/carte-mentale": "Retours des artisans",
   "/beta": "Bêta",
   "/a-propos": "À propos",
   "/contact": "Contact",
@@ -348,7 +348,7 @@ export async function calculerStatistiques(
   // De la visite au compte : les nouveaux venus du mois.
   const acquisition: Part[] = [
     { nom: "Visiteurs du site", valeur: visiteursSite },
-    { nom: "Candidatures", valeur: candidaturesMois.length },
+    { nom: "Inscriptions", valeur: candidaturesMois.length },
     { nom: "Comptes ouverts", valeur: candidaturesMois.filter((c) => c.statut === "accepted").length },
   ];
   // Du compte au devis signé : TOUS les artisans, chaque étape étant un

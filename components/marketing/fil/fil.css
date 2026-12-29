@@ -37,6 +37,8 @@
 .fil-entete{position:sticky;top:0;z-index:40;background:rgb(var(--c-paper));font-family:var(--fil-texte)}
 .fil-barre{display:flex;align-items:center;gap:8px;height:68px;max-width:none;padding-inline:clamp(16px,2.4vw,36px)}
 .fil-logo{display:flex;align-items:center;gap:10px;min-height:48px;margin-right:auto;font:800 27px/1 var(--fil-titre);letter-spacing:-.03em}
+/* Connecté, « Mon espace » prend la place du mot : le signe suffit. */
+@media(max-width:439px){.fil-barre:has(.fil-espace) .fil-logo span{display:none}}
 .fil-nav{display:none}
 .fil-nav a,.fil-connexion{display:inline-flex;align-items:center;min-height:48px;padding-inline:16px;border-radius:24px;font-size:18px;font-weight:600;white-space:nowrap}
 .fil-connexion,.fil-bouton.fil-essai{display:none}

@@ -206,7 +206,10 @@ export function VueEspaceDevis({
   const [vue, setVue] = useState<"edition" | "apercu">("edition");
   const [pdfEnCours, setPdfEnCours] = useState<"telechargement" | "partage" | null>(null);
   const [erreurPdf, setErreurPdf] = useState<string | null>(null);
-  const [partageFichier, setPartageFichier] = useState(false);
+  // Lu dès le premier affichage (cet écran n'existe que dans le navigateur) :
+  // lu après coup, le bouton « Partager le PDF » poussait tout de 64 px, juste
+  // au moment d'appuyer (29/12).
+  const [partageFichier] = useState(partageDeFichierPossible);
   // 27/09 (Axel) — Un devis « prêt à partir » envoyé en PDF (WhatsApp,
   // mail) restait « à envoyer » : seul « Envoyer au client » le notait
   // envoyé, et l'accueil continuait de réclamer « Envoyer le devis ».
@@ -214,8 +217,6 @@ export function VueEspaceDevis({
   const [questionEnvoi, setQuestionEnvoi] = useState(false);
   const [envoiEnCours, setEnvoiEnCours] = useState(false);
   const [erreurEnvoi, setErreurEnvoi] = useState<string | null>(null);
-
-  useEffect(() => setPartageFichier(partageDeFichierPossible()), []);
 
   // Ce que le devis dit aujourd'hui : le brouillon en cours de saisie tant
   // qu'il n'est pas validé, sinon ce qui est enregistré.

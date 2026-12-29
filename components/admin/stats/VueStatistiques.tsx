@@ -29,7 +29,7 @@ function nomPays(code: string): string {
 function Evolution({ actuel, precedent, reference }: { actuel: number; precedent: number; reference: string }) {
   const e = evolution(actuel, precedent);
   if (e.sens === "aucun") return null;
-  if (e.sens === "nouveau") return <p className="mt-1.5 text-base text-steel">Rien sur {reference}</p>;
+  if (e.sens === "nouveau") return <p className="mt-1.5 text-base text-steel">Rien {reference}</p>;
   if (e.sens === "stable") return <p className="mt-1.5 text-base text-steel">Comme {reference}</p>;
   const hausse = e.sens === "hausse";
   return (
@@ -38,8 +38,8 @@ function Evolution({ actuel, precedent, reference }: { actuel: number; precedent
         <span aria-hidden>{hausse ? "+" : "−"}</span>
         <span className="sr-only">{hausse ? "En hausse de " : "En baisse de "}</span>
         {e.pourcentage} %
-      </strong>{" "}
-      par rapport à {reference}
+      </strong>
+      , contre {precedent.toLocaleString("fr-FR")} {reference}
     </p>
   );
 }
@@ -62,7 +62,15 @@ const FLECHE = `grid h-14 w-14 place-items-center rounded-full bg-paper-warm fon
 export function VueStatistiques({ stats }: { stats: Statistiques }) {
   const { site, app, mois } = stats;
   const precedent = decaler(mois, -1);
-  const reference = stats.enCours ? `1er–${stats.jourCompare} ${nomMois(precedent)}` : nomMois(precedent);
+  // Le 30 mars se compare à tout février : pas de « 30 février » à l'écran.
+  const joursAvant = new Date(Date.UTC(precedent.annee, precedent.mois + 1, 0)).getUTCDate();
+  const jourAvant = Math.min(stats.jourCompare ?? joursAvant, joursAvant);
+  const reference =
+    !stats.enCours || jourAvant === joursAvant
+      ? `en ${nomMois(precedent)}`
+      : jourAvant === 1
+        ? `le 1er ${nomMois(precedent)}`
+        : `du 1er au ${jourAvant} ${nomMois(precedent)}`;
   const pagesParVisite = site.visiteurs > 0 ? (site.pagesVues / site.visiteurs).toFixed(1).replace(".", ",") : "—";
   const titre = libelle(mois);
 
@@ -70,7 +78,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
     <PageAdmin
       large
       titre={titre.charAt(0).toUpperCase() + titre.slice(1)}
-      phrase={stats.enCours ? `Mois en cours, jusqu'au ${stats.jourCompare} ${nomMois(mois)}.` : "Mois terminé."}
+      phrase={stats.enCours ? `Mois en cours, jusqu'au ${stats.jourCompare === 1 ? "1er" : stats.jourCompare} ${nomMois(mois)}.` : "Mois terminé."}
       actions={
         <nav aria-label="Changer de mois" className="flex items-center gap-2">
           <Link href={`/admin/statistiques?mois=${cle(precedent)}`} className={FLECHE} aria-label={`Voir ${libelle(precedent)}`}>

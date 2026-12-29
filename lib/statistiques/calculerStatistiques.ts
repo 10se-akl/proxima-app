@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { aujourdhuiParis, bornes, decaler, memeMois, moisCourant, type Mois } from "@/lib/moisParis";
 import { compterLesVotes } from "@/lib/ideesVotees";
+import { FICHE_PAR_SLUG } from "@/lib/metiersPages";
 
 // ============================================================
 // Statistiques d'Axel (Module 44, 22/09) — ce que lit /admin/statistiques.
@@ -53,6 +54,12 @@ const PAGES_CONNUES: Record<string, string> = {
   "/a-propos": "À propos",
   "/contact": "Contact",
   "/candidature-en-cours": "Candidature en cours",
+  "/metiers": "Tous les métiers",
+  "/questions-frequentes": "Questions fréquentes",
+  "/mentions-legales": "Mentions légales",
+  "/cgu": "Conditions d'utilisation",
+  "/politique-de-confidentialite": "Politique de confidentialité",
+  "/hors-ligne": "Page hors ligne",
   "/devis/[id]": "Devis reçu par un client",
   "/dashboard": "Accueil de l'app",
   "/dashboard/demandes/[id]": "Fiche projet",
@@ -69,7 +76,7 @@ const PAGES_CONNUES: Record<string, string> = {
 
 export function libellePage(chemin: string): string {
   if (PAGES_CONNUES[chemin]) return PAGES_CONNUES[chemin];
-  if (chemin.startsWith("/metiers/")) return `Métier : ${chemin.slice(9)}`;
+  if (chemin.startsWith("/metiers/")) return `Métier : ${FICHE_PAR_SLUG[chemin.slice(9)]?.nom ?? chemin.slice(9)}`;
   return chemin;
 }
 

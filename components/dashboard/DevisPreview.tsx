@@ -71,14 +71,14 @@ export function DevisPreview({
           Télécharger le PDF
         </Button>
         {marge !== 0 && (
-          <p className="text-sm text-steel [text-wrap:pretty]">
+          <p className="text-[17px] text-steel [text-wrap:pretty]">
             Votre marge&nbsp;: <span className="whitespace-nowrap font-semibold tabular-nums text-ink">{euros(marge, true)}</span> ({devis.marge_pct}&nbsp;%) —
             incluse dans les prix, jamais affichée au client.
           </p>
         )}
       </div>
       {erreurPdf && (
-        <p className="mt-2 text-sm font-semibold text-signal-fonce">Le PDF n&apos;a pas pu être préparé. Réessayez.</p>
+        <p className="mt-2 text-[17px] font-semibold text-signal-fonce">Le PDF n&apos;a pas pu être préparé. Réessayez.</p>
       )}
     </div>
   );

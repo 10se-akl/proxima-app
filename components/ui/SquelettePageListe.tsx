@@ -14,7 +14,7 @@ export function SquelettePageListe({ titre }: { titre: string }) {
   return (
     <div className={CLASSE_PAGE_LARGE} aria-busy="true" aria-label={`Chargement : ${titre}`}>
       <SqueletteTitre />
-      <Skeleton className="mt-5 h-12 rounded-[14px]" />
+      <Skeleton className="mt-5 h-16 rounded-[26px]" />
       {!projets && (
         <div className="mt-3 flex gap-2 overflow-hidden">
           <Skeleton className="h-11 w-20 shrink-0 rounded-full" />

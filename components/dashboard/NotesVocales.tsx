@@ -281,7 +281,7 @@ export function NotesVocales({
       {enregistrement && (
         // Design v3 (24/10) : le point d'écoute reste fixe (pas d'animation
         // en boucle) ; la phrase dit que le micro est ouvert.
-        <p className="flex items-center gap-2 text-[15px] font-semibold text-ink" aria-live="polite">
+        <p className="flex items-center gap-2 font-display text-[19px] font-bold text-ink" aria-live="polite">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-signal" />
           J&apos;écoute… Parlez, le texte s&apos;écrit ici.
         </p>
@@ -376,7 +376,7 @@ function NoteVocaleItem({ note }: { note: NoteVocale }) {
       : note.transcription;
 
   return (
-    <div className="border-l-2 border-gris-clair pl-3">
+    <div className="rounded-[22px] rounded-br-[6px] bg-paper-warm px-4 py-3">
       <p className="whitespace-pre-line text-base leading-relaxed text-ink">{texteAffiche}</p>
       {estLongue && (
         <button type="button" onClick={() => setEtendue(!etendue)} className={`-ml-3 ${BOUTON_TEXTE}`}>

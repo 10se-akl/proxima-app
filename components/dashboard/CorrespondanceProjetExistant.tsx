@@ -5,11 +5,9 @@ import { IconeChevron } from "@/components/projet/icones";
 import {
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
-  CREUX,
   ERREUR,
   ETIQUETTE,
   FORME_ETIQUETTE,
-  GROUPE,
   SECONDAIRE,
   TITRE_ECRAN,
 } from "@/components/ui/recettes";
@@ -67,14 +65,14 @@ export function CorrespondanceProjetExistant({
       <h1 className={`mt-3 break-words ${TITRE_ECRAN}`}>
         {seul ? `C'est ${nom}.` : "Client déjà connu."}
       </h1>
-      <p className={`mt-1 ${SECONDAIRE}`}>
+      <p className={`mt-3 ${SECONDAIRE}`}>
         {seul
           ? `Numéro reconnu · ${LABEL_TYPE_CHANTIER[seul.type_chantier] || "projet en cours"}`
           : `${correspondances.length} projets ouverts.`}
       </p>
 
       {extrait?.trim() && (
-        <blockquote className={`mt-5 px-4 py-3 text-base text-ink ${CREUX}`}>
+        <blockquote className={`sur-client mt-6 rounded-[28px] rounded-bl-[8px] bg-client px-5 py-4 text-[19px] leading-snug text-ink`}>
           <p className="line-clamp-3 whitespace-pre-line">{extrait.trim()}</p>
         </blockquote>
       )}
@@ -84,27 +82,27 @@ export function CorrespondanceProjetExistant({
           type="button"
           onClick={() => onChoisir(seul.id)}
           disabled={enCours}
-          className={`mt-6 sm:w-auto ${BOUTON_PLEIN_LARGE}`}
+          className={`mt-2 ${BOUTON_PLEIN_LARGE}`}
         >
           <span className="block min-w-0 break-words">{enCours ? "Ajout…" : `Ajouter au projet ${seul.nom_client}`}</span>
         </button>
       ) : (
         <>
           <p className={`mt-6 px-1 ${SECONDAIRE}`}>Ajouter au projet :</p>
-          <ul className={`mt-2 ${GROUPE}`}>
+          <ul className={`mt-2 flex flex-col gap-1.5`}>
             {correspondances.map((projet) => (
               <li key={projet.id}>
                 <button
                   type="button"
                   onClick={() => onChoisir(projet.id)}
                   disabled={enCours}
-                  className={`flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left active:bg-ink/10 disabled:opacity-60 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
+                  className={`sur-pret flex min-h-[5rem] w-full items-center gap-3 rounded-[26px] rounded-bl-[7px] bg-pret px-5 py-4 text-left active:brightness-95 disabled:opacity-60 motion-safe:transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ink`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block break-words text-[17px] font-semibold leading-snug text-ink">{projet.nom_client}</span>
+                    <span className="block break-words font-display text-[26px] font-extrabold leading-[1] tracking-[-0.03em] text-ink">{projet.nom_client}</span>
                     <span className={`block ${SECONDAIRE}`}>{LABEL_TYPE_CHANTIER[projet.type_chantier] || "Chantier"}</span>
                   </span>
-                  <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
+                  <IconeChevron className="h-7 w-7 shrink-0 text-ink" />
                 </button>
               </li>
             ))}

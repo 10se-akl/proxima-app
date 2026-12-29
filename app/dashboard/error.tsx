@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import { CLASSE_PAGE_ETROITE } from "@/components/ui/EnTetePage";
-import { CARTE } from "@/components/ui/recettes";
+
 
 // Refonte (02/10) — règle 13 de docs/langage-interface.md. Sans ce
 // fichier, une erreur pendant le rendu d'un écran du tableau de bord
@@ -24,12 +24,10 @@ export default function ErreurTableauDeBord({
 
   return (
     <div className={CLASSE_PAGE_ETROITE}>
-      <div className={`${CARTE} mt-2`}>
-        <EtatErreur message="Cet écran ne s'est pas chargé." onReessayer={reset} />
-      </div>
+      <EtatErreur message="Cet écran ne s'est pas chargé." onReessayer={reset} />
       {/* 04/10 — le repère de l'erreur, à envoyer au support : il retrouve
           la trace exacte dans les journaux Vercel. */}
-      {error.digest && <p className="mt-3 text-center text-[13px] text-steel">Code : {error.digest}</p>}
+      {error.digest && <p className="mt-3 px-2 text-[16px] text-steel">Code : {error.digest}</p>}
     </div>
   );
 }

@@ -224,7 +224,7 @@ export function EtatEnvoiPhotos({ envoi, surVoir }: { envoi: EnvoiPhotos; surVoi
   return (
     <div aria-live="polite">
       {envoi.ajoutees > 0 && (
-        <div className="mt-2 flex min-h-12 items-center gap-3 rounded-[14px] bg-succes-fond pl-4 text-[15px] text-ink">
+        <div className="mt-2 flex min-h-12 items-center gap-3 rounded-[22px] rounded-br-[6px] bg-succes-fond pl-4 text-[17px] text-ink">
           <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
           <p className="line-clamp-2 min-w-0 flex-1 break-words py-1">
             {photos(envoi.ajoutees)} ajoutée{envoi.ajoutees > 1 ? "s" : ""}
@@ -239,7 +239,7 @@ export function EtatEnvoiPhotos({ envoi, surVoir }: { envoi: EnvoiPhotos; surVoi
       {envoi.erreur && (
         // Design v3 (24/10) : la teinte d'alerte opaque, « Réessayer » en
         // creux posé en surface (visible sur la teinte).
-        <div className="mt-2 flex min-h-14 items-center gap-3 rounded-[14px] bg-signal-fond py-1 pl-4 pr-1 text-[15px]">
+        <div className="mt-2 flex min-h-14 items-center gap-3 rounded-[22px] rounded-bl-[6px] bg-signal-fond py-1 pl-4 pr-1 text-[17px]">
           <p className="min-w-0 flex-1 font-semibold text-signal-fonce">{envoi.erreur}</p>
           {envoi.enAttente.length > 0 && (
             <button type="button" onClick={envoi.reessayer} className={`shrink-0 ${BOUTON_CREUX_SUR_TEINTE} px-4`}>
@@ -379,7 +379,7 @@ export function PhotosProjet({
         chargement.
       */}
       {erreurUrls && chemins.length > 0 && (
-        <div className="mt-4 flex items-center gap-3 text-sm">
+        <div className="mt-4 flex items-center gap-3 text-[17px]">
           <span className="min-w-0 flex-1 font-semibold text-signal-fonce">Photos pas chargées.</span>
           <button type="button" onClick={() => void chargerUrls()} className={`shrink-0 ${BOUTON_CONTOUR}`}>
             Réessayer
@@ -392,7 +392,7 @@ export function PhotosProjet({
         // vide d'une photo qui charge est immobile, en creux.
         <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {chemins.map((chemin) => (
-            <div key={chemin} className="relative aspect-square overflow-hidden rounded-[12px] bg-paper-warm">
+            <div key={chemin} className="relative aspect-square overflow-hidden rounded-[22px] bg-paper-warm">
               {urls[chemin] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={urls[chemin]} alt="Photo du projet" className="h-full w-full object-cover" />

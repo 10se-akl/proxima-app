@@ -7,7 +7,15 @@ import { createClient } from "@/lib/supabase/client";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { marquerRendezVousDuChantierFaits } from "@/components/planning/actionsEvenement";
 import { getOrganisationId } from "@/lib/organisation";
-import { BOUTON_CREUX, BOUTON_PLEIN, COMPTEUR, ERREUR, GROUPE, SECONDAIRE, TITRE_SECTION, FOCUS } from "@/components/ui/recettes";
+import {
+  BOUTON_CREUX,
+  BOUTON_PLEIN,
+  COMPTEUR,
+  ERREUR,
+  FOCUS,
+  SECONDAIRE,
+  TITRE_SECTION,
+} from "@/components/ui/recettes";
 import { FeuilleDeplacer, type EvenementADeplacer } from "@/components/planning/FeuilleDeplacer";
 import { FeuilleMessageClient, type DemandeMessage } from "@/components/projet/FeuilleMessageClient";
 import { vibrer, vibrerEchec } from "@/lib/retour";
@@ -30,7 +38,7 @@ type EvenementAConfirmer = {
 // (surface, ombre douce, filets fins) ; les réponses sont des pastilles
 // en creux posées sur la ligne, comme « Oui · Pas encore » à l'accueil ;
 // plus d'avatar coloré ni de capitales espacées.
-const PASTILLE = `inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-paper-warm px-4 text-[15px] font-semibold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.08] disabled:opacity-60 motion-safe:transition-colors ${FOCUS}`;
+const PASTILLE = `inline-flex min-h-12 shrink-0 items-center whitespace-nowrap rounded-full bg-paper px-5 font-display text-[18px] font-bold text-ink active:bg-ink active:text-paper sm:hover:bg-ink sm:hover:text-paper disabled:opacity-60 motion-safe:transition-colors ${FOCUS}`;
 
 // 26/09 (lot B) — `integre` : rendu sans son propre titre, à l'intérieur
 // du bloc « À confirmer » de l'accueil, qui le fusionne avec la clôture
@@ -173,11 +181,11 @@ export function AConfirmer({ evenements, integre = false }: { evenements: Evenem
   if (restants.length === 0) return feuilles;
 
   const liste = (
-    <div className={GROUPE}>
+    <div className="flex flex-col gap-1.5">
       {restants.map((e) =>
         proposerPlanification.has(e.id) ? (
-          <div key={e.id} className="px-4 py-4">
-            <p className="text-base text-ink">
+          <div key={e.id} className="sur-pret rounded-[26px] rounded-bl-[7px] bg-pret p-5 text-ink">
+            <p className="font-display text-[22px] font-bold leading-[1.1] text-ink">
               D&apos;accord. Voulez-vous planifier le prochain rendez-vous pour{" "}
               <span className="font-semibold">{e.demandes?.nom_client ?? "ce projet"}</span> ?
             </p>
@@ -193,8 +201,8 @@ export function AConfirmer({ evenements, integre = false }: { evenements: Evenem
             </div>
           </div>
         ) : proposerCloture.has(e.id) ? (
-          <div key={e.id} className="px-4 py-4">
-            <p className="text-base text-ink">
+          <div key={e.id} className="sur-pret rounded-[26px] rounded-bl-[7px] bg-pret p-5 text-ink">
+            <p className="font-display text-[22px] font-bold leading-[1.1] text-ink">
               Le chantier <span className="font-semibold">{e.demandes?.nom_client ?? "concerné"}</span> est-il aussi
               terminé ?
             </p>
@@ -216,10 +224,10 @@ export function AConfirmer({ evenements, integre = false }: { evenements: Evenem
             )}
           </div>
         ) : (
-          <div key={e.id} className="flex min-h-[4.25rem] flex-col justify-center py-2.5 pl-4 pr-3">
+          <div key={e.id} className="sur-pret flex min-h-[5rem] flex-col justify-center rounded-[26px] rounded-bl-[7px] bg-pret py-3 pl-5 pr-3 text-ink">
             <div className="flex items-center gap-2">
               <p className="min-w-0 flex-1">
-                <span className="line-clamp-2 block break-words text-[17px] font-semibold leading-snug text-ink">
+                <span className="line-clamp-2 block break-words font-display text-[23px] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink">
                   {e.demandes?.nom_client ?? e.titre}
                 </span>
                 <span className={`line-clamp-2 block ${SECONDAIRE}`}>

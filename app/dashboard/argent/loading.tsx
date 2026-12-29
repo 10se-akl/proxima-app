@@ -1,24 +1,13 @@
-import { Skeleton, SqueletteGroupe, SqueletteTitre } from "@/components/ui/Skeleton";
-import { CLASSE_PAGE_ETROITE } from "@/components/ui/EnTetePage";
-import { CARTE_PLEINE } from "@/components/ui/recettes";
+import { Skeleton } from "@/components/ui/Skeleton";
 
-// Squelette de la page Argent (refonte 03/10) : sa vraie forme vidée —
-// le titre, le total, un bloc de lignes (règle 11 du langage).
-// Design v3 (24/10) : la carte « À encaisser » et son gros chiffre, puis
-// un titre de bloc et sa carte de lignes.
+// 29/12 (« Le fil ») : « On vous doit » en grand, puis les bulles.
 export default function ChargementArgent() {
   return (
-    <div className={CLASSE_PAGE_ETROITE} aria-busy="true" aria-label="Chargement">
-      <SqueletteTitre />
-      <div className={`mt-6 ${CARTE_PLEINE}`}>
-        <Skeleton className="h-4 w-24 rounded-full" />
-        <Skeleton className="mt-3 h-9 w-44 rounded-full" />
-        <Skeleton className="mt-5 h-4 w-36 rounded-full" />
-      </div>
-      <Skeleton className="mt-8 h-6 w-48 rounded-full" />
-      <div className="mt-2.5">
-        <SqueletteGroupe lignes={3} />
-      </div>
+    <div className="flex flex-col gap-2 px-2 pb-10 pt-1 sm:p-2 sm:pb-14" aria-busy="true" aria-label="Chargement">
+      <Skeleton className="h-[17rem] rounded-[34px] rounded-br-[8px] sm:h-[20rem] sm:rounded-[44px] sm:rounded-br-[8px]" />
+      {Array.from({ length: 3 }, (_, i) => (
+        <Skeleton key={i} className="h-24 rounded-[26px] rounded-bl-[7px]" />
+      ))}
     </div>
   );
 }

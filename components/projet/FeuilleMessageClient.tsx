@@ -185,8 +185,8 @@ export function FeuilleMessageClient({
               <div className="h-4 w-24 rounded-full bg-paper-warm" />
               <div className="mt-2 h-4 w-full rounded-full bg-paper-warm" />
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <div className="h-12 rounded-[14px] bg-paper-warm" />
-                <div className="h-12 rounded-[14px] bg-paper-warm" />
+                <div className="h-16 rounded-[24px] rounded-bl-[7px] bg-paper-warm" />
+                <div className="h-16 rounded-[24px] rounded-bl-[7px] bg-paper-warm" />
               </div>
             </div>
           ))}
@@ -282,7 +282,7 @@ export function ContenuMessageClient({
     <ul className="flex flex-col gap-3">
       {suggestions.map((s, rang) => (
         <li key={s.cle} className={`${CARTE} p-4`}>
-          <p className="text-[15px] font-semibold text-steel">{LIBELLES[s.cle]}</p>
+          <p className="font-display text-[18px] font-bold text-steel">{LIBELLES[s.cle]}</p>
           <p className="mt-1 text-base leading-relaxed text-ink">
             {/* À l'écran seulement : « 1 250,00 € » ne se coupe pas en fin de ligne. */}
             {premierePhrase(s.texte, s.cle === "decalage" && demande?.nouvelleDate ? 2 : 1).replace(/(\d) (?=\d{3}\b|€)/g, "$1\u00a0")}

@@ -36,8 +36,8 @@ export function Skeleton({ className = "" }: { className?: string }) {
  *  `vignette` : 40 (avatar, tuile d'icône) ou 56 (photo de projet). */
 export function SkeletonLigne({ vignette = 40 }: { vignette?: 40 | 56 }) {
   return (
-    <div className="flex min-h-[4.25rem] items-center gap-3 px-4 py-3">
-      <Skeleton className={vignette === 56 ? "h-14 w-14 shrink-0 rounded-[14px]" : "h-10 w-10 shrink-0 rounded-[12px]"} />
+    <div className="flex min-h-[5rem] items-center gap-3 rounded-[26px] rounded-bl-[7px] bg-surface px-5 py-4">
+      <Skeleton className={vignette === 56 ? "h-16 w-16 shrink-0 rounded-[20px]" : "h-12 w-12 shrink-0 rounded-full"} />
       <div className="min-w-0 flex-1">
         <Skeleton className="h-4 w-2/5 max-w-[12rem] rounded-full" />
         <Skeleton className="mt-2 h-3.5 w-3/5 max-w-[16rem] rounded-full" />
@@ -50,7 +50,7 @@ export function SkeletonLigne({ vignette = 40 }: { vignette?: 40 | 56 }) {
 /** Une carte de lignes vides (la forme de GROUPE). */
 export function SqueletteGroupe({ lignes = 4, vignette = 40 }: { lignes?: number; vignette?: 40 | 56 }) {
   return (
-    <div className={GROUPE}>
+    <div className="flex flex-col gap-1.5">
       {Array.from({ length: lignes }, (_, i) => (
         <SkeletonLigne key={i} vignette={vignette} />
       ))}
@@ -61,8 +61,8 @@ export function SqueletteGroupe({ lignes = 4, vignette = 40 }: { lignes?: number
 /** Une ligne isolée, en carte (gardée pour les appelants existants). */
 export function SkeletonCarte({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex min-h-[4.25rem] items-center gap-3 px-4 ${CARTE} ${className}`}>
-      <Skeleton className="h-10 w-10 shrink-0 rounded-[12px]" />
+    <div className={`flex min-h-[5rem] items-center gap-3 rounded-[26px] rounded-bl-[7px] bg-surface px-5 ${className}`}>
+      <Skeleton className="h-12 w-12 shrink-0 rounded-full" />
       <Skeleton className="h-4 max-w-xs flex-1 rounded-full" />
     </div>
   );
@@ -72,7 +72,7 @@ export function SkeletonCarte({ className = "" }: { className?: string }) {
 export function SqueletteTitre({ sousTitre = true }: { sousTitre?: boolean }) {
   return (
     <div>
-      <Skeleton className="h-[1.875rem] w-44 rounded-full sm:h-9" />
+      <Skeleton className="h-12 w-56 max-w-full rounded-[18px] sm:h-[4.75rem] sm:w-80" />
       {sousTitre && <Skeleton className="mt-3 h-4 w-64 max-w-full rounded-full" />}
     </div>
   );

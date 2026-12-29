@@ -12,9 +12,9 @@ import type { EtatRejoindre } from "@/lib/equipe/types";
 
 type Affichage = { etat: "chargement" } | { etat: "erreur" } | EtatRejoindre;
 
-const CLASSE_ALERTE = "text-sm font-semibold text-signal-fonce dark:text-signal-clair";
+const CLASSE_ALERTE = "rounded-[18px] bg-signal-fond px-4 py-3 text-[17px] font-semibold text-signal-fonce";
 const CLASSE_TEXTE_BOUTON =
-  "min-h-12 px-3 text-base font-semibold text-ink underline decoration-ink/30 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink";
+  "min-h-12 px-3 font-display text-[18px] font-bold text-ink underline decoration-[2px] underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink";
 
 // Décision du fondateur (03/10) : à l'écran « accès retiré », on efface
 // les brouillons gardés sur ce téléphone (toutes les clés « compyo… ») :
@@ -35,9 +35,11 @@ function effacerDonneesLocales() {
 
 function Cadre({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-surface p-5 ring-1 ring-ink/15 sm:p-8">
-        <p className="font-display text-xl font-semibold text-ink">Compyo</p>
+    // 29/12 (« Le fil ») : les jetons de l'application ; l'invitation est un
+    // panneau jaune, quelqu'un vous attend.
+    <main data-da="atelier" className="flex min-h-screen flex-col gap-2 bg-paper p-2 text-ink sm:items-center sm:justify-center sm:p-6">
+      <p className="px-3 py-3 font-display text-[26px] font-extrabold tracking-[-0.04em] sm:w-full sm:max-w-xl sm:px-2">Compyo</p>
+      <div className="sur-pret flex w-full flex-1 flex-col justify-center rounded-[34px] rounded-bl-[8px] bg-pret p-5 text-ink sm:max-w-xl sm:flex-none sm:rounded-[44px] sm:rounded-bl-[8px] sm:p-9">
         {children}
       </div>
     </main>
@@ -150,7 +152,7 @@ export function VueRejoindre() {
         <div aria-busy="true" aria-label="Chargement" className="mt-6 flex flex-col gap-3">
           <div className="h-8 w-3/4 rounded-full bg-ink/10 motion-safe:animate-pulse" />
           <div className="h-4 w-full rounded-full bg-ink/10 motion-safe:animate-pulse" />
-          <div className="mt-4 h-14 w-full rounded-2xl bg-ink/10 motion-safe:animate-pulse" />
+          <div className="mt-4 h-14 w-full rounded-[26px] bg-ink/10 motion-safe:animate-pulse" />
         </div>
       </Cadre>
     );
@@ -159,8 +161,8 @@ export function VueRejoindre() {
   if (affichage.etat === "erreur") {
     return (
       <Cadre>
-        <h1 className="mt-6 font-display text-3xl font-semibold text-ink">Pas de réseau.</h1>
-        <p className="mt-2 text-base text-steel">Votre accès n&apos;a pas pu être vérifié.</p>
+        <h1 className="font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">Pas de réseau.</h1>
+        <p className="mt-4 text-[19px] leading-snug text-ink">Votre accès n&apos;a pas pu être vérifié.</p>
         <Button onClick={charger} className="mt-6 min-h-14 w-full">
           Réessayer
         </Button>
@@ -171,8 +173,8 @@ export function VueRejoindre() {
   if (affichage.etat === "retire") {
     return (
       <Cadre>
-        <h1 className="mt-6 font-display text-3xl font-semibold text-ink">Votre accès a été retiré.</h1>
-        <p className="mt-2 text-base text-steel">Rien n&apos;a été supprimé.</p>
+        <h1 className="font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">Votre accès a été retiré.</h1>
+        <p className="mt-4 text-[19px] leading-snug text-ink">Rien n&apos;a été supprimé.</p>
         <Button variant="ghost" onClick={seDeconnecter} className="mt-6 w-full">
           Se déconnecter
         </Button>
@@ -183,8 +185,8 @@ export function VueRejoindre() {
   if (affichage.etat === "ailleurs") {
     return (
       <Cadre>
-        <h1 className="mt-6 font-display text-3xl font-semibold text-ink">Vous avez déjà une équipe.</h1>
-        <p className="mt-2 text-base text-steel">
+        <h1 className="font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">Vous avez déjà une équipe.</h1>
+        <p className="mt-4 text-[19px] leading-snug text-ink">
           Pour rejoindre {affichage.entreprise}, il faut une autre adresse e-mail.
         </p>
         <Button onClick={() => router.replace("/dashboard")} className="mt-6 min-h-14 w-full">
@@ -197,7 +199,7 @@ export function VueRejoindre() {
   if (affichage.etat === "aucune" || affichage.etat === "membre") {
     return (
       <Cadre>
-        <h1 className="mt-6 font-display text-3xl font-semibold text-ink">Aucune invitation en cours.</h1>
+        <h1 className="font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">Aucune invitation en cours.</h1>
         <Button variant="ghost" onClick={seDeconnecter} className="mt-6 w-full">
           Se déconnecter
         </Button>
@@ -208,20 +210,20 @@ export function VueRejoindre() {
   const { invitation, preuve, motDePasseRequis, email } = affichage;
   return (
     <Cadre>
-      <h1 className="mt-6 font-display text-3xl font-semibold text-ink">
+      <h1 className="font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">
         Rejoindre l&apos;équipe de {invitation.entreprise}
       </h1>
-      <p className="mt-2 text-base text-steel">
+      <p className="mt-4 text-[19px] leading-snug text-ink">
         {invitation.invitant ? `${invitation.invitant} vous ajoute. ` : ""}Vous verrez tout : devis, prix, factures.
       </p>
 
       {!preuve ? (
         <div className="mt-6 flex flex-col gap-3">
-          <p className="text-base text-ink">
+          <p className="text-[18px] leading-snug text-ink">
             Pour confirmer que {email} est bien votre adresse, ouvrez le lien que Compyo vous envoie.
           </p>
           <div aria-live="polite">
-            {lienEnvoye && <p className="text-base text-ink">C&apos;est parti. Ouvrez l&apos;e-mail de Compyo.</p>}
+            {lienEnvoye && <p className="text-[18px] leading-snug text-ink">C&apos;est parti. Ouvrez l&apos;e-mail de Compyo.</p>}
             {erreur && <p className={CLASSE_ALERTE}>{erreur}</p>}
           </div>
           <Button onClick={demanderLien} loading={envoi} className="min-h-14 w-full">

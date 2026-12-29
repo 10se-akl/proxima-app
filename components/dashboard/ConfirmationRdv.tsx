@@ -1,5 +1,6 @@
 "use client";
 
+import { CLASSE_PAGE_ETROITE } from "@/components/ui/EnTetePage";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -7,7 +8,13 @@ import { createClient } from "@/lib/supabase/client";
 import { getOrganisationId } from "@/lib/organisation";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { Button } from "@/components/ui/Button";
-import { BOUTON_TEXTE, CARTE_PLEINE, ERREUR, SECONDAIRE, TITRE_ECRAN } from "@/components/ui/recettes";
+import {
+  BOUTON_TEXTE,
+  ERREUR,
+  PANNEAU_NUIT,
+  SECONDAIRE,
+  TITRE_ECRAN,
+} from "@/components/ui/recettes";
 import { heure as ecrireHeure, heureLue } from "@/lib/heure";
 
 type RdvPropose = { date: string; heure: string };
@@ -174,14 +181,14 @@ export function ConfirmationRdv({ projetId, nomClient, rdv }: Props) {
   });
 
   return (
-    <div className="max-w-lg px-4 pb-8 pt-5 sm:p-8 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
+    <div className={CLASSE_PAGE_ETROITE}>
       <h1 className={TITRE_ECRAN}>Projet créé</h1>
-      <section className={`mt-6 ${CARTE_PLEINE}`}>
-        <p className="text-[17px] leading-snug text-ink">
-          {nomClient} propose le <span className="font-semibold">{dateFormatee}</span> à{" "}
-          <span className="font-semibold tabular-nums">{heureLue(rdv.heure)}</span>.
+      <section className={`mt-6 ${PANNEAU_NUIT}`}>
+        <p className="font-display text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-[1] tracking-[-0.035em] [text-wrap:balance]">
+          {nomClient} propose le <span className="text-pret">{dateFormatee}</span> à{" "}
+          <span className="tabular-nums text-pret">{heureLue(rdv.heure)}</span>.
         </p>
-        <p className={`mt-1 ${SECONDAIRE}`}>Ce créneau vous convient ?</p>
+        <p className={`mt-4 ${SECONDAIRE}`}>Ce créneau vous convient ?</p>
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">
           <Button onClick={accepterRdv} loading={traitementRdv} className="min-h-14 w-full sm:w-auto">
             Accepter ce créneau

@@ -69,7 +69,7 @@ export function FacturePreview({
     <div>
       <article
         id="facture-imprimable"
-        className="document-papier doc-imprimable rounded-[14px] bg-surface px-5 py-6 text-[15px] leading-relaxed text-ink ring-1 ring-inset ring-gris-clair sm:rounded-[6px] sm:px-8 sm:py-8 sm:text-[14px]"
+        className="document-papier doc-imprimable rounded-[14px] bg-surface px-5 py-6 text-[15px] leading-relaxed text-ink ring-1 ring-inset ring-gris-clair sm:rounded-[8px] sm:px-8 sm:py-8 sm:text-[14px]"
       >
         <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 items-start gap-3">

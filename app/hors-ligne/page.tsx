@@ -21,15 +21,17 @@ export const metadata: Metadata = {
 
 export default function HorsLignePage() {
   return (
-    <main id="contenu" className="mx-auto flex min-h-screen max-w-xl flex-col justify-center bg-paper px-4 py-12 text-ink">
-      <h1 className="font-display text-4xl font-bold leading-tight">Pas de réseau.</h1>
-      <p className="mt-3 text-lg">
+    // 29/12 (« Le fil ») : un seul panneau, comme le reste. Les couleurs sont
+    // écrites ici : la page doit tenir sans rien aller chercher.
+    <main id="contenu" className="flex min-h-screen flex-col justify-end rounded-none bg-[#0e1512] px-6 py-10 text-white sm:px-14 sm:py-16">
+      <h1 className="font-display text-[clamp(3.5rem,19vw,9rem)] font-extrabold leading-[0.85] tracking-[-0.055em]">Pas de réseau.</h1>
+      <p className="mt-6 max-w-xl text-[21px] leading-snug">
         Compyo en a besoin pour afficher vos projets. Réessayez dès qu’il revient.
       </p>
       <p className="mt-6">
         <a
           href=""
-          className="inline-flex min-h-[52px] items-center rounded-[26px] rounded-br-[6px] bg-action px-6 text-lg font-semibold text-sur-action"
+          className="inline-flex min-h-[4.25rem] items-center rounded-[34px] rounded-br-[8px] bg-[#ffd61f] px-8 font-display text-[22px] font-bold text-[#0e1512]"
         >
           Réessayer
         </a>

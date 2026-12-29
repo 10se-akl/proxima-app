@@ -1,30 +1,22 @@
-import { Skeleton, SqueletteGroupe } from "@/components/ui/Skeleton";
+import { Skeleton } from "@/components/ui/Skeleton";
 
-// Refonte (02/10) — la fiche projet est l'écran le plus ouvert, et elle
-// n'avait pas de squelette : on voyait celui de l'accueil, puis
-// « Chargement… ». Celui-ci reprend sa vraie forme.
-// Design v3 (24/10) : le retour « ‹ Projets », le nom en 30 px, la ligne
-// d'étiquette, les trois tuiles (Appeler / Message / Itinéraire, 68 px,
-// rayon 16), le cordeau en cinq segments, puis une carte de lignes.
+// 29/12 (« Le fil ») : la forme de la fiche, vidée — le panneau du client
+// avec son nom, ses trois boutons, puis le panneau « maintenant ».
 export default function ChargementFiche() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-6 min-[400px]:px-5 sm:p-8 lg:p-10 lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10" aria-busy="true" aria-label="Chargement">
-      <Skeleton className="h-5 w-24 rounded-full" />
-      <Skeleton className="mt-6 h-[1.875rem] w-52 rounded-full sm:h-9" />
-      <Skeleton className="mt-3 h-4 w-64 max-w-full rounded-full" />
-      <div className="mt-5 grid grid-cols-3 gap-2.5">
-        <Skeleton className="h-[68px] rounded-[16px]" />
-        <Skeleton className="h-[68px] rounded-[16px]" />
-        <Skeleton className="h-[68px] rounded-[16px]" />
+    <div className="grid gap-2 px-2 pb-28 pt-1 sm:p-2 sm:pb-16 lg:grid-cols-2" aria-busy="true" aria-label="Chargement">
+      <div className="flex h-[22rem] flex-col justify-between rounded-[34px] rounded-bl-[8px] bg-surface p-5 sm:rounded-[44px] sm:rounded-bl-[8px] sm:p-8">
+        <div>
+          <Skeleton className="h-14 w-4/5 rounded-[20px]" />
+          <Skeleton className="mt-3 h-5 w-1/2 rounded-full" />
+        </div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {Array.from({ length: 3 }, (_, i) => (
+            <Skeleton key={i} className="h-20 rounded-[24px]" />
+          ))}
+        </div>
       </div>
-      <div className="mt-5 grid grid-cols-5 gap-1.5">
-        {Array.from({ length: 5 }, (_, i) => (
-          <Skeleton key={i} className="h-1.5 rounded-full" />
-        ))}
-      </div>
-      <div className="mt-8">
-        <SqueletteGroupe lignes={3} />
-      </div>
+      <Skeleton className="h-[16rem] rounded-[34px] rounded-bl-[8px] sm:rounded-[44px] sm:rounded-bl-[8px] lg:h-[22rem]" />
     </div>
   );
 }

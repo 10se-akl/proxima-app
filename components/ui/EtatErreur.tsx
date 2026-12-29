@@ -1,6 +1,9 @@
 "use client";
 
-import { BOUTON_CREUX, BOUTON_TEXTE } from "@/components/ui/recettes";
+import {
+  BOUTON_PLEIN,
+  BOUTON_TEXTE,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // Sprint Robustesse (30/08) — voir audit-bugs-phase1.md, 🔴 "pages
@@ -32,19 +35,19 @@ export function EtatErreur({
   // bouton « Réessayer » en creux (jamais plein : ce n'est pas l'action de
   // l'écran, c'est une reprise).
   return (
-    <div className={`flex flex-col items-center px-4 py-14 text-center ${className}`}>
-      <span className="grid h-14 w-14 place-items-center rounded-[16px] bg-paper-warm text-ink" aria-hidden="true">
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <div className={`flex flex-col items-start rounded-[34px] rounded-bl-[8px] bg-signal-fond p-6 sm:p-8 ${className}`}>
+      <span className="grid h-16 w-16 place-items-center rounded-full bg-signal text-white" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
           <path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.5" />
           <path d="M20 4v4.5h-4.5" />
           <path d="M20 12a8 8 0 0 1-13.66 5.66L4 15.5" />
           <path d="M4 20v-4.5h4.5" />
         </svg>
       </span>
-      <p className="mt-4 max-w-sm text-[17px] font-semibold leading-snug text-ink" aria-live="polite">
+      <p className="mt-8 max-w-xl font-display text-[clamp(2rem,9vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink [text-wrap:balance]" aria-live="polite">
         {message}
       </p>
-      <button type="button" onClick={onReessayer} disabled={chargement} className={`mt-5 ${BOUTON_CREUX}`}>
+      <button type="button" onClick={onReessayer} disabled={chargement} className={`mt-6 ${BOUTON_PLEIN}`}>
         {chargement && (
           <span className="h-3.5 w-3.5 shrink-0 motion-safe:animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
         )}
@@ -66,7 +69,7 @@ export function ErreurInline({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-1 text-[15px] font-semibold text-signal-fonce dark:text-signal-clair ${className}`} aria-live="polite">
+    <div className={`flex flex-wrap items-center gap-x-1 font-display text-[17px] font-bold text-signal-fonce dark:text-signal-clair ${className}`} aria-live="polite">
       <span>{message}</span>
       {onReessayer && (
         <button

@@ -72,12 +72,9 @@ export function PropositionUrgence({
 
   return (
     // Design v3 (24/10) : filet commun, la phrase entière (plus coupée).
-    <div className="mt-4 border-t border-gris-clair pt-3">
-      <p className="flex items-start gap-2 text-base font-semibold text-ink">
-        <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-alerte-orange" />
-        <span>Ça a l&apos;air urgent, d&apos;après vos notes.</span>
-      </p>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+    <div className="mt-4 rounded-[24px] rounded-bl-[7px] bg-signal-fond p-4">
+      <p className="font-display text-[22px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">Ça a l&apos;air urgent, d&apos;après vos notes.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => repondre("oui")} disabled={enCours} className={BOUTON_CONTOUR}>
           Passer en urgent
         </button>

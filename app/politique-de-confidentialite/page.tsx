@@ -109,7 +109,7 @@ function Fiches({ liste }: { liste: Fiche[] }) {
   return (
     <>
       {liste.map((f) => (
-        <div key={f.titre}>
+        <div key={f.titre} className="grid gap-3">
           <h3>{f.titre}</h3>
           <ul>
             <li>

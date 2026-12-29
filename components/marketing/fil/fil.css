@@ -153,7 +153,7 @@
 
 /* ---- le titre d'une page : la question, à la taille de l'écran ---- */
 .fil-tete{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fil-g)}
-.fil-tete .fil-plan.client{min-height:clamp(270px,44svh,620px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-block:18px clamp(24px,3.6vw,60px)}
+.fil-tete .fil-plan.client{min-height:clamp(220px,34svh,620px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-block:18px clamp(24px,3.6vw,60px)}
 .fil-tete .fil-question{font:800 clamp(46px,13.4vw,72px)/.92 var(--fil-titre);letter-spacing:-.042em;text-wrap:balance;max-width:11em}
 .fil-tete .fil-plan.vous{margin-left:clamp(0px,14vw,300px);padding-block:clamp(22px,3vw,52px) clamp(26px,3.4vw,58px)}
 .fil-tete .fil-reponse{font:800 clamp(33px,9vw,46px)/.98 var(--fil-titre);letter-spacing:-.034em;text-wrap:balance;display:block}

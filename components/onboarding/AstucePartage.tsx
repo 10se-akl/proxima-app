@@ -9,7 +9,7 @@ import {
   masquerAstucePartageDefinitivement,
 } from "@/lib/onboarding/astuces";
 import { IconeFermer } from "@/components/projet/icones";
-import { BOUTON_ICONE, CREUX, BOUTON_ICONE_DISCRET } from "@/components/ui/recettes";
+import { BOUTON_ICONE, CREUX } from "@/components/ui/recettes";
 
 // ============================================================
 // "Premier contact sans friction" (27/08) — astuce contextuelle des
@@ -39,7 +39,7 @@ export function AstucePartage() {
   // texte en 15 px lisible, la croix en vrai bouton de 48 px.
   return (
     <div className={`mb-4 flex items-center justify-between gap-2 py-1 pl-4 pr-1 ${CREUX}`}>
-      <p className="py-2 text-[17px] leading-snug text-ink [text-wrap:pretty]">
+      <p className="py-2 text-base leading-snug text-ink [text-wrap:pretty]">
         <span className="font-semibold">Astuce&nbsp;:</span> la prochaine fois, essayez WhatsApp/SMS →{" "}
         <strong>Partager</strong> → <strong>Compyo</strong>. Compyo prépare le projet, vous validez.
       </p>
@@ -50,7 +50,7 @@ export function AstucePartage() {
           masquerAstucePartageDefinitivement();
         }}
         aria-label="Masquer cette astuce"
-        className={BOUTON_ICONE_DISCRET}
+        className={BOUTON_ICONE}
       >
         <IconeFermer className="h-5 w-5" />
       </button>

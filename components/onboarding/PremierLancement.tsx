@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BOUTON_CREUX_LARGE, BOUTON_PLEIN_LARGE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR_LARGE, BOUTON_PLEIN_LARGE, TITRE_CARTE } from "@/components/ui/recettes";
 import {
   declencherInstallation,
   demanderAffichageManuel,
@@ -100,22 +100,19 @@ export function PremierLancement() {
 
   if (!visible) return null;
 
-  // Design v3 (24/10) : une feuille comme les autres (coins de 28 px, fond
-  // papier, ombre-feuille, voile sans flou), le bouton plein large et le
-  // secondaire en creux.
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div aria-hidden className="absolute inset-0 feuille-voile bg-nuit/70" />
+      <div aria-hidden className="absolute inset-0 feuille-voile bg-nuit/45" />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="titre-premier-lancement"
-        className="onboarding-entree dessus r-feuille relative w-full sur-pret rounded-t-[36px] bg-pret p-6 text-ink ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[44px] sm:rounded-bl-[10px] sm:p-9"
+        className="feuille-panneau relative w-full rounded-t-2xl bg-surface p-6 text-ink shadow-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-md sm:rounded-2xl"
       >
-        <h2 id="titre-premier-lancement" className="font-display text-[clamp(2.5rem,12vw,3.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">
+        <h2 id="titre-premier-lancement" className={`[text-wrap:balance] ${TITRE_CARTE}`}>
           {ordinateur ? "Compyo sur votre ordinateur" : "Compyo sur votre téléphone"}
         </h2>
-        <p className="mt-4 text-[19px] leading-snug text-ink [text-wrap:pretty]">
+        <p className="mt-2 text-base text-steel [text-wrap:pretty]">
           {bloqueAndroid
             ? "Sur ce téléphone, Compyo s'installe depuis Chrome : ouvrez cette page dans Chrome, puis « Installer »."
             : modeIOS
@@ -141,7 +138,7 @@ export function PremierLancement() {
               {installationEnCours ? "Un instant…" : modeIOS ? "J'ai compris" : "Installer Compyo"}
             </button>
           )}
-          <button type="button" onClick={terminer} className={BOUTON_CREUX_LARGE}>
+          <button type="button" onClick={terminer} className={BOUTON_CLAIR_LARGE}>
             Continuer dans le navigateur
           </button>
         </div>

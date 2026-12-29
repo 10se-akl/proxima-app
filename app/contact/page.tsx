@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import Link from "@/components/marketing/fil/Lien";
-import { Moment, PageFil, Questions, TitrePage } from "@/components/marketing/fil/Fil";
+import Link from "@/components/marketing/site/Lien";
+import { Page, Questions, Section, Tete } from "@/components/marketing/site/Page";
 import { EMAIL_CONTACT, lienEmail } from "@/lib/contact";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
@@ -38,27 +38,30 @@ const FAQ = [
 
 export default function ContactPage() {
   return (
-    <PageFil appel={false}>
-      <TitrePage question="Je peux vous écrire ?" reponse="Oui. Chaque message est lu.">
-        <p className="fil-accroche">
-          Compyo est un petit projet en bêta, pas une grosse équipe de support. Vous aurez une vraie réponse.
-        </p>
-        <div className="fil-aller">
-          <a className="fil-bouton" href={lienEmail("Question sur Compyo")}>
+    <Page appel={false}>
+      <Tete
+        titre="Nous écrire"
+        texte="Chaque message est lu, et vous aurez une vraie réponse. Compyo est un petit projet en bêta, pas une grosse équipe de support."
+      >
+        <div className="k-actions">
+          <a className="k-bouton" href={lienEmail("Question sur Compyo")}>
             Écrire un e-mail
           </a>
-          <span className="fil-petit">{EMAIL_CONTACT}</span>
         </div>
-      </TitrePage>
-
-      <section className="fil-scene" aria-labelledby="titre-faq">
-        <Moment id="titre-faq">La réponse est peut-être déjà ici</Moment>
+        <p className="k-aide">{EMAIL_CONTACT}</p>
+      </Tete>
+      <Section
+        titre="La réponse est peut-être ici"
+        id="questions"
+        intro={
+          <>
+            Une question juridique&nbsp;? <Link href="/mentions-legales">Mentions légales</Link>,{" "}
+            <Link href="/politique-de-confidentialite">confidentialité</Link> et <Link href="/cgu">CGU</Link>.
+          </>
+        }
+      >
         <Questions liste={FAQ} />
-        <p style={{ padding: "22px var(--fil-px)" }}>
-          Une question juridique&nbsp;? <Link href="/mentions-legales">Mentions légales</Link>,{" "}
-          <Link href="/politique-de-confidentialite">confidentialité</Link> et <Link href="/cgu">CGU</Link>.
-        </p>
-      </section>
-    </PageFil>
+      </Section>
+    </Page>
   );
 }

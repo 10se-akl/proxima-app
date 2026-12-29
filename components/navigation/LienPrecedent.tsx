@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { IconeRetour } from "@/components/projet/icones";
-import { FOCUS } from "@/components/ui/recettes";
+import { BOUTON_TEXTE_DISCRET } from "@/components/ui/recettes";
 
 // ============================================================
 // « Retour » sur les pages secondaires (04/10, retour d'Axel après la
@@ -169,12 +169,11 @@ export function LienPrecedent() {
   if (!parent) return null;
 
   return (
-    <div className="px-3 pt-2 sm:px-6 sm:pt-4">
+    <div className="mx-auto w-full max-w-[72rem] px-4 pt-2 sm:px-8 sm:pt-4">
       <button
         type="button"
         onClick={() => (precedent ? revenir(router) : router.push(parent))}
-        // Design v3 (24/10) : rayon 14 des boutons, appui en couleur.
-        className={`inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 font-display text-[18px] font-bold text-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper motion-safe:transition-colors ${FOCUS}`}
+        className={`-ml-3 ${BOUTON_TEXTE_DISCRET}`}
       >
         <IconeRetour className="h-5 w-5" /> Retour
       </button>

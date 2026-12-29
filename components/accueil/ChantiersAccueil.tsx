@@ -5,7 +5,7 @@ import { IconeLieu, IconeMessage, IconeTelephone } from "@/components/projet/ico
 import { numeroSms, numeroWhatsApp } from "@/lib/messagesClient";
 import { TON_BULLE, type Ton } from "./Blocs";
 import { Priorite } from "@/components/ui/Priorite";
-import { BULLE } from "@/components/ui/recettes";
+import { CARTE } from "@/components/ui/recettes";
 
 // ============================================================
 // Une ligne de projet (refonte visuelle 04/10, maquette d'Axel), pour la page
@@ -66,7 +66,7 @@ export function LigneChantier({ c, compact = false }: { c: ChantierAccueil; comp
   const detail = [c.quoi, c.lieu].filter(Boolean).join(" · ");
 
   return (
-    <li className={`${BULLE} relative flex items-stretch overflow-hidden ${TON_BULLE[tonDuProjet(c.statut)]}`}>
+    <li className={`${CARTE} relative flex items-stretch overflow-hidden ${TON_BULLE[tonDuProjet(c.statut)]}`}>
       <Link
         href={`/dashboard/demandes/${c.id}`}
         className="flex min-w-0 flex-1 items-stretch gap-4 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink"
@@ -77,14 +77,14 @@ export function LigneChantier({ c, compact = false }: { c: ChantierAccueil; comp
         )}
         <span className={`flex min-w-0 flex-1 flex-col justify-center py-4 ${c.photo ? "" : "pl-5"}`}>
           <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="line-clamp-2 break-words font-display text-[25px] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">{c.nom}</span>
+            <span className="line-clamp-2 break-words text-section font-semibold text-ink">{c.nom}</span>
             {c.urgent && <Priorite niveau="urgent" />}
           </span>
-          {detail && <span className="mt-1 block truncate text-[16px] text-steel">{detail}</span>}
-          <span className="mt-2 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 font-display text-[18px] font-bold leading-tight text-ink">
+          {detail && <span className="mt-1 block truncate text-sm text-steel">{detail}</span>}
+          <span className="mt-2 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 text-base font-semibold text-ink">
             {c.etape}
             {c.info && (
-              <span className="whitespace-nowrap text-[17px] font-medium text-steel">
+              <span className="whitespace-nowrap text-base font-medium text-steel">
                 <span className="sr-only">Rendez-vous </span>
                 {infoCourte(c.info)}
               </span>

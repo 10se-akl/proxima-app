@@ -73,13 +73,13 @@ export function CaptureAnnotee({
       // Design v3 (24/10) : l'ombre douce des cartes et un filet, plus
       // d'ombre sur mesure.
       className={`relative w-full overflow-hidden bg-paper ${
-        appareil === "telephone" ? "mx-auto max-w-[330px] rounded-[26px] rounded-bl-[8px]" : "rounded-[26px] rounded-bl-[8px]"
+        appareil === "telephone" ? "mx-auto max-w-[330px] rounded-xl " : "rounded-xl "
       }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/guide/${nom}.webp`} width={W} height={H} alt={alt} loading="lazy" decoding="async" className="hidden h-auto w-full dark:block" />
+      <img src={`/guide/${nom}.webp`} width={W} height={H} alt={alt} loading="lazy" decoding="async" className="hidden h-auto w-full" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/guide/${nom}-clair.webp`} width={W} height={H} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full dark:hidden" />
+      <img src={`/guide/${nom}-clair.webp`} width={W} height={H} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
         {cibles.map((c, i) => {
           const trait = numeros ? null : trajetFleche(c, W, H, ecart, longueur);

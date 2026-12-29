@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "@/components/marketing/site/Lien";
 import { createClient } from "@/lib/supabase/client";
 import { Field } from "@/components/ui/Input";
-import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
+import { CadreCompte } from "@/components/marketing/site/CadreCompte";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -65,12 +65,12 @@ export default function LoginPage() {
           onChange={(e) => setMotDePasse(e.target.value)}
         />
 
-        {erreur && <p className="font-semibold text-signal" role="alert">{erreur}</p>}
+        {erreur && <p className="text-base font-medium text-signal-fonce" role="alert">{erreur}</p>}
 
-        <button type="submit" disabled={chargement} className="fil-bouton w-full">
+        <button type="submit" disabled={chargement} className="k-bouton w-full">
           {chargement ? "Connexion…" : "Se connecter"}
         </button>
-        <Link href="/mot-de-passe-oublie" className="flex min-h-12 items-center justify-center font-semibold underline underline-offset-4">
+        <Link href="/mot-de-passe-oublie" className="flex min-h-12 items-center justify-center font-semibold text-lien underline underline-offset-4">
           Mot de passe oublié ?
         </Link>
       </form>
@@ -79,7 +79,7 @@ export default function LoginPage() {
         Pas encore de compte ?{" "}
         <Link
           href="/demander-acces"
-          className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
+          className="inline-flex min-h-12 items-center font-semibold text-lien underline underline-offset-4"
         >
           Créer mon compte gratuit
         </Link>

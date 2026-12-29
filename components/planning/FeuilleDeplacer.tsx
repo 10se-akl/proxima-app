@@ -113,7 +113,7 @@ export function FeuilleDeplacer({
           {/* Le bouton reste sous le pouce même si la liste des jours fait défiler la feuille.
               Design v3 (24/10) : filet gris-clair, BOUTON_PLEIN_LARGE. */}
           <div className="sticky bottom-[calc(-1.25rem_-_env(safe-area-inset-bottom))] -mx-5 -mb-[calc(1.25rem_+_env(safe-area-inset-bottom))] bg-paper px-5 pt-3 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">
-            <p aria-live="polite" className="min-h-5 text-base font-bold text-signal-fonce">
+            <p aria-live="polite" className="min-h-5 text-base font-semibold text-signal-fonce">
               {erreur}
             </p>
             <button type="submit" disabled={enCours || !heure} className={`mt-1 py-3 ${BOUTON_PLEIN_LARGE}`}>

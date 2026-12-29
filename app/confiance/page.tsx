@@ -1,9 +1,9 @@
-import { fr } from "@/components/marketing/fil/fr";
+import { fr } from "@/components/marketing/site/fr";
 import type { Metadata } from "next";
 import { faqPage, metaPage } from "@/lib/seo";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "@/components/marketing/site/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Longue, Longues, PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { Fiche, Ligne, Page, Tete } from "@/components/marketing/site/Page";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
@@ -72,29 +72,27 @@ const REPONSES: Reponse[] = [
 
 export default function ConfiancePage() {
   return (
-    <PageFil>
+    <Page>
       <JsonLd donnees={faqPage(REPONSES)} />
-      <TitrePage question="C’est sérieux ? C’est sécurisé ?" reponse="Voici les faits,|et ce qu’on ne promet pas." />
-      <Longues>
+      <Tete titre="C’est sérieux ? C’est sécurisé ?" texte="Voici les faits, et ce qu’on ne promet pas." />
+      <Fiche>
         {REPONSES.map((r) => (
-          <Longue key={r.question} question={r.question}>
+          <Ligne key={r.question} titre={r.question}>
             <p>{fr(r.reponse)}</p>
             {r.suite && <p>{fr(r.suite)}</p>}
             {r.lien && (
               <p>
-                <Link className="fil-lien-seul" href={r.lien.href}>
-                  {r.lien.texte}
-                </Link>
+                <Link href={r.lien.href}>{r.lien.texte}</Link>
               </p>
             )}
-          </Longue>
+          </Ligne>
         ))}
-        <Longue question="J’ai une autre question.">
+        <Ligne titre="J’ai une autre question.">
           <p>
             Écrivez directement à Axel&nbsp;: chaque message est lu. <Link href="/contact">Nous contacter</Link>
           </p>
-        </Longue>
-      </Longues>
-    </PageFil>
+        </Ligne>
+      </Fiche>
+    </Page>
   );
 }

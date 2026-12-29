@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { DemandeCard } from "@/components/dashboard/DemandeCard";
 import { BoutonCapture } from "@/components/accueil/BoutonCapture";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX, BOUTON_TEXTE, CHAMP, PANNEAU_CLIENT } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE, CHAMP, CARTE_PLEINE } from "@/components/ui/recettes";
 import type { Projet } from "@/types";
 
 export function ListeProjetsRecherchable({
@@ -80,8 +80,8 @@ export function ListeProjetsRecherchable({
           ordinateur. */}
       <ul className="mt-4 grid gap-2 xl:grid-cols-2">
         {filtres.length === 0 ? (
-          <li className={`flex flex-col items-start xl:col-span-2 ${PANNEAU_CLIENT}`}>
-            <p className="max-w-[14em] font-display text-[clamp(2rem,9vw,3.25rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+          <li className={`flex flex-col items-start xl:col-span-2 ${CARTE_PLEINE}`}>
+            <p className="max-w-[14em] text-section font-semibold">
               {projets.length === 0 ? "Aucun projet pour le moment." : "Aucun résultat pour cette recherche."}
             </p>
             {/* L'état vide ouvre la même feuille que le [+] de la navigation. */}
@@ -90,7 +90,7 @@ export function ListeProjetsRecherchable({
                 <BoutonCapture />
               </div>
             ) : recherche.trim() ? (
-              <button type="button" onClick={() => setRecherche("")} className={`mt-6 ${BOUTON_CREUX}`}>
+              <button type="button" onClick={() => setRecherche("")} className={`mt-6 ${BOUTON_CLAIR}`}>
                 Effacer la recherche
               </button>
             ) : null}

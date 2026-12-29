@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { PageFil, Plan, TitrePage } from "@/components/marketing/fil/Fil";
+import { Page, Tete } from "@/components/marketing/site/Page";
 import { AssistantInstallation } from "@/components/pwa/AssistantInstallation";
 
 // ============================================================
@@ -23,16 +23,14 @@ export const metadata: Metadata = metaPage({
 
 export default function InstallerPage() {
   return (
-    <PageFil appel={false}>
-      <TitrePage question="Ça s’installe comment ?" reponse="Depuis cette page,|sans magasin d’applications.">
-        <p className="fil-accroche">
-          Rien de lourd à télécharger. Compyo s’ouvre ensuite d’un appui. Il lui faut du réseau pour afficher
-          vos projets.
-        </p>
-      </TitrePage>
-      <Plan de="compyo">
+    <Page appel={false}>
+      <Tete
+        titre="Installer Compyo"
+        texte="Depuis cette page, sans magasin d’applications. Rien de lourd à télécharger : Compyo s’ouvre ensuite d’un appui. Il lui faut du réseau pour afficher vos projets."
+      />
+      <div className="k-cadre k-suite k-etroit">
         <AssistantInstallation />
-      </Plan>
-    </PageFil>
+      </div>
+    </Page>
   );
 }

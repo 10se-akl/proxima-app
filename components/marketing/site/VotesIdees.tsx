@@ -100,7 +100,7 @@ export function VotesIdees({ idees }: { idees: Idee[] }) {
   }
 
   return (
-    <ul className="fil-idees">
+    <ul className="k-carte k-idees">
       {idees.map((idee) => {
         const choix = votes[idee.id];
         const r = choix && resultats ? chiffres(resultats[idee.id], choix) : null;
@@ -111,29 +111,27 @@ export function VotesIdees({ idees }: { idees: Idee[] }) {
           ["non", "Pas pour moi"],
         ];
         return (
-          <li key={idee.id} className="fil-idee">
-            <p>
-              <b>{fr(idee.titre)}</b>
-              {fr(idee.detail)}
-            </p>
-            <div className="fil-votes" role="group" aria-label={`Votre avis : ${idee.titre}`}>
+          <li key={idee.id} className="k-idee">
+            <h3>{fr(idee.titre)}</h3>
+            <p>{fr(idee.detail.trim())}</p>
+            <div className="k-votes" role="group" aria-label={`Votre avis : ${idee.titre}`}>
               {options.map(([valeur, libelle]) => (
                 <button
                   key={valeur}
                   type="button"
-                  className="fil-vote"
+                  className="k-vote"
                   aria-pressed={choix === valeur}
                   onClick={() => voter(idee.id, valeur)}
                 >
-                  {r && <span className="fil-vote-part" style={{ width: `${pct(r[valeur])}%` }} aria-hidden />}
-                  <span className="fil-vote-texte">
+                  {r && <span className="k-vote-part" style={{ width: `${pct(r[valeur])}%` }} aria-hidden />}
+                  <span className="k-vote-texte">
                     <span>{libelle}</span>
                     {r && <span>{pct(r[valeur])}&nbsp;%</span>}
                   </span>
                 </button>
               ))}
             </div>
-            <p className="fil-merci" aria-live="polite">
+            <p className="k-aide" aria-live="polite">
               {choix
                 ? `${r ? `Merci, c’est noté. ${total} vote${total > 1 ? "s" : ""} pour l’instant.` : "Merci, c’est noté."} Touchez à nouveau votre réponse pour retirer votre vote.`
                 : ""}

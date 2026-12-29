@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { IconeCoche } from "@/components/projet/icones";
-import { BULLE, ETIQUETTE, FOCUS, FORME_ETIQUETTE } from "@/components/ui/recettes";
+import { CARTE, ETIQUETTE, FOCUS, FORME_ETIQUETTE } from "@/components/ui/recettes";
 import type { ImportanceNote, Note } from "@/types";
 import { dateEtHeure } from "@/lib/heure";
 
@@ -41,10 +41,10 @@ function quandRappel(iso: string): string {
 export type TonNote = "neutre" | "note" | "pret" | "client" | "retard";
 const FOND: Record<TonNote, string> = {
   neutre: "",
-  note: `${BULLE} rounded-br-[8px] bg-paper ring-[2.5px] ring-inset ring-ink`,
-  pret: `sur-pret ${BULLE} rounded-bl-[8px] bg-pret text-ink`,
-  client: `sur-client ${BULLE} rounded-bl-[8px] bg-client`,
-  retard: `${BULLE} rounded-bl-[8px] bg-signal-fond`,
+  note: `${CARTE} bg-paper ring-1 ring-inset ring-gris-clair`,
+  pret: `${CARTE} bg-paper text-ink`,
+  client: `${CARTE} bg-paper`,
+  retard: `${CARTE} bg-paper`,
 };
 
 export function NoteCard({
@@ -70,14 +70,14 @@ export function NoteCard({
 
   const texte = (
     <>
-      <span className={`block break-words font-display text-[21px] font-bold leading-[1.15] text-ink [text-wrap:pretty] ${estTerminee ? "line-through" : ""}`}>{note.titre}</span>
+      <span className={`block break-words text-carte font-semibold text-ink [text-wrap:pretty] ${estTerminee ? "line-through" : ""}`}>{note.titre}</span>
       {(etiquette || detail) && (
         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
           {etiquette && <span className={`${FORME_ETIQUETTE} ${etiquette}`}>Important</span>}
-          {detail && <span className="break-words text-[16px] leading-snug text-steel [hyphens:none]">{detail}</span>}
+          {detail && <span className="break-words text-sm leading-snug text-steel [hyphens:none]">{detail}</span>}
         </span>
       )}
-      {note.description && <span className="mt-1.5 line-clamp-2 whitespace-pre-line text-[16px] leading-snug text-steel">{note.description}</span>}
+      {note.description && <span className="mt-1.5 line-clamp-2 whitespace-pre-line text-sm leading-snug text-steel">{note.description}</span>}
     </>
   );
   const classeTexte = "flex min-h-16 min-w-0 flex-1 flex-col justify-center py-4 pr-5";
@@ -98,10 +98,10 @@ export function NoteCard({
           {/* Design v3 (24/10) : le rond au trait acier (8:1), plus l'encre
               à 40 % qui passait sous 3:1. */}
           <span
-            className={`grid h-[34px] w-[34px] place-items-center rounded-full border-[3px] motion-safe:transition-colors ${
+            className={`grid h-[34px] w-[34px] place-items-center rounded-full border motion-safe:transition-colors ${
               estTerminee
-                ? "border-succes bg-succes text-white dark:text-nuit"
-                : "border-ink text-transparent group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes"
+                ? "border-gris-clair bg-succes text-white "
+                : "border-gris-clair text-transparent group-active:border-gris-clair group-active:text-succes sm:group-hover:border-gris-clair sm:group-hover:text-succes"
             }`}
           >
             <IconeCoche className="h-5 w-5" />
@@ -113,7 +113,7 @@ export function NoteCard({
       {note.demande_id ? (
         <Link
           href={`/dashboard/demandes/${note.demande_id}`}
-          className={`${classeTexte} rounded-[22px] pl-1 active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
+          className={`${classeTexte} rounded-xl pl-1 active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
         >
           {texte}
         </Link>

@@ -40,7 +40,7 @@ function Barre({ valeur, max, couleur }: { valeur: number; max: number; couleur:
   return (
     <div
       aria-hidden
-      className={`w-full max-w-[2.75rem] rounded-t-[10px] ${couleur}`}
+      className={`w-full max-w-[2.75rem] rounded-t-2xl ${couleur}`}
       style={{ height: `${hauteur}%` }}
     />
   );
@@ -56,7 +56,7 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
         {/* Graduations, en vrais textes */}
         <div
           aria-hidden
-          className="flex h-52 shrink-0 flex-col justify-between whitespace-nowrap text-right text-[15px] leading-none tabular-nums text-steel sm:h-72"
+          className="flex h-52 shrink-0 flex-col justify-between whitespace-nowrap text-right text-sm tabular-nums text-steel sm:h-72"
         >
           <span>{euros(max)}</span>
           <span>{euros(max / 2)}</span>
@@ -68,7 +68,7 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-72">
             <div className="absolute inset-x-0 top-[6px] border-t-2 border-gris-clair" />
             <div className="absolute inset-x-0 top-1/2 border-t border-gris-clair" />
-            <div className="absolute inset-x-0 bottom-0 border-t-[3px] border-ink" />
+            <div className="absolute inset-x-0 bottom-0 border-t-[3px] border-gris-clair" />
           </div>
 
           <div className="relative flex h-52 items-end sm:h-72">
@@ -82,15 +82,15 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
                   // devenait grise et ne répondait plus à la légende). Le
                   // mois regardé se repère à un fond en creux et à son nom
                   // en gras.
-                  className={`flex h-full flex-1 items-end justify-center gap-[3px] rounded-t-[16px] px-1 ${actif ? "bg-client" : ""}`}
+                  className={`flex h-full flex-1 items-end justify-center gap-[3px] rounded-t-2xl px-1 ${actif ? "bg-paper" : ""}`}
                 >
                   <Barre valeur={p.signe} max={max} couleur="bg-ink" />
-                  <Barre valeur={p.encaisse} max={max} couleur="bg-envoi" />
+                  <Barre valeur={p.encaisse} max={max} couleur="bg-paper" />
                 </div>
               );
             })}
             {vide && (
-              <p className="absolute inset-x-0 top-1/3 px-4 text-center text-[15px] text-steel">
+              <p className="absolute inset-x-0 top-1/3 px-4 text-center text-sm text-steel">
                 Rien de signé ni d&apos;encaissé sur ces six mois pour l&apos;instant.
               </p>
             )}
@@ -100,8 +100,8 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
             {points.map((p) => (
               <span
                 key={`l-${p.mois.annee}-${p.mois.mois}`}
-                className={`flex-1 text-center text-[15px] ${
-                  memeMois(p.mois, moisActif) ? "font-display font-bold text-ink" : "text-steel"
+                className={`flex-1 text-center text-sm ${
+                  memeMois(p.mois, moisActif) ? "font-semibold text-ink" : "text-steel"
                 }`}
               >
                 {nomCourt(p.mois)}
@@ -111,12 +111,12 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
         </div>
       </div>
 
-      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-steel">
+      <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-steel">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden className="h-4 w-4 rounded-[5px] bg-ink" /> Signé (devis acceptés)
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-4 w-4 rounded-[5px] bg-envoi" /> Encaissé (factures payées)
+          <span aria-hidden className="h-4 w-4 rounded-[5px] bg-paper" /> Encaissé (factures payées)
         </span>
       </figcaption>
 

@@ -7,17 +7,7 @@ import { getOrganisationId } from "@/lib/organisation";
 import { listerNotesActivesOrganisation, marquerNoteTerminee } from "@/lib/notes";
 import { NoteCard, type TonNote } from "@/components/notes/NoteCard";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import {
-  BOUTON_CREUX,
-  BOUTON_PLEIN,
-  BOUTON_TEXTE,
-  COMPTEUR,
-  ERREUR,
-  GROUPE,
-  PANNEAU_NOTE,
-  TITRE_SECTION,
-  puce,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_TEXTE, COMPTEUR, ERREUR, GROUPE, CARTE_PLEINE, TITRE_SECTION, puce } from "@/components/ui/recettes";
 import { IconeCoche } from "@/components/projet/icones";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import type { Note } from "@/types";
@@ -113,7 +103,7 @@ export default function NotesPage() {
   const trace = (groupe: string) =>
     cochee?.groupe === groupe ? (
       // Design v3 (24/10) : une ligne du groupe, en teinte opaque (succes-fond).
-      <div className="sur-vous flex min-h-16 items-center gap-3 rounded-[26px] rounded-br-[8px] bg-envoi pl-5 pr-2 font-display text-[19px] font-bold leading-tight text-white">
+      <div className="flex min-h-16 items-center gap-3 rounded-xl border border-gris-clair bg-surface pl-5 pr-2 text-base font-semibold text-ink">
         <IconeCoche className="h-6 w-6 shrink-0" />
         {/* 25/10 : le titre entier sur deux lignes au plus (plus de troncature). */}
         <p className="line-clamp-2 min-w-0 flex-1 break-words py-2">Fait&nbsp;: {cochee.note.titre}</p>
@@ -200,9 +190,9 @@ export default function NotesPage() {
       {notesFiltrees.length === 0 && !cochee ? (
         // Design v3 (24/10) : l'état vide en tuile neutre et bouton creux
         // (le plein reste « Nouvelle note », en haut).
-        <div className={`-mx-1 mt-6 sm:mx-0 ${PANNEAU_NOTE}`}>
-          <p className="font-display text-[clamp(2.5rem,12vw,5rem)] font-extrabold leading-[0.88] tracking-[-0.05em]">Aucune note.</p>
-          <Link href="/dashboard/notes/nouvelle" className={`mt-8 ${BOUTON_CREUX}`}>
+        <div className={`-mx-1 mt-6 sm:mx-0 ${CARTE_PLEINE}`}>
+          <p className="text-titre font-semibold">Aucune note.</p>
+          <Link href="/dashboard/notes/nouvelle" className={`mt-8 ${BOUTON_CLAIR}`}>
             Créer votre première note
           </Link>
         </div>

@@ -1,6 +1,6 @@
 import { CentreNotifications } from "@/components/notifications/CentreNotifications";
 import { IconeLoupe } from "@/components/ui/Icones";
-import { FOCUS } from "@/components/ui/calme";
+import { FOCUS } from "@/components/ui/recettes";
 
 // ============================================================
 // Le bandeau d'« Aujourd'hui » (05/11/2026, demande d'Axel) : en haut de

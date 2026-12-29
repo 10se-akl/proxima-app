@@ -9,14 +9,12 @@ import { MenuCompte, ouvrirRetour } from "@/components/navigation/MenuCompte";
 import { IconePlus } from "@/components/projet/icones";
 import { IconeRetours, IconeSortie } from "@/components/ui/Icones";
 import { Avatar } from "@/components/ui/Avatar";
-import { BOUTON_CLAIR, BOUTON_ICONE } from "@/components/ui/calme";
+import { BOUTON_CLAIR, BOUTON_ICONE } from "@/components/ui/recettes";
 
 // ============================================================
-// La navigation au style calme (29/12/2026) : une barre blanche, un filet,
-// la page ouverte en bleu. Les mêmes portes, dans le même ordre, que la
-// navigation des autres écrans : Sidebar.tsx garde les listes, les gestes et
-// les feuilles, ici on ne fait qu'afficher. Sidebar choisit l'une ou l'autre
-// selon l'écran, le temps qu'Axel valide ce style.
+// L'affichage de la navigation : une barre blanche, un filet, la page
+// ouverte en bleu. Sidebar.tsx garde les listes, les gestes et les
+// feuilles ; ici on ne fait qu'afficher.
 // ============================================================
 
 export type LienNavigation = {
@@ -42,7 +40,7 @@ type Props = {
 
 const FOCUS_DEDANS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lien";
 
-export function NavigationCalme({ destinations, aide, nomArtisan, clocheDansLaPage, libelleCapture, capturer, nouveauProjet, deconnexion }: Props) {
+export function Navigation({ destinations, aide, nomArtisan, clocheDansLaPage, libelleCapture, capturer, nouveauProjet, deconnexion }: Props) {
   const nouveau = (
     <li key="nouveau">
       <button
@@ -52,7 +50,7 @@ export function NavigationCalme({ destinations, aide, nomArtisan, clocheDansLaPa
         className={`flex min-h-[4.25rem] w-full flex-col items-center justify-center gap-1 text-steel active:bg-paper ${FOCUS_DEDANS}`}
       >
         <IconePlus className="h-6 w-6" />
-        <span className="text-[0.875rem] font-medium leading-none">{libelleCapture ?? "Nouveau"}</span>
+        <span className="text-sm font-medium">{libelleCapture ?? "Nouveau"}</span>
       </button>
     </li>
   );
@@ -177,7 +175,7 @@ function Onglet({ href, label, Icone, actif, retard = 0 }: LienNavigation) {
         {retard > 0 && (
           <span
             aria-hidden
-            className="absolute -right-3.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-alerte-orange px-1 text-[0.875rem] font-semibold leading-none tabular-nums text-surface"
+            className="absolute -right-3.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-alerte-orange px-1 text-sm font-semibold tabular-nums text-surface"
           >
             {retard}
           </span>
@@ -185,7 +183,7 @@ function Onglet({ href, label, Icone, actif, retard = 0 }: LienNavigation) {
       </span>
       {/* 25/10 (audit) : police agrandie à 130 %, le libellé passe à la ligne
           plutôt que de sortir de sa colonne. */}
-      <span className={`max-w-full text-center text-[0.875rem] leading-none [overflow-wrap:anywhere] ${actif ? "font-semibold" : "font-medium"}`}>{label}</span>
+      <span className={`max-w-full text-center text-sm [overflow-wrap:anywhere] ${actif ? "font-semibold" : "font-medium"}`}>{label}</span>
       {retard > 0 && <span className="sr-only">, {retard} en retard</span>}
     </Link>
   );

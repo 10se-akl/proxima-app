@@ -7,7 +7,7 @@ import {
   estDejaInstallee,
   peutProposerInstallation,
 } from "@/lib/pwa/installPrompt";
-import { BOUTON_ICONE, BOUTON_TEXTE, BOUTON_ICONE_DISCRET } from "@/components/ui/recettes";
+import { BOUTON_ICONE, BOUTON_TEXTE } from "@/components/ui/recettes";
 
 // ============================================================
 // Petit lien texte, discret par nature — pas un bouton mis en avant —
@@ -61,7 +61,7 @@ export function BoutonInstallerDiscret({
         aria-label="Installer l'application"
         // Design v3 (24/10) : plus de blanc translucide hérité de la barre
         // bleu nuit ; par défaut, le bouton icône des recettes en gris lisible.
-        className={className || BOUTON_ICONE_DISCRET}
+        className={className || BOUTON_ICONE}
       >
         <IconeInstaller taille={19} />
       </button>

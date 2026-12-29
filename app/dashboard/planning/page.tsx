@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX, BOUTON_ICONE, BOUTON_PLEIN } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_ICONE, BOUTON_PLEIN } from "@/components/ui/recettes";
 import { IconeChevron, IconeCoche } from "@/components/projet/icones";
 import { GrilleAgenda } from "@/components/planning/GrilleAgenda";
 import { AgendaMobile } from "@/components/planning/AgendaMobile";
@@ -117,7 +117,7 @@ export default async function PlanningPage({
 
       {searchParams.rdvCree === "1" && (
         // Design v3 (24/10) : teinte opaque (succes-fond), plus de contour ni d'encre pâlie.
-        <div className="sur-vous mb-3 flex items-start gap-3 rounded-[26px] rounded-br-[7px] bg-envoi px-5 py-4 font-display text-[19px] font-bold leading-snug text-white">
+        <div className="mb-3 flex items-start gap-3 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-base font-semibold leading-snug text-ink">
           <IconeCoche className="mt-0.5 h-6 w-6 shrink-0" />
           <p>Un rendez-vous a été ajouté au planning à partir du message du client.</p>
         </div>
@@ -140,7 +140,7 @@ export default async function PlanningPage({
             >
               <IconeChevron className="h-6 w-6 rotate-180" />
             </Link>
-            <Link href="/dashboard/planning" className={`hidden lg:inline-flex ${BOUTON_CREUX}`}>
+            <Link href="/dashboard/planning" className={`hidden lg:inline-flex ${BOUTON_CLAIR}`}>
               Aujourd&apos;hui
             </Link>
             <Link
@@ -173,8 +173,8 @@ export default async function PlanningPage({
             (GrilleAgenda, LEGENDE, en jetons) et ne prenait pas les mêmes
             couleurs : retirée. Reste la phrase météo, quand elle sert. */}
         {chantierMenace && (
-          <p className="mt-4 inline-block rounded-[24px] rounded-bl-[7px] bg-pret px-5 py-3 text-[17px] text-[#0e1512]">
-            <span className="font-display font-bold">Météo à risque</span> sur un chantier extérieur&nbsp;:
+          <p className="mt-4 inline-block rounded-xl border border-gris-clair bg-surface px-5 py-3 text-base text-[#0e1512]">
+            <span className="font-semibold">Météo à risque</span> sur un chantier extérieur&nbsp;:
             cliquez le rendez-vous pour prévenir le client.
           </p>
         )}
@@ -184,7 +184,7 @@ export default async function PlanningPage({
             totalement nue sans confirmer que c'est bien "rien de prévu" et
             pas un chargement raté. */}
         {evenementsSemaine.length === 0 && (
-          <p className="mt-4 font-display text-[21px] font-bold text-steel">Rien de prévu cette semaine.</p>
+          <p className="mt-4 text-carte font-semibold text-steel">Rien de prévu cette semaine.</p>
         )}
 
         <div className="mt-5">

@@ -5,7 +5,18 @@ import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
 import { statutAffiche } from "@/lib/devis/statut";
 import { dateLongue } from "@/lib/devis/modeleDocument";
 import { BOUTON_CREUX_SUR_TEINTE } from "./Blocs";
-import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, PANNEAU_VOUS, SECONDAIRE, TUILE_ICONE, euros } from "@/components/ui/recettes";
+import {
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  CARTE,
+  CARTE_PLEINE,
+  CREUX,
+  OUVRE,
+  PAGE,
+  SECONDAIRE,
+  TUILE_ICONE,
+  euros,
+} from "@/components/ui/recettes";
 import type { Devis, EvenementPlanning, EvenementProjet, Note, NoteVocale, Priorite, Projet } from "@/types";
 import { AFaire, ARetenir, Argent, BandeAjout, ListeConseils, Maintenant } from "./Blocs";
 import { Carnet, ID_RECHERCHE_CARNET, SEUIL_RECHERCHE_CARNET } from "./Carnet";
@@ -361,7 +372,7 @@ export function VueProjet({
     new Date(projet.derniere_modification_le as string) > new Date(devis.created_at);
 
   return (
-    <div className="px-2 pb-28 pt-1 sm:p-2 sm:pb-16">
+    <div className={PAGE}>
       <EnTeteProjet
         nomClient={projet.nom_client}
         sousTitre={sousTitre}
@@ -384,14 +395,11 @@ export function VueProjet({
           setMessageOuvert(true);
         }}
         // Tant que rien n'est chiffré, ses mots restent sous les yeux ; après,
-        // ils sont la première bulle du Carnet.
+        // ils sont la première entrée du Carnet.
         citation={projet.statut === "nouveau" || projet.statut === "analyse" ? projet.description : null}
         cote={
           <Maintenant
             point={point}
-            ton={
-              projet.statut === "devis_envoye" ? "vous" : projet.statut === "accepte" || projet.statut === "en_cours" ? "nuit" : projet.statut === "termine" ? "client" : "pret"
-            }
             surAction={agir}
             chargement={chargement}
             erreur={erreur}
@@ -419,7 +427,7 @@ export function VueProjet({
           qu'on ajoute, ce qui reste à faire et le Carnet à gauche ; le mémo et
           l'argent à droite, qui restent sous les yeux. Sans mémo ni devis,
           le Carnet passe à droite. */}
-      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] xl:grid-rows-[auto_auto_1fr]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-x-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] xl:grid-rows-[auto_auto_1fr]">
         <div className="xl:col-start-1 xl:row-start-1">
           <BandeAjout
             idChampPhoto={rendus.capture.idChamp}
@@ -454,7 +462,7 @@ export function VueProjet({
             proposition={rendus.propositionTaches}
           />
         </div>
-        <div className="mt-6 space-y-2 empty:hidden xl:sticky xl:top-2 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:mt-0 xl:self-start">
+        <div className="mt-8 space-y-4 empty:hidden xl:sticky xl:top-6 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:mt-0 xl:self-start">
           {memoOuvert && (
             <ARetenir
               memo={memo.valeur}
@@ -484,7 +492,7 @@ export function VueProjet({
             />
           )}
         </div>
-        <div className={`pt-6 sm:pt-8 ${deuxColonnes ? "xl:col-start-1 xl:row-start-3" : "xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:pt-3"}`}>
+        <div className={`pt-10 ${deuxColonnes ? "xl:col-start-1 xl:row-start-3" : "xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:pt-1"}`}>
           <Carnet
             entrees={entrees}
             urlsPhotos={urlsPhotos}
@@ -522,13 +530,11 @@ export function VueProjet({
                 key={t.cle}
                 type="button"
                 onClick={t.faire}
-                // Design v3 (24/10) : des cartes (sans contour), l'icône dans
-                // la tuile neutre commune.
-                className={`flex min-h-36 flex-col items-start justify-between gap-4 rounded-[28px] rounded-bl-[8px] bg-surface p-5 text-left active:bg-ink/15 motion-safe:transition-colors sm:hover:bg-ink/10 ${FOCUS}`}
+                className={`flex flex-col items-start gap-3 p-4 text-left ${CARTE} ${OUVRE}`}
               >
                 <span className={TUILE_ICONE}>{t.icone}</span>
                 <span>
-                  <span className="block font-display text-[22px] font-extrabold leading-tight text-ink">{t.libelle}</span>
+                  <span className="block text-base font-semibold text-ink">{t.libelle}</span>
                   <span className={`block ${SECONDAIRE}`}>{t.sous}</span>
                 </span>
               </button>
@@ -539,13 +545,13 @@ export function VueProjet({
                 setAjout(null);
                 setPlanifierOuvert(true);
               }}
-              className={`flex min-h-36 flex-col items-start justify-between gap-4 rounded-[28px] rounded-bl-[8px] bg-surface p-5 text-left active:bg-ink/15 motion-safe:transition-colors sm:hover:bg-ink/10 ${FOCUS}`}
+              className={`flex flex-col items-start gap-3 p-4 text-left ${CARTE} ${OUVRE}`}
             >
               <span className={TUILE_ICONE}>
                 <IconeCalendrier className="h-6 w-6" />
               </span>
               <span>
-                <span className="block font-display text-[22px] font-extrabold leading-tight text-ink">Rendez-vous</span>
+                <span className="block text-base font-semibold text-ink">Rendez-vous</span>
                 <span className={`block ${SECONDAIRE}`}>Demain, déjà rempli</span>
               </span>
             </button>
@@ -573,7 +579,7 @@ export function VueProjet({
           l'analyse et le métier conseillent de vérifier. */}
       <Feuille ouverte={conseilsOuverts} titre="À vérifier avant de chiffrer" surFermer={() => setConseilsOuverts(false)}>
         <p className="sr-only">La demande</p>
-        <p className="sur-client whitespace-pre-line [overflow-wrap:anywhere] rounded-[24px] rounded-bl-[7px] bg-client px-5 py-4 text-[18px] leading-relaxed text-ink">{projet.description}</p>
+        <p className={`whitespace-pre-line px-4 py-3 text-base text-ink [overflow-wrap:anywhere] ${CREUX}`}>{projet.description}</p>
         {conseils && (
           <div className="mt-7 space-y-7">
             {conseils.infos.length > 0 && <ListeConseils titre="Ce qui manque peut-être" lignes={conseils.infos} />}
@@ -613,7 +619,7 @@ export function VueProjet({
       />
 
       <Feuille ouverte={confirmerFin} titre="Chantier terminé ?" surFermer={() => setConfirmerFin(false)}>
-        <p className="text-[18px] text-steel">Le projet quitte la liste des chantiers en cours.</p>
+        <p className="text-base text-steel">Le projet quitte la liste des chantiers en cours.</p>
         <div className="mt-5 flex flex-col gap-2">
           <button
             type="button"
@@ -625,7 +631,7 @@ export function VueProjet({
           >
             Oui, chantier terminé
           </button>
-          <button type="button" onClick={() => setConfirmerFin(false)} className={`${BOUTON_TEXTE} w-full justify-center`}>
+          <button type="button" onClick={() => setConfirmerFin(false)} className={`${BOUTON_TEXTE} w-full`}>
             Pas encore
           </button>
         </div>
@@ -652,14 +658,14 @@ export function RdvPlanifie({
   surFermer: () => void;
 }) {
   return (
-    <div aria-live="polite" className={`arrive mt-2 ${PANNEAU_VOUS}`}>
-      <p className="flex items-center gap-3 font-display text-[21px] font-bold leading-tight">
-        <IconeCoche className="h-7 w-7 shrink-0" />
+    <div aria-live="polite" className={`mt-2 ${CARTE_PLEINE}`}>
+      <p className="flex items-center gap-3 text-base font-semibold">
+        <IconeCoche className="h-5 w-5 shrink-0 text-succes" />
         <span className="min-w-0">{trace.replace(`${nomClient}, `, "")}</span>
       </p>
       {telephone ? (
         <>
-          <p className="mt-4 text-[18px]">Prévenir {nomClient} ?</p>
+          <p className="mt-4 text-base">Prévenir {nomClient} ?</p>
           <div className="mt-3 grid grid-cols-[1fr_1fr_auto] gap-2">
             <button type="button" onClick={() => surPrevenir("sms")} className={`${BOUTON_CREUX_SUR_TEINTE} px-3`}>
               SMS

@@ -1,7 +1,7 @@
 import { fr } from "./fr";
 import { totalLigne, totaux, type LigneExemple } from "@/components/marketing/metiers/exemplesMetiers";
 
-function euros(n: number): string {
+export function euros(n: number): string {
   const [entier, centimes] = n.toFixed(2).split(".");
   return `${entier.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")},${centimes}\u00a0€`;
 }
@@ -13,24 +13,21 @@ export function DevisExemple({
   lignes,
   tvaPct,
   titre,
-  pour,
+  etat,
 }: {
   lignes: LigneExemple[];
   tvaPct: number;
-  /** L'en-tête du papier : « Devis n° 2026-014 », et pour qui. */
-  titre?: string;
-  pour?: string;
+  titre: React.ReactNode;
+  etat?: React.ReactNode;
 }) {
   const somme = totaux({ lignes, tvaPct });
   return (
-    <div className="fil-feuille fil-devis">
-      {titre && (
-        <p className="fil-devis-tete">
-          {titre}
-          {pour && <span>{pour}</span>}
-        </p>
-      )}
-      <ul className="fil-lignes">
+    <div className="k-carte">
+      <p className="k-carte-tete">
+        <b>{titre}</b>
+        {etat}
+      </p>
+      <ul className="k-lignes">
         {lignes.map((l) => (
           <li key={l.designation}>
             <span>
@@ -45,7 +42,7 @@ export function DevisExemple({
           </li>
         ))}
       </ul>
-      <dl className="fil-totaux">
+      <dl className="k-totaux">
         <div>
           <dt>Total HT</dt>
           <dd>{euros(somme.ht)}</dd>
@@ -54,7 +51,7 @@ export function DevisExemple({
           <dt>TVA {String(tvaPct).replace(".", ",")}&nbsp;%</dt>
           <dd>{euros(somme.tva)}</dd>
         </div>
-        <div className="ttc">
+        <div>
           <dt>Total TTC</dt>
           <dd>{euros(somme.ttc)}</dd>
         </div>

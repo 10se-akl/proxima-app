@@ -49,9 +49,8 @@ export function IndiceDefilement() {
         window.scrollBy({ top: Math.round(window.innerHeight * 0.6), behavior: reduit ? "auto" : "smooth" });
       }}
       aria-label="Voir la suite plus bas"
-      // Design v3 (24/10) : une flèche discrète (surface, ombre douce, gris
-      // lisible), immobile — plus de pastille encre qui rebondit en boucle.
-      className="indice-defilement fixed left-1/2 z-30 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-full bg-white text-nuit ring-[2.5px] ring-nuit active:brightness-90 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:hidden [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+0.75rem)]"
+      // Une flèche discrète, à droite pour ne pas couvrir le milieu d'une ligne.
+      className="fixed right-3 z-30 grid h-12 w-12 place-items-center rounded-full border border-gris-clair bg-surface text-steel shadow-carte active:bg-paper motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lien sm:hidden [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+0.75rem)]"
     >
       <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />

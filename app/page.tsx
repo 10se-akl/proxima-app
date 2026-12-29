@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import { PROMESSE, RESUME } from "@/lib/site";
-import { Accueil } from "@/components/marketing/calme/Accueil";
+import { Accueil } from "@/components/marketing/site/Accueil";
 
 // ============================================================
 // Refonte navigation (Module 16, voir supabase/schema.sql) : Axel veut que

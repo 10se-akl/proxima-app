@@ -1,10 +1,10 @@
-import { fr } from "@/components/marketing/fil/fr";
+import { fr } from "@/components/marketing/site/fr";
 import type { Metadata } from "next";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "@/components/marketing/site/Lien";
 import { notFound } from "next/navigation";
-import { INSCRIPTION, PageFil, Plan, Questions, Scene, TitrePage } from "@/components/marketing/fil/Fil";
+import { INSCRIPTION, Liste, Page, Points, Questions, Section, Tete } from "@/components/marketing/site/Page";
 import { CONTENUS_METIERS } from "@/components/marketing/metiers/contenusMetiers";
-import { DevisExemple } from "@/components/marketing/fil/DevisExemple";
+import { DevisExemple } from "@/components/marketing/site/DevisExemple";
 import { EXEMPLES_METIERS } from "@/components/marketing/metiers/exemplesMetiers";
 import { MESSAGES_METIERS } from "@/components/marketing/metiers/messagesMetiers";
 import { METIERS_VITRINE } from "@/components/marketing/vitrine/metiers/donnees";
@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/site";
 // répondre aux questions qu'un artisan pose à Google ou à un assistant IA
 // (« quel logiciel de devis pour un électricien ? ») :
 //   1. la question en titre, et la scène — une heure, un lieu, un geste ;
-//   2. un chantier type en conversation (« Le fil », 28/12/2026) : le
+//   2. un chantier type en cartes : le
 //      message du client, la note dictée, les questions posées avant de
 //      chiffrer (celles de l'application), le devis d'exemple ;
 //   3. trois choses qui changent pour ce métier ;
@@ -61,11 +61,6 @@ function pluriel(nom: string) {
   return nom.includes(" de ") ? nom.replace(" de ", "s de ") : `${nom}s`;
 }
 
-/** « Il est 20h05. Vous sortez… » → l'heure, puis la scène. */
-function heureEtScene(scene: string): [string, string] {
-  const fin = scene.indexOf(". ");
-  return [scene.slice(0, fin + 1), scene.slice(fin + 2)];
-}
 
 export default function PageMetier({ params }: { params: { slug: string } }) {
   const fiche = FICHE_PAR_SLUG[params.slug];
@@ -78,10 +73,10 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
   const chemin = `/metiers/${fiche.slug}`;
   const proches = (contenu?.proches ?? []).map((s) => FICHE_PAR_SLUG[s]).filter(Boolean);
 
-  const [heure, scene] = contenu ? heureEtScene(contenu.scene) : ["", ""];
+  const scene = contenu?.scene ?? "";
 
   return (
-    <PageFil>
+    <Page>
       <JsonLd
         donnees={filAriane([
           { nom: "Accueil", chemin: "/" },
@@ -108,108 +103,85 @@ export default function PageMetier({ params }: { params: { slug: string } }) {
           />
         </>
       )}
-      <TitrePage
-        question={`Compyo pour ${fiche.article} ${minuscule},|ça donne quoi ?`}
+      <Tete
+        titre={`Compyo pour ${fiche.article} ${minuscule}`}
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Métiers", href: "/metiers" }, { nom: fiche.nom }]}
+        texte={
+          contenu
+            ? scene
+            : `La page dédiée aux ${minuscule}s est en cours d’écriture. En attendant, voici ce que Compyo demande avant de chiffrer un chantier de ${minuscule}, et à quoi ressemble le devis qui en sort.`
+        }
       >
-        <p className="fil-accroche">
-          {contenu
-            ? fr(scene)
-            : `La page dédiée aux ${minuscule}s est en cours d’écriture. En attendant, voici ce que Compyo demande avant de chiffrer un chantier de ${minuscule}, et à quoi ressemble le devis qui en sort.`}
-        </p>
-        <div className="fil-aller">
-          <Link href={INSCRIPTION} className="fil-bouton">
+        <div className="k-actions">
+          <Link href={INSCRIPTION} className="k-bouton">
             Essayer gratuitement
           </Link>
-          <span className="fil-petit">Sans carte bancaire.</span>
         </div>
-      </TitrePage>
+        <p className="k-aide">Gratuit pendant la bêta, sans carte bancaire.</p>
+      </Tete>
 
-      <Scene quand={heure || "Un exemple"}>
-        <div className={vitrine ? "fil-duo inverse" : "fil-pile"}>
-          <Plan de="client">
-            <div className="fil-dans">
-              <span className="fil-qui">Un client</span>
-              <p className="fil-grand">{fr(MESSAGES_METIERS[fiche.id])}</p>
-            </div>
-          </Plan>
-          {vitrine && (
-            <Plan de="note">
-              <div className="fil-dans">
-                <span className="fil-qui">Sur place, vous dictez</span>
-                <p className="fil-moyen">«&nbsp;{fr(vitrine.dictee)}&nbsp;»</p>
+      <Section
+        titre="Un chantier, du message au devis"
+        id="exemple"
+        pleine
+        intro="Le client écrit, vous dictez sur place, le devis est préparé avec vos prix. Vous relisez, vous envoyez."
+      >
+        <div className="k-chantier">
+          <div className="k-pile">
+            <div className="k-carte">
+              <div className="k-bloc">
+                <p className="k-qui">Un client</p>
+                <p>{fr(MESSAGES_METIERS[fiche.id])}</p>
               </div>
-            </Plan>
+              {vitrine && (
+                <div className="k-bloc">
+                  <p className="k-qui">Sur place, vous dictez</p>
+                  <p>«&nbsp;{fr(vitrine.dictee)}&nbsp;»</p>
+                </div>
+              )}
+            </div>
+            {exemple && (
+              <div>
+                <h3 className="k-petit-titre">Avant de chiffrer, Compyo vous rappelle de vérifier</h3>
+                <Liste points={exemple.checklist} />
+              </div>
+            )}
+          </div>
+          {exemple && (
+            <div>
+              <DevisExemple titre={fr(exemple.chantier)} lignes={exemple.lignes} tvaPct={exemple.tvaPct} />
+              <p className="k-aide">Un exemple, pas un tarif&nbsp;: dans Compyo, vous réglez vos prix.</p>
+            </div>
           )}
         </div>
-        {exemple && (
-          <div className="fil-duo egal">
-            <Plan de="compyo">
-              <div className="fil-dans" style={{ alignContent: "start" }}>
-                <h2 className="fil-grand">Avant de chiffrer, Compyo vous rappelle de vérifier&nbsp;:</h2>
-                <ul className="fil-liste fil-lire">
-                  {exemple.checklist.map((question) => (
-                    <li key={question}>{fr(question)}</li>
-                  ))}
-                </ul>
-              </div>
-            </Plan>
-            <Plan de="compyo">
-              <div className="fil-dans" style={{ alignContent: "start" }}>
-                <h2 className="fil-grand">Le devis est préparé. Les&nbsp;prix, ce sont les vôtres.</h2>
-                <DevisExemple titre="Devis" pour={fr(exemple.chantier)} lignes={exemple.lignes} tvaPct={exemple.tvaPct} />
-                <p>Un exemple, pas un tarif&nbsp;: dans Compyo, vous réglez vos prix.</p>
-              </div>
-            </Plan>
-          </div>
-        )}
-        <Plan de="vous">
-          <h2 className="fil-geant">Vous relisez. Vous envoyez.</h2>
-        </Plan>
-      </Scene>
+      </Section>
 
       {contenu && (
-        <section className="fil-section" aria-labelledby="titre-change">
-          <h2 id="titre-change" className="fil-h2" style={{ paddingInline: "var(--fil-px)" }}>
-            Ce que ça change
-          </h2>
-          <div className="fil-grille trois">
-            {contenu.points.map((point) => (
-              <div key={point.titre}>
-                <h3>{fr(point.titre)}</h3>
-                <p>{fr(point.texte)}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Section titre="Ce que ça change" id="change">
+          <Points liste={contenu.points} />
+        </Section>
       )}
 
       {contenu && (
-        <section className="fil-scene" aria-labelledby="titre-faq">
-          <h2 id="titre-faq" className="fil-moment" style={{ marginTop: 0 }}>
-            À vous de demander
-          </h2>
+        <Section titre="Vos questions" id="questions">
           <Questions liste={contenu.faq} />
-        </section>
+        </Section>
       )}
 
       {proches.length > 0 && (
-        <section className="fil-section fil-cadre" aria-labelledby="titre-proches">
-          <h2 id="titre-proches" className="fil-h2">
-            Vous faites aussi autre chose&nbsp;?
-          </h2>
-          <p className="fil-puces" style={{ marginTop: 16 }}>
+        <Section titre="Vous faites aussi autre chose ?" id="proches">
+          <ul className="k-metiers">
             {proches.map((p) => (
-              <Link key={p.slug} href={`/metiers/${p.slug}`} className="fil-puce">
-                {p.nom}
-              </Link>
+              <li key={p.slug}>
+                <Link href={`/metiers/${p.slug}`}>{p.nom}</Link>
+              </li>
             ))}
-            <Link href="/metiers" className="fil-puce">
-              Tous les métiers
-            </Link>
-          </p>
-        </section>
+            <li>
+              <Link href="/metiers">Tous les métiers</Link>
+            </li>
+          </ul>
+        </Section>
       )}
-    </PageFil>
+    </Page>
   );
 }

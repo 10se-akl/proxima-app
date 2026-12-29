@@ -2,7 +2,6 @@ import { EMAIL_CONTACT } from "@/lib/contact";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import "./calme.css";
 import { PROMESSE, RESUME, SITE_URL } from "@/lib/site";
 import { InstallPWA } from "@/components/pwa/InstallPWA";
 import { MiseAJourPWA } from "@/components/pwa/MiseAJourPWA";
@@ -91,10 +90,8 @@ export const metadata: Metadata = {
 // (next/font télécharge Inter au build : plus d'aller-retour vers Google
 // sur le chemin critique de l'appli, et un repli calibré qui évite le saut
 // du texte au chargement). Inter variable : toutes les graisses dans un
-// seul fichier. preload: false (28/12) : le site public a ses propres
-// polices (public/fonts/site/) et n'a pas à télécharger celle-ci ; dans
-// l'application, elle arrive dès que la feuille de style la demande.
-const inter = Inter({ subsets: ["latin"], variable: "--font-app", display: "swap", preload: false });
+// seul fichier. 30/12 : c'est aussi la police du site, donc préchargée.
+const inter = Inter({ subsets: ["latin"], variable: "--font-app", display: "swap" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -102,10 +99,10 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    // Design v3 : le fond de l'application (papier / nuit d'encre). Le
+    // Le fond de la page, clair ou sombre (app/globals.css). Le
     // script ci-dessous recale la balise sur le thème réellement affiché.
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#141B18" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F8FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1526" },
   ],
 };
 
@@ -298,15 +295,14 @@ export default function RootLayout({
             // « 0 » clair) : Gérard a le clair au soleil, le sombre le soir.
             // Le site vitrine garde son sombre par défaut. La couleur de la
             // barre d'état suit le thème réellement affiché.
-            // 02/11/2026 — le site public (tout sauf l'application, l'admin et
-            // le devis client) a ses propres couleurs (« Le fil », 28/12) : clair,
-            // sauf si on a choisi le sombre,
-            // marque « site-fil » (components/ThemeSite.tsx la suit ensuite).
-            __html: `try{var p=location.pathname,c=localStorage.getItem("compyo-mode-sombre"),a=p.indexOf("/dashboard")===0||p.indexOf("/devis/")===0,w=!(a||p.indexOf("/admin")===0||p.indexOf("/apercu")===0),s=w?c==="1":(c==="1"||(c!=="0"&&(!a||matchMedia("(prefers-color-scheme: dark)").matches)));if(w){document.documentElement.classList.add("site-fil")}if(s){document.documentElement.classList.add("dark")}if(a){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#141B18":"#FFFFFF")})}if(w){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#13181C":"#FFFFFF")})}}catch(e){}`,
+            // Le site public (tout sauf l'application, l'admin et le devis
+            // client) est clair, sauf si on a choisi le sombre. Il porte la
+            // marque « site » (components/ThemeSite.tsx la suit ensuite).
+            __html: `try{var p=location.pathname,c=localStorage.getItem("compyo-mode-sombre"),a=p.indexOf("/dashboard")===0||p.indexOf("/devis/")===0,w=!(a||p.indexOf("/admin")===0||p.indexOf("/apercu")===0),s=w?c==="1":(c==="1"||(c!=="0"&&(!a||matchMedia("(prefers-color-scheme: dark)").matches)));if(w){document.documentElement.classList.add("site")}if(s){document.documentElement.classList.add("dark")}document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",s?"#0D1526":"#F7F8FA")})}catch(e){}`,
           }}
         />
       </head>
-      <body className="bg-paper text-ink antialiased font-sans">
+      <body className="bg-paper text-ink antialiased">
         {children}
         {/* Trois briques PWA volontairement indépendantes du reste de
             l'app (voir components/pwa/) : chacune ne rend rien tant que

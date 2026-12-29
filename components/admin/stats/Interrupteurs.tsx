@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CLE_NE_PAS_MESURER } from "@/components/MesureAudience";
-import { BOUTON_CREUX, BOUTON_TEXTE_DISCRET, ERREUR, TITRE_CARTE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE_DISCRET, ERREUR, TITRE_CARTE } from "@/components/ui/recettes";
 
 // ============================================================
 // Les deux réglages de /admin/statistiques (22/09) — pour que les tests
@@ -87,13 +87,13 @@ export function InterrupteurAppareil() {
   return (
     <div>
       <p className={TITRE_CARTE}>{exclu ? "Cet appareil n'est pas compté." : "Cet appareil est compté."}</p>
-      <p className="mb-5 mt-1.5 text-[17px] leading-snug text-steel">
+      <p className="mb-5 mt-1.5 text-base leading-snug text-steel">
         Quand tu es connecté, tes visites sont déjà ignorées. Ce réglage couvre celles où tu ne l&apos;es pas, sur ce navigateur précisément.
       </p>
       <button
         type="button"
         onClick={basculer}
-        className={BOUTON_CREUX}
+        className={BOUTON_CLAIR}
       >
         {exclu ? "Compter à nouveau" : "Ne plus compter cet appareil"}
       </button>

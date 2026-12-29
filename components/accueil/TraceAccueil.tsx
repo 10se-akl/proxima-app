@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { IconeCoche } from "@/components/projet/icones";
 import { vibrer, vibrerEchec } from "@/lib/retour";
-import { BOUTON_CLAIR, BOUTON_TEXTE, CARTE } from "@/components/ui/calme";
+import { BOUTON_CLAIR, BOUTON_TEXTE, CARTE } from "@/components/ui/recettes";
 import { CLASSE_BLOC, CLASSE_LIGNES, LIGNES_MAX, Titre, VoirTout, aCouper } from "./BlocsCalmes";
 
 // ============================================================
@@ -221,7 +221,7 @@ export function FinCoche({ libelle, surFait, occupe, mot = false }: { libelle: s
       aria-label={`Fait : ${libelle}`}
       className="group grid h-12 w-12 shrink-0 place-items-center rounded-full disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lien"
     >
-      <span className="grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-steel text-transparent motion-safe:transition-colors group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes">
+      <span className="grid h-7 w-7 place-items-center rounded-full border border-steel text-transparent motion-safe:transition-colors group-active:border-gris-clair group-active:text-succes sm:group-hover:border-gris-clair sm:group-hover:text-succes">
         <IconeCoche className="h-4 w-4" />
       </span>
     </button>

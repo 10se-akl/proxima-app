@@ -16,7 +16,7 @@ import {
 } from "@/lib/messagesClient";
 import { Feuille } from "./Feuille";
 import { IconeChevron } from "./icones";
-import { BOUTON_CREUX, BOUTON_PLEIN, BOUTON_PLEIN_LARGE, CARTE, CHAMP, ERREUR, FOCUS, LIBELLE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_PLEIN_LARGE, CARTE, CHAMP, ERREUR, FOCUS, LIBELLE } from "@/components/ui/recettes";
 
 // ============================================================
 // « Message au client » (26/09 — « moins mais mieux », lot D).
@@ -185,8 +185,8 @@ export function FeuilleMessageClient({
               <div className="h-4 w-24 rounded-full bg-paper-warm" />
               <div className="mt-2 h-4 w-full rounded-full bg-paper-warm" />
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <div className="h-16 rounded-[24px] rounded-bl-[7px] bg-paper-warm" />
-                <div className="h-16 rounded-[24px] rounded-bl-[7px] bg-paper-warm" />
+                <div className="h-16 rounded-xl bg-paper-warm" />
+                <div className="h-16 rounded-xl bg-paper-warm" />
               </div>
             </div>
           ))}
@@ -209,7 +209,7 @@ export function FeuilleMessageClient({
           onClick={surEcrireAvecIA}
           className={`mt-3 flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left active:bg-ink/10 motion-safe:transition-colors sm:hover:bg-ink/5 ${CARTE} ${FOCUS}`}
         >
-          <span className="min-w-0 flex-1 text-[17px] font-semibold text-ink">Un message sur mesure</span>
+          <span className="min-w-0 flex-1 text-base font-semibold text-ink">Un message sur mesure</span>
           <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
         </button>
       )}
@@ -267,7 +267,7 @@ export function ContenuMessageClient({
         />
         {erreurNumero && <p className={ERREUR}>Numéro incomplet ou non enregistré.</p>}
         <button type="submit" disabled={enregistrement} className={`mt-4 ${BOUTON_PLEIN_LARGE}`}>
-          {enregistrement && <span aria-hidden className="h-3.5 w-3.5 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" />}
+          {enregistrement && <span aria-hidden className="h-3.5 w-3.5 rounded-full border border-current border-t-transparent motion-safe:animate-spin" />}
           Enregistrer
         </button>
       </form>
@@ -282,7 +282,7 @@ export function ContenuMessageClient({
     <ul className="flex flex-col gap-3">
       {suggestions.map((s, rang) => (
         <li key={s.cle} className={`${CARTE} p-4`}>
-          <p className="font-display text-[18px] font-bold text-steel">{LIBELLES[s.cle]}</p>
+          <p className="text-base font-semibold text-steel">{LIBELLES[s.cle]}</p>
           <p className="mt-1 text-base leading-relaxed text-ink">
             {/* À l'écran seulement : « 1 250,00 € » ne se coupe pas en fin de ligne. */}
             {premierePhrase(s.texte, s.cle === "decalage" && demande?.nouvelleDate ? 2 : 1).replace(/(\d) (?=\d{3}\b|€)/g, "$1\u00a0")}
@@ -300,7 +300,7 @@ export function ContenuMessageClient({
                 // autres sont en contour.
                 // Design v3 (24/10) : les autres en creux (un seul style de
                 // secondaire).
-                className={`${canal === "sms" && rang === 0 ? BOUTON_PLEIN : BOUTON_CREUX} w-full px-3`}
+                className={`${canal === "sms" && rang === 0 ? BOUTON_PLEIN : BOUTON_CLAIR} w-full px-3`}
               >
                 {canal === "sms" ? "SMS" : "WhatsApp"}
               </button>

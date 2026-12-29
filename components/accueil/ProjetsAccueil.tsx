@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IconeTelephone } from "@/components/projet/icones";
 import { numeroSms } from "@/lib/messagesClient";
-import { BOUTON_ICONE, BOUTON_TEXTE, OUVRE } from "@/components/ui/calme";
+import { BOUTON_ICONE, BOUTON_TEXTE, OUVRE } from "@/components/ui/recettes";
 import { CLASSE_BLOC, CLASSE_LIGNES, Titre } from "./BlocsCalmes";
 import { infoCourte, type ChantierAccueil } from "./ChantiersAccueil";
 

@@ -224,7 +224,7 @@ export function EtatEnvoiPhotos({ envoi, surVoir }: { envoi: EnvoiPhotos; surVoi
   return (
     <div aria-live="polite">
       {envoi.ajoutees > 0 && (
-        <div className="mt-2 flex min-h-12 items-center gap-3 rounded-[22px] rounded-br-[6px] bg-succes-fond pl-4 text-[17px] text-ink">
+        <div className="mt-2 flex min-h-12 items-center gap-3 rounded-xl bg-paper pl-4 text-base text-ink">
           <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
           <p className="line-clamp-2 min-w-0 flex-1 break-words py-1">
             {photos(envoi.ajoutees)} ajoutée{envoi.ajoutees > 1 ? "s" : ""}
@@ -239,7 +239,7 @@ export function EtatEnvoiPhotos({ envoi, surVoir }: { envoi: EnvoiPhotos; surVoi
       {envoi.erreur && (
         // Design v3 (24/10) : la teinte d'alerte opaque, « Réessayer » en
         // creux posé en surface (visible sur la teinte).
-        <div className="mt-2 flex min-h-14 items-center gap-3 rounded-[22px] rounded-bl-[6px] bg-signal-fond py-1 pl-4 pr-1 text-[17px]">
+        <div className="mt-2 flex min-h-14 items-center gap-3 rounded-xl bg-paper py-1 pl-4 pr-1 text-base">
           <p className="min-w-0 flex-1 font-semibold text-signal-fonce">{envoi.erreur}</p>
           {envoi.enAttente.length > 0 && (
             <button type="button" onClick={envoi.reessayer} className={`shrink-0 ${BOUTON_CREUX_SUR_TEINTE} px-4`}>
@@ -353,7 +353,7 @@ export function PhotosProjet({
           className={`${BOUTON_PLEIN_LARGE} cursor-pointer sm:w-auto ${envoi.envoi ? "pointer-events-none opacity-60" : ""}`}
         >
           {envoi.envoi && (
-            <span className="h-4 w-4 shrink-0 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
+            <span className="h-4 w-4 shrink-0 rounded-full border border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
           )}
           Prendre une photo
         </label>
@@ -379,7 +379,7 @@ export function PhotosProjet({
         chargement.
       */}
       {erreurUrls && chemins.length > 0 && (
-        <div className="mt-4 flex items-center gap-3 text-[17px]">
+        <div className="mt-4 flex items-center gap-3 text-base">
           <span className="min-w-0 flex-1 font-semibold text-signal-fonce">Photos pas chargées.</span>
           <button type="button" onClick={() => void chargerUrls()} className={`shrink-0 ${BOUTON_CONTOUR}`}>
             Réessayer
@@ -392,7 +392,7 @@ export function PhotosProjet({
         // vide d'une photo qui charge est immobile, en creux.
         <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {chemins.map((chemin) => (
-            <div key={chemin} className="relative aspect-square overflow-hidden rounded-[22px] bg-paper-warm">
+            <div key={chemin} className="relative aspect-square overflow-hidden rounded-xl bg-paper-warm">
               {urls[chemin] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={urls[chemin]} alt="Photo du projet" className="h-full w-full object-cover" />
@@ -411,7 +411,7 @@ export function PhotosProjet({
                 title="Supprimer"
                 aria-label="Supprimer cette photo"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-black/60 text-[15px] text-white group-focus-visible:ring-2 group-focus-visible:ring-white">✕</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-black/60 text-sm text-white group-focus-visible:ring-2 group-focus-visible:ring-white">✕</span>
               </button>
             </div>
           ))}

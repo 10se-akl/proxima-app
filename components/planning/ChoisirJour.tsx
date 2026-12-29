@@ -105,16 +105,16 @@ export function ChoisirJour({
                   setAutreOuvert(false);
                   surChoisir(cle);
                 }}
-                className={`flex h-full min-h-[4.75rem] w-full flex-col justify-center gap-1 rounded-[22px] rounded-bl-[6px] px-4 py-3 text-left motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
-                  choisi ? "sur-nuit bg-[#0e1512] dark:ring-2 dark:ring-inset dark:ring-white" : "bg-paper-warm active:bg-ink/10"
+                className={`flex h-full min-h-[4.75rem] w-full flex-col justify-center gap-1 rounded-xl px-4 py-3 text-left motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                  choisi ? "bg-[#0e1512] " : "bg-paper-warm active:bg-ink/10"
                 }`}
               >
-                <span className="font-display text-[21px] font-bold leading-none tracking-[-0.02em] text-ink">{libelleChoix(cle, aujourdhui)}</span>
-                <span className="line-clamp-2 text-[16px] leading-snug text-steel">
+                <span className="text-carte font-semibold text-ink">{libelleChoix(cle, aujourdhui)}</span>
+                <span className="line-clamp-2 text-sm leading-snug text-steel">
                   {pris === null ? (
                     <span aria-hidden className="block h-4 w-20 rounded-full bg-ink/10" />
                   ) : gene ? (
-                    <span className={`font-bold ${choisi ? "text-pret" : "text-signal-fonce"}`}>Heure déjà prise</span>
+                    <span className={`font-semibold ${choisi ? "text-ink" : "text-signal-fonce"}`}>Heure déjà prise</span>
                   ) : visibles.length === 0 ? (
                     "Rien de prévu"
                   ) : (
@@ -130,7 +130,7 @@ export function ChoisirJour({
             <button
               type="button"
               onClick={() => setAutreOuvert(true)}
-              className="flex h-full min-h-[4.75rem] w-full items-center rounded-[22px] rounded-bl-[6px] px-4 py-3 text-left font-display text-[19px] font-bold leading-tight text-ink ring-2 ring-inset ring-ink motion-safe:transition-colors active:bg-ink/10 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink"
+              className="flex h-full min-h-[4.75rem] w-full items-center rounded-xl px-4 py-3 text-left text-base font-semibold text-ink ring-2 ring-inset ring-gris-clair motion-safe:transition-colors active:bg-ink/10 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink"
             >
               Un autre jour…
             </button>

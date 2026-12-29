@@ -1,9 +1,9 @@
-import { fr } from "@/components/marketing/fil/fr";
+import { fr } from "@/components/marketing/site/fr";
 import type { Metadata } from "next";
 import { faqPage, metaPage } from "@/lib/seo";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "@/components/marketing/site/Lien";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Echange, Moment, PageFil, Plan, Questions, Scene, TitrePage } from "@/components/marketing/fil/Fil";
+import { Fiche, Ligne, Page, Questions, Section, Tete } from "@/components/marketing/site/Page";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
@@ -88,44 +88,51 @@ const CAS = [
 // Google ou à une IA. La FAQ balisée est visible, mot pour mot.
 export default function ComparatifPage() {
   return (
-    <PageFil>
+    <Page>
       <JsonLd donnees={faqPage(FAQ)} />
-      <TitrePage
-        question="Quelle est la meilleure|application pour un artisan|du bâtiment ?"
-        reponse="Ça dépend de ce qui|vous fait perdre du temps."
+      <Tete
+        titre="Quelle application choisir quand on est artisan du bâtiment ?"
+        texte="Ça dépend de ce qui vous fait perdre du temps."
       />
 
-      {CAS.map((cas) => (
-        <Echange key={cas.question} question={cas.question}>
-          <p>{fr(cas.reponse)}</p>
-        </Echange>
-      ))}
+      <Fiche>
+        {CAS.map((cas) => (
+          <Ligne key={cas.question} titre={cas.question}>
+            <p>{fr(cas.reponse)}</p>
+          </Ligne>
+        ))}
+      </Fiche>
 
-      <Scene quand="Chaque outil a un avantage, et une limite">
-        {OUTILS.map((o) => (
-          <Plan key={o.nom} de={o.nom === "Compyo" ? "compyo" : "client"}>
-            <div className="fil-outil-corps">
-              <h2 className="fil-grand">{o.nom}</h2>
+      <Section
+        titre="Chaque outil a un avantage, et une limite"
+        id="outils"
+        pleine
+        intro={
+          <>
+            Pour vous faire une idée précise&nbsp;: <Link href="/fonctionnalites">ce que fait Compyo, écran par écran</Link>.
+          </>
+        }
+      >
+        <div className="k-carte k-outils">
+          {OUTILS.map((o) => (
+            <div key={o.nom}>
+              <h3>{o.nom}</h3>
               <p>
                 <b>Pour</b>
                 {fr(o.pour)}
               </p>
               <p>
-                <b>Mais</b>
+                <b>Limite</b>
                 {fr(o.limite)}
               </p>
             </div>
-          </Plan>
-        ))}
-      </Scene>
-      <p style={{ padding: "26px var(--fil-px)" }}>
-        Pour vous faire une idée précise&nbsp;: <Link href="/fonctionnalites">ce que fait Compyo, écran par écran</Link>.
-      </p>
+          ))}
+        </div>
+      </Section>
 
-      <section className="fil-scene" aria-labelledby="titre-faq">
-        <Moment id="titre-faq">À vous de demander</Moment>
+      <Section titre="Vos questions" id="questions">
         <Questions liste={FAQ} />
-      </section>
-    </PageFil>
+      </Section>
+    </Page>
   );
 }

@@ -8,13 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { getOrganisationId } from "@/lib/organisation";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { Button } from "@/components/ui/Button";
-import {
-  BOUTON_TEXTE,
-  ERREUR,
-  PANNEAU_NUIT,
-  SECONDAIRE,
-  TITRE_ECRAN,
-} from "@/components/ui/recettes";
+import { BOUTON_TEXTE, ERREUR, CARTE_PLEINE, SECONDAIRE, TITRE_ECRAN } from "@/components/ui/recettes";
 import { heure as ecrireHeure, heureLue } from "@/lib/heure";
 
 type RdvPropose = { date: string; heure: string };
@@ -183,10 +177,10 @@ export function ConfirmationRdv({ projetId, nomClient, rdv }: Props) {
   return (
     <div className={CLASSE_PAGE_ETROITE}>
       <h1 className={TITRE_ECRAN}>Projet créé</h1>
-      <section className={`mt-6 ${PANNEAU_NUIT}`}>
-        <p className="font-display text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-[1] tracking-[-0.035em] [text-wrap:balance]">
-          {nomClient} propose le <span className="text-pret">{dateFormatee}</span> à{" "}
-          <span className="tabular-nums text-pret">{heureLue(rdv.heure)}</span>.
+      <section className={`mt-6 ${CARTE_PLEINE}`}>
+        <p className="text-section font-semibold [text-wrap:balance]">
+          {nomClient} propose le <span className="text-ink">{dateFormatee}</span> à{" "}
+          <span className="tabular-nums text-ink">{heureLue(rdv.heure)}</span>.
         </p>
         <p className={`mt-4 ${SECONDAIRE}`}>Ce créneau vous convient ?</p>
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">

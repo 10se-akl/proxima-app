@@ -6,7 +6,7 @@ import { lireMembership } from "@/lib/organisation";
 import { Field } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Feuille } from "@/components/projet/Feuille";
-import { BOUTON_ALERTE, BOUTON_CREUX, BOUTON_TEXTE, ERREUR, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_ALERTE, BOUTON_CLAIR, BOUTON_TEXTE, ERREUR, SECONDAIRE } from "@/components/ui/recettes";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { lienPartageWhatsApp, messageInvitationEquipe } from "@/lib/messagesClient";
 
@@ -237,7 +237,7 @@ export function EquipeSection() {
   if (chargement) {
     return (
       // Design v3 (24/10) : les lignes de membres, vidées.
-      <div aria-busy="true" aria-label="Chargement de l'équipe" className="flex flex-col divide-y-[3px] divide-paper">
+      <div aria-busy="true" aria-label="Chargement de l'équipe" className="flex flex-col divide-y divide-gris-clair">
         {[0, 1].map((i) => (
           <div key={i} className="flex min-h-16 flex-col justify-center gap-2 py-2">
             <Skeleton className="h-4 w-40 rounded-full" />
@@ -252,7 +252,7 @@ export function EquipeSection() {
     return (
       <div className="flex flex-col items-start gap-3">
         <p className={CLASSE_ALERTE}>L&apos;équipe n&apos;a pas pu être chargée.</p>
-        <button type="button" onClick={charger} className={BOUTON_CREUX}>
+        <button type="button" onClick={charger} className={BOUTON_CLAIR}>
           Réessayer
         </button>
       </div>
@@ -264,11 +264,11 @@ export function EquipeSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      <ul className="divide-y-[3px] divide-paper" aria-label="Équipe">
+      <ul className="divide-y divide-gris-clair" aria-label="Équipe">
         {membres.map((m) => (
           <li key={m.userId} className="flex min-h-[5rem] items-center gap-3 py-3">
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words font-display text-[21px] font-bold leading-tight text-ink">
+              <p className="line-clamp-2 break-words text-carte font-semibold text-ink">
                 {m.nom}
                 {m.estMoi ? ", vous" : ""}
               </p>
@@ -291,7 +291,7 @@ export function EquipeSection() {
         {invitations.map((i) => (
           <li key={i.id} className="flex min-h-[5rem] flex-wrap items-center gap-x-3 gap-y-1 py-3">
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words font-display text-[21px] font-bold leading-tight text-ink">
+              <p className="line-clamp-2 break-words text-carte font-semibold text-ink">
                 {premierMot(i.prenom)}, {i.expiree ? "invitation expirée" : "en attente"}
               </p>
               <p className={`truncate ${SECONDAIRE}`}>{i.email}</p>
@@ -318,7 +318,7 @@ export function EquipeSection() {
             )}
             <div aria-live="polite" className="w-full empty:hidden">
               {retourInvitation?.id === i.id && (
-                <p className={retourInvitation.erreur ? CLASSE_ALERTE : "font-display text-[18px] font-bold text-succes"}>{retourInvitation.texte}</p>
+                <p className={retourInvitation.erreur ? CLASSE_ALERTE : "text-base font-semibold text-succes"}>{retourInvitation.texte}</p>
               )}
             </div>
           </li>
@@ -327,7 +327,7 @@ export function EquipeSection() {
 
       {peutGerer && (
         <form onSubmit={inviter} className="flex flex-col gap-4 border-t-[3px] border-paper pt-7">
-          <h3 className="font-display text-[21px] font-bold leading-tight text-ink">Inviter quelqu&apos;un</h3>
+          <h3 className="text-carte font-semibold text-ink">Inviter quelqu&apos;un</h3>
           <Field
             label="Prénom et nom"
             required

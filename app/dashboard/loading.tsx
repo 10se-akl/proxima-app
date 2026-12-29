@@ -1,21 +1,21 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Skeleton } from "@/components/ui/Skeleton";
-import { CARTE, GROUPE } from "@/components/ui/calme";
+import { Skeleton, SquelettePage } from "@/components/ui/Skeleton";
+import { CARTE, GROUPE, PAGE } from "@/components/ui/recettes";
 
 // La forme de l'accueil, vidée. Ce squelette sert aussi aux écrans qui n'ont
-// pas le leur (le guide, les notes, les paramètres…) : eux gardent celui du
-// « fil » tant que le style calme n'est posé que sur « Aujourd'hui ».
+// pas le leur (le guide, les notes, les paramètres…) : un titre, puis des
+// lignes.
 export default function ChargementAccueil() {
-  return usePathname() === "/dashboard" ? <AccueilVide /> : <EcranVide />;
+  return usePathname() === "/dashboard" ? <AccueilVide /> : <SquelettePage />;
 }
 
-/** « Aujourd'hui » (style calme, 29/12/2026) : le titre, la carte du geste
- *  principal, puis une liste. Même grille que VueAccueil. */
+/** « Aujourd'hui » : le titre, la carte du geste principal, puis une liste.
+ *  Même grille que VueAccueil. */
 function AccueilVide() {
   return (
-    <div data-calme className="mx-auto w-full max-w-[72rem] px-4 pb-16 pt-2 sm:px-8 sm:pt-6" aria-busy="true" aria-label="Chargement">
+    <div className={PAGE} aria-busy="true" aria-label="Chargement">
       <div className="flex flex-col gap-6 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-8">
         <Skeleton className="h-12 w-full rounded-[10px] lg:max-w-sm" />
         <div>
@@ -36,18 +36,6 @@ function AccueilVide() {
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-/** 29/12 (« Le fil ») : un grand panneau, puis des bulles. */
-function EcranVide() {
-  return (
-    <div className="flex flex-col gap-2 px-2 pb-10 sm:p-2 sm:pb-12" aria-busy="true" aria-label="Chargement">
-      <Skeleton className="h-[19rem] rounded-[34px] rounded-bl-[8px] sm:h-[22rem] sm:rounded-[44px] sm:rounded-bl-[8px]" />
-      {Array.from({ length: 3 }, (_, i) => (
-        <Skeleton key={i} className="h-24 rounded-[26px] rounded-bl-[7px]" />
-      ))}
     </div>
   );
 }

@@ -57,7 +57,7 @@ export function TracePlanifie({ texte }: { texte: string | null }) {
   return (
     <div aria-live="polite">
       {texte && (
-        <p className="sur-vous mb-2 mt-2 flex min-h-12 items-center gap-3 rounded-[26px] rounded-br-[7px] bg-envoi px-5 py-3.5 font-display text-[19px] font-bold leading-snug text-white">
+        <p className="mb-2 mt-2 flex min-h-12 items-center gap-3 rounded-xl border border-gris-clair bg-surface px-5 py-3.5 text-base font-semibold leading-snug text-ink">
           <IconeCoche aria-hidden className="h-6 w-6 shrink-0" />
           <span className="min-w-0">{texte}</span>
         </p>
@@ -192,7 +192,7 @@ export function FeuillePlanifier({
   return (
     <Feuille ouverte={!!projet} titre="Quand ?" surFermer={surFermer}>
       <div className="flex flex-col gap-3">
-        <p className="font-display text-[24px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{projet?.nom_client}</p>
+        <p className="text-section font-semibold text-ink">{projet?.nom_client}</p>
 
         <ChoisirJour
           jour={jour}
@@ -252,7 +252,7 @@ export function FeuillePlanifier({
         {/* « Planifier » reste sous le pouce même si la liste des jours fait
             défiler la feuille (360 × 640). */}
         <div className="sticky bottom-[calc(-1.25rem_-_env(safe-area-inset-bottom))] -mx-5 -mb-[calc(1.25rem_+_env(safe-area-inset-bottom))] bg-paper px-5 pt-3 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">
-          <p aria-live="polite" className="min-h-5 text-base font-bold text-signal-fonce">
+          <p aria-live="polite" className="min-h-5 text-base font-semibold text-signal-fonce">
             {erreur}
           </p>
           <button

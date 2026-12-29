@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BOUTON_CLAIR, BOUTON_TEXTE, GROUPE, OUVRE, TITRE_SECTION } from "@/components/ui/calme";
+import { BOUTON_CLAIR, BOUTON_TEXTE, GROUPE, OUVRE, TITRE_SECTION } from "@/components/ui/recettes";
 
 // ============================================================
 // Les briques d'« Aujourd'hui » au style calme (29/12/2026).
@@ -22,7 +22,7 @@ export function Titre({ titre, nombre, children }: { titre: string; nombre?: num
     <div className="flex min-h-12 items-center justify-between gap-3">
       <h2 className={TITRE_SECTION}>
         {titre}
-        {nombre !== undefined && <span className="ml-2 text-base font-medium tabular-nums tracking-normal text-steel">{nombre}</span>}
+        {nombre !== undefined && <span className="ml-2 text-base font-medium tabular-nums text-steel">{nombre}</span>}
       </h2>
       {children}
     </div>

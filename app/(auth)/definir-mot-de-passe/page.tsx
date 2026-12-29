@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { sessionDepuisLien } from "@/lib/auth/sessionDepuisLien";
 import { Field } from "@/components/ui/Input";
-import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
+import { CadreCompte } from "@/components/marketing/site/CadreCompte";
 import type { EtatRejoindre } from "@/lib/equipe/types";
 
 // Module 43 (21/09) — cette page sert désormais à deux choses : le lien
@@ -137,16 +137,16 @@ export default function DefinirMotDePassePage() {
             onChange={(e) => setMotDePasse(e.target.value)}
           />
           {erreur && (
-            <p className="font-semibold text-signal" role="alert">
+            <p className="text-base font-medium text-signal-fonce" role="alert">
               {erreur}
             </p>
           )}
-          <button type="submit" disabled={chargement} className="fil-bouton w-full">
+          <button type="submit" disabled={chargement} className="k-bouton w-full">
             {chargement ? "Un instant…" : invitation ? "Rejoindre l’équipe" : "Accéder à mon espace"}
           </button>
         </form>
       ) : erreur ? (
-        <p className="font-semibold text-signal" role="alert">
+        <p className="text-base font-medium text-signal-fonce" role="alert">
           {erreur}
         </p>
       ) : (

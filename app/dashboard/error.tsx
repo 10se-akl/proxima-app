@@ -27,7 +27,7 @@ export default function ErreurTableauDeBord({
       <EtatErreur message="Cet écran ne s'est pas chargé." onReessayer={reset} />
       {/* 04/10 — le repère de l'erreur, à envoyer au support : il retrouve
           la trace exacte dans les journaux Vercel. */}
-      {error.digest && <p className="mt-3 px-2 text-[16px] text-steel">Code : {error.digest}</p>}
+      {error.digest && <p className="mt-3 px-2 text-sm text-steel">Code : {error.digest}</p>}
     </div>
   );
 }

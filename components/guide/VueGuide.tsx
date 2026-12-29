@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { SECTIONS, lireCapture } from "@/lib/guide/contenu";
-import { fr } from "@/components/marketing/fil/fr";
+import { fr } from "@/components/marketing/site/fr";
 import { CaptureAnnotee } from "./CaptureAnnotee";
 import { BoutonRevoirTuto } from "./BoutonRevoirTuto";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX_LARGE, BOUTON_TEXTE, FOCUS, PANNEAU_CLIENT, PANNEAU_NUIT, PANNEAU_PRET } from "@/components/ui/recettes";
+import { BOUTON_CLAIR_LARGE, BOUTON_TEXTE, FOCUS, CARTE_PLEINE } from "@/components/ui/recettes";
 
 // ============================================================
 // Le guide (27/09) — « comment l'utiliser, avec des flèches, des images »
@@ -41,12 +41,12 @@ export function VueGuide() {
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className={`panneau-lien flex h-full items-center gap-5 sm:min-h-[15rem] sm:flex-col sm:items-start sm:justify-between ${i === 0 ? PANNEAU_PRET : PANNEAU_CLIENT} ${FOCUS}`}
+                className={`flex h-full items-center gap-5 sm:min-h-[15rem] sm:flex-col sm:items-start sm:justify-between ${i === 0 ? CARTE_PLEINE : CARTE_PLEINE} ${FOCUS}`}
               >
-                <span className="min-w-[2.6rem] shrink-0 font-display text-[60px] font-extrabold leading-[0.8] tracking-[-0.06em] tabular-nums sm:text-[92px]">{i + 1}</span>
+                <span className="min-w-[2.6rem] shrink-0 text-titre font-semibold tabular-nums">{i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block font-display text-[23px] font-extrabold leading-[1.02] tracking-[-0.025em] sm:text-[27px]">{fr(s.titre)}</span>
-                  <span className="mt-1 block text-[16px] leading-snug text-steel">{fr(s.resume)}</span>
+                  <span className="block text-carte font-semibold">{fr(s.titre)}</span>
+                  <span className="mt-1 block text-sm leading-snug text-steel">{fr(s.resume)}</span>
                 </span>
               </a>
             </li>
@@ -56,14 +56,14 @@ export function VueGuide() {
 
       {SECTIONS.map((s, i) => (
         <section key={s.id} id={s.id} aria-labelledby={`titre-${s.id}`} className="-mx-1 mt-14 scroll-mt-2 sm:mx-0">
-          <header className={PANNEAU_NUIT}>
-            <p className="font-display text-[19px] font-bold">
+          <header className={CARTE_PLEINE}>
+            <p className="text-base font-semibold">
               {i + 1} sur {SECTIONS.length}
             </p>
-            <h2 id={`titre-${s.id}`} className="mt-6 font-display text-[clamp(2.5rem,12vw,5.5rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]">
+            <h2 id={`titre-${s.id}`} className="mt-6 text-titre font-semibold [text-wrap:balance]">
               {s.titre}
             </h2>
-            <p className="mt-3 text-[19px] leading-snug text-steel">{fr(s.resume)}</p>
+            <p className="mt-3 text-base leading-snug text-steel">{fr(s.resume)}</p>
           </header>
 
           <ol className="mt-2 flex flex-col gap-2">
@@ -71,12 +71,12 @@ export function VueGuide() {
               const telephone = e.capture ? lireCapture(e.capture, "telephone") : null;
               const ordinateur = e.capture ? lireCapture(e.capture, "ordinateur") : null;
               return (
-                <li key={j} className={`sur-client grid items-center gap-6 rounded-[28px] rounded-bl-[8px] bg-client p-5 text-ink sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-8 ${ordinateur ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-10" : ""}`}>
+                <li key={j} className={`grid items-center gap-6 rounded-xl border border-gris-clair bg-surface p-5 text-ink sm:rounded-xl sm:p-8 ${ordinateur ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-10" : ""}`}>
                   <div className={`flex items-start gap-4 ${ordinateur ? "lg:flex-col" : ""}`}>
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink font-display text-[24px] font-extrabold tabular-nums text-paper">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-section font-semibold tabular-nums text-paper">
                       {j + 1}
                     </span>
-                    <p className="pt-1.5 font-display text-[22px] font-bold leading-[1.18] lg:pt-0 lg:text-[27px]">
+                    <p className="pt-1.5 text-carte font-semibold lg:pt-0">
                       <span className={e.texteOrdinateur ? "sm:hidden" : undefined}>{fr(e.texte)}</span>
                       {e.texteOrdinateur && <span className="hidden sm:inline">{fr(e.texteOrdinateur)}</span>}
                     </p>
@@ -97,15 +97,15 @@ export function VueGuide() {
           </ol>
 
           {s.astuce && (
-            <p className="sur-pret mt-2 rounded-[28px] rounded-bl-[8px] bg-pret px-6 py-5 text-[18px] leading-snug text-ink">
-              <span className="font-display font-bold">Astuce · </span>
+            <p className="mt-2 rounded-xl border border-gris-clair bg-surface px-6 py-5 text-base leading-snug text-ink">
+              <span className="font-semibold">Astuce · </span>
               {fr(s.astuce)}
             </p>
           )}
           {s.lien && (
             <Link
               href={s.lien.href}
-              className={`mt-3 ${BOUTON_CREUX_LARGE}`}
+              className={`mt-3 ${BOUTON_CLAIR_LARGE}`}
             >
               {s.lien.libelle}
             </Link>

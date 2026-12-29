@@ -62,7 +62,7 @@ export function Visionneuse({
       <div className="flex items-center justify-between px-4 py-3 [padding-top:calc(0.75rem+env(safe-area-inset-top))]">
         {/* Design v3 (24/10) : le compteur en blanc plein (pas de blanc
             estompé), chiffres alignés. */}
-        <p className="font-display text-[20px] font-bold tabular-nums text-white">
+        <p className="text-carte font-semibold tabular-nums text-white">
           {index + 1} / {chemins.length}
         </p>
         <button
@@ -78,10 +78,10 @@ export function Visionneuse({
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 pb-6">
         {url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt={`Photo ${index + 1} du projet`} className="max-h-full max-w-full select-none rounded-[24px] object-contain" draggable={false} />
+          <img src={url} alt={`Photo ${index + 1} du projet`} className="max-h-full max-w-full select-none rounded-xl object-contain" draggable={false} />
         ) : (
           // 08/10 — une roue, pas un mot (règle 11).
-          <span role="status" aria-label="Chargement" className="h-8 w-8 rounded-full border-2 border-white/60 border-t-transparent motion-safe:animate-spin" />
+          <span role="status" aria-label="Chargement" className="h-8 w-8 rounded-full border border-white/60 border-t-transparent motion-safe:animate-spin" />
         )}
         {chemins.length > 1 && (
           <>

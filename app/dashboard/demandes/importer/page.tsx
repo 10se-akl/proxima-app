@@ -1,6 +1,6 @@
 "use client";
 
-import { CLASSE_PAGE } from "@/components/ui/EnTetePage";
+import { PAGE_ETROITE } from "@/components/ui/recettes";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CeQueCompyoPrepare } from "@/components/projet/CeQueCompyoPrepare";
@@ -13,13 +13,7 @@ import {
 import type { BrouillonProjet } from "@/types";
 import { extraireTelephone } from "@/lib/clients/extraireTelephone";
 import { IconeEtincelle } from "@/components/projet/icones";
-import {
-  BOUTON_CREUX_LARGE,
-  BOUTON_PLEIN_LARGE,
-  CHAMP,
-  ERREUR,
-  PANNEAU_CLIENT,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR_LARGE, BOUTON_PLEIN_LARGE, CHAMP, ERREUR, CARTE_PLEINE } from "@/components/ui/recettes";
 
 // 13/10 — si l'IA échoue (indisponible, quota, délai), « Coller un
 // message » ne s'arrête plus sur « L'analyse a échoué » : la relecture
@@ -246,7 +240,7 @@ export default function ImporterMessagePage() {
   // silencieux (même composant que le parcours de partage Android).
   if (correspondances.length > 0) {
     return (
-      <div className={CLASSE_PAGE}>
+      <div className={PAGE_ETROITE}>
         <CorrespondanceProjetExistant
           correspondances={correspondances}
           onChoisir={ajouterAuProjet}
@@ -261,7 +255,7 @@ export default function ImporterMessagePage() {
 
   if (brouillon) {
     return (
-      <div className={CLASSE_PAGE}>
+      <div className={PAGE_ETROITE}>
         <BrouillonProjetForm
           brouillon={brouillon}
           onValider={creerProjet}
@@ -277,10 +271,10 @@ export default function ImporterMessagePage() {
   // bouton : l'étincelle, « avec l'IA », et la relecture.
   return (
     <div className="grid gap-2 px-2 pb-6 pt-1 sm:p-2 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-      <form onSubmit={handleSubmit} className={`arrive flex flex-col gap-4 ${PANNEAU_CLIENT}`}>
+      <form onSubmit={handleSubmit} className={`flex flex-col gap-4 ${CARTE_PLEINE}`}>
         <div>
-          <h1 className="font-display text-[clamp(2.75rem,12.5vw,5.25rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]">Coller un message</h1>
-          <p className="mt-3 text-[18px] leading-snug text-steel">Le message du client, tel quel.</p>
+          <h1 className="text-titre font-semibold [text-wrap:balance]">Coller un message</h1>
+          <p className="mt-3 text-base leading-snug text-steel">Le message du client, tel quel.</p>
         </div>
         <textarea
           required
@@ -289,7 +283,7 @@ export default function ImporterMessagePage() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-label="Message du client"
-          className={`${CHAMP} min-h-[15rem] flex-1 resize-none !rounded-[26px] !rounded-bl-[7px] !px-5 py-4 text-[19px] leading-relaxed`}
+          className={`${CHAMP} min-h-[15rem] flex-1 resize-none !rounded-xl !px-5 py-4 text-base leading-relaxed`}
         />
         {/* 27/09 — Un appui pour coller le message copié : avec des gants,
             l'appui long dans un champ puis « Coller » est un vrai effort.
@@ -306,7 +300,7 @@ export default function ImporterMessagePage() {
                 // Accès refusé : on colle à la main dans le champ.
               }
             }}
-            className={BOUTON_CREUX_LARGE}
+            className={BOUTON_CLAIR_LARGE}
           >
             Coller le message copié
           </button>
@@ -323,7 +317,7 @@ export default function ImporterMessagePage() {
                 : "Préparer le projet"}
           </button>
         </div>
-        <p className="flex items-center gap-1.5 text-[17px] leading-snug text-steel">
+        <p className="flex items-center gap-1.5 text-base leading-snug text-steel">
           <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
           Préparé avec l&apos;IA. Vous relisez avant de créer.
         </p>

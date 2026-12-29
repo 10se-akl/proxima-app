@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type PointerEvent as EvenementPointeur, type 
 import { createPortal } from "react-dom";
 import { IconeFermer } from "./icones";
 import { annoncerNavigation, protegerFeuilleDuRetour } from "@/lib/retourFeuilles";
+import { BOUTON_ICONE, TITRE_CARTE } from "@/components/ui/recettes";
 
 // ============================================================
 // Une « feuille » (24/09) : ce qui s'ouvre par-dessus la fiche projet pour
@@ -145,7 +146,7 @@ export function Feuille({
         data-fermer
         tabIndex={-1}
         onClick={surFermer}
-        className="absolute inset-0 cursor-default feuille-voile bg-nuit/70"
+        className="absolute inset-0 cursor-default feuille-voile bg-nuit/45"
       />
       <div
         ref={panneau}
@@ -167,7 +168,7 @@ export function Feuille({
             annoncerNavigation();
           }
         }}
-        className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[36px] bg-paper ombre-feuille outline-none feuille-panneau dessus sm:rounded-[40px] sm:rounded-bl-[10px] ${
+        className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-2xl bg-paper shadow-feuille outline-none feuille-panneau sm:rounded-2xl ${
           large ? "sm:max-w-2xl" : "sm:max-w-lg"
         }`}
       >
@@ -176,11 +177,11 @@ export function Feuille({
           onPointerMove={pendantGlisser}
           onPointerUp={finGlisser}
           onPointerCancel={finGlisser}
-          className="flex touch-none items-center justify-between gap-3 px-5 pb-2 pt-7 sm:px-7 sm:pt-6"
+          className="flex touch-none items-center justify-between gap-3 px-5 pb-1 pt-6 sm:px-6 sm:pt-5"
         >
           {/* La poignée, sur téléphone : elle se tire. */}
-          <span aria-hidden className="absolute left-1/2 top-2 h-[6px] w-14 -translate-x-1/2 rounded-full bg-ink/40 sm:hidden" />
-          <h2 id={idTitre} className="font-display text-[34px] font-extrabold leading-[0.95] tracking-[-0.035em] text-ink sm:text-[42px]">
+          <span aria-hidden className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-contour/40 sm:hidden" />
+          <h2 id={idTitre} className={TITRE_CARTE}>
             {titre}
           </h2>
           <button
@@ -188,12 +189,12 @@ export function Feuille({
             data-fermer
             onClick={surFermer}
             aria-label="Fermer"
-            className="-mr-1 grid h-12 w-12 self-start shrink-0 place-items-center rounded-full bg-paper-warm text-ink active:bg-ink/20 motion-safe:transition-colors sm:hover:bg-ink sm:hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className={`-mr-2 self-start ${BOUTON_ICONE}`}
           >
             <IconeFermer className="h-5 w-5" />
           </button>
         </div>
-        <div className="overflow-y-auto px-5 pb-5 pt-3 sm:px-7 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">{children}</div>
+        <div className="overflow-y-auto px-5 pb-5 pt-3 sm:px-6 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">{children}</div>
       </div>
     </div>,
     document.body

@@ -2,15 +2,7 @@
 
 import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
 import { IconeChevron } from "@/components/projet/icones";
-import {
-  BOUTON_PLEIN_LARGE,
-  BOUTON_TEXTE,
-  ERREUR,
-  ETIQUETTE,
-  FORME_ETIQUETTE,
-  SECONDAIRE,
-  TITRE_ECRAN,
-} from "@/components/ui/recettes";
+import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, ERREUR, ETIQUETTE, FORME_ETIQUETTE, SECONDAIRE, TITRE_ECRAN } from "@/components/ui/recettes";
 
 // ============================================================
 // Audit pré-bêta (09/09), point 🔴 n°1 — extrait de app/dashboard/demandes/
@@ -72,7 +64,7 @@ export function CorrespondanceProjetExistant({
       </p>
 
       {extrait?.trim() && (
-        <blockquote className={`sur-client mt-6 rounded-[28px] rounded-bl-[8px] bg-client px-5 py-4 text-[19px] leading-snug text-ink`}>
+        <blockquote className={`mt-6 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-base leading-snug text-ink`}>
           <p className="line-clamp-3 whitespace-pre-line">{extrait.trim()}</p>
         </blockquote>
       )}
@@ -96,10 +88,10 @@ export function CorrespondanceProjetExistant({
                   type="button"
                   onClick={() => onChoisir(projet.id)}
                   disabled={enCours}
-                  className={`sur-pret flex min-h-[5rem] w-full items-center gap-3 rounded-[26px] rounded-bl-[7px] bg-pret px-5 py-4 text-left active:brightness-95 disabled:opacity-60 motion-safe:transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ink`}
+                  className={`flex min-h-[5rem] w-full items-center gap-3 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-left active:brightness-95 disabled:opacity-60 motion-safe:transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ink`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block break-words font-display text-[26px] font-extrabold leading-[1] tracking-[-0.03em] text-ink">{projet.nom_client}</span>
+                    <span className="block break-words text-section font-semibold text-ink">{projet.nom_client}</span>
                     <span className={`block ${SECONDAIRE}`}>{LABEL_TYPE_CHANTIER[projet.type_chantier] || "Chantier"}</span>
                   </span>
                   <IconeChevron className="h-7 w-7 shrink-0 text-ink" />

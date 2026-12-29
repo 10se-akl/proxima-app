@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { completerParametres, type FormulaireParametres } from "@/lib/parametres";
 import type { ParametresEntreprise } from "@/types";
-import { BOUTON_CREUX, BOUTON_PLEIN_LARGE, CHAMP, ERREUR, LIBELLE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN_LARGE, CHAMP, ERREUR, LIBELLE } from "@/components/ui/recettes";
 
 // ============================================================
 // Compléter une mention sur place (26/09 — « moins mais mieux », lot F).
@@ -133,7 +133,7 @@ export function CompletionMention({
 
   return (
     <form onSubmit={enregistrer} className="mt-2">
-      <p className="text-[17px] leading-snug text-steel [text-wrap:pretty]">{definition.raison}</p>
+      <p className="text-base leading-snug text-steel [text-wrap:pretty]">{definition.raison}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {definition.champs.map((c) => (
           <div key={c.cle}>
@@ -163,7 +163,7 @@ export function CompletionMention({
         <button
           type="submit"
           disabled={!complet || enCours}
-          className={`mt-4 ${principal ? BOUTON_PLEIN_LARGE : `${BOUTON_CREUX} w-full sm:w-auto`}`}
+          className={`mt-4 ${principal ? BOUTON_PLEIN_LARGE : `${BOUTON_CLAIR} w-full sm:w-auto`}`}
         >
           {enCours ? "Enregistrement…" : "Enregistrer"}
         </button>

@@ -9,11 +9,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { BoutonInstallerDiscret } from "@/components/pwa/BoutonInstallerDiscret";
 import { IconeGuide, IconeParametres, IconeRetours } from "@/components/ui/Icones";
 import { CompyoMark } from "@/components/marketing/CompyoMark";
-import { BOUTON_TEXTE, FOCUS, GROUPE, SECONDAIRE, TUILE_ICONE } from "@/components/ui/recettes";
+import { BOUTON_ICONE, BOUTON_TEXTE, GROUPE, LIGNE as RECETTE_LIGNE, OUVRE, SECONDAIRE, TUILE_ICONE } from "@/components/ui/recettes";
 
-// Design v3 (24/10) : les liens du compte en liste groupée (surface, ombre
-// douce, filets fins), lignes de 60 px, tuile d'icône neutre.
-const LIGNE = `flex min-h-[3.75rem] w-full items-center gap-3.5 px-4 text-left text-[17px] text-ink active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+const LIGNE = `w-full text-left text-base text-ink ${RECETTE_LIGNE} ${OUVRE}`;
 
 // ============================================================
 // Le compte (refonte 03/10 — duel B, lot 1).
@@ -26,7 +24,7 @@ const LIGNE = `flex min-h-[3.75rem] w-full items-center gap-3.5 px-4 text-left t
 // La barre du bas ne garde que des destinations quotidiennes.
 //
 // Sur ordinateur, aucun menu ne s'ouvre : les mêmes liens sont à un clic,
-// en bas de la barre latérale (LiensCompte).
+// dans la barre latérale.
 // ============================================================
 
 /** Ouvre la feuille « Faire un retour » (components/dashboard/BoutonRetour.tsx). */
@@ -69,12 +67,12 @@ export function MenuCompte({ nom, surDeconnexion }: { nom: string; surDeconnexio
         aria-haspopup="dialog"
         aria-expanded={ouvert}
         aria-label="Compte"
-        className="grid h-12 w-12 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+        className="grid h-12 w-12 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lien"
       >
         {/* Un petit visuel dans une grande cible (règle 17). */}
         <span
           aria-hidden
-          className="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-[16px] font-bold text-paper"
+          className="grid h-9 w-9 place-items-center rounded-full bg-paper-warm text-sm font-semibold text-ink"
         >
           {initialesCompte(nom)}
         </span>
@@ -109,7 +107,7 @@ export function MenuCompte({ nom, surDeconnexion }: { nom: string; surDeconnexio
               className={LIGNE}
             >
               <span aria-hidden className={TUILE_ICONE}>
-                <CompyoMark taille={20} />
+                <CompyoMark variante="mono" taille={20} />
               </span>
               <span className="flex-1">Voir le site Compyo</span>
               <IconeChevron className="h-5 w-5 text-steel" />
@@ -135,10 +133,10 @@ export function MenuCompte({ nom, surDeconnexion }: { nom: string; surDeconnexio
 
         <div className="mt-5 flex items-center justify-between">
           <div className="flex items-center gap-1 text-ink">
-            <ThemeToggle className={`grid h-12 w-12 place-items-center rounded-full active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors ${FOCUS}`} />
+            <ThemeToggle className={BOUTON_ICONE} />
             <BoutonInstallerDiscret
               compact
-              className={`grid h-12 w-12 place-items-center rounded-full active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors ${FOCUS}`}
+              className={BOUTON_ICONE}
             />
           </div>
           {/* La confirmation reste dans surDeconnexion (Sidebar.tsx). */}
@@ -152,32 +150,5 @@ export function MenuCompte({ nom, surDeconnexion }: { nom: string; surDeconnexio
         </div>
       </Feuille>
     </>
-  );
-}
-
-/** Ordinateur : Paramètres · Guide · Donner mon avis, à un clic, en bas de
- *  la barre latérale. Rien ne s'ouvre, rien ne recouvre la navigation. */
-export function LiensCompte() {
-  const pathname = usePathname();
-  const classe = (actif: boolean) =>
-    `flex items-center rounded-lg text-sm transition-colors [@media(pointer:coarse)]:min-h-12 ${
-      actif ? "font-semibold text-ink" : "text-steel hover:text-ink"
-    }`;
-  return (
-    <nav aria-label="Compte" className="flex flex-wrap items-center gap-x-2 px-2">
-      {LIENS.map((l) => (
-        <span key={l.href} className="flex items-center gap-x-2">
-          <Link href={l.href} aria-current={estDans(pathname, l.href) ? "page" : undefined} className={classe(estDans(pathname, l.href))}>
-            {l.label}
-          </Link>
-          <span aria-hidden className="text-steel">
-            ·
-          </span>
-        </span>
-      ))}
-      <button type="button" onClick={ouvrirRetour} aria-label="Donner mon avis" className={classe(false)}>
-        Avis
-      </button>
-    </nav>
   );
 }

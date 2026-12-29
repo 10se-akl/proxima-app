@@ -1,40 +1,26 @@
 import type { ReactNode } from "react";
 
 // ============================================================
-// La pastille d'icône (refonte visuelle 04/10, maquette d'Axel).
-//
-// Une couleur par sorte de chose, la même partout : bleu pour les
-// rendez-vous, vert pour les devis, violet pour les factures, orange pour
-// ce qui attend un geste, terracotta pour l'action principale. On repère
-// la ligne avant de la lire. La couleur double toujours un mot, jamais
-// seule (règle 11 de docs/langage-interface.md).
-//   "plein" : disque de couleur, icône blanche (compteurs, actions) ;
-//   "doux"  : fond teinté, icône de la couleur (titres de bloc).
+// L'icône devant une ligne ou un titre : grise dans un carré clair. La
+// couleur ne reste que si elle dit quelque chose : vert (validé, payé),
+// ambre (à faire). Elle double toujours un mot, jamais seule.
 // ============================================================
 
 export type CouleurPastille = "bleu" | "vert" | "violet" | "orange" | "signal";
 
-const PLEIN: Record<CouleurPastille, string> = {
-  bleu: "bg-bleu text-white dark:text-nuit",
-  vert: "bg-succes text-white dark:text-nuit",
-  violet: "bg-violet text-white dark:text-nuit",
-  orange: "bg-alerte-orange text-white dark:text-nuit",
-  signal: "bg-signal text-white",
-};
-
-const DOUX: Record<CouleurPastille, string> = {
-  bleu: "bg-bleu-fond text-bleu",
-  vert: "bg-succes-fond text-succes",
-  violet: "bg-violet-fond text-violet",
-  orange: "bg-alerte-fond text-alerte-orange",
-  signal: "bg-signal-fond text-signal-fonce",
+const COULEUR: Record<CouleurPastille, string> = {
+  bleu: "text-steel",
+  vert: "text-succes",
+  violet: "text-steel",
+  orange: "text-alerte-orange",
+  signal: "text-signal-fonce",
 };
 
 const TAILLES = {
-  petite: "h-9 w-9 rounded-full",
-  moyenne: "h-12 w-12 rounded-full",
-  grande: "h-12 w-12 rounded-full sm:h-14 sm:w-14",
-  tuile: "h-10 w-10 rounded-full sm:h-14 sm:w-14",
+  petite: "h-9 w-9",
+  moyenne: "h-10 w-10",
+  grande: "h-11 w-11",
+  tuile: "h-10 w-10",
 } as const;
 
 export function Pastille({
@@ -45,7 +31,7 @@ export function Pastille({
   className = "",
 }: {
   couleur: CouleurPastille;
-  /** « neutre » (design v3) : creux, icône à l'encre — la couleur n'a pas de sens ici. */
+  /** « neutre » : la couleur n'a pas de sens ici. */
   variante?: "plein" | "doux" | "neutre";
   taille?: keyof typeof TAILLES;
   children: ReactNode;
@@ -54,19 +40,12 @@ export function Pastille({
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center ${TAILLES[taille]} ${variante === "plein" ? PLEIN[couleur] : variante === "neutre" ? "bg-paper-warm text-ink" : DOUX[couleur]} ${className}`}
+      className={`grid shrink-0 place-items-center rounded-[10px] bg-paper ${TAILLES[taille]} ${variante === "neutre" ? "text-steel" : COULEUR[couleur]} ${className}`}
     >
       {children}
     </span>
   );
 }
 
-/** L'étiquette d'une étape (« Devis envoyé », « En cours ») : fond teinté,
- *  texte de la même couleur. */
-export const CLASSE_ETIQUETTE: Record<CouleurPastille, string> = {
-  bleu: "bg-bleu-fond text-bleu",
-  vert: "bg-succes-fond text-succes",
-  violet: "bg-violet-fond text-violet",
-  orange: "bg-alerte-fond text-alerte-orange",
-  signal: "bg-signal-fond text-signal-fonce",
-};
+/** L'étiquette d'une étape (« Devis envoyé », « En cours »). */
+export const CLASSE_ETIQUETTE: Record<CouleurPastille, string> = COULEUR;

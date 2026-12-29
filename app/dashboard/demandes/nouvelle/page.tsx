@@ -23,8 +23,7 @@ import {
   ERREUR,
   ETIQUETTE,
   LIBELLE,
-  PANNEAU_NOTE,
-  PANNEAU_PRET,
+  CARTE_PLEINE,
   SECONDAIRE,
   puce,
 } from "@/components/ui/recettes";
@@ -440,13 +439,13 @@ export default function NouveauProjetPage() {
   return (
     <div className="grid gap-2 px-2 pb-6 pt-1 sm:p-2 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
       {/* 29/12 (« Le fil ») : écrit par vous, donc du papier cerclé. */}
-      <div className={`arrive ${PANNEAU_PRET} flex items-end`}>
-        <h1 className="font-display text-[clamp(2.75rem,12.5vw,5.25rem)] font-extrabold leading-[0.88] tracking-[-0.05em] [text-wrap:balance]">Nouveau projet</h1>
+      <div className={`${CARTE_PLEINE} flex items-end`}>
+        <h1 className="text-titre font-semibold [text-wrap:balance]">Nouveau projet</h1>
       </div>
-      <div className={PANNEAU_NOTE}>
+      <div className={CARTE_PLEINE}>
 
       {messageErreurPartage && (
-        <p role="alert" className={`mb-5 rounded-[22px] rounded-bl-[6px] px-5 py-3.5 text-[17px] ${ETIQUETTE.attention}`}>
+        <p role="alert" className={`mb-5 rounded-xl px-5 py-3.5 text-base ${ETIQUETTE.attention}`}>
           {messageErreurPartage}
         </p>
       )}
@@ -467,10 +466,10 @@ export default function NouveauProjetPage() {
           >
             <IconeMicro className="h-16 w-16" />
           </button>
-          <p className="mt-8 font-display text-[clamp(2.5rem,12vw,4rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">Je vous écoute</p>
+          <p className="mt-8 text-titre font-semibold">Je vous écoute</p>
           <p className={`mt-1 ${SECONDAIRE}`}>Le client, le chantier, son numéro.</p>
           {description && (
-            <p className="mt-6 w-full rounded-[26px] rounded-br-[7px] bg-surface p-5 text-left text-[20px] leading-relaxed text-ink">
+            <p className="mt-6 w-full rounded-xl bg-surface p-5 text-left text-carte leading-relaxed text-ink">
               {description}
             </p>
           )}
@@ -540,7 +539,7 @@ export default function NouveauProjetPage() {
 
           <div>
             <div className="mb-2 flex items-center justify-between gap-3">
-              <label htmlFor="description-projet" className="block font-display text-[19px] font-bold text-ink">
+              <label htmlFor="description-projet" className="block text-base font-semibold text-ink">
                 Ce que veut le client{" "}<span className="text-signal-fonce">*</span>
               </label>
               {/* Seulement si le téléphone sait dicter ; sinon, le micro du

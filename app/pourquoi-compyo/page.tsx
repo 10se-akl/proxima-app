@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { Echange, PageFil, Photo, Plan, Scene, TitrePage } from "@/components/marketing/fil/Fil";
+import { Page, Photo, Points, Section, Tete } from "@/components/marketing/site/Page";
 
 export const metadata: Metadata = metaPage({
   titre: "Pourquoi Compyo ? Pas pour vous remplacer",
@@ -10,7 +10,7 @@ export const metadata: Metadata = metaPage({
 });
 
 // ============================================================
-// /pourquoi-compyo (« Le fil », 28/12/2026) — la réponse à la méfiance :
+// /pourquoi-compyo — la réponse à la méfiance :
 // « ça va faire mon travail à ma place ? ». Les quatre ennuis que Compyo
 // vise, puis les trois choses qu'il ne décidera jamais.
 // ============================================================
@@ -35,54 +35,40 @@ const ENNUIS = [
 
 export default function PourquoiCompyoPage() {
   return (
-    <PageFil>
-      <TitrePage
-        question="Ça va faire mon métier|à ma place ?"
-        reponse="Non. Seulement les tâches|qui se répètent."
-      >
-        <p className="fil-accroche">Compyo travaille avec les artisans. Pas à leur place.</p>
-      </TitrePage>
+    <Page>
+      <Tete
+        titre="Compyo ne fait pas votre métier à votre place"
+        texte="Il s’occupe seulement des tâches qui se répètent. Compyo travaille avec les artisans, pas à leur place."
+        cote={
+          <Photo nom="depart" grand={1000} cadrage="50% 20%" alt="Un artisan descend de sa camionnette, le matin." prioritaire />
+        }
+      />
 
-      <div className="fil-duo">
-        <Photo nom="depart" grand={1000} cadrage="50% 20%" alt="Un artisan descend de sa camionnette, le matin." />
-        <Plan de="nuit" etiquette="titre-ennuis">
-          <div className="fil-dans">
-            <h2 id="titre-ennuis" className="fil-geant">
-              Ce n’est pas le métier qui est dur.
-            </h2>
-            <p className="fil-moyen">C’est tout ce qui l’entoure.</p>
-          </div>
-        </Plan>
-      </div>
-      <div className="fil-grille" style={{ marginTop: 0 }}>
-        {ENNUIS.map((e) => (
-          <div key={e.titre}>
-            <h3>{e.titre}</h3>
-            <p>{e.texte}</p>
-          </div>
-        ))}
-      </div>
+      <Section titre="Ce n’est pas le métier qui est dur" id="ennuis" intro="C’est tout ce qui l’entoure.">
+        <Points liste={ENNUIS} />
+      </Section>
 
-      <Scene quand="Ce que Compyo ne décide jamais">
-        <Echange question="Le prix, c’est l’IA qui le fixe ?">
-          <p>
-            Non. Les prix sortent d’un calcul fixe, à partir des postes et des règles que vous définissez. L’IA propose
-            les postes, jamais leur montant.
-          </p>
-        </Echange>
-        <Echange question="Et si elle se trompe ?">
-          <p>
-            Vous le voyez avant le client. Devis, messages, résumés&nbsp;: tout reste une proposition que vous corrigez,
-            ajustez ou refusez avant l’envoi.
-          </p>
-        </Echange>
-        <Echange question="Alors il me reste quoi ?">
-          <p>
-            Votre métier. Lire un chantier, parler au client, décider. Compyo s’occupe de ressaisir, de retrouver et de
-            se souvenir.
-          </p>
-        </Echange>
-      </Scene>
-    </PageFil>
+      <Section titre="Ce que Compyo ne décide jamais" id="decide">
+        <Points
+          liste={[
+            {
+              titre: "Le prix",
+              texte:
+                "Les prix sortent d’un calcul fixe, à partir des postes et des règles que vous définissez. L’IA propose les postes, jamais leur montant.",
+            },
+            {
+              titre: "Ce qui part chez le client",
+              texte:
+                "Si elle se trompe, vous le voyez avant lui. Devis, messages, résumés : tout reste une proposition que vous corrigez, ajustez ou refusez avant l’envoi.",
+            },
+            {
+              titre: "Votre métier",
+              texte:
+                "Lire un chantier, parler au client, décider : c’est vous. Compyo s’occupe de ressaisir, de retrouver et de se souvenir.",
+            },
+          ]}
+        />
+      </Section>
+    </Page>
   );
 }

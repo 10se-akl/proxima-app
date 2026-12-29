@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IconeChevron } from "@/components/projet/icones";
 import { euros } from "@/components/ui/recettes";
-import { CARTE, LIBELLE, OUVRE, TITRE_CARTE } from "@/components/ui/calme";
+import { CARTE, SURTITRE, OUVRE, TITRE_CARTE } from "@/components/ui/recettes";
 
 // ============================================================
 // L'argent du mois, sur l'accueil (22/10, panel de 18 faux clients).
@@ -37,7 +37,7 @@ export function ChiffresMois({ chiffres }: { chiffres: ChiffresDuMois | null }) 
     >
       <span className="block p-5 sm:p-6">
         <span className="flex items-center justify-between gap-3">
-          <span className={LIBELLE}>On vous doit</span>
+          <span className={SURTITRE}>On vous doit</span>
           <span className="flex items-center gap-1 text-base font-semibold text-lien">
             Bilan <IconeChevron className="h-4 w-4" />
           </span>

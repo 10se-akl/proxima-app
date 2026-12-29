@@ -1,12 +1,11 @@
-/* L'accueil du site au style calme (29/12/2026). Les couleurs viennent de
-   app/calme.css ; ici, la mise en page et les tailles demandées par Axel :
+/* Le site (29/12/2026). Les couleurs viennent de app/globals.css ; ici, la
+   mise en page et les tailles demandées par Axel :
    texte 17 px (16 dans l'en-tête et les détails), h1 34 → 52, h2 26 → 36,
    graisse 600-700, aucune capitale, beaucoup d'air. */
 .k-site {
   min-height: 100vh;
   background: rgb(var(--c-paper));
   color: rgb(var(--c-ink));
-  font-family: var(--calme-police);
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -235,7 +234,7 @@
   color: rgb(var(--c-steel));
   font-size: 1rem;
 }
-.k-etape-texte > p:last-child {
+.k-etape-texte > h3 + p {
   max-width: 34em;
   margin-top: 0.75rem;
   color: rgb(var(--c-steel));
@@ -352,7 +351,6 @@
   aspect-ratio: 4 / 3;
   border-radius: 12px;
   object-fit: cover;
-  object-position: 60% 55%;
 }
 .k-deux {
   display: grid;
@@ -391,9 +389,6 @@
   text-underline-offset: 4px;
 }
 
-.k-questions {
-  margin-top: 2rem;
-}
 .k-questions summary {
   display: flex;
   min-height: 3.75rem;
@@ -521,9 +516,6 @@
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 5rem;
   }
-  .k-questions {
-    margin-top: 0;
-  }
   .k-pied ul {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -546,5 +538,393 @@
   }
   .k-entete > .k-barre > .k-ouvrir {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Les autres pages.
+   ------------------------------------------------------------ */
+.k-tete {
+  padding-block: 3rem 3.5rem;
+}
+.k-tete h1 {
+  max-width: 17em;
+}
+.k-tete .k-actions {
+  margin-top: 1.75rem;
+}
+.k-tete .k-aide {
+  margin-top: 0.75rem;
+}
+.k-ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: -0.75rem 0.75rem;
+  color: rgb(var(--c-steel));
+  font-size: 1rem;
+}
+.k-ariane :is(a, span) {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+}
+.k-ariane a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.k-ariane li + li::before {
+  margin-inline: 0.625rem;
+  color: rgb(var(--c-steel));
+  content: "/";
+}
+/* Ce qui suit un titre, sans filet. */
+.k-suite {
+  padding-bottom: 4.5rem;
+}
+.k-suite > .k-etapes {
+  margin-top: 0.5rem;
+}
+.k-etroit > * {
+  max-width: 46rem;
+}
+.k-intro + .k-corps {
+  margin-top: 1.75rem;
+}
+.k-etape {
+  scroll-margin-top: 6rem;
+}
+.k-section[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* Une question à gauche, la réponse à droite. */
+.k-fiche {
+  padding-bottom: 3.5rem;
+}
+.k-fiche > section {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid rgb(var(--c-gris-clair));
+}
+.k-fiche h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.k-prose {
+  max-width: 38em;
+  color: rgb(var(--c-steel));
+}
+.k-prose > * + * {
+  margin-top: 0.875rem;
+}
+
+.k-liste {
+  max-width: 34em;
+  margin-top: 1rem;
+  color: rgb(var(--c-steel));
+}
+.k-corps > .k-liste {
+  margin-top: 0;
+}
+.k-liste li {
+  position: relative;
+  padding: 0.375rem 0 0.375rem 1.25rem;
+}
+.k-liste li::before {
+  position: absolute;
+  top: 1.125rem;
+  left: 0;
+  width: 0.5rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+.k-grille {
+  display: grid;
+  gap: 1.75rem 3rem;
+}
+.k-grille dt {
+  font-weight: 600;
+}
+.k-grille dd {
+  margin-top: 0.25rem;
+  color: rgb(var(--c-steel));
+}
+
+/* Une capture de l'application, dans un cadre fin. */
+.k-ecran {
+  overflow: hidden;
+  width: 100%;
+  max-width: 22rem;
+  max-height: 27rem;
+  margin-inline: auto;
+  border: 1px solid rgb(var(--c-gris-clair));
+  border-radius: 16px;
+  background: rgb(var(--c-surface));
+  box-shadow: var(--ombre-carte);
+}
+.k-ecran.fin {
+  display: flex;
+  align-items: flex-end;
+}
+.k-ecran.bas {
+  max-height: none;
+  padding: 0.5rem;
+}
+.k-ecran img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Qui fait quoi. */
+.k-roles div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+.k-roles dt {
+  font-weight: 600;
+}
+.k-roles dd {
+  color: rgb(var(--c-steel));
+}
+
+/* Le comparatif : une ligne par outil. */
+.k-outils > div {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+}
+.k-outils h3,
+.k-idee h3,
+.k-familles h3,
+.k-petit-titre {
+  font-size: 1.0625rem !important;
+  line-height: 1.4;
+  letter-spacing: normal !important;
+}
+.k-outils p {
+  color: rgb(var(--c-steel));
+}
+.k-outils b {
+  display: block;
+  color: rgb(var(--c-ink));
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.k-chantier,
+.k-pile {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+.k-chantier {
+  margin-top: 0.5rem;
+}
+.k-chantier .k-aide {
+  margin-top: 0.75rem;
+}
+.k-petit-titre + .k-liste {
+  margin-top: 0.5rem;
+}
+.k-familles {
+  display: grid;
+  gap: 1.75rem;
+}
+.k-corps .k-metiers {
+  margin-top: 0;
+}
+.k-familles .k-metiers {
+  margin-top: 0.25rem;
+}
+.k-pistes li + li {
+  margin-top: 1.25rem;
+}
+.k-pistes a {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  color: rgb(var(--c-lien));
+  font-weight: 600;
+}
+.k-pistes p {
+  color: rgb(var(--c-steel));
+}
+
+/* Le vote sur les idées : après un appui, chaque réponse montre sa part. */
+.k-idee {
+  padding: 1.5rem 1.25rem;
+}
+.k-idee > p {
+  margin-top: 0.25rem;
+  color: rgb(var(--c-steel));
+}
+.k-votes {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.k-vote {
+  position: relative;
+  overflow: hidden;
+  min-height: 3rem;
+  border: 1px solid rgb(var(--c-gris-clair));
+  border-radius: 10px;
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-lien));
+  font-size: 1rem;
+  font-weight: 600;
+}
+.k-vote[aria-pressed="true"] {
+  border-color: rgb(var(--c-lien));
+}
+.k-vote-part {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgb(var(--c-gris-clair));
+}
+.k-vote-texte {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+}
+.k-vote-texte:has(> :nth-child(2)) {
+  justify-content: space-between;
+}
+.k-idee > .k-aide:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+/* Les textes juridiques. */
+.k-legal {
+  max-width: 42rem;
+}
+.k-legal > section + section {
+  margin-top: 2.75rem;
+}
+.k-legal section > * + * {
+  margin-top: 0.875rem;
+}
+.k-legal h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.k-legal h3 {
+  font-size: 1.0625rem;
+  letter-spacing: normal;
+}
+.k-legal strong {
+  color: rgb(var(--c-ink));
+  font-weight: 600;
+}
+.k-legal ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.k-legal li + li {
+  margin-top: 0.375rem;
+}
+.k-legal a {
+  color: rgb(var(--c-lien));
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Créer un compte, se connecter. */
+.k-compte {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.k-compte h1 {
+  font-size: 2.125rem;
+}
+.k-compte .k-chapeau {
+  margin-top: 0.75rem;
+}
+.k-compte-corps {
+  margin-top: 1.75rem;
+  padding: 1.25rem;
+}
+.k-compte-suite {
+  margin-top: 1.5rem;
+}
+.k-carte.k-compte-corps > * + * {
+  border-top: 0;
+}
+.k-retour {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  margin-right: -0.75rem;
+  color: rgb(var(--c-lien));
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .k-compte {
+    padding-top: 4rem;
+  }
+  .k-compte-corps {
+    padding: 2rem;
+  }
+  .k-votes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .k-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .k-tete {
+    padding-block: 5rem;
+  }
+  .k-suite {
+    padding-bottom: 7rem;
+  }
+  .k-fiche {
+    padding-bottom: 5rem;
+  }
+  .k-fiche > section {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 5rem;
+    padding-block: 2.25rem;
+  }
+  .k-cote > .k-corps {
+    margin-top: 0.375rem;
+  }
+  .k-intro + .k-corps {
+    margin-top: 0.375rem;
+  }
+  .k-cadre:not(.k-cote) > .k-intro + .k-corps {
+    margin-top: 3rem;
+  }
+  .k-etapes .k-ecran {
+    max-height: 32rem;
+  }
+  .k-outils > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr);
+    gap: 2.5rem;
+    padding: 1.75rem 2rem;
+  }
+  .k-chantier {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .k-corps .k-metiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

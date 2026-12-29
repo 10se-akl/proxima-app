@@ -12,15 +12,15 @@ import { CASE, FOCUS, TITRE_CARTE } from "@/components/ui/recettes";
 // ============================================================
 
 export const CHAMP =
-  "min-h-12 w-full rounded-[16px] bg-paper px-3 text-[17px] tabular-nums text-ink ring-2 ring-inset ring-contour focus:outline-none focus:ring-[3.5px] focus:ring-ink disabled:opacity-60";
+  "min-h-12 w-full rounded-xl bg-paper px-3 text-base tabular-nums text-ink ring-2 ring-inset ring-contour focus:outline-none focus:ring-[3.5px] focus:ring-ink disabled:opacity-60";
 /** Le libellé et l'aide d'une commande. */
 export const NOM_CHAMP = "block text-base leading-snug text-ink";
-export const AIDE_CHAMP = "mt-1.5 block text-[15px] leading-snug text-steel";
+export const AIDE_CHAMP = "mt-1.5 block text-sm leading-snug text-steel";
 
 export function Section({ titre, resume, ouverte = false, children }: { titre: string; resume?: ReactNode; ouverte?: boolean; children: ReactNode }) {
   return (
-    <details open={ouverte} className="group rounded-[28px] bg-surface">
-      <summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[28px] px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
+    <details open={ouverte} className="group rounded-xl bg-surface">
+      <summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
         <span className="min-w-0">
           <span className={`block ${TITRE_CARTE}`}>{titre}</span>
           {resume && <span className="mt-1 block text-base leading-snug text-steel">{resume}</span>}
@@ -70,7 +70,7 @@ export function Nombre({
           }}
           className={CHAMP}
         />
-        {suffixe && <span className="shrink-0 text-[15px] text-steel">{suffixe}</span>}
+        {suffixe && <span className="shrink-0 text-sm text-steel">{suffixe}</span>}
       </span>
       {aide && <span className={AIDE_CHAMP}>{aide}</span>}
     </label>
@@ -84,7 +84,7 @@ export function Curseur({ id, label, valeur, min, max, pas, suffixe, onChange, f
     <div>
       <label htmlFor={id} className="flex justify-between gap-3 text-base leading-snug text-ink">
         {label}
-        <output htmlFor={id} className="whitespace-nowrap font-display text-[19px] font-extrabold tabular-nums">{format ? format(valeur) : `${valeur}${suffixe ?? ""}`}</output>
+        <output htmlFor={id} className="whitespace-nowrap text-base font-semibold tabular-nums">{format ? format(valeur) : `${valeur}${suffixe ?? ""}`}</output>
       </label>
       <input id={id} type="range" min={min} max={max} step={pas} value={valeur} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 h-12 w-full accent-action" />
     </div>
@@ -93,11 +93,11 @@ export function Curseur({ id, label, valeur, min, max, pas, suffixe, onChange, f
 
 export function Interrupteur({ id, label, detail, actif, onChange }: { id: string; label: string; detail?: string; actif: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label htmlFor={id} className="flex min-h-12 cursor-pointer items-start gap-3 rounded-[16px] py-2.5">
+    <label htmlFor={id} className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl py-2.5">
       <input id={id} type="checkbox" checked={actif} onChange={(e) => onChange(e.target.checked)} className={CASE} />
       <span className="min-w-0">
-        <span className="block text-[17px] text-ink">{label}</span>
-        {detail && <span className="mt-0.5 block text-[15px] leading-snug text-steel">{detail}</span>}
+        <span className="block text-base text-ink">{label}</span>
+        {detail && <span className="mt-0.5 block text-sm leading-snug text-steel">{detail}</span>}
       </span>
     </label>
   );
@@ -138,7 +138,7 @@ export function ChoixMois({
   );
 }
 
-const PASTILLE = `inline-flex min-h-12 items-center rounded-full px-4 text-left font-display text-[17px] font-bold leading-tight motion-safe:transition-colors ${FOCUS}`;
+const PASTILLE = `inline-flex min-h-12 items-center rounded-full px-4 text-left text-base font-semibold motion-safe:transition-colors ${FOCUS}`;
 /** Un choix parmi plusieurs (durée, zoom, mode) : l'actif à l'encre. */
 export const choix = (actif: boolean) => `${PASTILLE} ${actif ? "bg-ink text-paper" : "bg-paper-warm text-ink sm:hover:bg-ink/20"}`;
 
@@ -148,7 +148,7 @@ export function BoutonPetit({ children, onClick, plein = false, titre }: { child
       type="button"
       onClick={onClick}
       title={titre}
-      className={`${PASTILLE} ${plein ? "bg-ink text-paper active:opacity-85" : "text-ink ring-2 ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper"}`}
+      className={`${PASTILLE} ${plein ? "bg-ink text-paper active:opacity-85" : "text-ink ring-2 ring-inset ring-gris-clair active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper"}`}
     >
       {children}
     </button>

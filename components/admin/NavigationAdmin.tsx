@@ -18,7 +18,7 @@ const PAGES = [
   { href: "/admin/maintenance", label: "Maintenance" },
 ];
 
-const LIEN = `inline-flex min-h-12 shrink-0 items-center rounded-full px-5 font-display text-[18px] font-bold motion-safe:transition-colors ${FOCUS}`;
+const LIEN = `inline-flex min-h-12 shrink-0 items-center rounded-full px-5 text-base font-semibold motion-safe:transition-colors ${FOCUS}`;
 
 export function NavigationAdmin() {
   const chemin = usePathname();
@@ -30,7 +30,7 @@ export function NavigationAdmin() {
     if (boite && actif) boite.scrollLeft = actif.offsetLeft - (boite.clientWidth - actif.offsetWidth) / 2;
   }, [chemin]);
   return (
-    <nav aria-label="Administration" className="sur-nuit m-2 rounded-[28px] !rounded-bl-[8px] bg-nuit text-white">
+    <nav aria-label="Administration" className="m-2 rounded-xl border border-gris-clair bg-surface text-ink">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 p-2 lg:flex-nowrap">
         <Link href="/dashboard" className={`${LIEN} gap-3 !px-3 text-white`}>
           <CompyoMark taille={32} variante="mono" />
@@ -44,7 +44,7 @@ export function NavigationAdmin() {
                 key={p.href}
                 href={p.href}
                 aria-current={actif ? "page" : undefined}
-                className={`${LIEN} ${actif ? "bg-pret text-[#0E1512]" : "text-white sm:hover:bg-white/15"}`}
+                className={`${LIEN} ${actif ? "bg-paper text-[#0E1512]" : "text-white sm:hover:bg-white/15"}`}
               >
                 {p.label}
               </Link>

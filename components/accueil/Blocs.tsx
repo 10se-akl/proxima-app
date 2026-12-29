@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BOUTON_TEXTE, BULLE, COMPTEUR, TITRE_SECTION } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, CARTE, COMPTEUR, TITRE_SECTION } from "@/components/ui/recettes";
 
 // ============================================================
 // Les briques de l'accueil (26/09 — « moins mais mieux », lot B).
@@ -41,12 +41,12 @@ export const CLASSE_GROUPE = "mt-4 flex flex-col gap-2";
  *  vous = c'est parti ; nuit = le chantier tourne ; note = vos notes. */
 export type Ton = "neutre" | "client" | "pret" | "vous" | "nuit" | "note";
 export const TON_BULLE: Record<Ton, string> = {
-  neutre: "rounded-bl-[8px] bg-surface text-ink",
-  client: "sur-client rounded-bl-[8px] bg-client text-ink",
-  pret: "sur-pret rounded-bl-[8px] bg-pret text-ink",
-  vous: "sur-vous rounded-br-[8px] bg-envoi text-white",
-  nuit: "sur-nuit rounded-bl-[8px] bg-nuit text-white",
-  note: "rounded-br-[8px] bg-paper text-ink ring-[2.5px] ring-inset ring-ink",
+  neutre: "bg-surface text-ink",
+  client: "bg-paper text-ink",
+  pret: "bg-paper text-ink",
+  vous: "bg-paper text-ink",
+  nuit: "bg-paper text-ink",
+  note: "bg-paper text-ink ring-1 ring-inset ring-gris-clair",
 };
 
 /** « Voir les N », « Tous les devis »… : un bouton texte (règle 6).
@@ -105,14 +105,14 @@ export function LigneAccueil({
   fin?: ReactNode;
 }) {
   return (
-    <div className={`${BULLE} flex min-h-[5rem] items-center ${TON_BULLE[ton]}`}>
+    <div className={`${CARTE} flex min-h-[5rem] items-center ${TON_BULLE[ton]}`}>
       <Link
         href={href}
-        className="flex min-w-0 flex-1 items-center gap-4 self-stretch rounded-[26px] py-3.5 pl-5 pr-3 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink"
+        className="flex min-w-0 flex-1 items-center gap-4 self-stretch rounded-xl py-3.5 pl-5 pr-3 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink"
       >
         {repere && (
           <span
-            className={`min-w-[4.25rem] shrink-0 whitespace-nowrap font-display text-[24px] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${
+            className={`min-w-[4.25rem] shrink-0 whitespace-nowrap text-section font-semibold tabular-nums ${
               repereAccent ? "text-signal-fonce" : "text-ink"
             }`}
           >
@@ -120,14 +120,14 @@ export function LigneAccueil({
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="line-clamp-2 block break-words font-display text-[21px] font-bold leading-[1.1] text-ink">{principal}</span>
+          <span className="line-clamp-2 block break-words text-carte font-semibold text-ink">{principal}</span>
           {alerte ? (
-            <span className="mt-1 line-clamp-2 block break-words text-base font-bold text-signal-fonce">{alerte}</span>
+            <span className="mt-1 line-clamp-2 block break-words text-base font-semibold text-signal-fonce">{alerte}</span>
           ) : (
             // 23/10 — sur deux lignes plutôt que coupé ; 25/10 — la fin courte
             // (« · 3 sem. ») ne se coupe jamais.
             secondaire && (
-              <span className="mt-1 line-clamp-2 block text-[16px] leading-snug text-steel">
+              <span className="mt-1 line-clamp-2 block text-sm leading-snug text-steel">
                 {typeof secondaire === "string" ? sansCoupureFinale(secondaire) : secondaire}
               </span>
             )
@@ -140,11 +140,11 @@ export function LigneAccueil({
 }
 
 const FIN =
-  "inline-flex min-h-12 shrink-0 items-center whitespace-nowrap rounded-[24px] px-4 font-display text-[18px] font-bold leading-none motion-safe:transition-[border-radius,background-color] motion-safe:duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink";
+  "inline-flex min-h-12 shrink-0 items-center whitespace-nowrap rounded-xl px-4 text-base font-semibold motion-safe:transition-[border-radius,background-color] motion-safe:duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink";
 /** Le geste d'une bulle, en un mot : cerclé. */
-export const CLASSE_FIN_TEXTE = `${FIN} text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper`;
+export const CLASSE_FIN_TEXTE = `${FIN} text-ink ring-1 ring-inset ring-gris-clair active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper`;
 /** Le même quand quelque chose est prêt à partir : vert. */
-export const CLASSE_FIN_ENVOI = `${FIN} rounded-br-[7px] bg-action text-sur-action active:rounded-br-[24px] sm:hover:rounded-br-[24px]`;
+export const CLASSE_FIN_ENVOI = `${FIN} bg-action text-sur-action  `;
 
 /** 23/10 — le geste est une page : « Facturer », « Planifier », « Relire »… */
 export function FinLien({ href, libelle, envoi = false }: { href: string; libelle: string; envoi?: boolean }) {

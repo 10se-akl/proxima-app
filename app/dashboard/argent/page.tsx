@@ -8,7 +8,7 @@ import { BlocDepliable } from "@/components/accueil/BlocDepliable";
 import { LienAncre } from "@/components/accueil/LienAncre";
 import { CLASSE_PAGE_LARGE } from "@/components/ui/EnTetePage";
 import { IconeChevron } from "@/components/projet/icones";
-import { BOUTON_PLEIN, BULLE, FOCUS, PANNEAU_VOUS, euros } from "@/components/ui/recettes";
+import { BOUTON_PLEIN, CARTE, FOCUS, CARTE_PLEINE, euros } from "@/components/ui/recettes";
 
 // ============================================================
 // Argent (refonte 03/10 — duel B, lot 2).
@@ -91,19 +91,19 @@ export default async function ArgentPage() {
     <div className={CLASSE_PAGE_LARGE}>
       <h1 className="sr-only">Argent</h1>
 
-      <section aria-label="À encaisser" className={`arrive -mx-1 flex flex-col justify-between gap-10 sm:mx-0 lg:min-h-[24rem] ${PANNEAU_VOUS}`}>
+      <section aria-label="À encaisser" className={`-mx-1 flex flex-col justify-between gap-10 sm:mx-0 lg:min-h-[24rem] ${CARTE_PLEINE}`}>
         {aEncaisser.nombre > 0 ? (
           <>
-            <p className="font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold leading-none tracking-[-0.035em]">On vous doit</p>
+            <p className="text-section font-semibold">On vous doit</p>
             <div>
               {retard && (
-                <p className="mb-5 inline-flex items-center rounded-full bg-white px-5 py-3 font-display text-[19px] font-bold leading-none text-[#a81c14]">dont {retard}</p>
+                <p className="mb-5 inline-flex items-center rounded-full bg-white px-5 py-3 text-base font-semibold text-[#a81c14]">dont {retard}</p>
               )}
-              <p className="whitespace-nowrap font-display text-[clamp(4.25rem,22.5vw,13rem)] font-extrabold leading-[0.78] tracking-[-0.065em] tabular-nums">
+              <p className="whitespace-nowrap text-titre font-semibold tabular-nums">
                 {euros(Math.round(aEncaisser.total))}
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[18px]">
+                <p className="text-base">
                   TTC, sur {aEncaisser.nombre} {aEncaisser.nombre > 1 ? "factures émises" : "facture émise"}
                 </p>
                 <Link href="/dashboard/factures?statut=emise" className={BOUTON_PLEIN}>
@@ -114,8 +114,8 @@ export default async function ArgentPage() {
           </>
         ) : (
           <>
-            <p className="font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold leading-none tracking-[-0.035em]">On vous doit</p>
-            <p className="font-display text-[clamp(3.5rem,20vw,9rem)] font-extrabold leading-[0.85] tracking-[-0.055em]">Rien.</p>
+            <p className="text-section font-semibold">On vous doit</p>
+            <p className="text-titre font-semibold">Rien.</p>
           </>
         )}
       </section>
@@ -195,7 +195,7 @@ export default async function ArgentPage() {
           <Link
             key={href}
             href={href}
-            className={`panneau-lien flex min-h-[4.5rem] items-center justify-between gap-3 rounded-[28px] rounded-bl-[8px] bg-client px-6 font-display text-[23px] font-extrabold leading-tight tracking-[-0.025em] text-ink sm:min-h-[9rem] sm:items-end sm:py-6 sm:text-[27px] ${FOCUS}`}
+            className={`flex min-h-[4.5rem] items-center justify-between gap-3 rounded-xl border border-gris-clair bg-surface px-6 text-carte font-semibold text-ink sm:min-h-[9rem] sm:items-end sm:py-6 ${FOCUS}`}
           >
             {libelle}
             <IconeChevron className="h-7 w-7 shrink-0" />
@@ -225,15 +225,15 @@ function LigneArgent({
   fin?: ReactNode;
 }) {
   return (
-    <div className={`${BULLE} ${TON_BULLE[ton]} flex items-end gap-2`}>
+    <div className={`${CARTE} ${TON_BULLE[ton]} flex items-end gap-2`}>
       <Link
         href={href}
-        className="min-w-0 flex-1 rounded-[26px] py-4 pl-5 pr-2 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink"
+        className="min-w-0 flex-1 rounded-xl py-4 pl-5 pr-2 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink"
       >
-        <span className="line-clamp-2 block font-display text-[21px] font-bold leading-[1.1] text-ink">{principal}</span>
-        <span className="mt-0.5 line-clamp-2 block text-[16px] leading-snug text-steel">{secondaire}</span>
+        <span className="line-clamp-2 block text-carte font-semibold text-ink">{principal}</span>
+        <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-steel">{secondaire}</span>
         {montant != null && (
-          <span className="mt-3 block whitespace-nowrap font-display text-[clamp(1.75rem,8vw,2.25rem)] font-extrabold leading-none tracking-[-0.045em] tabular-nums text-ink">
+          <span className="mt-3 block whitespace-nowrap text-section font-semibold tabular-nums text-ink">
             {euros(montant, !Number.isInteger(montant))}
           </span>
         )}

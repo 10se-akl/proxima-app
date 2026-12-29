@@ -4,7 +4,7 @@ import { evolution } from "@/lib/activite";
 import { cle, decaler, libelle, nomMois } from "@/lib/moisParis";
 import type { Part, Statistiques } from "@/lib/statistiques/calculerStatistiques";
 import { Bloc, PageAdmin, Partie } from "@/components/admin/Cadre";
-import { BOUTON_CREUX, CARTE_PLEINE, FOCUS, MONTANT, PANNEAU_NUIT, PANNEAU_PRET, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CARTE_PLEINE, FOCUS, MONTANT, SECONDAIRE } from "@/components/ui/recettes";
 import { Anneau, BarresJours, Entonnoir, ListeBarres } from "./Graphiques";
 import { InterrupteurAppareil, InterrupteurExclusion } from "./Interrupteurs";
 
@@ -48,8 +48,8 @@ function Evolution({ actuel, precedent, reference }: { actuel: number; precedent
 function Chiffre({ titre, valeur, detail, children }: { titre: string; valeur: string; detail?: string; children?: ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className={`text-[clamp(2.75rem,8vw,4rem)] leading-none ${MONTANT}`}>{valeur}</p>
-      <p className="mt-1.5 font-display text-[20px] font-bold leading-tight text-ink">{titre}</p>
+      <p className={`text-titre ${MONTANT}`}>{valeur}</p>
+      <p className="mt-1.5 text-carte font-semibold text-ink">{titre}</p>
       {detail && <p className="mt-0.5 text-base leading-snug text-steel">{detail}</p>}
       {children}
     </div>
@@ -57,7 +57,7 @@ function Chiffre({ titre, valeur, detail, children }: { titre: string; valeur: s
 }
 
 const avecPays = (parts: Part[]) => parts.map((p) => ({ ...p, nom: p.nom === "Autres" ? p.nom : nomPays(p.nom) }));
-const FLECHE = `grid h-14 w-14 place-items-center rounded-full bg-paper-warm font-display text-[30px] font-bold leading-none text-ink sm:hover:bg-ink/20 ${FOCUS}`;
+const FLECHE = `grid h-14 w-14 place-items-center rounded-full bg-paper-warm text-section font-semibold text-ink sm:hover:bg-ink/20 ${FOCUS}`;
 
 export function VueStatistiques({ stats }: { stats: Statistiques }) {
   const { site, app, mois } = stats;
@@ -89,7 +89,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
               <Link href={`/admin/statistiques?mois=${cle(decaler(mois, 1))}`} className={FLECHE} aria-label={`Voir ${libelle(decaler(mois, 1))}`}>
                 ›
               </Link>
-              <Link href="/admin/statistiques" className={BOUTON_CREUX}>
+              <Link href="/admin/statistiques" className={BOUTON_CLAIR}>
                 Ce mois-ci
               </Link>
             </>
@@ -98,7 +98,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
       }
     >
       {stats.migrationManquante && (
-        <p className={`mt-8 text-[17px] ${PANNEAU_PRET}`}>
+        <p className={`mt-8 text-base ${CARTE_PLEINE}`}>
           La mesure des visites n&apos;est pas encore active : applique le <strong>Module 44</strong> dans Supabase (fichier{" "}
           <code>migration-44-statistiques.sql</code>). L&apos;usage de l&apos;application s&apos;affiche déjà, mais sans pouvoir exclure tes comptes de test.
         </p>
@@ -106,7 +106,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
 
       {/* ---------------------------------------------------------- le site */}
       <Partie titre="Le site">
-        <div className={`grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 ${PANNEAU_NUIT}`}>
+        <div className={`grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 ${CARTE_PLEINE}`}>
           <Chiffre titre="visiteurs" valeur={String(site.visiteurs)} detail="une personne par jour">
             <Evolution actuel={site.visiteurs} precedent={site.precedent.visiteurs} reference={reference} />
           </Chiffre>
@@ -136,12 +136,12 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
           </Bloc>
           <Bloc titre="Idées votées" sousTitre="« Pas encore dans Compyo », sur la page Bêta. Une personne, un vote.">
             {site.votes.length === 0 ? (
-              <p className="text-[17px] text-steel">Aucun vote ce mois-ci.</p>
+              <p className="text-base text-steel">Aucun vote ce mois-ci.</p>
             ) : (
-              <ul className="grid gap-3 text-[17px]">
+              <ul className="grid gap-3 text-base">
                 {site.votes.map((v) => (
                   <li key={v.idee} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="min-w-0 break-words font-bold text-ink first-letter:uppercase">{v.idee.replace(/-/g, " ")}</span>
+                    <span className="min-w-0 break-words font-semibold text-ink">{v.idee.replace(/-/g, " ")}</span>
                     <span className="tabular-nums text-steel">
                       {v.oui} pour, {v.non} contre
                     </span>
@@ -161,7 +161,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
 
       {/* ----------------------------------------------------------- l'app */}
       <Partie titre="L'application" phrase="Tes comptes de test sont exclus de tous ces chiffres.">
-        <div className={`grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 ${PANNEAU_NUIT}`}>
+        <div className={`grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 ${CARTE_PLEINE}`}>
           <Chiffre titre="artisans actifs" valeur={`${app.artisansActifs} / ${app.comptes}`} detail="au moins une action ce mois">
             <Evolution actuel={app.artisansActifs} precedent={app.precedent.artisansActifs} reference={reference} />
           </Chiffre>
@@ -178,12 +178,12 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
           <div className="lg:col-span-2">
             {app.inactifs.length === 0 ? (
               <Bloc titre="Personne à relancer">
-                <p className="text-[17px] text-steel">Tout le monde a été actif récemment.</p>
+                <p className="text-base text-steel">Tout le monde a été actif récemment.</p>
               </Bloc>
             ) : (
-              <section className={PANNEAU_PRET}>
-                <h3 className="font-display text-[clamp(1.75rem,6vw,2.5rem)] font-extrabold leading-none">Passe-leur un coup de fil.</h3>
-                <ul className="mt-5 grid gap-x-10 gap-y-3 text-[19px] sm:grid-cols-2">
+              <section className={CARTE_PLEINE}>
+                <h3 className="text-section font-semibold">Passe-leur un coup de fil.</h3>
+                <ul className="mt-5 grid gap-x-10 gap-y-3 text-base sm:grid-cols-2">
                   {app.inactifs.map((c) => (
                     <li key={c.nom} className="flex flex-wrap items-baseline justify-between gap-x-4">
                       <strong className="min-w-0 break-words">{c.nom}</strong>
@@ -203,11 +203,11 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
           </Bloc>
           <Bloc titre="Ce que les artisans utilisent" sousTitre="Classé par nombre d'artisans, pas par nombre d'actions.">
             {app.fonctionnalites.length === 0 ? (
-              <p className="text-[17px] text-steel">Aucune action ce mois-ci pour l&apos;instant.</p>
+              <p className="text-base text-steel">Aucune action ce mois-ci pour l&apos;instant.</p>
             ) : (
               <ul className="space-y-4">
                 {app.fonctionnalites.map((f) => (
-                  <li key={f.nom} className="text-[17px]">
+                  <li key={f.nom} className="text-base">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                       <span className="min-w-0 break-words text-ink">{f.nom}</span>
                       <span className="tabular-nums text-steel">
@@ -218,7 +218,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
                       </span>
                     </div>
                     <div aria-hidden className="mt-1.5 h-4 overflow-hidden rounded-full bg-paper">
-                      <div className="h-full rounded-full bg-envoi" style={{ width: `${app.comptes ? (f.artisans / app.comptes) * 100 : 0}%` }} />
+                      <div className="h-full rounded-full bg-paper" style={{ width: `${app.comptes ? (f.artisans / app.comptes) * 100 : 0}%` }} />
                     </div>
                   </li>
                 ))}
@@ -238,10 +238,10 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
             <InterrupteurAppareil />
           </div>
           <Bloc titre="Comptes" sousTitre="Exclus un compte que tu as créé pour tester : il disparaît de toutes les statistiques de l'application.">
-            <ul className="divide-y-[3px] divide-paper">
+            <ul className="divide-y divide-gris-clair">
               {stats.comptes.map((c) => (
-                <li key={c.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 text-[18px]">
-                  <span className={`min-w-0 break-words ${c.exclu ? "text-steel line-through" : "font-bold text-ink"}`}>{c.nom}</span>
+                <li key={c.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 text-base">
+                  <span className={`min-w-0 break-words ${c.exclu ? "text-steel line-through" : "font-semibold text-ink"}`}>{c.nom}</span>
                   <InterrupteurExclusion organisationId={c.id} exclu={c.exclu} verrouille={c.estAdmin} />
                 </li>
               ))}

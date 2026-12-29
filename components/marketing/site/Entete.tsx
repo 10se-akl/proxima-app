@@ -2,13 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "./Lien";
 import { CompyoMark } from "@/components/marketing/CompyoMark";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MENU, NAV, useConnecte, usePreparerInscription } from "@/components/marketing/navigation";
 
-// L'en-tête du style calme (29/12/2026) : une barre blanche, un filet. Les
-// mêmes liens que l'en-tête des autres pages (components/marketing/navigation.ts).
+// L'en-tête du site : une barre blanche, un filet. Les liens sont dans
+// components/marketing/navigation.ts.
 // Le menu du téléphone est un <dialog> : le navigateur garde le doigt et le
 // clavier dedans, Échap le ferme, et le bouton « Menu » reprend le focus.
 

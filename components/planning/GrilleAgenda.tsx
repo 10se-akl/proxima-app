@@ -19,7 +19,7 @@ import { heure as ecrireHeure, heureEnMots } from "@/lib/heure";
 
 // Design v3 (24/10) : une ligne du menu d'un rendez-vous, 48 px, à l'encre.
 const LIGNE_MENU =
-  "flex min-h-12 w-full items-center px-5 text-left font-display text-[18px] font-bold text-ink motion-safe:transition-colors sm:hover:bg-ink sm:hover:text-paper disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink";
+  "flex min-h-12 w-full items-center px-5 text-left text-base font-semibold text-ink motion-safe:transition-colors sm:hover:bg-ink sm:hover:text-paper disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink";
 
 // Plage par défaut : couvre une journée de travail classique sans obliger
 // à scroller pour un artisan qui n'a jamais de rendez-vous hors de ces
@@ -42,13 +42,13 @@ const COULEUR_PRIORITE: Record<Priorite, string> = {
   // de bg-surface) : les lignes des heures ne traversent plus les blocs.
   // Mêmes couleurs que le choix de priorité (FormulaireRdv).
   // 29/12 (« Le fil ») : des blocs pleins, le texte à l'encre ou en blanc.
-  urgent: "sur-nuit bg-signal text-white",
-  important: "sur-pret bg-pret text-ink",
-  normal: "sur-nuit bg-nuit text-white",
+  urgent: "bg-signal text-white",
+  important: "bg-paper text-ink",
+  normal: "bg-paper text-ink",
 };
 
 // 25/10 : filet `contour` (gris-clair ne se voyait pas sur la surface).
-const COULEUR_TACHE_SANS_PROJET = "bg-paper text-ink ring-[2.5px] ring-inset ring-ink";
+const COULEUR_TACHE_SANS_PROJET = "bg-paper text-ink ring-1 ring-inset ring-gris-clair";
 
 // Design v3 (25/10) : la légende montre un bloc en miniature (la teinte ET
 // le filet), pas un trait de 4 px où « Urgent » (signal) et « Important »
@@ -262,8 +262,8 @@ function BlocEvenement({
         // transition-all ; un anneau de focus clavier.
         // Design v3 (25/10) : un rendez-vous terminé ou annulé n'est plus
         // pâli par opacité (illisible) : teinte neutre, texte acier barré.
-        className={`flex w-full items-start overflow-hidden rounded-[16px] rounded-bl-[5px] px-3 py-2 text-left text-[15px] leading-tight hover:brightness-90 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
-          termine || annule ? "bg-client text-steel line-through" : couleur
+        className={`flex w-full items-start overflow-hidden rounded-xl px-3 py-2 text-left text-sm hover:brightness-90 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
+          termine || annule ? "bg-paper text-steel line-through" : couleur
         }`}
         title={
           alerteMeteo
@@ -274,10 +274,10 @@ function BlocEvenement({
         {/* En haut du bloc (un bouton centre son contenu : sur un chantier
             de huit heures, le texte flottait au milieu). */}
         <span className="block min-w-0">
-          <span className="block font-display text-[19px] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{ecrireHeure(date)}</span>
+          <span className="block text-base font-semibold tabular-nums">{ecrireHeure(date)}</span>
           {/* Design v3 (24/10) : le mot en orange foncé plutôt qu'un émoji. */}
-          {alerteMeteo && <span className="mt-1.5 inline-block rounded-full bg-pret px-2.5 py-1 font-display text-[14px] font-bold leading-none text-[#0e1512]">Météo</span>}
-          <span className="mt-1 block break-words font-display text-[16px] font-bold leading-[1.1] [hyphens:none]">{sansCoupureAuTrait(qui ?? evenement.titre)}</span>
+          {alerteMeteo && <span className="mt-1.5 inline-block rounded-full bg-paper px-2.5 py-1 text-sm font-semibold text-[#0e1512]">Météo</span>}
+          <span className="mt-1 block break-words text-sm font-semibold [hyphens:none]">{sansCoupureAuTrait(qui ?? evenement.titre)}</span>
           {qui && quoi && quoi !== qui && hauteur >= 90 && <span className="mt-0.5 block leading-snug">{quoi}</span>}
         </span>
       </button>
@@ -298,7 +298,7 @@ function BlocEvenement({
               de 48 px séparées d'un filet, le texte à l'encre (plus d'encre
               pâlie à 80 %). */}
           <div
-            className={`absolute z-30 w-72 overflow-hidden rounded-[26px] bg-paper py-2 ring-[3px] ring-ink ${
+            className={`absolute z-30 w-72 overflow-hidden rounded-xl bg-paper py-2 ring-1 ring-gris-clair ${
               alignMenuADroite ? "right-0" : "left-0"
             } ${alignMenuEnHaut ? "bottom-full mb-1" : "top-full mt-1"}`}
           >
@@ -354,12 +354,12 @@ function BlocEvenement({
             <button
               onClick={supprimer}
               disabled={enCours}
-              className="flex min-h-12 w-full items-center px-5 text-left font-display text-[18px] font-bold text-signal-fonce motion-safe:transition-colors sm:hover:bg-signal-fond disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+              className="flex min-h-12 w-full items-center px-5 text-left text-base font-semibold text-signal-fonce motion-safe:transition-colors sm:hover:bg-signal-fond disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
             >
               Supprimer
             </button>
             {erreur && (
-              <p className="px-5 py-2.5 text-base font-bold text-signal-fonce">
+              <p className="px-5 py-2.5 text-base font-semibold text-signal-fonce">
                 Échec de l&apos;action. Réessayez.
               </p>
             )}
@@ -409,10 +409,10 @@ export function GrilleAgenda({
 
   return (
     <>
-    <ul aria-label="Légende des couleurs" className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-[16px] text-steel">
+    <ul aria-label="Légende des couleurs" className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-steel">
       {LEGENDE.map((l) => (
         <li key={l.libelle} className="inline-flex items-center gap-2">
-          <span aria-hidden className={`h-5 w-7 rounded-[8px] rounded-bl-[3px] ${l.echantillon}`} />
+          <span aria-hidden className={`h-5 w-7 rounded-[8px] ${l.echantillon}`} />
           {l.libelle}
         </li>
       ))}
@@ -430,14 +430,14 @@ export function GrilleAgenda({
               // 29/12 : le jour en affiche ; aujourd'hui, un panneau noir.
               <div
                 key={jour.toISOString()}
-                className={`rounded-[24px] rounded-bl-[7px] px-4 pb-4 pt-3 ${
-                  estAujourdhui ? "sur-nuit bg-nuit text-white" : passe ? "bg-surface text-steel" : "bg-client text-ink"
+                className={`rounded-xl px-4 pb-4 pt-3 ${
+                  estAujourdhui ? "bg-paper text-ink" : passe ? "bg-surface text-steel" : "bg-paper text-ink"
                 }`}
               >
-                <p className="font-display text-[18px] font-bold first-letter:uppercase">
+                <p className="text-base font-semibold">
                   {jour.toLocaleDateString("fr-FR", { weekday: "long" })}
                 </p>
-                <p className="mt-1 font-display text-[clamp(2.5rem,4vw,4rem)] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums">
+                <p className="mt-1 text-titre font-semibold tabular-nums">
                   {jour.getDate()}
                 </p>
               </div>
@@ -453,7 +453,7 @@ export function GrilleAgenda({
                 style={{ height: HAUTEUR_HEURE }}
                 className="-translate-y-1 pr-1 text-right"
               >
-                <span className="font-display text-[16px] font-bold tabular-nums text-steel">{heureEnMots(h, 0)}</span>
+                <span className="text-sm font-semibold tabular-nums text-steel">{heureEnMots(h, 0)}</span>
               </div>
             ))}
           </div>
@@ -475,7 +475,7 @@ export function GrilleAgenda({
             return (
               <div
                 key={jour.toISOString()}
-                className="relative overflow-visible rounded-[24px] rounded-bl-[7px] bg-surface"
+                className="relative overflow-visible rounded-xl bg-surface"
                 style={{ height: HAUTEUR_HEURE * heures.length }}
               >
                 {heures.map((h) => (

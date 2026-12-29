@@ -8,7 +8,7 @@ import { IconeChevron } from "@/components/projet/icones";
 import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import type { ProjetAPlanifier } from "./FeuillePlanifier";
 import { jourEnLettres, type CleJour } from "./semaine";
-import { BOUTON_CREUX, BOUTON_TEXTE, GROUPE, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE, GROUPE, SECONDAIRE } from "@/components/ui/recettes";
 
 // ============================================================
 // Le « + » d'un jour vide : pour quel chantier ? (refonte 03/10, duel G,
@@ -62,7 +62,7 @@ export function ChoisirChantier({
 
   return (
     <Feuille ouverte={!!jour} titre="Quel chantier ?" surFermer={surFermer}>
-      <p className={`${SECONDAIRE} first-letter:uppercase`}>{jour ? jourEnLettres(jour) : ""}</p>
+      <p className={`${SECONDAIRE} `}>{jour ? jourEnLettres(jour) : ""}</p>
 
       {/* Design v3 (24/10) : les chantiers en liste groupée (une carte,
           des filets), plus un cadre par ligne ; le chargement est immobile
@@ -81,7 +81,7 @@ export function ChoisirChantier({
         {erreur && (
           <div className="flex items-center justify-between gap-3">
             <p className="text-base text-steel">Chantiers non chargés.</p>
-            <button type="button" onClick={() => setEssai((n) => n + 1)} className={BOUTON_CREUX}>
+            <button type="button" onClick={() => setEssai((n) => n + 1)} className={BOUTON_CLAIR}>
               Réessayer
             </button>
           </div>
@@ -99,9 +99,9 @@ export function ChoisirChantier({
                 className="flex min-h-[4.75rem] w-full items-center gap-3 px-5 py-3 text-left motion-safe:transition-colors active:bg-ink/[0.06] sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block break-words font-display text-[21px] font-bold leading-tight text-ink">{p.nom_client}</span>
+                  <span className="block break-words text-carte font-semibold text-ink">{p.nom_client}</span>
                   {LABEL_TYPE_CHANTIER[p.type_chantier ?? "autre"] && (
-                    <span className="mt-0.5 block text-[16px] text-steel">{LABEL_TYPE_CHANTIER[p.type_chantier ?? "autre"]}</span>
+                    <span className="mt-0.5 block text-sm text-steel">{LABEL_TYPE_CHANTIER[p.type_chantier ?? "autre"]}</span>
                   )}
                 </span>
                 <IconeChevron className="h-4 w-4 shrink-0 text-steel" />

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { marquerRendezVousDuChantierFaits } from "@/components/planning/actionsEvenement";
 import { getOrganisationId } from "@/lib/organisation";
-import { BOUTON_CREUX, BOUTON_PLEIN, BOUTON_TEXTE, CARTE, ERREUR, SECONDAIRE, TITRE_SECTION } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_TEXTE, CARTE, ERREUR, SECONDAIRE, TITRE_SECTION } from "@/components/ui/recettes";
 import { vibrer, vibrerEchec } from "@/lib/retour";
 
 type ProjetAConfirmer = { id: string; nom_client: string };
@@ -149,10 +149,10 @@ export function ConfirmerClotureProjet({ projets, integre = false }: { projets: 
             <div key={p.id} className={`${CARTE} p-3 pl-4`}>
               <div className="flex items-center gap-2">
                 <p className="min-w-0 flex-1">
-                  <span className="line-clamp-2 block break-words text-[17px] font-semibold text-ink">{p.nom_client}</span>
+                  <span className="line-clamp-2 block break-words text-base font-semibold text-ink">{p.nom_client}</span>
                   <span className={`block ${SECONDAIRE}`}>Chantier terminé ?</span>
                 </p>
-                <button type="button" onClick={() => marquerTermine(p)} disabled={enCours === p.id} className={`${BOUTON_CREUX} shrink-0 px-4`}>
+                <button type="button" onClick={() => marquerTermine(p)} disabled={enCours === p.id} className={`${BOUTON_CLAIR} shrink-0 px-4`}>
                   {enCours === p.id ? "…" : "Oui"}
                 </button>
                 <button type="button" onClick={() => pasEncore(p)} disabled={enCours === p.id} className={`${BOUTON_TEXTE} shrink-0`}>

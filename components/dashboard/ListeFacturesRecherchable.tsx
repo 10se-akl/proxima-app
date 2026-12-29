@@ -7,13 +7,7 @@ import { resumerAEncaisser } from "@/lib/argent";
 import { aujourdhuiParis } from "@/lib/moisParis";
 import Link from "next/link";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import {
-  BOUTON_CREUX,
-  CHAMP,
-  PANNEAU_CLIENT,
-  euros,
-  puce,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CHAMP, CARTE_PLEINE, euros, puce } from "@/components/ui/recettes";
 import type { Facture } from "@/types";
 
 type FactureAvecClient = Pick<
@@ -48,14 +42,14 @@ function statutAffiche(f: FactureAvecClient, aujourdHui: string): { texte: strin
   // Un avoir est créé « émis » (creer_avoir_et_annuler, schema.sql) : il ne
   // s'encaisse pas, il annule. Il le dit, avant tout le reste.
   if (f.type === "avoir") return { texte: "Avoir", classe: "bg-paper-warm text-steel" };
-  if (f.statut === "payee") return { texte: "Payée", classe: "bg-succes-fond text-succes" };
+  if (f.statut === "payee") return { texte: "Payée", classe: "bg-paper text-succes" };
   if (f.statut === "annulee") return { texte: "Annulée", classe: "bg-paper-warm text-steel" };
   // Module 40 (11/09) — une relance a déjà été PROPOSÉE à l'artisan pour
   // cette facture (voir app/api/cron/relance-factures). Même nuance neutre
   // que "Émise", seul le texte change : pas de rouge, pas de compteur de
   // retard — ce badge informe, il ne met pas la pression.
   const enRetard = !!f.date_echeance && f.date_echeance < aujourdHui;
-  if (enRetard) return { texte: f.notifie_relance_le ? "En retard · relancée" : "En retard", classe: "bg-alerte-fond text-alerte-orange" };
+  if (enRetard) return { texte: f.notifie_relance_le ? "En retard · relancée" : "En retard", classe: "bg-paper text-alerte-orange" };
   if (f.notifie_relance_le) return { texte: "Relancée", classe: "bg-paper-warm text-steel" };
   // 22/10 (panel) — « Émise » ne disait pas si c'était payé, envoyé ou en
   // retard. L'échéance passée se voit (même règle que l'accueil,
@@ -155,18 +149,18 @@ export function ListeFacturesRecherchable({
         <div className="flex flex-col gap-2">
         {filtres.length === 0 ? (
           // 29/12 (« Le fil ») : l'état vide est un panneau, comme les autres.
-          <div className={PANNEAU_CLIENT}>
-            <p className="max-w-2xl font-display text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">
+          <div className={CARTE_PLEINE}>
+            <p className="max-w-2xl text-section font-semibold [text-wrap:balance]">
               {factures.length === 0
                 ? "Aucune facture pour le moment. Créez-en une depuis un projet dont le devis a été accepté."
                 : "Aucune facture pour ce filtre."}
             </p>
             {factures.length === 0 ? (
-              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CREUX}`}>
+              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CLAIR}`}>
                 Voir mes projets
               </Link>
             ) : (
-              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CREUX}`}>
+              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CLAIR}`}>
                 Voir toutes les factures
               </button>
             )}

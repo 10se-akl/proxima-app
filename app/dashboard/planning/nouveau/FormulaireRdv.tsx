@@ -1,6 +1,6 @@
 "use client";
 
-import { CLASSE_PAGE } from "@/components/ui/EnTetePage";
+import { PAGE_ETROITE } from "@/components/ui/recettes";
 import { Suspense, useEffect, useId, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -8,7 +8,7 @@ import { enregistrerEvenement } from "@/lib/timeline";
 import { getOrganisationId } from "@/lib/organisation";
 import { Avatar } from "@/components/ui/Avatar";
 import {
-  BOUTON_CREUX,
+  BOUTON_CLAIR,
   BOUTON_ICONE,
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
@@ -422,7 +422,7 @@ function NouvelEvenementForm() {
   }
 
   return (
-    <div className={CLASSE_PAGE}>
+    <div className={PAGE_ETROITE}>
       <h1 className={`${TITRE_ECRAN} [text-wrap:balance]`}>{enModeEdition ? "Modifier l'événement" : "Ajouter au planning"}</h1>
 
       {erreurChargement ? (
@@ -473,19 +473,19 @@ function NouvelEvenementForm() {
             {projetSelectionne && (
               <div className="mb-2 flex items-center gap-2.5">
                 <Avatar nom={projetSelectionne.nom_client || "?"} taille={32} />
-                <span className="min-w-0 flex-1 break-words font-display text-[22px] font-bold text-ink">{projetSelectionne.nom_client}</span>
+                <span className="min-w-0 flex-1 break-words text-carte font-semibold text-ink">{projetSelectionne.nom_client}</span>
                 <button type="button" onClick={() => setDemandeId("")} className={`shrink-0 ${BOUTON_TEXTE}`}>
                   Retirer
                 </button>
               </div>
             )}
 
-            <button type="button" onClick={() => setSelecteurOuvert(!selecteurOuvert)} className={BOUTON_CREUX}>
+            <button type="button" onClick={() => setSelecteurOuvert(!selecteurOuvert)} className={BOUTON_CLAIR}>
               {projetSelectionne ? "Changer de chantier" : "Choisir un chantier"}
             </button>
 
             {selecteurOuvert && (
-              <div className="mt-2 max-h-80 divide-y-[3px] divide-paper overflow-y-auto rounded-[26px] bg-surface">
+              <div className="mt-2 max-h-80 divide-y divide-gris-clair overflow-y-auto rounded-xl bg-surface">
                 {projets.length === 0 && (
                   <p className="p-3 text-base text-steel">Aucun projet en cours.</p>
                 )}
@@ -494,7 +494,7 @@ function NouvelEvenementForm() {
                     key={p.id}
                     type="button"
                     onClick={() => choisirProjet(p)}
-                    className="flex min-h-16 w-full items-center gap-3 px-5 text-left font-display text-[19px] font-bold text-ink active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                    className="flex min-h-16 w-full items-center gap-3 px-5 text-left text-base font-semibold text-ink active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
                   >
                     <Avatar nom={p.nom_client || "?"} taille={28} />
                     {p.nom_client}
@@ -582,11 +582,11 @@ function NouvelEvenementForm() {
                   aria-label="15 minutes de moins"
                   onClick={() => setDureeMinutes((m) => Math.max(15, m - 15))}
                   disabled={dureeMinutes <= 15}
-                  className={`!bg-ink !text-paper text-[26px] font-bold disabled:opacity-60 ${BOUTON_ICONE}`}
+                  className={`!bg-ink !text-paper text-section font-semibold disabled:opacity-60 ${BOUTON_ICONE}`}
                 >
                   −
                 </button>
-                <span className="min-w-[6rem] text-center font-display text-[22px] font-bold tabular-nums text-ink" aria-live="polite">
+                <span className="min-w-[6rem] text-center text-carte font-semibold tabular-nums text-ink" aria-live="polite">
                   {dureeMinutes >= 60
                     ? `${Math.floor(dureeMinutes / 60)} h${dureeMinutes % 60 ? ` ${String(dureeMinutes % 60).padStart(2, "0")}` : ""}`
                     : `${dureeMinutes} min`}
@@ -596,7 +596,7 @@ function NouvelEvenementForm() {
                   aria-label="15 minutes de plus"
                   onClick={() => setDureeMinutes((m) => Math.min(1440, m + 15))}
                   disabled={dureeMinutes >= 1440}
-                  className={`!bg-ink !text-paper text-[26px] font-bold disabled:opacity-60 ${BOUTON_ICONE}`}
+                  className={`!bg-ink !text-paper text-section font-semibold disabled:opacity-60 ${BOUTON_ICONE}`}
                 >
                   +
                 </button>

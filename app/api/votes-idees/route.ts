@@ -8,7 +8,7 @@ import { IDEES_VOTEES, compterLesVotes, type ResultatVote } from "@/lib/ideesVot
 // déduits (lib/ideesVotees.ts). Lecture seule.
 //
 // Un vote est une visite anonyme /vote/<idée>/<oui|non> (voir
-// components/marketing/fil/VotesIdees.tsx et app/api/visite) : on
+// components/marketing/site/VotesIdees.tsx et app/api/visite) : on
 // compte les empreintes distinctes, on ne renvoie que des totaux, et
 // seulement pour les idées de lib/ideesVotees.ts. Mis en cache 30 s.
 // ============================================================

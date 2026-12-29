@@ -14,19 +14,19 @@ export type TimelineItem = {
 export function Timeline({ items }: { items: TimelineItem[] }) {
   if (items.length === 0) {
     // Design v3 (24/10) : le gris de texte unique, plus d'opacité d'encre.
-    return <p className="text-[17px] text-steel">Aucun événement pour l&apos;instant.</p>;
+    return <p className="text-base text-steel">Aucun événement pour l&apos;instant.</p>;
   }
 
   return (
     <div className="flex flex-col gap-3">
       {items.map((item, i) => (
-        <div key={i} className="flex gap-3 text-[17px]">
+        <div key={i} className="flex gap-3 text-base">
           <span className="w-32 shrink-0 tabular-nums text-steel">
             {dateEtHeure(item.date, JOUR_MOIS)}
           </span>
           <div>
             <p className="text-ink">{item.label}</p>
-            {item.detail && <p className="mt-0.5 text-[16px] text-steel">{item.detail}</p>}
+            {item.detail && <p className="mt-0.5 text-sm text-steel">{item.detail}</p>}
           </div>
         </div>
       ))}

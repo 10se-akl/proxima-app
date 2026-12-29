@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Field } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { BOUTON_CREUX, CHAMP, ERREUR, LIBELLE, SELECT, CASE as CASE_A_COCHER } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CHAMP, ERREUR, LIBELLE, SELECT, CASE as CASE_A_COCHER } from "@/components/ui/recettes";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import { METIERS } from "@/lib/metiers";
 
 // Design v3 (24/10) — les briques de mise en page des sections.
 const SECTION = "py-7 first:pt-0 last:pb-0";
-const TITRE = "mb-2 font-display text-[26px] font-extrabold leading-tight tracking-[-0.025em] text-ink";
-const TEXTE = "mb-3 text-[17px] leading-relaxed text-steel";
+const TITRE = "mb-2 text-section font-semibold text-ink";
+const TEXTE = "mb-3 text-base leading-relaxed text-steel";
 const CASE = "flex min-h-12 cursor-pointer items-center gap-3 text-base text-ink";
 
 export function MonCompte() {
@@ -216,7 +216,7 @@ export function MonCompte() {
   // titre de 17 px, les champs des recettes. Le seul bouton plein est
   // « Enregistrer » du profil ; les autres gestes sont en creux.
   return (
-    <div className="flex flex-col divide-y-[3px] divide-paper">
+    <div className="flex flex-col divide-y divide-gris-clair">
       <section className={SECTION}>
         <h3 className={TITRE}>Mon profil</h3>
         <form onSubmit={enregistrerProfil} className="mt-3 flex flex-col gap-4">
@@ -241,7 +241,7 @@ export function MonCompte() {
             <Button type="submit" disabled={enregistrementProfil} className="self-start">
               {enregistrementProfil ? "Enregistrement…" : "Enregistrer"}
             </Button>
-            {profilConfirme && <span className="font-display text-[18px] font-bold text-succes">Enregistré</span>}
+            {profilConfirme && <span className="text-base font-semibold text-succes">Enregistré</span>}
           </div>
         </form>
       </section>
@@ -316,7 +316,7 @@ export function MonCompte() {
             >
               {enregistrementMdp ? "Enregistrement…" : "Changer le mot de passe"}
             </Button>
-            {mdpConfirme && <span className="font-display text-[18px] font-bold text-succes">Changé</span>}
+            {mdpConfirme && <span className="text-base font-semibold text-succes">Changé</span>}
           </div>
         </form>
       </section>
@@ -329,7 +329,7 @@ export function MonCompte() {
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            className={BOUTON_CREUX}
+            className={BOUTON_CLAIR}
             onClick={async () => {
               const lien = `${window.location.origin}/demander-acces?parraine_par=${encodeURIComponent(
                 nom || "un artisan"

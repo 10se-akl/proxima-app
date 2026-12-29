@@ -23,7 +23,7 @@ export function ListeEngagements({ ton, contact, className = "" }: { ton: Ton; c
     { cle: "donnees", Icone: IconeDocument, texte: ENGAGEMENTS.donnees },
   ];
   return (
-    <ul className={`flex flex-col gap-2 text-left text-[14px] leading-snug ${texte} ${className}`}>
+    <ul className={`flex flex-col gap-2 text-left text-sm leading-snug ${texte} ${className}`}>
       {lignes.map(({ cle, Icone, texte: t }) => (
         <li key={cle} className="flex items-start gap-2.5">
           <Icone className={`mt-0.5 h-4 w-4 shrink-0 ${icone}`} />

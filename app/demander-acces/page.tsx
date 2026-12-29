@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "@/components/marketing/site/Lien";
 import { Field } from "@/components/ui/Input";
-import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
+import { CadreCompte } from "@/components/marketing/site/CadreCompte";
 import { ErreurInline } from "@/components/ui/EtatErreur";
 import { CHAMP, LIBELLE, AIDE, SELECT } from "@/components/ui/recettes";
 import { METIERS } from "@/lib/metiers";
@@ -161,8 +161,9 @@ function FormulaireInscription() {
             ? "Connectez-vous avec votre email et le mot de passe que vous venez de choisir."
             : "La bêta est complète pour l’instant : vous êtes sur la liste d’attente. Vous pourrez vous connecter dès que votre compte sera ouvert."
         }
+        carte={false}
       >
-        <Link href="/login" className="fil-bouton">
+        <Link href="/login" className="k-bouton">
           Aller à la connexion
         </Link>
       </CadreCompte>
@@ -172,7 +173,7 @@ function FormulaireInscription() {
   return (
     <CadreCompte
       titre="Créez votre compte Compyo"
-      texte={`Gratuit pendant la bêta, sans carte bancaire. ${PLACES_BETA} places : s’il en reste une, votre espace s’ouvre tout de suite. Sinon, vous êtes sur la liste d’attente.`}
+      texte={`Gratuit pendant la bêta, sans carte bancaire. ${PLACES_BETA} places : s’il en reste une, votre espace s’ouvre tout de suite. Sinon, vous êtes sur la liste d’attente.`}
     >
       <form onFocus={preparerConnexion} onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -233,7 +234,7 @@ function FormulaireInscription() {
               type="button"
               onClick={() => setVoirMotDePasse((v) => !v)}
               aria-pressed={voirMotDePasse}
-              className="absolute inset-y-0 right-0 min-w-[48px] px-4 text-[15px] font-semibold text-ink"
+              className="absolute inset-y-0 right-0 min-w-[48px] px-4 text-sm font-semibold text-lien"
             >
               {voirMotDePasse ? "Cacher" : "Afficher"}
             </button>
@@ -261,9 +262,9 @@ function FormulaireInscription() {
         </div>
 
         {compteExistant && (
-          <p className="rounded-[14px] bg-paper-warm px-4 py-3 text-base text-ink">
+          <p className="rounded-[10px] border border-gris-clair bg-paper px-4 py-3 text-base text-ink">
             Un compte existe déjà avec cette adresse email.{" "}
-            <Link href="/login" className="font-semibold underline">
+            <Link href="/login" className="font-semibold text-lien underline">
               Connectez-vous
             </Link>
             .
@@ -272,7 +273,7 @@ function FormulaireInscription() {
 
         {erreur && <ErreurInline message={erreur} onReessayer={reessayable ? creerCompte : undefined} />}
 
-        <button type="submit" disabled={envoi} className="fil-bouton w-full">
+        <button type="submit" disabled={envoi} className="k-bouton w-full">
           {envoi ? "Création du compte…" : "Créer mon compte gratuit"}
         </button>
 

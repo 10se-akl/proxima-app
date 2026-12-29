@@ -90,14 +90,14 @@ function Lignes({ logs }: { logs: Log[] }) {
             </span>
             <span className={`${SECONDAIRE} tabular-nums`}>{quand.format(new Date(log.created_at))}</span>
           </div>
-          <p className="mt-2 text-[17px] text-ink">
+          <p className="mt-2 text-base text-ink">
             {nomArtisanDe(log)}
             {log.contexte && `, projet ${log.contexte.slice(0, 8)}`}
           </p>
           {log.details && (
             <details className="mt-1">
-              <summary className="inline-flex min-h-12 cursor-pointer items-center text-[17px] text-steel underline underline-offset-4">Détail</summary>
-              <pre className="whitespace-pre-wrap break-all pb-2 text-[15px] text-steel">{JSON.stringify(log.details, null, 1)}</pre>
+              <summary className="inline-flex min-h-12 cursor-pointer items-center text-base text-steel underline underline-offset-4">Détail</summary>
+              <pre className="whitespace-pre-wrap break-all pb-2 text-sm text-steel">{JSON.stringify(log.details, null, 1)}</pre>
             </details>
           )}
         </li>

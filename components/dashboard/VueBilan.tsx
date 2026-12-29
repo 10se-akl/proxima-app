@@ -4,17 +4,7 @@ import type { DetailHeures } from "@/lib/bilan-mensuel";
 import { cle, decaler, libelle, memeMois, nomMois, type Mois } from "@/lib/moisParis";
 import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import {
-  BOUTON_CREUX,
-  ETIQUETTE,
-  FOCUS,
-  FORME_ETIQUETTE,
-  MONTANT,
-  PANNEAU_NOTE,
-  SECONDAIRE,
-  TITRE_SECTION,
-  euros,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR, ETIQUETTE, FOCUS, FORME_ETIQUETTE, MONTANT, CARTE_PLEINE, SECONDAIRE, TITRE_SECTION, euros } from "@/components/ui/recettes";
 import { IconeChevron } from "@/components/projet/icones";
 import { GraphiqueActivite } from "@/components/dashboard/GraphiqueActivite";
 
@@ -54,14 +44,14 @@ function Evolution({
   const e = evolution(actuel, precedent);
   if (e.sens === "aucun") return null;
   if (e.sens === "nouveau") {
-    return <p className="mt-2 text-[16px] text-steel">Rien sur {reference}</p>;
+    return <p className="mt-2 text-sm text-steel">Rien sur {reference}</p>;
   }
   if (e.sens === "stable") {
-    return <p className="mt-2 text-[16px] text-steel">Comme {reference}</p>;
+    return <p className="mt-2 text-sm text-steel">Comme {reference}</p>;
   }
   const hausse = e.sens === "hausse";
   return (
-    <p className={`mt-2 text-[16px] ${hausse ? "font-bold" : "text-steel"}`}>
+    <p className={`mt-2 text-sm ${hausse ? "font-semibold" : "text-steel"}`}>
       <span aria-hidden>{hausse ? "▲" : "▼"}</span>
       <span className="sr-only">{hausse ? "En hausse de" : "En baisse de"}</span> {e.pourcentage}&nbsp;%{" "}
       <span className="font-normal">vs&nbsp;{reference}</span>
@@ -98,22 +88,22 @@ function Chiffre({
   // Design v3 (24/10) : le gros chiffre passe à 28 px (32 sur ordinateur).
   return (
     <div
-      className={`flex flex-col rounded-[28px] p-5 [container-type:inline-size] sm:rounded-[36px] sm:p-6 lg:min-h-[14rem] ${
+      className={`flex flex-col rounded-xl p-5 [container-type:inline-size] sm:rounded-xl sm:p-6 lg:min-h-[14rem] ${
         ton === "vous"
-          ? "sur-vous !rounded-br-[8px] bg-envoi text-white"
+          ? "bg-paper text-ink"
           : ton === "nuit"
-            ? "sur-nuit !rounded-bl-[8px] bg-nuit text-white"
-            : "sur-client !rounded-bl-[8px] bg-client text-ink"
+            ? "bg-paper text-ink"
+            : "bg-paper text-ink"
       }`}
     >
-      <p className="font-display text-[19px] font-bold leading-tight sm:text-[22px]">{titre}</p>
+      <p className="text-base font-semibold">{titre}</p>
       <p
-        className="mb-2 mt-3 whitespace-nowrap font-display font-extrabold leading-[0.9] tracking-[-0.05em] tabular-nums text-ink [--taille-max:4.5rem] lg:mt-auto"
+        className="mb-2 mt-3 whitespace-nowrap font-semibold tabular-nums text-ink [--taille-max:4.5rem] lg:mt-auto"
         style={{ fontSize: `min(var(--taille-max), ${(182 / Math.max(valeur.length, 1)).toFixed(1)}cqi)` }}
       >
         {valeur}
       </p>
-      {detail && <p className="text-[16px] leading-snug text-steel [text-wrap:pretty]">{detail}</p>}
+      {detail && <p className="text-sm leading-snug text-steel [text-wrap:pretty]">{detail}</p>}
       <Evolution actuel={actuel[cleChiffre]} precedent={precedent[cleChiffre]} reference={reference} />
     </div>
   );
@@ -157,7 +147,7 @@ export function VueBilan({
         sousTitre={activite.enCours ? `Mois en cours · chiffres au ${activite.jourCompare} ${nomMois(mois)}` : "Mois terminé"}
         actions={
           !memeMois(mois, courant) ? (
-            <Link href="/dashboard/bilan" className={BOUTON_CREUX}>
+            <Link href="/dashboard/bilan" className={BOUTON_CLAIR}>
               Mois en cours
             </Link>
           ) : undefined
@@ -167,7 +157,7 @@ export function VueBilan({
           <Link href={`/dashboard/bilan?mois=${cle(precedent)}`} className={FLECHE_MOIS} aria-label={`Voir ${libelle(precedent)}`}>
             <IconeChevron className="h-6 w-6 rotate-180" />
           </Link>
-          <p className="min-w-0 flex-1 text-center font-display text-[clamp(1.5rem,7vw,2.25rem)] font-extrabold leading-none tracking-[-0.035em] text-ink">{moisAffiche}</p>
+          <p className="min-w-0 flex-1 text-center text-section font-semibold text-ink">{moisAffiche}</p>
           {activite.enCours ? (
             <span aria-disabled className={`${FLECHE_MOIS} opacity-40`}>
               <IconeChevron className="h-6 w-6" />
@@ -227,33 +217,33 @@ export function VueBilan({
       {activite.aEncaisser.nombre > 0 && (
         <Link
           href="/dashboard/factures"
-          className={`panneau-lien -mx-1 mt-2 flex min-h-[4.25rem] items-end gap-3 sm:mx-0 ${PANNEAU_NOTE} ${FOCUS}`}
+          className={`-mx-1 mt-2 flex min-h-[4.25rem] items-end gap-3 sm:mx-0 ${CARTE_PLEINE} ${FOCUS}`}
         >
           {/* 25/10 — « dont N après échéance » sur sa propre ligne : la
               phrase ne se coupe plus après « dont ». */}
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-[21px] font-bold leading-tight text-ink">À encaisser aujourd&apos;hui</span>
-            <span className="mt-1 block text-[17px] text-steel">
+            <span className="block text-carte font-semibold text-ink">À encaisser aujourd&apos;hui</span>
+            <span className="mt-1 block text-base text-steel">
               {pluriel(activite.aEncaisser.nombre, "facture en attente", "factures en attente")}
             </span>
             {activite.aEncaisser.enRetard > 0 && (
-              <span className="block text-[17px] font-bold text-signal-fonce">
+              <span className="block text-base font-semibold text-signal-fonce">
                 dont {activite.aEncaisser.enRetard}&nbsp;après échéance
               </span>
             )}
           </span>
-          <span className={`shrink-0 whitespace-nowrap text-[clamp(1.6rem,8vw,3.25rem)] leading-none tracking-[-0.05em] ${MONTANT}`}>{euros(activite.aEncaisser.total)}</span>
+          <span className={`shrink-0 whitespace-nowrap text-section ${MONTANT}`}>{euros(activite.aEncaisser.total)}</span>
           <IconeChevron className="h-6 w-6 shrink-0" />
         </Link>
       )}
 
       {/* Six mois */}
-      <section aria-labelledby="titre-six-mois" className="-mx-1 mt-2 rounded-[28px] rounded-bl-[8px] bg-surface p-5 sm:mx-0 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-7">
+      <section aria-labelledby="titre-six-mois" className="-mx-1 mt-2 rounded-xl bg-surface p-5 sm:mx-0 sm:rounded-xl sm:p-7">
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="titre-six-mois" className={TITRE_SECTION}>
             Les six derniers mois
           </h2>
-          <p className="text-[17px] text-steel">TTC</p>
+          <p className="text-base text-steel">TTC</p>
         </div>
         <div className="mt-5">
           <GraphiqueActivite points={activite.historique} moisActif={mois} />
@@ -261,7 +251,7 @@ export function VueBilan({
       </section>
 
       {/* Chantiers terminés : le temps face à l'argent */}
-      <section aria-labelledby="titre-chantiers-termines" className="-mx-1 mt-2 rounded-[28px] rounded-bl-[8px] bg-surface p-5 sm:mx-0 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-7">
+      <section aria-labelledby="titre-chantiers-termines" className="-mx-1 mt-2 rounded-xl bg-surface p-5 sm:mx-0 sm:rounded-xl sm:p-7">
         <h2 id="titre-chantiers-termines" className={TITRE_SECTION}>
           Chantiers terminés en {nomMois(mois)}
         </h2>
@@ -275,9 +265,9 @@ export function VueBilan({
           <>
             <ul className="mt-5 flex flex-col gap-2">
               {activite.chantiersTermines.map((c, i) => (
-                <li key={c.demandeId} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-[22px] rounded-bl-[6px] bg-paper px-5 py-4">
+                <li key={c.demandeId} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl bg-paper px-5 py-4">
                   <Link href={`/dashboard/demandes/${c.demandeId}`} className={`min-w-0 rounded-[6px] text-base sm:hover:underline ${FOCUS}`}>
-                    <span className="font-display text-[21px] font-bold text-ink">{c.client}</span>
+                    <span className="text-carte font-semibold text-ink">{c.client}</span>
                     {LABEL_TYPE_CHANTIER[c.typeChantier] && (
                       <span className="text-steel"> · {LABEL_TYPE_CHANTIER[c.typeChantier]}</span>
                     )}
@@ -288,7 +278,7 @@ export function VueBilan({
                       <span className={`ml-2 align-middle ${FORME_ETIQUETTE} ${ETIQUETTE.neutre}`}>le moins par jour</span>
                     )}
                   </Link>
-                  <span className="flex items-baseline gap-4 text-[17px] tabular-nums">
+                  <span className="flex items-baseline gap-4 text-base tabular-nums">
                     <span className="text-steel">
                       {c.jours !== null ? pluriel(c.jours, "jour", "jours") : "durée inconnue"}
                     </span>
@@ -300,7 +290,7 @@ export function VueBilan({
                 </li>
               ))}
             </ul>
-            <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-steel">
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-steel">
               Durée comptée du démarrage à la fin du chantier (les dates que vous avez indiquées),
               week-ends compris. Montant du devis accepté, TTC. Compyo ne connaît pas vos heures
               réelles : c&apos;est un repère pour comparer vos chantiers entre eux, pas une rentabilité.
@@ -311,16 +301,16 @@ export function VueBilan({
 
       {/* Deux repères plus discrets */}
       <div className="-mx-1 mt-2 grid gap-2 sm:mx-0 sm:grid-cols-2">
-        <div className="rounded-[28px] rounded-bl-[8px] bg-surface p-5 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-7">
-          <p className="font-display text-[19px] font-bold leading-tight text-ink">Délai de signature</p>
+        <div className="rounded-xl bg-surface p-5 sm:rounded-xl sm:p-7">
+          <p className="text-base font-semibold text-ink">Délai de signature</p>
           {activite.delaiSignatureJours !== null ? (
             <>
-              <p className="mt-3 font-display text-[clamp(2.25rem,10vw,3.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink">
+              <p className="mt-3 text-section font-semibold text-ink">
                 {activite.delaiSignatureJours < 1
                   ? "Moins d'un jour"
                   : pluriel(Math.round(activite.delaiSignatureJours), "jour", "jours")}
               </p>
-              <p className="mt-3 text-[16px] leading-snug text-steel">
+              <p className="mt-3 text-sm leading-snug text-steel">
                 Entre l&apos;envoi du devis et son acceptation, pour la moitié de vos clients ce mois-ci.
               </p>
             </>
@@ -328,26 +318,26 @@ export function VueBilan({
             <p className={`mt-1 ${SECONDAIRE}`}>Aucun devis accepté sur ce mois pour le calculer.</p>
           )}
         </div>
-        <div className="rounded-[28px] rounded-bl-[8px] bg-surface p-5 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-7">
-          <p className="font-display text-[19px] font-bold leading-tight text-ink">Temps gagné avec Compyo (estimation)</p>
-          <p className="mt-3 font-display text-[clamp(2.25rem,10vw,3.5rem)] font-extrabold leading-[0.9] tracking-[-0.05em] tabular-nums text-ink">
+        <div className="rounded-xl bg-surface p-5 sm:rounded-xl sm:p-7">
+          <p className="text-base font-semibold text-ink">Temps gagné avec Compyo (estimation)</p>
+          <p className="mt-3 text-section font-semibold tabular-nums text-ink">
             {String(temps.heuresGagnees).replace(".", ",")}&nbsp;h
           </p>
           {temps.detailHeures.length > 0 ? (
             <ul className="mt-3 space-y-1">
               {temps.detailHeures.map((d) => (
-                <li key={d.libelle} className="text-[16px] text-steel">
+                <li key={d.libelle} className="text-sm text-steel">
                   {d.libelle} : {d.occurrences} × ~{Math.round(d.minutes / d.occurrences)} min
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-[16px] leading-snug text-steel">Rien à compter sur ce mois pour l&apos;instant.</p>
+            <p className="mt-3 text-sm leading-snug text-steel">Rien à compter sur ce mois pour l&apos;instant.</p>
           )}
         </div>
       </div>
 
-      <p className="mt-6 max-w-3xl px-3 text-[16px] leading-relaxed text-steel">
+      <p className="mt-6 max-w-3xl px-3 text-sm leading-relaxed text-steel">
         « Signé » additionne les devis acceptés dans le mois, que ce soit par signature en ligne ou
         marqués acceptés à la main. « Encaissé » additionne les factures marquées payées, à la date du
         paiement. Le temps gagné est une estimation, selon la méthode détaillée ci-dessus.

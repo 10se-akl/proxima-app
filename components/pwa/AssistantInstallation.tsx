@@ -2,11 +2,7 @@
 
 import { lienEmail } from "@/lib/contact";
 import { useCallback, useEffect, useState } from "react";
-import {
-  BOUTON_CREUX,
-  BOUTON_PLEIN_LARGE,
-  BOUTON_TEXTE,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, CARTE_PLEINE, TITRE_CARTE } from "@/components/ui/recettes";
 import {
   declencherInstallation,
   estDejaInstallee,
@@ -112,9 +108,7 @@ function instructions(moteur: MoteurRestreint, plateforme: Plateforme): string[]
   ];
 }
 
-/** Écrit en grand sur le panneau jaune de la page : ce que Compyo prépare. */
-const TITRE = "font-display text-[clamp(2.4rem,9.5vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.045em] [text-wrap:balance]";
-const TEXTE = "max-w-[34em] text-[19px] leading-snug sm:text-[21px]";
+const TEXTE = "mt-3 max-w-[36em] text-base text-steel";
 
 export function AssistantInstallation() {
   const [etat, setEtat] = useState<Etat>("chargement");
@@ -264,17 +258,16 @@ export function AssistantInstallation() {
 
   const etapes = instructions(moteur, plateforme);
 
-  // 29/12, « Le fil » : écrit en grand à même le panneau jaune de la page,
-  // un seul bouton vert, chaque étape dans sa bulle blanche.
+  // Une carte : l'état, un seul bouton plein, puis les étapes numérotées.
   return (
-    <div className="text-ink [--c-ink:14_21_18] [--c-steel:58_52_6]">
-      <div className="max-w-4xl">
-        {etat === "chargement" && <p className={TEXTE}>Vérification de votre navigateur…</p>}
+    <div>
+      <div className={CARTE_PLEINE}>
+        {etat === "chargement" && <p className="text-base text-steel">Vérification de votre navigateur…</p>}
 
         {etat === "reussie" && (
           <div>
-            <p className={TITRE}>C’est installé.</p>
-            <p className={`mt-4 ${TEXTE}`}>
+            <h2 className={TITRE_CARTE}>C’est installé.</h2>
+            <p className={TEXTE}>
               Compyo est maintenant sur votre écran d’accueil, avec vos autres applications.
               Ouvrez-le depuis son icône : plus de barre d’adresse, plus de navigateur.
             </p>
@@ -283,8 +276,8 @@ export function AssistantInstallation() {
 
         {etat === "deja-installee" && (
           <div>
-            <p className={TITRE}>Compyo est déjà installé.</p>
-            <p className={`mt-4 ${TEXTE}`}>
+            <h2 className={TITRE_CARTE}>Compyo est déjà installé.</h2>
+            <p className={TEXTE}>
               Vous lisez cette page depuis l’application. Rien à faire de plus.
             </p>
           </div>
@@ -292,10 +285,10 @@ export function AssistantInstallation() {
 
         {etat === "prete" && (
           <div>
-            <p className={TITRE}>
+            <h2 className={TITRE_CARTE}>
               {plateforme === "desktop" ? "Installer Compyo sur cet ordinateur" : "Installer Compyo sur ce téléphone"}
-            </p>
-            <p className={`mt-4 ${TEXTE}`}>
+            </h2>
+            <p className={TEXTE}>
               {plateforme === "desktop"
                 ? "Compyo s’ouvrira dans sa propre fenêtre, depuis votre bureau ou votre barre des tâches."
                 : "Compyo s’ajoute à votre écran d’accueil, comme une vraie application : un appui et c’est ouvert, même avec une mauvaise connexion."}
@@ -303,7 +296,7 @@ export function AssistantInstallation() {
             <button type="button" onClick={installer} disabled={enCours} className={`mt-8 w-full sm:w-auto sm:px-10 ${BOUTON_PLEIN_LARGE}`}>
               {enCours ? "Installation…" : "Installer Compyo"}
             </button>
-            <p className="mt-4 max-w-[36em] text-[17px] leading-snug">
+            <p className="mt-3 text-sm text-steel">
               Votre navigateur vous demandera de confirmer. Rien ne s’installe sans votre accord.
             </p>
           </div>
@@ -311,12 +304,12 @@ export function AssistantInstallation() {
 
         {etat === "manuelle" && (
           <div>
-            <p className={TITRE}>
+            <h2 className={TITRE_CARTE}>
               {bloqueParAndroid
                 ? "Samsung Internet ne peut pas installer Compyo"
                 : `Installer Compyo avec ${nomNavigateur(moteur, plateforme)}`}
-            </p>
-            <p className={`mt-4 ${TEXTE}`}>
+            </h2>
+            <p className={TEXTE}>
               {bloqueParAndroid ? (
                 <>
                   Si vous avez vu « Appli non sécurisée et bloquée », ce n’est pas Compyo :
@@ -340,12 +333,10 @@ export function AssistantInstallation() {
               </a>
             )}
 
-            <ol className="mt-5 flex flex-col gap-3">
+            <ol className="mt-5 divide-y divide-gris-clair border-t border-gris-clair">
               {etapes.map((etape, i) => (
-                <li key={i} className="flex items-start gap-4 rounded-[24px] rounded-bl-[6px] bg-white px-5 py-4 text-[18px] leading-snug text-[#0e1512] sm:text-[20px]">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0e1512] font-display text-[20px] font-extrabold leading-none tabular-nums text-white">
-                    {i + 1}
-                  </span>
+                <li key={i} className="flex gap-4 py-3.5 text-base">
+                  <span className="w-5 shrink-0 font-semibold tabular-nums text-steel">{i + 1}</span>
                   {etape}
                 </li>
               ))}
@@ -355,7 +346,7 @@ export function AssistantInstallation() {
                 soi-même dans un autre navigateur. */}
             {plateforme === "android" && (
               <div className="mt-6 flex flex-wrap items-center gap-2">
-                <button type="button" onClick={copierAdresse} className={BOUTON_CREUX}>
+                <button type="button" onClick={copierAdresse} className={BOUTON_CLAIR}>
                   {adresseCopiee ? "Adresse copiée" : "Copier l’adresse de la page"}
                 </button>
                 {/* Certaines versions de Samsung Internet installent quand
@@ -374,19 +365,19 @@ export function AssistantInstallation() {
       {/* Le diagnostic : visible par tous, mais replié. Ce n'est pas de la
           décoration — c'est ce qu'on demande à un bêta-testeur de copier
           quand "ça ne marche pas", plutôt que de deviner à distance. */}
-      <details className="mt-10 max-w-4xl">
-        <summary className="inline-flex min-h-12 cursor-pointer items-center font-display text-[18px] font-bold text-ink underline decoration-2 underline-offset-4">
+      <details className="mt-6">
+        <summary className="inline-flex min-h-12 cursor-pointer items-center text-base font-semibold text-lien">
           Ça ne marche pas ? Ouvrez le diagnostic
         </summary>
-        <p className={`mt-4 ${TEXTE}`}>
+        <p className={TEXTE}>
           Voici ce que répond votre navigateur. Copiez ces lignes et envoyez-les-nous : elles disent
           exactement ce qui bloque.
         </p>
-        <pre className="mt-3 overflow-x-auto rounded-[22px] rounded-bl-[6px] bg-white p-4 font-mono text-[15px] leading-relaxed text-[#0e1512]">
+        <pre className="mt-3 overflow-x-auto rounded-xl border border-gris-clair bg-surface p-4 font-mono text-xs leading-relaxed text-ink">
           {diagnostic.length ? diagnostic.join("\n") : "Relevé en cours…"}
         </pre>
         <div className="mt-3 flex flex-wrap items-center gap-2 pb-1">
-          <button type="button" onClick={copierDiagnostic} className={BOUTON_CREUX}>
+          <button type="button" onClick={copierDiagnostic} className={BOUTON_CLAIR}>
             {copie ? "Copié" : "Copier le diagnostic"}
           </button>
           <a href={lienEmail("Installation Compyo")} className={BOUTON_TEXTE}>

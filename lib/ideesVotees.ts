@@ -1,7 +1,7 @@
 // ============================================================
-// Les idées soumises au vote sur l'accueil (« Pas encore dans Compyo »,
+// Les idées soumises au vote sur la page Bêta (« Pas encore dans Compyo »,
 // 01/11/2026). Une seule liste, lue par la page (components/marketing/
-// carnet/AccueilCarnet.tsx) et par la route des résultats (app/api/
+// site/VotesIdees.tsx) et par la route des résultats (app/api/
 // votes-idees) : la route ne renvoie que ces idées-là, jamais un chemin
 // /vote/… inventé par quelqu'un.
 // ============================================================

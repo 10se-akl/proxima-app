@@ -10,12 +10,7 @@ import { badgeCloche, libelleCloche } from "@/lib/notifications/badgeCloche";
 import { aujourdhuiParis, minuitParis } from "@/lib/moisParis";
 import { IconeCloche } from "@/components/ui/Icones";
 import { IconeCoche } from "@/components/projet/icones";
-import {
-  BOUTON_CREUX,
-  BOUTON_TEXTE,
-  ERREUR,
-  FOCUS,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE, ERREUR, FOCUS } from "@/components/ui/recettes";
 import type { Note } from "@/types";
 import { dateEtHeure, heure } from "@/lib/heure";
 
@@ -38,11 +33,11 @@ type ChantierDuJour = {
   demandes: { nom_client: string | null } | null;
 };
 
-const LIEN_TITRE = "r-ligne-titre px-3 pb-2 pt-4 font-display text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink";
+const LIEN_TITRE = "r-ligne-titre px-3 pb-2 pt-4 text-carte font-semibold text-ink";
 // 29/12 (« Le fil ») : chaque notification est une bulle, à sa couleur —
 // jaune ce qui attend, noir ce qui se passe aujourd'hui, gris le reste.
-const BULLE_NOTIF = "r-carte flex overflow-hidden rounded-[22px] rounded-bl-[6px] text-ink";
-const TITRE_NOTIF = "r-ligne-titre line-clamp-2 font-display text-[19px] font-bold leading-[1.15] text-ink";
+const BULLE_NOTIF = "r-carte flex overflow-hidden rounded-xl text-ink";
+const TITRE_NOTIF = "r-ligne-titre line-clamp-2 text-base font-semibold text-ink";
 const LIGNE_LIEN =
   "flex min-h-[4.25rem] min-w-0 flex-1 flex-col justify-center py-3 pr-4 active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink";
 
@@ -217,15 +212,15 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
           const contenu = (
             <>
               <span className={TITRE_NOTIF}>{a.titre}</span>
-              {a.texte && <span className="mt-1 line-clamp-3 text-[17px] leading-snug text-steel">{a.texte}</span>}
-              <span className="mt-1 block text-[16px] text-steel">
+              {a.texte && <span className="mt-1 line-clamp-3 text-base leading-snug text-steel">{a.texte}</span>}
+              <span className="mt-1 block text-sm text-steel">
                 {nouveau && <span className="r-nouveau font-semibold text-signal-fonce">Nouveau · </span>}
                 {LIBELLE_GENRE[a.genre]} · {formatJour.format(new Date(a.publiee_le))}
               </span>
             </>
           );
           return (
-            <li key={a.id} className={`${BULLE_NOTIF} ${nouveau ? "sur-pret bg-pret" : "sur-client bg-client"}`}>
+            <li key={a.id} className={`${BULLE_NOTIF} ${nouveau ? "bg-paper" : "bg-paper"}`}>
               {a.lien ? (
                 a.lien.startsWith("/") ? (
                   <Link href={a.lien} onClick={fermer} className={`pl-4 ${LIGNE_LIEN}`}>
@@ -266,7 +261,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
         {badge?.genre === "chiffre" && (
           <span
             aria-hidden
-            className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-signal px-1 font-sans text-[11px] font-bold leading-none text-white tabular-nums ring-2 ring-paper"
+            className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-signal px-1 text-xs font-semibold text-white tabular-nums ring-2 ring-paper"
           >
             {badge.texte}
           </span>
@@ -284,11 +279,11 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
         // Design v3 (24/10) : une carte posée sur l'ombre des feuilles,
         // lignes de 60 px séparées d'un filet fin, squelette immobile.
         <div
-          className={`absolute z-50 rounded-[32px] ombre-feuille ${
+          className={`absolute z-50 rounded-xl ombre-feuille ${
             vers === "bas" ? "right-0 top-full mt-2 w-[min(24rem,calc(100vw-1rem))]" : "left-0 bottom-full mb-2 w-[24rem]"
           }`}
         >
-          <div className={`r-cloche max-h-[min(36rem,calc(100dvh-6rem))] overflow-y-auto overscroll-contain rounded-[32px] bg-paper p-2 text-ink ring-[2.5px] ring-inset ring-ink`}>
+          <div className={`r-cloche max-h-[min(36rem,calc(100dvh-6rem))] overflow-y-auto overscroll-contain rounded-xl bg-paper p-2 text-ink ring-1 ring-inset ring-gris-clair`}>
             {chargement && notes.length === 0 && annonces.length === 0 && chantiers.length === 0 ? (
               <div className="flex flex-col gap-3 px-4 pb-4 pt-5" aria-hidden>
                 <div className="h-4 w-3/4 rounded-full bg-paper-warm" />
@@ -296,8 +291,8 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
               </div>
             ) : erreurChargement ? (
               <div className="flex items-center justify-between gap-3 px-4 py-4">
-                <p className="min-w-0 text-[17px] text-steel">Notifications indisponibles.</p>
-                <button type="button" onClick={() => charger(true)} className={`shrink-0 ${BOUTON_CREUX}`}>
+                <p className="min-w-0 text-base text-steel">Notifications indisponibles.</p>
+                <button type="button" onClick={() => charger(true)} className={`shrink-0 ${BOUTON_CLAIR}`}>
                   Réessayer
                 </button>
               </div>
@@ -308,7 +303,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                 <section aria-label="Rappels">
                   <p className={LIEN_TITRE}>Vos rappels</p>
                   {notes.length === 0 && !cochee ? (
-                    <p className="r-carte rounded-[22px] rounded-bl-[6px] bg-surface px-4 py-4 text-[17px] text-steel">Rien en attente.</p>
+                    <p className="r-carte rounded-xl bg-surface px-4 py-4 text-base text-steel">Rien en attente.</p>
                   ) : (
                     <ul className="flex flex-col gap-1.5">
                       {[...enRetard, ...aVenir].map((note) => {
@@ -316,7 +311,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                         return (
                           <li
                             key={note.id}
-                            className={`items-center gap-1 pl-1 ${BULLE_NOTIF} ${retard || note.importance === "rouge" ? "sur-pret bg-pret" : "sur-client bg-client"}`}
+                            className={`items-center gap-1 pl-1 ${BULLE_NOTIF} ${retard || note.importance === "rouge" ? "bg-paper" : "bg-paper"}`}
                           >
                             {/* Un rond de 24 px dans une cible de 48. */}
                             <button
@@ -325,7 +320,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                               aria-label={`Fait : ${note.titre}`}
                               className="group grid h-12 w-12 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                             >
-                              <span className="grid h-7 w-7 place-items-center rounded-full border-[2.5px] border-ink text-transparent motion-safe:transition-colors group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes">
+                              <span className="grid h-7 w-7 place-items-center rounded-full border border-gris-clair text-transparent motion-safe:transition-colors group-active:border-gris-clair group-active:text-succes sm:group-hover:border-gris-clair sm:group-hover:text-succes">
                                 <IconeCoche className="h-3.5 w-3.5" />
                               </span>
                             </button>
@@ -335,7 +330,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                               className={LIGNE_LIEN}
                             >
                               <span className={TITRE_NOTIF}>{note.titre}</span>
-                              <span className="mt-0.5 block text-[16px] text-steel">
+                              <span className="mt-0.5 block text-sm text-steel">
                                 {retard ? <span className="font-semibold text-signal-fonce">À faire maintenant</span> : "Rappel"}
                                 {note.rappel_a && ` · ${quandRappel(note.rappel_a)}`}
                                 {note.demandes?.nom_client && ` · ${note.demandes.nom_client}`}
@@ -348,7 +343,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                   )}
                   <div aria-live="polite">
                     {cochee && (
-                      <div className="r-carte mt-1.5 flex min-h-14 items-center gap-3 rounded-[22px] rounded-br-[6px] bg-succes-fond pl-4 pr-1 text-[17px] text-ink">
+                      <div className="r-carte mt-1.5 flex min-h-14 items-center gap-3 rounded-xl bg-paper pl-4 pr-1 text-base text-ink">
                         <IconeCoche className="h-5 w-5 shrink-0 text-succes" />
                         <p className="min-w-0 flex-1 truncate">Fait : {cochee.titre}</p>
                         <button type="button" onClick={annuler} className={`shrink-0 ${BOUTON_TEXTE}`}>
@@ -365,7 +360,7 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                     <p className={LIEN_TITRE}>Aujourd&apos;hui sur vos chantiers</p>
                     <ul className="flex flex-col gap-1.5">
                       {chantiers.map((c) => (
-                        <li key={c.id} className={`sur-nuit bg-nuit ${BULLE_NOTIF}`}>
+                        <li key={c.id} className={`bg-paper ${BULLE_NOTIF}`}>
                           <Link
                             href={c.demande_id ? `/dashboard/demandes/${c.demande_id}` : "/dashboard/planning"}
                             onClick={fermer}
@@ -374,8 +369,8 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
                             <span className={TITRE_NOTIF}>
                               {c.titre || c.demandes?.nom_client || (c.type === "tache" ? "Tâche" : "Rendez-vous")}
                             </span>
-                            <span className="mt-0.5 block text-[16px] text-steel">
-                              <span className="font-bold tabular-nums text-[rgb(var(--c-action))]">{heure(c.date_heure)}</span>
+                            <span className="mt-0.5 block text-sm text-steel">
+                              <span className="font-semibold tabular-nums text-[rgb(var(--c-action))]">{heure(c.date_heure)}</span>
                               {` · ${c.type === "tache" ? "Tâche" : "Rendez-vous"}`}
                               {c.titre && c.demandes?.nom_client && ` · ${c.demandes.nom_client}`}
                             </span>
@@ -395,14 +390,14 @@ export function CentreNotifications({ vers = "haut" }: { vers?: "haut" | "bas" }
               <Link
                 href="/dashboard/notes"
                 onClick={fermer}
-                className="r-bouton r-cercle flex min-h-14 items-center justify-center rounded-[22px] bg-paper-warm px-3 text-center font-display text-[18px] font-bold leading-tight text-ink active:bg-ink/20 sm:hover:bg-ink/15 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                className="r-bouton r-cercle flex min-h-14 items-center justify-center rounded-xl bg-paper-warm px-3 text-center text-base font-semibold text-ink active:bg-ink/20 sm:hover:bg-ink/15 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
               >
                 Toutes les notes
               </Link>
               <Link
                 href="/dashboard/planning"
                 onClick={fermer}
-                className="r-bouton r-cercle flex min-h-14 items-center justify-center rounded-[22px] bg-paper-warm px-3 text-center font-display text-[18px] font-bold leading-tight text-ink active:bg-ink/20 sm:hover:bg-ink/15 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                className="r-bouton r-cercle flex min-h-14 items-center justify-center rounded-xl bg-paper-warm px-3 text-center text-base font-semibold text-ink active:bg-ink/20 sm:hover:bg-ink/15 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
               >
                 Planning
               </Link>

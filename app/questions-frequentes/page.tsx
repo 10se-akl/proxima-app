@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "@/components/marketing/fil/Lien";
-import { PageFil, Plan, Questions, TitrePage, type QuestionReponse } from "@/components/marketing/fil/Fil";
+import Link from "@/components/marketing/site/Lien";
+import { Page, Questions, Section, Tete, type QuestionReponse } from "@/components/marketing/site/Page";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPage, filAriane, metaPage } from "@/lib/seo";
 
@@ -157,7 +157,7 @@ const TOUTES = THEMES.flatMap((t) => t.questions);
 
 export default function PageQuestionsFrequentes() {
   return (
-    <PageFil>
+    <Page>
       <JsonLd
         donnees={filAriane([
           { nom: "Accueil", chemin: "/" },
@@ -165,33 +165,29 @@ export default function PageQuestionsFrequentes() {
         ])}
       />
       <JsonLd donnees={faqPage(TOUTES)} />
-      <TitrePage question="J’ai une question." reponse="Les réponses sont courtes.">
-        <nav aria-label="Thèmes" className="fil-puces" style={{ marginTop: 22 }}>
+      <Tete titre="Questions fréquentes" texte="Des réponses courtes, vérifiables dans l’application.">
+        <nav aria-label="Thèmes" className="k-actions">
           {THEMES.map((t) => (
-            <a key={t.id} href={`#${t.id}`} className="fil-puce">
+            <a key={t.id} href={`#${t.id}`} className="k-bouton clair">
               {t.titre}
             </a>
           ))}
         </nav>
-      </TitrePage>
+      </Tete>
 
       {THEMES.map((theme) => (
-        <section key={theme.id} id={theme.id} className="fil-scene fil-ancre" aria-label={theme.titre}>
-          <h2 className="fil-moment">{theme.titre}</h2>
+        <Section key={theme.id} id={theme.id} titre={theme.titre}>
           <Questions liste={theme.questions} />
-        </section>
+        </Section>
       ))}
 
-      <Plan de="client">
-        <div className="fil-dans">
-          <h2 className="fil-grand">Autre chose&nbsp;?</h2>
-          <p>
-            <Link href="/contact">Écrivez-nous</Link>, chaque message est lu. Ou voyez{" "}
-            <Link href="/comparatif">le comparatif des outils</Link> et{" "}
-            <Link href="/confiance">où sont vos données</Link>.
-          </p>
-        </div>
-      </Plan>
-    </PageFil>
+      <Section titre="Autre chose ?" id="autre">
+        <p>
+          <Link href="/contact">Écrivez-nous</Link>, chaque message est lu. Ou voyez{" "}
+          <Link href="/comparatif">le comparatif des outils</Link> et{" "}
+          <Link href="/confiance">où sont vos données</Link>.
+        </p>
+      </Section>
+    </Page>
   );
 }

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ActionsCandidature } from "@/components/admin/ActionsCandidature";
 import { PageAdmin, Partie } from "@/components/admin/Cadre";
-import { BOUTON_CREUX, BULLE, ERREUR, PANNEAU_PRET, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CARTE, ERREUR, CARTE_PLEINE, SECONDAIRE } from "@/components/ui/recettes";
 import type { Candidature } from "@/types";
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export default async function AdminCandidaturesPage() {
       <Partie titre={enAttente.length ? `À toi de répondre : ${enAttente.length}` : "Personne n'attend"}>
         <ul className="flex flex-col gap-2">
           {enAttente.map((c) => (
-            <li key={c.id} className={PANNEAU_PRET}>
+            <li key={c.id} className={CARTE_PLEINE}>
               <Personne candidature={c} grand />
               <ActionsCandidature candidature={c} />
             </li>
@@ -58,7 +58,7 @@ export default async function AdminCandidaturesPage() {
         <Partie titre="Comptes ouverts">
           <ul className="grid gap-2 lg:grid-cols-2">
             {ouvertes.map((c) => (
-              <li key={c.id} className={`${BULLE} bg-surface p-5`}>
+              <li key={c.id} className={`${CARTE} bg-surface p-5`}>
                 <Personne candidature={c} />
               </li>
             ))}
@@ -93,24 +93,24 @@ function Personne({ candidature: c, grand = false }: { candidature: Candidature;
   return (
     <div className="min-w-0">
       <p
-        className={`break-words font-display font-extrabold leading-[0.95] tracking-[-0.03em] text-ink ${
-          grand ? "text-[clamp(2rem,8vw,3.25rem)]" : "text-[28px]"
+        className={`break-words font-semibold text-ink ${
+          grand ? "text-section" : "text-section"
         }`}
       >
         {c.prenom} {c.nom}
       </p>
-      <p className="mt-2 text-[19px] text-ink">
-        <span className="first-letter:uppercase">{c.metier}</span>
+      <p className="mt-2 text-base text-ink">
+        <span className="">{c.metier}</span>
         {c.entreprise && `, ${c.entreprise}`}
       </p>
       <p className={`mt-1 ${SECONDAIRE}`}>Inscrit le {jour.format(new Date(c.created_at))}</p>
       {details.length > 0 && <p className={SECONDAIRE}>{details.join(" · ")}</p>}
-      {c.probleme_principal && <p className="mt-3 text-[19px] text-ink">« {c.probleme_principal} »</p>}
+      {c.probleme_principal && <p className="mt-3 text-base text-ink">« {c.probleme_principal} »</p>}
       <div className="mt-4 flex flex-wrap gap-2">
-        <a href={`tel:${c.telephone.replace(/[^\d+]/g, "")}`} className={BOUTON_CREUX} aria-label={`Appeler ${c.prenom} ${c.nom}`}>
+        <a href={`tel:${c.telephone.replace(/[^\d+]/g, "")}`} className={BOUTON_CLAIR} aria-label={`Appeler ${c.prenom} ${c.nom}`}>
           {c.telephone}
         </a>
-        <a href={`mailto:${c.email}`} className={`${BOUTON_CREUX} min-w-0 max-w-full`} aria-label={`Écrire à ${c.prenom} ${c.nom}`}>
+        <a href={`mailto:${c.email}`} className={`${BOUTON_CLAIR} min-w-0 max-w-full`} aria-label={`Écrire à ${c.prenom} ${c.nom}`}>
           <span className="min-w-0 break-all">{c.email}</span>
         </a>
       </div>

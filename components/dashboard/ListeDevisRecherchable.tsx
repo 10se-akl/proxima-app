@@ -4,13 +4,7 @@ import { useState } from "react";
 import { LigneDocument } from "@/components/dashboard/LigneDocument";
 import Link from "next/link";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import {
-  BOUTON_CREUX,
-  CHAMP,
-  PANNEAU_CLIENT,
-  euros,
-  puce,
-} from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CHAMP, CARTE_PLEINE, euros, puce } from "@/components/ui/recettes";
 import { adresseEspaceDevis } from "@/lib/devis/actions";
 import { statutAffiche } from "@/lib/devis/statut";
 
@@ -137,18 +131,18 @@ export function ListeDevisRecherchable({
         <div className="flex flex-col gap-2">
         {filtres.length === 0 ? (
           // 29/12 (« Le fil ») : l'état vide est un panneau, comme les autres.
-          <div className={PANNEAU_CLIENT}>
-            <p className="max-w-2xl font-display text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">
+          <div className={CARTE_PLEINE}>
+            <p className="max-w-2xl text-section font-semibold [text-wrap:balance]">
               {devisList.length === 0
                 ? "Aucun devis pour le moment. Générez-en un depuis un projet."
                 : "Aucun devis pour ce filtre."}
             </p>
             {devisList.length === 0 ? (
-              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CREUX}`}>
+              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CLAIR}`}>
                 Voir mes projets
               </Link>
             ) : (
-              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CREUX}`}>
+              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CLAIR}`}>
                 Voir tous les devis
               </button>
             )}

@@ -1102,7 +1102,7 @@ export default function DetailDemandePage({
     return (
       // 08/10 (passe de finition) — une phrase et une action (règle 12).
       <div className="max-w-lg px-4 pt-8 pb-8 sm:p-8">
-        <h1 className="font-display text-xl font-semibold text-ink">Projet introuvable.</h1>
+        <h1 className="text-xl font-semibold text-ink">Projet introuvable.</h1>
         <p className="mt-1 text-base text-steel">Supprimé, ou d&apos;une autre équipe.</p>
         <Link href="/dashboard/demandes" className={`mt-4 ${BOUTON_CONTOUR}`}>
           Voir les projets
@@ -1389,7 +1389,7 @@ export default function DetailDemandePage({
             tachesProposees && tachesProposees.length > 0 ? (
               // Design v3 (24/10) : l'encart en creux, « Oui » en creux posé
               // en surface (visible sur l'encart).
-              <div className="mt-3 rounded-[16px] bg-paper-warm p-4">
+              <div className="mt-3 rounded-xl bg-paper-warm p-4">
                 <p className="text-base font-semibold text-ink">
                   {tachesProposees.length} tâche{tachesProposees.length > 1 ? "s" : ""} repérée{tachesProposees.length > 1 ? "s" : ""} dans vos notes. Les ajouter ?
                 </p>
@@ -1401,7 +1401,7 @@ export default function DetailDemandePage({
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <button type="button" onClick={accepterTaches} disabled={ajoutTachesEnCours} className={BOUTON_CREUX_SUR_TEINTE}>
                     {ajoutTachesEnCours && (
-                      <span className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
+                      <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
                     )}
                     Oui, les ajouter
                   </button>
@@ -1414,7 +1414,7 @@ export default function DetailDemandePage({
           apresMaintenant:
             demande.statut === "termine" && TYPES_CHANTIER_RAPPEL_RECURRENT.includes(demande.type_chantier) ? (
               <div className="mt-4 border-t border-gris-clair pt-3">
-                <p className="text-[17px] font-semibold text-ink">Rappel de suivi</p>
+                <p className="text-base font-semibold text-ink">Rappel de suivi</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {PRESETS_RAPPEL_RECURRENT.map(({ mois, libelle }) => (
                     <button
@@ -1425,7 +1425,7 @@ export default function DetailDemandePage({
                       className={BOUTON_CONTOUR}
                     >
                       {rappelRecurrentEnCours === mois && (
-                        <span className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
+                        <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
                       )}
                       {libelle}
                     </button>
@@ -1433,7 +1433,7 @@ export default function DetailDemandePage({
                 </div>
                 <div aria-live="polite">
                   {rappelRecurrentCree !== null && (
-                    <p className="mt-2 flex items-center gap-2 text-[17px] text-ink">
+                    <p className="mt-2 flex items-center gap-2 text-base text-ink">
                       <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
                       <span>
                         Rappel programmé, {PRESETS_RAPPEL_RECURRENT.find((p) => p.mois === rappelRecurrentCree)?.libelle.toLowerCase()}
@@ -1482,10 +1482,10 @@ export default function DetailDemandePage({
       <Feuille ouverte={feuilleReponse} titre={genreReponse === "relanceDevis" ? "Relance préparée" : "Message préparé"} surFermer={() => setFeuilleReponse(false)}>
         {chargementReponse && !brouillonReponse && (
           <div aria-busy="true" aria-label="Rédaction en cours">
-            <Skeleton className="h-44 rounded-[30px] rounded-br-[8px]" />
+            <Skeleton className="h-44 rounded-xl" />
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Skeleton className="h-24 rounded-[26px] rounded-bl-[7px]" />
-              <Skeleton className="h-24 rounded-[26px] rounded-bl-[7px]" />
+              <Skeleton className="h-24 rounded-xl" />
+              <Skeleton className="h-24 rounded-xl" />
             </div>
           </div>
         )}
@@ -1544,7 +1544,7 @@ export default function DetailDemandePage({
                 className={`-mr-3 ml-auto ${BOUTON_TEXTE}`}
               >
                 {chargementReponse && (
-                  <span className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
+                  <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
                 )}
                 Autre version
               </button>

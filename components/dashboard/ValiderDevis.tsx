@@ -11,8 +11,22 @@ import { estColonneManquante, MESSAGE_BASE_PAS_A_JOUR } from "@/lib/supabase/err
 import type { ModeleDevis, SourceDocumentDevis } from "@/lib/devis/modeleDocument";
 import { EditeurLignes } from "@/components/devis/EditeurLignes";
 import { IconePlus, IconeRetour } from "@/components/projet/icones";
-import { AIDE, BOUTON_CREUX, BOUTON_TEXTE, CARTE_PLEINE, CASE, COMPTEUR, CREUX, FOCUS, GROUPE, MONTANT, SECONDAIRE, TITRE_SECTION, euros, puce, BOUTON_TEXTE_DISCRET,
-  PANNEAU_PRET,
+import {
+  AIDE,
+  BOUTON_CLAIR,
+  BOUTON_TEXTE,
+  CARTE_PLEINE,
+  CASE,
+  COMPTEUR,
+  CREUX,
+  FOCUS,
+  GROUPE,
+  MONTANT,
+  SECONDAIRE,
+  TITRE_SECTION,
+  euros,
+  puce,
+  BOUTON_TEXTE_DISCRET,
 } from "@/components/ui/recettes";
 import { RevueDevis } from "@/components/devis/RevueDevis";
 import type { ContexteCompletion } from "@/components/devis/CompletionMention";
@@ -26,7 +40,7 @@ const formatEuros = (n: number) => euros(n, true);
 // Le bouton « Valider » : le seul plein de l'écran. Sur téléphone, il porte
 // le total à droite ; sur ordinateur, il reprend sa largeur naturelle.
 // 25/10 : rayon 20, la forme de tout grand bouton (recettes.ts).
-const BOUTON_VALIDER = `flex min-h-16 w-full items-center justify-between gap-3 rounded-[32px] rounded-br-[8px] bg-action px-7 font-display text-[21px] font-bold text-sur-action ring-4 ring-paper active:brightness-90 sm:justify-center sm:ring-0 sm:hover:rounded-br-[32px] motion-safe:transition-[border-radius] disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`;
+const BOUTON_VALIDER = `flex min-h-16 w-full items-center justify-between gap-3 rounded-xl bg-action px-7 text-carte font-semibold text-sur-action ring-4 ring-paper active:brightness-90 sm:justify-center sm:ring-0 motion-safe:transition-[border-radius] disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`;
 
 // Refonte (03/10, duel F lot 3) — de quoi afficher la revue sur téléphone
 // (components/devis/RevueDevis.tsx), que l'espace devis connaît et que cet
@@ -333,7 +347,7 @@ export function ValiderDevis({
 
             {retrouve && (
               <div className={`${CREUX} mt-4 flex flex-wrap items-center gap-x-3 px-4 py-1`}>
-                <span className="py-2 text-[17px] text-ink">Vos modifications non validées ont été retrouvées.</span>
+                <span className="py-2 text-base text-ink">Vos modifications non validées ont été retrouvées.</span>
                 <button type="button" onClick={revenirAuDevisEnregistre} className={`${BOUTON_TEXTE} -ml-3`}>
                   Revenir au devis enregistré
                 </button>
@@ -351,17 +365,17 @@ export function ValiderDevis({
               raccourci ou retiré pour autant — il reste identique plus bas.
               Recalculé en direct (useMemo totaux) à chaque modification.
               Design v3 (24/10) : le gros chiffre, 32 px, comme « À encaisser ». */}
-          <div className={`${PANNEAU_PRET} sm:hidden`}>
-            <p className="text-[17px] text-steel">Total TTC&nbsp;· mis à jour en direct</p>
-            <p className="mt-3 whitespace-nowrap font-display text-[clamp(3rem,15.5vw,5rem)] font-extrabold leading-[0.84] tracking-[-0.06em] tabular-nums">
+          <div className={`${CARTE_PLEINE} sm:hidden`}>
+            <p className="text-base text-steel">Total TTC&nbsp;· mis à jour en direct</p>
+            <p className="mt-3 whitespace-nowrap text-titre font-semibold tabular-nums">
               {formatEuros(totaux.total_ttc)}
             </p>
           </div>
 
           {devis.parametres_configures === false && (
-            <div className="sur-pret rounded-[26px] rounded-bl-[8px] bg-pret px-5 py-4 text-ink">
-              <p className="font-display text-[21px] font-bold">Paramètres d&apos;entreprise non configurés</p>
-              <p className="mt-1 text-[17px] text-ink [text-wrap:pretty]">
+            <div className="rounded-xl border border-gris-clair bg-surface px-5 py-4 text-ink">
+              <p className="text-carte font-semibold">Paramètres d&apos;entreprise non configurés</p>
+              <p className="mt-1 text-base text-ink [text-wrap:pretty]">
                 Ce devis a été chiffré avec des valeurs par défaut (tarif horaire, marge, TVA) —
                 vérifiez qu&apos;elles correspondent bien aux vôtres avant de l&apos;envoyer, ou{" "}
                 <a
@@ -549,11 +563,11 @@ export function ValiderDevis({
             <div className={CARTE_PLEINE}>
               <dl className="flex flex-col">
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[17px] text-steel">Sous-total HT</dt>
+                  <dt className="text-base text-steel">Sous-total HT</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.sous_total_ht)}</dd>
                 </div>
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[17px] text-steel">Déplacement</dt>
+                  <dt className="text-base text-steel">Déplacement</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.deplacement)}</dd>
                 </div>
                 {/* Audit "vérification systématique" (10/09) — cette ligne
@@ -563,16 +577,16 @@ export function ValiderDevis({
                     artisan qui vérifie le calcul à la main sur cet écran précis
                     tombait sur un total qu'il ne pouvait pas reconstituer. */}
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[17px] text-steel">Marge ({totaux.marge_pct}&nbsp;%)</dt>
+                  <dt className="text-base text-steel">Marge ({totaux.marge_pct}&nbsp;%)</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.montant_marge)}</dd>
                 </div>
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[17px] text-steel">TVA ({totaux.tva_pct}&nbsp;%)</dt>
+                  <dt className="text-base text-steel">TVA ({totaux.tva_pct}&nbsp;%)</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.montant_tva)}</dd>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between gap-3 border-t border-gris-clair pt-3">
-                  <dt className="font-display text-[22px] font-extrabold text-ink">Total TTC</dt>
-                  <dd className={`whitespace-nowrap text-[38px] leading-none tracking-[-0.045em] ${MONTANT}`}>
+                  <dt className="text-carte font-semibold text-ink">Total TTC</dt>
+                  <dd className={`whitespace-nowrap text-titre ${MONTANT}`}>
                     {formatEuros(totaux.total_ttc)}
                   </dd>
                 </div>
@@ -599,7 +613,7 @@ export function ValiderDevis({
                   <div key={`${s.description}-${i}`} className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
                     <div className="min-w-0 flex-1 basis-40">
                       <p className="text-base font-semibold text-ink">{s.description}</p>
-                      <p className="text-[17px] tabular-nums text-steel">{formatEuros(s.total)}</p>
+                      <p className="text-base tabular-nums text-steel">{formatEuros(s.total)}</p>
                     </div>
                     <div className="-mr-3 flex shrink-0 items-center gap-1">
                       <button type="button" onClick={() => ignorerSuggestion(i)} className={BOUTON_TEXTE_DISCRET}>
@@ -608,7 +622,7 @@ export function ValiderDevis({
                       <button
                         type="button"
                         onClick={() => ajouterSuggestion(i)}
-                        className={`${BOUTON_CREUX} text-[17px]`}
+                        className={`${BOUTON_CLAIR} text-base`}
                       >
                         <IconePlus className="h-4 w-4" />
                         Ajouter
@@ -629,7 +643,7 @@ export function ValiderDevis({
             {erreur && (
               <p
                 role="alert"
-                className="mb-2 rounded-[24px] bg-signal-fond px-5 py-3 text-[17px] font-bold text-signal-fonce sm:bg-transparent sm:p-0 sm:ring-0"
+                className="mb-2 rounded-xl border border-gris-clair bg-surface px-5 py-3 text-base font-semibold text-signal-fonce sm:bg-transparent sm:p-0 sm:ring-0"
               >
                 {erreur}
               </p>

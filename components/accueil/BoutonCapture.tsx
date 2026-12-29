@@ -18,7 +18,7 @@ export function BoutonCapture({ libelle = "Nouveau projet", surNuit = false }: {
       // sur fond nuit garde la même forme.
       className={
         surNuit
-          ? "inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 text-base font-semibold text-nuit active:bg-white/80 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-nuit"
+          ? "inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 text-base font-semibold text-steel active:bg-white/80 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-nuit"
           : BOUTON_PLEIN
       }
     >

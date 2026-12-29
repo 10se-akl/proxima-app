@@ -23,7 +23,7 @@ import {
   IconeMicro,
   IconePhoto,
 } from "./icones";
-import { BOUTON_TEXTE, CHAMP, COMPTEUR, FOCUS, TITRE_SECTION, puce } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, CARTE, CHAMP, COMPTEUR, CREUX, FOCUS, GROUPE, LIGNE, OUVRE, TITRE_SECTION, puce } from "@/components/ui/recettes";
 import { heure as ecrireHeure } from "@/lib/heure";
 
 // ============================================================
@@ -86,7 +86,7 @@ function surligner(texte: string, mots: string[]): ReactNode {
       const bout = caracteres.slice(debut, i).join("");
       morceaux.push(
         marque[debut] ? (
-          <mark key={debut} className="rounded-sm bg-pret px-0.5 text-[#0e1512]">
+          <mark key={debut} className="rounded-sm bg-action/15 px-0.5 text-ink">
             {bout}
           </mark>
         ) : (
@@ -99,43 +99,27 @@ function surligner(texte: string, mots: string[]): ReactNode {
   return morceaux;
 }
 
-/** 29/12 (« Le fil ») — chaque entrée est une bulle, du côté et à la couleur
- *  de qui l'a faite : le client à gauche en gris, Compyo à gauche en jaune,
- *  vous à droite (vert quand ça part chez le client, papier cerclé pour vos
- *  notes et vos photos). Le reste (« Priorité changée ») est une ligne au
- *  milieu, sans bulle. */
-type Voix = "client" | "pret" | "vous" | "note" | "milieu";
-function voixDe(e: EntreeCarnet): Voix {
-  if (e.type === "demande") return "client";
-  if (e.type === "vocal" || e.type === "photos" || e.type === "fait") return "note";
-  if (e.type === "rdv") return "milieu";
-  switch (e.typeEvenement) {
-    case "message_importe":
-    case "devis_accepte":
-    case "devis_refuse":
-    case "facture_payee":
-      return "client";
-    case "analyse_ia":
-    case "devis_genere":
-      return "pret";
-    case "devis_envoye":
-    case "message_prepare":
-    case "facture_creee":
-    case "avoir_cree":
-      return "vous";
-    default:
-      return "milieu";
-  }
+/** Un petit fait de la vie du projet (« Priorité changée », un rendez-vous) :
+ *  une ligne discrète, sans pictogramme mis en avant. */
+function estUnDetail(e: EntreeCarnet): boolean {
+  if (e.type === "rdv") return true;
+  if (e.type === "demande" || e.type === "vocal" || e.type === "photos" || e.type === "fait") return false;
+  return ![
+    "message_importe",
+    "message_prepare",
+    "analyse_ia",
+    "devis_genere",
+    "devis_envoye",
+    "devis_accepte",
+    "devis_refuse",
+    "facture_creee",
+    "facture_payee",
+    "avoir_cree",
+  ].includes(e.typeEvenement ?? "");
 }
-const BULLE_VOIX: Record<Exclude<Voix, "milieu">, string> = {
-  client: "sur-client mr-auto rounded-bl-[7px] bg-client",
-  pret: "sur-pret mr-auto rounded-bl-[7px] bg-pret",
-  vous: "sur-vous ml-auto rounded-br-[7px] bg-envoi",
-  note: "ml-auto rounded-br-[7px] bg-paper ring-[2.5px] ring-inset ring-ink",
-};
 
 function IconeEntree({ e }: { e: EntreeCarnet }) {
-  const c = "h-6 w-6 shrink-0";
+  const c = "h-5 w-5";
   if (e.type === "vocal") return <IconeMicro className={c} />;
   if (e.type === "photos") return <IconePhoto className={c} />;
   if (e.type === "fait") return <IconeCoche className={c} />;
@@ -169,7 +153,6 @@ function Entree({
   // en entier : sinon, le mot trouvé serait caché derrière « Lire la suite ».
   const complet = deplie || !long || mots.length > 0;
 
-  const voix = voixDe(e);
   const titre = e.auteur ? (
     <>
       {surligner(e.auteur, mots)}
@@ -180,36 +163,38 @@ function Entree({
     surligner(e.titre, mots)
   );
   const date = (
-    <time dateTime={e.date} className="shrink-0 whitespace-nowrap text-[16px] tabular-nums text-steel">
+    <time dateTime={e.date} className="whitespace-nowrap text-sm tabular-nums text-steel">
       {quand(e.date, maintenant)}
     </time>
   );
 
-  // Un petit fait de la vie du projet : au milieu, sans bulle.
-  if (voix === "milieu") {
+  if (estUnDetail(e)) {
     return (
-      <li className="mx-auto max-w-[34rem] px-4 py-1.5 text-center text-[16px] leading-snug text-steel">
-        <span className="font-bold text-ink">{titre}</span> · {date}
+      <li className="py-3 pl-[3.75rem] pr-4 text-sm text-steel sm:pr-5">
+        <span className="font-medium text-ink">{titre}</span> · {date}
         {e.texte && <span className="mt-0.5 line-clamp-3 block whitespace-pre-line">{surligner(e.texte, mots)}</span>}
       </li>
     );
   }
 
   return (
-    <li className={`w-fit min-w-[min(17rem,88%)] max-w-[90%] rounded-[26px] px-5 py-4 text-ink sm:max-w-[80%] ${BULLE_VOIX[voix]}`}>
-      <div className="flex items-center gap-2.5">
+    <li className="flex gap-3 px-4 py-4 text-ink sm:px-5">
+      <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center text-steel">
         <IconeEntree e={e} />
-        <p className="min-w-0 flex-1 font-display text-[20px] font-bold leading-[1.1]">{titre}</p>
+      </span>
+      <div className="min-w-0 flex-1">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <span className="min-w-0 text-base font-semibold">{titre}</span>
         {date}
-      </div>
+      </p>
 
       {e.texte && (
-        <p className={`mt-2 whitespace-pre-line text-[18px] leading-[1.4] ${complet ? "" : "line-clamp-3"}`}>{surligner(e.texte, mots)}</p>
+        <p className={`mt-1 whitespace-pre-line text-base ${complet ? "" : "line-clamp-3"}`}>{surligner(e.texte, mots)}</p>
       )}
       {e.complement && complet && (
-        <div className="sur-pret mt-3 rounded-[18px] rounded-bl-[5px] bg-pret px-4 py-3 text-ink">
-          <p className="font-display text-[17px] font-bold leading-tight">{e.complement.titre}</p>
-          <p className="mt-1 whitespace-pre-line text-[17px] leading-[1.4]">{surligner(e.complement.texte, mots)}</p>
+        <div className={`mt-3 px-4 py-3 ${CREUX}`}>
+          <p className="text-base font-medium">{e.complement.titre}</p>
+          <p className="mt-0.5 whitespace-pre-line text-base">{surligner(e.complement.texte, mots)}</p>
         </div>
       )}
       {long && mots.length === 0 && (
@@ -226,7 +211,7 @@ function Entree({
               type="button"
               onClick={() => surOuvrirPhoto(e.photos!, i)}
               aria-label={`Voir la photo ${i + 1} sur ${e.photos!.length}`}
-              className={`aspect-square min-w-16 overflow-hidden rounded-[16px] bg-paper-warm active:opacity-80 sm:w-28 ${FOCUS}`}
+              className={`aspect-square min-w-16 overflow-hidden rounded-lg bg-paper-warm active:opacity-80 sm:w-28 ${FOCUS}`}
             >
               {urlsPhotos[chemin] ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -238,13 +223,14 @@ function Entree({
             <button
               type="button"
               onClick={() => surOuvrirPhoto(e.photos!, 5)}
-              className={`grid aspect-square min-w-16 place-items-center rounded-[16px] bg-ink font-display text-[24px] font-bold tabular-nums text-paper sm:w-28 ${FOCUS}`}
+              className={`grid aspect-square min-w-16 place-items-center rounded-lg border border-gris-clair bg-paper text-carte font-semibold tabular-nums text-ink sm:w-28 ${FOCUS}`}
             >
               +{e.photos.length - 5}
             </button>
           )}
         </div>
       )}
+      </div>
     </li>
   );
 }
@@ -303,7 +289,7 @@ export function Carnet({
   const [ouvertes, setOuvertes] = useState<Set<string>>(() => {
     const toutes = grouperParPeriode(entrees, maintenant);
     // 29/12 : la plus récente s'ouvre aussi quand elle est courte (quatre
-    // bulles au plus) : on voit la conversation sans rien ouvrir, et la
+    // entrées au plus) : on voit ce qui vient de se passer sans rien ouvrir, et la
     // fiche reste propre.
     const premiere = toutes[0];
     return new Set(premiere && (toutes.length === 1 || premiere.entrees.length <= 4) ? [premiere.cle] : []);
@@ -327,26 +313,25 @@ export function Carnet({
     });
 
   return (
-    // 29/12 (« Le fil ») : plus de carte. Les photos en grand, puis la
-    // conversation du projet, du plus récent au plus ancien.
+    // Les photos, puis la vie du projet, du plus récent au plus ancien.
     <section aria-labelledby="titre-carnet">
-      <h2 id="titre-carnet" className={`flex items-baseline gap-2 px-3 ${TITRE_SECTION}`}>
+      <h2 id="titre-carnet" className={`flex items-baseline gap-2 ${TITRE_SECTION}`}>
         Carnet
         <span className={COMPTEUR}>{entrees.length}</span>
       </h2>
 
       {/* 22/10 (panel) — les quatre dernières photos en vraies vignettes, la
           dernière case dit combien il en reste ; un appui ouvre toutes les
-          photos. 29/12 : en mosaïque, la plus récente en grand. */}
+          photos. En mosaïque, la plus récente en grand. */}
       {photos && photos.nombre > 0 && (
         <button
           type="button"
           onClick={photos.surOuvrir}
           aria-label={photos.nombre > 1 ? `Voir les ${photos.nombre} photos` : "Voir la photo"}
-          className={`panneau-lien relative mt-4 block w-full overflow-hidden rounded-[28px] rounded-br-[8px] bg-surface text-left ${FOCUS}`}
+          className={`relative mt-4 block w-full overflow-hidden text-left ${CARTE} ${FOCUS}`}
         >
           {photos.vignettes.length > 0 && (
-            <span className={`grid gap-1 ${photos.vignettes.length > 1 ? "aspect-[4/3] grid-cols-[2fr_1fr] sm:aspect-[2/1]" : "aspect-[16/9]"}`} aria-hidden>
+            <span className={`grid gap-1 ${photos.vignettes.length > 1 ? "aspect-[4/3] grid-cols-[2fr_1fr] sm:aspect-[5/2]" : "aspect-[16/9]"}`} aria-hidden>
               {photos.vignettes.slice(0, 4).map((u, i, toutes) => (
                 <span
                   key={u}
@@ -360,28 +345,28 @@ export function Carnet({
             </span>
           )}
           <span
-            className={`flex min-h-12 w-fit items-center gap-2 rounded-full bg-paper px-5 font-display text-[19px] font-bold text-ink ${
+            className={`flex min-h-10 w-fit items-center gap-2 rounded-lg border border-gris-clair bg-surface px-3 text-sm font-medium text-ink ${
               photos.vignettes.length > 0 ? "absolute bottom-3 left-3" : "m-3"
             }`}
           >
-            <IconePhoto className="h-6 w-6 shrink-0" />
+            <IconePhoto className="h-5 w-5 shrink-0" />
             {photos.nombre > 1 ? `${photos.nombre} photos` : "1 photo"}
           </span>
         </button>
       )}
 
       {avecRecherche && (
-        <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="relative block flex-1">
             <span className="sr-only">Chercher dans le carnet</span>
-            <IconeLoupe className="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-steel" />
+            <IconeLoupe className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-steel" />
             <input
               id={ID_RECHERCHE_CARNET}
               type="search"
               value={recherche}
               onChange={(ev) => setRecherche(ev.target.value)}
               placeholder="Chercher dans le carnet"
-              className={`${CHAMP} !rounded-full pl-[3.25rem]`}
+              className={`${CHAMP} !pl-11`}
             />
           </label>
           {avecFiltres && (
@@ -394,10 +379,10 @@ export function Carnet({
                     type="button"
                     aria-pressed={actif}
                     onClick={() => setFiltre(f.cle)}
-                    className={`${puce(actif)} !min-h-[3.5rem]`}
+                    className={puce(actif)}
                   >
                     {f.libelle}
-                    <span className={`ml-1.5 font-normal tabular-nums ${actif ? "text-paper" : "text-steel"}`}>{f.n}</span>
+                    <span className={`ml-1.5 tabular-nums ${actif ? "" : "text-steel"}`}>{f.n}</span>
                   </button>
                 );
               })}
@@ -406,7 +391,7 @@ export function Carnet({
         </div>
       )}
 
-      <div className="mt-4">
+      <div className={visibles.length > 0 ? `mt-4 ${GROUPE}` : "mt-4"}>
         {entrees.length === 0 && <p className="py-4 text-base text-steel">Rien encore.</p>}
         {entrees.length > 0 && visibles.length === 0 && (
           <p className="break-words py-6 text-center text-base text-steel">Rien ne correspond{cherche ? ` à « ${recherche.trim()} »` : ""}.</p>
@@ -415,26 +400,24 @@ export function Carnet({
         {periodes.map((p) => {
           const ouverte = cherche || ouvertes.has(p.cle);
           return (
-            <div key={p.cle} className="mt-2">
+            <div key={p.cle}>
               <button
                 type="button"
                 onClick={() => basculer(p.cle)}
                 aria-expanded={ouverte}
                 disabled={cherche}
-                className={`flex min-h-[4.5rem] w-full items-center gap-3 rounded-[26px] px-5 py-3 text-left focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ink ${
-                  ouverte ? "" : "bg-surface active:bg-ink/15 sm:hover:bg-ink/10"
-                }`}
+                className={`w-full text-left ${LIGNE} ${OUVRE}`}
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-[21px] font-bold leading-tight text-ink">{p.libelle}</span>
-                  <span className="mt-0.5 line-clamp-2 block text-[16px] text-steel">
+                  <span className="block text-base font-semibold text-ink">{p.libelle}</span>
+                  <span className="line-clamp-2 block text-sm text-steel">
                     {ouverte ? `${p.entrees.length} entrée${p.entrees.length > 1 ? "s" : ""}` : resumePeriode(p.entrees)}
                   </span>
                 </span>
-                <IconeChevron className={`h-6 w-6 shrink-0 text-ink motion-safe:transition-transform ${ouverte ? "-rotate-90" : "rotate-90"} ${cherche ? "opacity-0" : ""}`} />
+                <IconeChevron className={`h-5 w-5 shrink-0 text-steel motion-safe:transition-transform ${ouverte ? "-rotate-90" : "rotate-90"} ${cherche ? "opacity-0" : ""}`} />
               </button>
               {ouverte && (
-                <ol className="mt-1 flex flex-col gap-2 pb-5">
+                <ol className="divide-y divide-gris-clair border-t border-gris-clair bg-paper">
                   {p.entrees.map((e) => (
                     <Entree key={e.id} e={e} mots={mots} maintenant={maintenant} urlsPhotos={urlsPhotos} surOuvrirPhoto={surOuvrirPhoto} />
                   ))}

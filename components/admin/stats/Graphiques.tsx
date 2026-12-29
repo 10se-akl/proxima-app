@@ -31,7 +31,7 @@ function pourcent(valeur: number, total: number): string {
 /** Le « camembert » : un anneau en CSS (conic-gradient), sa légende à côté. */
 export function Anneau({ parts, titre }: { parts: Part[]; titre: string }) {
   const total = parts.reduce((s, p) => s + p.valeur, 0);
-  if (total === 0) return <p className="text-[17px] text-steel">Pas encore de données.</p>;
+  if (total === 0) return <p className="text-base text-steel">Pas encore de données.</p>;
 
   let cumul = 0;
   const segments = parts.map((p, i) => {
@@ -50,10 +50,10 @@ export function Anneau({ parts, titre }: { parts: Part[]; titre: string }) {
         style={{ background: `conic-gradient(${segments.join(", ")})` }}
       >
         <div className="absolute inset-[22%] grid place-items-center rounded-full bg-surface">
-          <span className="font-display text-[40px] font-extrabold leading-none tabular-nums text-ink">{total}</span>
+          <span className="text-titre font-semibold tabular-nums text-ink">{total}</span>
         </div>
       </div>
-      <ul className="min-w-[14rem] flex-1 space-y-2.5 text-[18px]">
+      <ul className="min-w-[14rem] flex-1 space-y-2.5 text-base">
         {parts.map((p, i) => (
           <li key={p.nom} className="flex items-center justify-between gap-3">
             <span className="flex min-w-0 items-center gap-2">
@@ -72,13 +72,13 @@ export function Anneau({ parts, titre }: { parts: Part[]; titre: string }) {
 
 /** Une liste classée, chaque ligne avec sa barre proportionnelle. */
 export function ListeBarres({ parts, unite, vide = "Pas encore de données." }: { parts: Part[]; unite?: string; vide?: string }) {
-  if (parts.length === 0) return <p className="text-[17px] text-steel">{vide}</p>;
+  if (parts.length === 0) return <p className="text-base text-steel">{vide}</p>;
   const max = Math.max(...parts.map((p) => p.valeur));
   return (
     <ul className="space-y-4">
       {parts.map((p) => (
         <li key={p.nom}>
-          <div className="flex items-baseline justify-between gap-4 text-[17px]">
+          <div className="flex items-baseline justify-between gap-4 text-base">
             <span className="min-w-0 truncate text-ink">{p.nom}</span>
             <span className="shrink-0 tabular-nums text-steel">
               <strong className="text-ink">{p.valeur}</strong>
@@ -106,7 +106,7 @@ export function BarresJours({ jours, jourActuel }: { jours: { jour: number; visi
           return (
             <div key={j.jour} className="group relative flex h-full flex-1 items-end" title={`${j.jour} : ${j.visiteurs} visite${j.visiteurs > 1 ? "s" : ""}`}>
               <div
-                className={`w-full rounded-t-[4px] sm:rounded-t-[8px] ${futur ? "bg-ink/10" : j.jour === jourActuel ? "bg-pret" : "bg-ink"}`}
+                className={`w-full rounded-t-2xl sm:rounded-t-2xl ${futur ? "bg-ink/10" : j.jour === jourActuel ? "bg-paper" : "bg-ink"}`}
                 style={{ height: futur ? "3%" : `${j.visiteurs === 0 ? 1.5 : Math.max(4, (j.visiteurs / max) * 100)}%` }}
               />
             </div>
@@ -118,7 +118,7 @@ export function BarresJours({ jours, jourActuel }: { jours: { jour: number; visi
         <span>{Math.ceil(jours.length / 2)}</span>
         <span>{jours.length}</span>
       </div>
-      <figcaption className="mt-2 text-[17px] text-steel">
+      <figcaption className="mt-2 text-base text-steel">
         Le plus haut : {max} visite{max > 1 ? "s" : ""} dans la journée.
       </figcaption>
     </figure>
@@ -137,7 +137,7 @@ export function Entonnoir({ etapes }: { etapes: Part[] }) {
         const precedente = i > 0 ? etapes[i - 1].valeur : null;
         const passage = precedente ? Math.round((e.valeur / precedente) * 100) : null;
         return (
-          <li key={e.nom} className="text-[17px]">
+          <li key={e.nom} className="text-base">
             <div className="flex items-baseline justify-between gap-3">
               <span className="min-w-0 break-words text-ink">{e.nom}</span>
               <span className="shrink-0 tabular-nums">
@@ -147,7 +147,7 @@ export function Entonnoir({ etapes }: { etapes: Part[] }) {
             </div>
             <div aria-hidden className="mt-1.5 h-6 overflow-hidden rounded-full bg-paper">
               <div
-                className={`h-full rounded-full ${i === 0 ? "bg-ink" : "bg-envoi"}`}
+                className={`h-full rounded-full ${i === 0 ? "bg-ink" : "bg-paper"}`}
                 style={{ width: `${Math.max(e.valeur > 0 ? 2 : 0, (e.valeur / premier) * 100)}%` }}
               />
             </div>

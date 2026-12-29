@@ -101,7 +101,7 @@ export function AgendaMobile({
         <Link href={`/dashboard/planning?semaine=${offset - 1}`} aria-label="Les sept jours précédents" className={BOUTON_ICONE}>
           <IconeChevron className="h-6 w-6 rotate-180" />
         </Link>
-        <p className="min-w-0 flex-1 text-center font-display text-[20px] font-bold leading-tight text-ink">
+        <p className="min-w-0 flex-1 text-center text-carte font-semibold text-ink">
           {libelleFenetre(cles[0], cles[cles.length - 1])}
         </p>
         <Link href={`/dashboard/planning?semaine=${offset + 1}`} aria-label="Les sept jours suivants" className={BOUTON_ICONE}>
@@ -144,18 +144,18 @@ export function AgendaMobile({
               key={premier}
               aria-label={libelle}
               style={{ "--i": Math.min(rang, 4) } as React.CSSProperties}
-              className={`arrive rounded-[28px] rounded-bl-[8px] p-2 ${estAujourdhui ? "sur-nuit bg-nuit text-white" : "sur-client bg-client text-ink"}`}
+              className={`rounded-xl p-2 ${estAujourdhui ? "bg-paper text-ink" : "bg-paper text-ink"}`}
             >
               <div className="flex items-end justify-between gap-3 px-3 pb-4 pt-3">
-                <h2 className="font-display text-[clamp(2.4rem,11.5vw,3.5rem)] font-extrabold leading-[0.88] tracking-[-0.05em]">{mot}</h2>
-                <p className="shrink-0 font-display text-[clamp(2.4rem,11.5vw,3.5rem)] font-extrabold leading-[0.88] tracking-[-0.05em] tabular-nums">{numero}</p>
+                <h2 className="text-titre font-semibold">{mot}</h2>
+                <p className="shrink-0 text-titre font-semibold tabular-nums">{numero}</p>
               </div>
               {vide ? (
                 <button
                   type="button"
                   onClick={() => setJourAPlanifier(g.cles[0])}
                   aria-label={`Planifier le ${libelle}`}
-                  className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-[22px] rounded-bl-[6px] bg-pret px-5 text-left font-display text-[20px] font-bold text-[#0e1512] ${FOCUS}`}
+                  className={`flex min-h-16 w-full items-center justify-between gap-3 rounded-xl bg-paper px-5 text-left text-carte font-semibold text-[#0e1512] ${FOCUS}`}
                 >
                   Libre. Planifier un chantier
                   <IconePlus className="h-6 w-6" />
@@ -221,13 +221,13 @@ function LigneVide({ mot, numero, libelle, surPlanifier }: { mot: string; numero
       type="button"
       onClick={surPlanifier}
       aria-label={`Planifier le ${libelle}`}
-      className={`flex min-h-16 w-full items-center gap-3 rounded-[28px] rounded-bl-[8px] pl-5 pr-3 text-left ring-[2.5px] ring-inset ring-client active:bg-ink/10 ${FOCUS}`}
+      className={`flex min-h-16 w-full items-center gap-3 rounded-xl pl-5 pr-3 text-left ring-1 ring-inset ring-gris-clair active:bg-ink/10 ${FOCUS}`}
     >
-      <span className="font-display text-[24px] font-extrabold leading-none tracking-[-0.03em] text-ink">
+      <span className="text-section font-semibold text-ink">
         {mot} <span className="tabular-nums">{numero}</span>
       </span>
-      <span className="min-w-0 flex-1 text-[17px] text-steel">Libre</span>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-client text-ink">
+      <span className="min-w-0 flex-1 text-base text-steel">Libre</span>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-ink">
         <IconePlus className="h-6 w-6" />
       </span>
     </button>
@@ -258,27 +258,27 @@ function LigneRendezVous({
   const detail = [quoi, e.demandes?.adresse_client].filter(Boolean).join(" · ");
 
   return (
-    <div data-ligne-meteo={risque || undefined} className={`overflow-hidden rounded-[22px] rounded-bl-[6px] ${fait ? "sur-vous bg-envoi text-white" : nuit ? "bg-paper-warm text-ink" : "bg-paper text-ink"}`}>
+    <div data-ligne-meteo={risque || undefined} className={`overflow-hidden rounded-xl ${fait ? "bg-paper text-ink" : nuit ? "bg-paper-warm text-ink" : "bg-paper text-ink"}`}>
       <button
         type="button"
         onClick={surOuvrir}
         className="flex w-full min-w-0 items-start gap-3 px-4 py-4 text-left active:bg-ink/10 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink"
       >
-        <span className="w-[5.4rem] shrink-0 whitespace-nowrap font-display text-[27px] font-extrabold leading-[0.95] tracking-[-0.05em] tabular-nums text-ink">
+        <span className="w-[5.4rem] shrink-0 whitespace-nowrap text-section font-semibold tabular-nums text-ink">
           {heure(e.date_heure)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`line-clamp-2 break-words font-display text-[22px] font-bold leading-[1.08] text-ink [hyphens:none] ${fait ? "line-through decoration-2" : ""}`}>
+          <span className={`line-clamp-2 break-words text-carte font-semibold text-ink [hyphens:none] ${fait ? "line-through decoration-2" : ""}`}>
             {sansCoupureAuTrait(qui ?? e.titre)}
           </span>
-          {detail && <span className="mt-1 line-clamp-2 text-[16px] leading-snug text-steel">{detail}</span>}
-          {fait && <span className="mt-1 block font-display text-[17px] font-bold">Fait</span>}
+          {detail && <span className="mt-1 line-clamp-2 text-sm leading-snug text-steel">{detail}</span>}
+          {fait && <span className="mt-1 block text-base font-semibold">Fait</span>}
           {risque && (
-            <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-pret px-3 py-1.5 font-display text-[16px] font-bold leading-none text-[#0e1512]">Météo à risque</span>
+            <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-semibold text-[#0e1512]">Météo à risque</span>
           )}
         </span>
         {fait ? (
-          <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-envoi">
+          <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink">
             <IconeCoche className="h-5 w-5" />
           </span>
         ) : (

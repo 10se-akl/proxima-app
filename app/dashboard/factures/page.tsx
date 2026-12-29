@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { CLASSE_PAGE_LARGE } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX, BOUTON_TEXTE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE } from "@/components/ui/recettes";
 import { ListeFacturesRecherchable } from "@/components/dashboard/ListeFacturesRecherchable";
 import { getOrganisationId } from "@/lib/organisation";
 
@@ -51,7 +51,7 @@ export default async function FacturesPage({ searchParams }: { searchParams?: { 
         // Sur ordinateur, il reste dans l'en-tête, en creux.
         actions={
           factures.length > 0 ? (
-            <a href="/api/factures/export-comptable" className={`${BOUTON_CREUX} hidden sm:inline-flex`}>
+            <a href="/api/factures/export-comptable" className={`${BOUTON_CLAIR} hidden sm:inline-flex`}>
               <IconeExport />
               Export comptable (CSV)
             </a>

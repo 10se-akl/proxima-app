@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { getOrganisationId } from "@/lib/organisation";
 import { listerRappelsAVoir, marquerNoteTerminee, marquerNoteVue } from "@/lib/notes";
-import { BOUTON_CREUX_LARGE, BOUTON_PLEIN_LARGE, ERREUR, ETIQUETTE, FORME_ETIQUETTE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR_LARGE, BOUTON_PLEIN_LARGE, ERREUR, ETIQUETTE, FORME_ETIQUETTE, TITRE_CARTE } from "@/components/ui/recettes";
 import type { Note } from "@/types";
 
 // ============================================================
@@ -134,29 +134,25 @@ export function FenetreRappel({
   const etiquette =
     note.importance === "rouge" ? ETIQUETTE.urgent : note.importance === "orange" ? ETIQUETTE.attention : null;
   return (
-    // Design v3 (24/10) : voile sans flou (comme les feuilles), la fenêtre
-    // en surface + ombre-feuille, coins de 28 px ; l'importance en étiquette
-    // qui dit le mot (plus de point de couleur seul, vert compris) ; deux
-    // gros boutons de 56 px, un seul plein.
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 p-0 dark:bg-black/60 sm:items-center sm:p-6"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-nuit/45 p-0 sm:items-center sm:p-6"
       role="alertdialog"
       aria-modal="true"
       aria-label="Rappel"
     >
-      <div className="dessus r-feuille w-full sur-pret rounded-t-[36px] bg-pret p-7 [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[36px] sm:rounded-bl-[8px] sm:[padding-bottom:1.5rem]">
+      <div className="feuille-panneau w-full rounded-t-2xl bg-surface p-6 shadow-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-md sm:rounded-2xl sm:[padding-bottom:1.5rem]">
         {/* 08/10 (passe de finition) — le langage de l'application : un
             surtitre en acier, le rappel en titre de feuille, le client
             en détail, sans « Projet : ». */}
-        <p className="mb-3 flex flex-wrap items-center gap-2 font-display text-[19px] font-bold text-ink">
+        <p className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-steel">
           <span>Rappel{note.demandes?.nom_client ? ` · ${note.demandes.nom_client}` : ""}</span>
           {etiquette && <span className={`${FORME_ETIQUETTE} ${etiquette}`}>Important</span>}
         </p>
-        <p className="break-words font-display text-[clamp(2rem,9vw,2.9rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink [text-wrap:balance]">{note.titre}</p>
-        {note.description && <p className="mt-4 whitespace-pre-wrap text-[18px] leading-snug text-ink [text-wrap:pretty]">{note.description}</p>}
+        <p className={`[text-wrap:balance] ${TITRE_CARTE}`}>{note.titre}</p>
+        {note.description && <p className="mt-3 whitespace-pre-wrap text-base text-ink [text-wrap:pretty]">{note.description}</p>}
 
         {reste > 0 && (
-          <p className="mt-4 text-[17px] text-steel">
+          <p className="mt-4 text-base text-steel">
             Puis {reste} autre{reste > 1 ? "s" : ""} rappel{reste > 1 ? "s" : ""}.
           </p>
         )}
@@ -179,7 +175,7 @@ export function FenetreRappel({
           >
             C&apos;est fait
           </button>
-          <button type="button" onClick={surPlusTard} disabled={enCours} className={BOUTON_CREUX_LARGE}>
+          <button type="button" onClick={surPlusTard} disabled={enCours} className={BOUTON_CLAIR_LARGE}>
             Plus tard
           </button>
         </div>

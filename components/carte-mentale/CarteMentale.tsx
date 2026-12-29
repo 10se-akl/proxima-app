@@ -2,11 +2,22 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { BOUTON_CREUX, BOUTON_PLEIN, BOUTON_TEXTE, CHAMP, ERREUR, FOCUS } from "@/components/ui/recettes";
+import {
+  BOUTON_CLAIR,
+  BOUTON_PLEIN,
+  BOUTON_TEXTE,
+  CARTE,
+  CARTE_PLEINE,
+  CHAMP,
+  CREUX,
+  ERREUR,
+  FOCUS,
+  TITRE_CARTE,
+} from "@/components/ui/recettes";
 import { CATEGORIES } from "@/lib/retours/taxonomie";
 
 // ============================================================
-// Les retours des artisans, un sujet par panneau (« Le fil », 29/12/2026).
+// Les retours des artisans, un sujet par carte.
 //
 // Avant : des planètes animées sur un canvas. Il fallait zoomer et glisser
 // pour lire, et sur un téléphone rien ne disait quoi toucher. Le même
@@ -60,7 +71,7 @@ const LABELS_TYPE: Record<string, string> = {
   bug: "Bug",
 };
 
-const DETAIL = "text-[18px] leading-snug text-steel";
+const DETAIL = "text-base text-steel";
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
 export function CarteMentale({ estAdmin }: { estAdmin: boolean }) {
@@ -125,9 +136,9 @@ export function CarteMentale({ estAdmin }: { estAdmin: boolean }) {
 
   if (erreur && problemes === null) {
     return (
-      <div role="alert" className="fil-bulle fil-client">
-        <h2>Les retours n&apos;ont pas pu s&apos;afficher.</h2>
-        <button type="button" onClick={charger} className={`mt-5 ${BOUTON_CREUX}`}>
+      <div role="alert" className={CARTE_PLEINE}>
+        <h2 className={TITRE_CARTE}>Les retours n&apos;ont pas pu s&apos;afficher.</h2>
+        <button type="button" onClick={charger} className={`mt-5 ${BOUTON_CLAIR}`}>
           Réessayer
         </button>
       </div>
@@ -142,9 +153,9 @@ export function CarteMentale({ estAdmin }: { estAdmin: boolean }) {
   }
   if (sujets.length === 0) {
     return (
-      <div className="fil-bulle fil-client">
-        <h2>Aucun retour pour l&apos;instant.</h2>
-        <p>Le premier peut être le vôtre : dans Compyo, ouvrez votre compte, puis « Donner mon avis ».</p>
+      <div className={CARTE_PLEINE}>
+        <h2 className={TITRE_CARTE}>Aucun retour pour l&apos;instant.</h2>
+        <p className={`mt-2 ${DETAIL}`}>Le premier peut être le vôtre : dans Compyo, ouvrez votre compte, puis « Donner mon avis ».</p>
       </div>
     );
   }
@@ -152,30 +163,30 @@ export function CarteMentale({ estAdmin }: { estAdmin: boolean }) {
     <ul className="grid gap-3">
       {sujets.map((s) => (
         <li key={s.slug}>
-          <details className="group rounded-[28px] rounded-bl-[8px] bg-[var(--fil-client)] text-ink">
+          <details className={`group ${CARTE}`}>
             <summary
-              className={`flex min-h-[5.5rem] cursor-pointer list-none items-center gap-5 rounded-[28px] rounded-bl-[8px] px-5 py-4 sm:px-8 [&::-webkit-details-marker]:hidden ${FOCUS}`}
+              className={`flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-xl px-5 py-3.5 [&::-webkit-details-marker]:hidden ${FOCUS}`}
             >
-              <span className="min-w-[1.2em] font-display text-[clamp(3rem,10vw,5.5rem)] font-extrabold leading-none tabular-nums">{s.nombreAvis}</span>
+              <span className="min-w-8 text-section font-semibold tabular-nums">{s.nombreAvis}</span>
               <span className="min-w-0 flex-1">
-                <span className="block break-words font-display text-[clamp(1.6rem,5vw,2.75rem)] font-extrabold leading-none">{s.label}</span>
-                <span className={`mt-1.5 block ${DETAIL}`}>
+                <span className="block break-words text-base font-semibold">{s.label}</span>
+                <span className="block text-sm text-steel">
                   {s.nombreAvis > 1 ? "retours" : "retour"}, importance {String(s.importanceMoyenne).replace(".", ",")} sur 10
                 </span>
               </span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-8 w-8 shrink-0 motion-safe:transition-transform group-open:rotate-180">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5 shrink-0 text-steel motion-safe:transition-transform group-open:rotate-180">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </summary>
-            <div className="px-5 pb-6 sm:px-8">
+            <div className="border-t border-gris-clair px-5 py-5">
               <ul className="grid gap-2">
                 {s.themes.map((theme) => (
-                  <li key={theme.id} className="rounded-[22px] bg-paper p-5">
-                    <p className="font-display text-[22px] font-bold leading-tight">{theme.titre.replace(`${s.label} · `, "")}</p>
+                  <li key={theme.id} className={`p-4 ${CREUX}`}>
+                    <p className="text-carte font-semibold">{theme.titre.replace(`${s.label} · `, "")}</p>
                     <p className={`mt-1 ${DETAIL}`}>
                       {pluriel(theme.nombreAvis, "retour")}, importance {String(theme.importanceMoyenne).replace(".", ",")} sur 10
                     </p>
-                    {theme.resumeIa && <p className="mt-2 text-[18px] leading-snug">{theme.resumeIa}</p>}
+                    {theme.resumeIa && <p className="mt-2 text-base leading-snug">{theme.resumeIa}</p>}
                     <VoteRapide probleteId={theme.id} titre={theme.titre} monAvis={theme.monAvis} connecte={connecte} onEnvoye={charger} />
                   </li>
                 ))}
@@ -207,12 +218,12 @@ function VueAdmin({ sujet, detailsAdmin }: { sujet: Sujet; detailsAdmin: Map<str
   return (
     <div className="mt-8 grid gap-8">
       <div>
-        <h3 className="font-display text-[26px] font-extrabold leading-none">Qui l&apos;a dit</h3>
+        <h3 className={TITRE_CARTE}>Qui l&apos;a dit</h3>
         <p className={`mt-1 ${DETAIL}`}>Toi seul vois cette partie.</p>
         {!detailsAdmin && <p className={`mt-3 ${DETAIL}`}>Chargement du détail…</p>}
         <ul className="mt-4 grid gap-2">
           {avis.map((a) => (
-            <li key={a.id} className="rounded-[22px] bg-paper p-5 text-[18px] leading-snug">
+            <li key={a.id} className={`p-4 text-base ${CREUX}`}>
               <p>
                 <strong>{a.artisanNom}</strong>, {a.organisationNom}
               </p>
@@ -233,10 +244,10 @@ function VueAdmin({ sujet, detailsAdmin }: { sujet: Sujet; detailsAdmin: Map<str
 
       {evolution.length > 1 && (
         <div>
-          <h3 className="font-display text-[26px] font-extrabold leading-none">Semaine par semaine</h3>
+          <h3 className={TITRE_CARTE}>Semaine par semaine</h3>
           <div className="mt-4 flex h-28 items-end gap-1.5" role="img" aria-label={evolution.map((e) => `${e.semaine} : ${e.nombre}`).join(", ")}>
             {evolution.map((e) => (
-              <div key={e.semaine} title={`${e.semaine} : ${e.nombre}`} className="flex-1 rounded-t-[8px] bg-ink" style={{ height: `${Math.max(8, (e.nombre / max) * 100)}%` }} />
+              <div key={e.semaine} title={`${e.semaine} : ${e.nombre}`} className="flex-1 rounded-t bg-action" style={{ height: `${Math.max(8, (e.nombre / max) * 100)}%` }} />
             ))}
           </div>
         </div>
@@ -278,14 +289,14 @@ function PropositionsIA({ categorie }: { categorie: string }) {
 
   return (
     <div>
-      <h3 className="font-display text-[26px] font-extrabold leading-none">Que faire ?</h3>
-      {propositions && <div className="mt-4 whitespace-pre-line rounded-[22px] rounded-bl-[8px] bg-[var(--fil-pret)] p-5 text-[18px] leading-snug text-[#0E1512]">{propositions}</div>}
+      <h3 className={TITRE_CARTE}>Que faire ?</h3>
+      {propositions && <div className={`mt-4 whitespace-pre-line p-4 text-base ${CREUX}`}>{propositions}</div>}
       {erreur && (
         <p role="alert" className={ERREUR}>
           {erreur}
         </p>
       )}
-      <button type="button" onClick={generer} disabled={chargement} className={`mt-4 ${BOUTON_CREUX}`}>
+      <button type="button" onClick={generer} disabled={chargement} className={`mt-4 ${BOUTON_CLAIR}`}>
         {chargement ? "Préparation…" : propositions ? "Préparer d'autres propositions" : "Préparer des propositions"}
       </button>
     </div>
@@ -336,7 +347,7 @@ function TachesProduit({ categorie }: { categorie: string }) {
 
   return (
     <div>
-      <h3 className="font-display text-[26px] font-extrabold leading-none">À faire</h3>
+      <h3 className={TITRE_CARTE}>À faire</h3>
       <form
         className="mt-4 flex flex-wrap gap-2"
         onSubmit={(e) => {
@@ -363,9 +374,9 @@ function TachesProduit({ categorie }: { categorie: string }) {
               type="button"
               onClick={() => basculerStatut(t)}
               title="Changer l'état"
-              className={`flex min-h-14 w-full flex-wrap items-center justify-between gap-x-4 rounded-[22px] bg-paper px-5 py-3 text-left text-[18px] ${FOCUS}`}
+              className={`flex min-h-12 w-full flex-wrap items-center justify-between gap-x-4 px-4 py-2.5 text-left text-base ${CREUX} ${FOCUS}`}
             >
-              <span className={t.statut === "fait" ? "text-steel line-through" : "font-bold"}>{t.titre}</span>
+              <span className={t.statut === "fait" ? "text-steel line-through" : "font-semibold"}>{t.titre}</span>
               <span className="text-steel">{LABELS_STATUT[t.statut]}</span>
             </button>
           </li>
@@ -397,7 +408,7 @@ function VoteRapide({
     return (
       <p className={`mt-3 ${DETAIL}`}>
         Vous aussi ?{" "}
-        <a href="/login" className="inline-flex min-h-12 items-center font-bold text-ink underline underline-offset-4">
+        <a href="/login" className="inline-flex min-h-12 items-center font-semibold text-ink underline underline-offset-4">
           Connectez-vous
         </a>{" "}
         pour le signaler.
@@ -406,7 +417,7 @@ function VoteRapide({
   }
 
   if (monAvis !== null || fait) {
-    return <p className="mt-3 text-[18px] font-bold text-succes">Vous l&apos;avez signalé, {fait ? importance : monAvis} sur 10. Merci.</p>;
+    return <p className="mt-3 text-base font-medium text-ink">Vous l&apos;avez signalé, {fait ? importance : monAvis} sur 10. Merci.</p>;
   }
 
   async function envoyer() {
@@ -435,7 +446,7 @@ function VoteRapide({
 
   return (
     <div className="mt-3">
-      <label className="block text-[18px]">
+      <label className="block text-base">
         Est-ce important pour vous ? <strong className="tabular-nums">{importance} sur 10</strong>
         <input
           type="range"
@@ -444,10 +455,10 @@ function VoteRapide({
           step={1}
           value={importance}
           onChange={(e) => setImportance(Number(e.target.value))}
-          className="block h-12 w-full max-w-md accent-[var(--fil-envoi)]"
+          className="block h-12 w-full max-w-md accent-action"
         />
       </label>
-      <button type="button" onClick={envoyer} disabled={envoi} className={BOUTON_CREUX} aria-label={`Moi aussi : ${titre}`}>
+      <button type="button" onClick={envoyer} disabled={envoi} className={BOUTON_CLAIR} aria-label={`Moi aussi : ${titre}`}>
         {envoi ? "Envoi…" : "Moi aussi"}
       </button>
       {erreur && (

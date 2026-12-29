@@ -1,7 +1,6 @@
-import { fr } from "@/components/marketing/fil/fr";
 import type { Metadata } from "next";
-import Link from "@/components/marketing/fil/Lien";
-import { PageFil, Plan, Questions, TitrePage } from "@/components/marketing/fil/Fil";
+import Link from "@/components/marketing/site/Lien";
+import { Page, Points, Questions, Section, Tete } from "@/components/marketing/site/Page";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FICHE_PAR_SLUG } from "@/lib/metiersPages";
 import { faqPage, filAriane, metaPage } from "@/lib/seo";
@@ -86,7 +85,7 @@ export default function PageMetiers() {
   const fichesOrdonnees = FAMILLES.flatMap((f) => f.slugs).map((s) => FICHE_PAR_SLUG[s]);
 
   return (
-    <PageFil>
+    <Page>
       <JsonLd
         donnees={filAriane([
           { nom: "Accueil", chemin: "/" },
@@ -117,60 +116,44 @@ export default function PageMetiers() {
       />
       <JsonLd donnees={faqPage(FAQ)} />
 
-      <TitrePage
-        question="Et pour mon métier ?"
-        reponse="17 métiers du bâtiment,|et la rénovation."
+      <Tete
+        titre="17 métiers du bâtiment, et la rénovation"
+        texte="Le fond est le même pour tous. Ce qui change d’un métier à l’autre, c’est ce qu’il faut vérifier avant de chiffrer, la TVA, la météo et le rythme des entretiens."
         ariane={[{ nom: "Accueil", href: "/" }, { nom: "Métiers" }]}
-      >
-        <p className="fil-accroche">
-          Le fond est le même pour tous. Ce qui change d’un métier à l’autre, c’est ce qu’il faut
-          vérifier avant de chiffrer, la TVA, la météo et le rythme des entretiens.
-        </p>
-      </TitrePage>
+      />
 
-      <section aria-labelledby="titre-familles">
-        <h2 id="titre-familles" className="sr-only">
-          Choisissez le vôtre
-        </h2>
-        <div className="fil-familles">
+      <Section
+        titre="Choisissez le vôtre"
+        id="familles"
+        intro={
+          <>
+            Votre métier n’y est pas&nbsp;? <Link href="/contact">Dites-le-nous</Link>.
+          </>
+        }
+      >
+        <div className="k-familles">
           {FAMILLES.map((famille) => (
-            <Plan key={famille.nom} de="client">
+            <div key={famille.nom}>
               <h3>{famille.nom}</h3>
-              <ul className="fil-index">
+              <ul className="k-metiers">
                 {famille.slugs.map((slug) => (
                   <li key={slug}>
                     <Link href={`/metiers/${slug}`}>{FICHE_PAR_SLUG[slug].nom}</Link>
                   </li>
                 ))}
               </ul>
-            </Plan>
-          ))}
-        </div>
-        <p style={{ padding: "26px var(--fil-px)" }}>
-          Votre métier n’y est pas&nbsp;? <Link href="/contact">Dites-le-nous</Link>.
-        </p>
-      </section>
-
-      <Plan de="compyo" etiquette="titre-change">
-        <h2 id="titre-change" className="fil-h2">
-          Ce qui change d’un métier à l’autre
-        </h2>
-        <div className="fil-grille">
-          {CE_QUI_CHANGE.map((c) => (
-            <div key={c.titre}>
-              <h3>{fr(c.titre)}</h3>
-              <p>{fr(c.texte)}</p>
             </div>
           ))}
         </div>
-      </Plan>
+      </Section>
 
-      <section className="fil-scene" aria-labelledby="titre-faq">
-        <h2 id="titre-faq" className="fil-moment">
-          À vous de demander
-        </h2>
+      <Section titre="Ce qui change d’un métier à l’autre" id="change">
+        <Points liste={CE_QUI_CHANGE} />
+      </Section>
+
+      <Section titre="Vos questions" id="questions">
         <Questions liste={FAQ} />
-      </section>
-    </PageFil>
+      </Section>
+    </Page>
   );
 }

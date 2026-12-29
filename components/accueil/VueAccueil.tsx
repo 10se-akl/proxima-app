@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconeCoche, IconeLieu } from "@/components/projet/icones";
-import { BOUTON_CLAIR, BOUTON_PLEIN, CARTE_PLEINE, LIBELLE, TITRE_CARTE, TITRE_ECRAN } from "@/components/ui/calme";
+import { BOUTON_CLAIR, BOUTON_PLEIN, CARTE_PLEINE, PAGE, SURTITRE, TITRE_CARTE, TITRE_ECRAN } from "@/components/ui/recettes";
 import { CLASSE_BLOC, FinLien, Ligne, Titre } from "./BlocsCalmes";
 import { ListeDepliable } from "./ListeDepliable";
 import { ListeAujourdhui, type ElementJour } from "./ListeAujourdhui";
@@ -23,9 +23,7 @@ import { ChiffresMois, type ChiffresDuMois } from "./ChiffresMois";
 //
 // Style calme (29/12/2026, demande d'Axel) : une page claire, des cartes
 // blanches, un seul bouton bleu plein (« Coller son message »), l'ambre pour
-// ce qui est en retard, le vert pour ce qui est payé ou validé. `data-calme`
-// sur la racine fait entrer l'écran, sa navigation et ses feuilles dans ce
-// style (app/calme.css).
+// ce qui est en retard, le vert pour ce qui est payé ou validé.
 // ============================================================
 
 export type ActionAccueil = {
@@ -133,13 +131,13 @@ export function VueAccueil({
   return (
     // Au téléphone, une colonne. À partir de 1280 px, deux : ce qu'il faut
     // faire à gauche, le contexte (l'argent, les projets) à droite.
-    <div data-calme className="mx-auto w-full max-w-[72rem] px-4 pb-16 pt-2 sm:px-8 sm:pt-6">
+    <div className={PAGE}>
       <RafraichirAuRetour />
       <div className="flex flex-col gap-6 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-8">
         <BandeauAccueil />
         <header className="min-w-0">
           <h1 className={TITRE_ECRAN}>{titre.replace(/\.$/, "")}</h1>
-          <p className="mt-1 text-base text-steel first-letter:uppercase">{sousTitre ?? dateDuJour}</p>
+          <p className="mt-1 text-base text-steel">{sousTitre ?? dateDuJour}</p>
         </header>
       </div>
 
@@ -202,7 +200,7 @@ function Maintenant({ action }: { action: ActionAccueil }) {
   return (
     <section aria-label="Maintenant" className={`flex flex-col justify-between gap-5 ${CARTE_PLEINE}`}>
       <div className="min-w-0">
-        <p className={LIBELLE}>Maintenant</p>
+        <p className={SURTITRE}>Maintenant</p>
         <p className={`mt-1 line-clamp-3 ${TITRE_CARTE}`}>{action.texte}</p>
         {action.detail && <p className="mt-1 line-clamp-2 text-base text-steel">{action.detail}</p>}
       </div>

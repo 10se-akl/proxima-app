@@ -12,13 +12,9 @@
 // est la vraie ligne vidée (même hauteur, même rayon, même filet), et la
 // pulsation ne joue que si l'artisan n'a pas demandé moins de mouvement.
 //
-// Design v3 (24/10) : à la forme exacte des nouveaux écrans — titre de
-// 30 px, cartes de rayon 20 sur surface à l'ombre douce (sans contour),
-// lignes de 68 px séparées d'un filet, vignettes de 40 ou 56 px. Les
-// barres sont en creux (paper-warm) et pulsent lentement (2,4 s).
+// À la forme exacte des écrans : titre, cartes au filet fin, lignes.
 // ============================================================
-import { CARTE, GROUPE } from "@/components/ui/recettes";
-import { CLASSE_PAGE_ETROITE } from "@/components/ui/EnTetePage";
+import { CARTE, GROUPE, LIGNE, PAGE_ETROITE } from "@/components/ui/recettes";
 
 const PULSATION = "motion-safe:animate-pulse motion-safe:[animation-duration:2.4s]";
 
@@ -36,8 +32,8 @@ export function Skeleton({ className = "" }: { className?: string }) {
  *  `vignette` : 40 (avatar, tuile d'icône) ou 56 (photo de projet). */
 export function SkeletonLigne({ vignette = 40 }: { vignette?: 40 | 56 }) {
   return (
-    <div className="flex min-h-[5rem] items-center gap-3 rounded-[26px] rounded-bl-[7px] bg-surface px-5 py-4">
-      <Skeleton className={vignette === 56 ? "h-16 w-16 shrink-0 rounded-[20px]" : "h-12 w-12 shrink-0 rounded-full"} />
+    <div className={LIGNE}>
+      <Skeleton className={vignette === 56 ? "h-14 w-14 shrink-0 rounded-[10px]" : "h-10 w-10 shrink-0 rounded-[10px]"} />
       <div className="min-w-0 flex-1">
         <Skeleton className="h-4 w-2/5 max-w-[12rem] rounded-full" />
         <Skeleton className="mt-2 h-3.5 w-3/5 max-w-[16rem] rounded-full" />
@@ -50,7 +46,7 @@ export function SkeletonLigne({ vignette = 40 }: { vignette?: 40 | 56 }) {
 /** Une carte de lignes vides (la forme de GROUPE). */
 export function SqueletteGroupe({ lignes = 4, vignette = 40 }: { lignes?: number; vignette?: 40 | 56 }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className={GROUPE}>
       {Array.from({ length: lignes }, (_, i) => (
         <SkeletonLigne key={i} vignette={vignette} />
       ))}
@@ -61,19 +57,19 @@ export function SqueletteGroupe({ lignes = 4, vignette = 40 }: { lignes?: number
 /** Une ligne isolée, en carte (gardée pour les appelants existants). */
 export function SkeletonCarte({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex min-h-[5rem] items-center gap-3 rounded-[26px] rounded-bl-[7px] bg-surface px-5 ${className}`}>
-      <Skeleton className="h-12 w-12 shrink-0 rounded-full" />
+    <div className={`${LIGNE} ${CARTE} ${className}`}>
+      <Skeleton className="h-10 w-10 shrink-0 rounded-[10px]" />
       <Skeleton className="h-4 max-w-xs flex-1 rounded-full" />
     </div>
   );
 }
 
-/** Le titre d'un écran vidé : 30 px (36 sur ordinateur), et sa phrase. */
+/** Le titre d'un écran vidé, et sa phrase. */
 export function SqueletteTitre({ sousTitre = true }: { sousTitre?: boolean }) {
   return (
     <div>
-      <Skeleton className="h-12 w-56 max-w-full rounded-[18px] sm:h-[4.75rem] sm:w-80" />
-      {sousTitre && <Skeleton className="mt-3 h-4 w-64 max-w-full rounded-full" />}
+      <Skeleton className="h-9 w-56 max-w-full rounded-lg" />
+      {sousTitre && <Skeleton className="mt-2 h-4 w-64 max-w-full rounded-full" />}
     </div>
   );
 }
@@ -82,7 +78,7 @@ export function SqueletteTitre({ sousTitre = true }: { sousTitre?: boolean }) {
  *  côté client (fiche, notes, paramètres, rendez-vous). */
 export function SquelettePage({ lignes = 4 }: { lignes?: number }) {
   return (
-    <div className={CLASSE_PAGE_ETROITE} aria-busy="true" aria-label="Chargement">
+    <div className={PAGE_ETROITE} aria-busy="true" aria-label="Chargement">
       <SqueletteTitre />
       <div className="mt-6">
         <SqueletteGroupe lignes={lignes} />

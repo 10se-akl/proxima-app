@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Field } from "@/components/ui/Input";
-import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
+import { CadreCompte } from "@/components/marketing/site/CadreCompte";
 
 // ============================================================
 // Mot de passe oublié (Module 43, 21/09).
@@ -74,8 +74,8 @@ export default function MotDePasseOubliePage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {erreur && <p className="font-semibold text-signal" role="alert">{erreur}</p>}
-          <button type="submit" disabled={chargement} className="fil-bouton w-full">
+          {erreur && <p className="text-base font-medium text-signal-fonce" role="alert">{erreur}</p>}
+          <button type="submit" disabled={chargement} className="k-bouton w-full">
             {chargement ? "Envoi…" : "Recevoir un lien"}
           </button>
         </form>

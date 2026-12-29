@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "@/components/marketing/fil/Lien";
-import { PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import Link from "@/components/marketing/site/Lien";
+import { Page, Section, Tete } from "@/components/marketing/site/Page";
 
 // ============================================================
 // La page introuvable (25/09). Avant : la page par défaut de Next.js, en
@@ -22,28 +22,29 @@ const PISTES = [
 
 export default function PageIntrouvable() {
   return (
-    <PageFil appel={false}>
-      <TitrePage question="Cette page existe ?" reponse="Non, ou plus.">
-        <p className="fil-accroche">Le lien est peut-être ancien, ou l’adresse a une faute de frappe.</p>
-      </TitrePage>
-      <section className="fil-section fil-cadre">
-        <h2 className="fil-h2">Où reprendre</h2>
-        <dl className="fil-fiche">
+    <Page appel={false}>
+      <Tete
+        titre="Cette page n’existe pas, ou plus"
+        texte="Le lien est peut-être ancien, ou l’adresse a une faute de frappe."
+      />
+      <Section
+        titre="Où reprendre"
+        id="reprendre"
+        intro={
+          <>
+            Un lien cassé sur le site&nbsp;? <Link href="/contact">Signalez-le</Link>, il sera corrigé.
+          </>
+        }
+      >
+        <ul className="k-pistes">
           {PISTES.map((p) => (
-            <div key={p.href}>
-              <dt>
-                <Link href={p.href} className="fil-lien-seul">
-                  {p.titre}
-                </Link>
-              </dt>
-              <dd>{p.texte}</dd>
-            </div>
+            <li key={p.href}>
+              <Link href={p.href}>{p.titre}</Link>
+              <p>{p.texte}</p>
+            </li>
           ))}
-        </dl>
-        <p style={{ marginTop: 18 }}>
-          Un lien cassé sur le site&nbsp;? <Link href="/contact">Signalez-le</Link>, il sera corrigé.
-        </p>
-      </section>
-    </PageFil>
+        </ul>
+      </Section>
+    </Page>
   );
 }

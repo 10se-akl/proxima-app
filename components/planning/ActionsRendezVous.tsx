@@ -31,12 +31,12 @@ import { BOUTON_TEXTE, ERREUR, GROUPE, TUILE_ACTION } from "@/components/ui/rece
 // en simple trait, sans fond. Les lignes en GROUPE, les gestes rares en
 // BOUTON_TEXTE.
 const TUILE_INACTIVE =
-  "flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-[20px] px-2 text-[15px] font-semibold text-steel ring-1 ring-inset ring-gris-clair";
+  "flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-xl px-2 text-sm font-semibold text-steel ring-1 ring-inset ring-gris-clair";
 // Design v3 (25/10) : « Annuler le rendez-vous » n'est plus un lien
 // souligné : la forme de BOUTON_TEXTE (sans soulignement), en orange foncé
 // parce que le geste défait quelque chose.
 const BOUTON_TEXTE_ALERTE = BOUTON_TEXTE.replace("text-ink ", "text-signal-fonce disabled:opacity-60 ");
-const LIGNE = `flex w-full min-h-14 items-center justify-between gap-3 px-4 text-left text-[17px] font-semibold text-ink active:bg-ink/[0.06] sm:hover:bg-ink/[0.03] motion-safe:transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+const LIGNE = `flex w-full min-h-14 items-center justify-between gap-3 px-4 text-left text-base font-semibold text-ink active:bg-ink/[0.06] sm:hover:bg-ink/[0.03] motion-safe:transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
 
 /** Un titre de feuille tient sur une ligne à 360 px (règle 2). */
 function abreger(texte: string, max: number) {

@@ -14,7 +14,7 @@ import {
   type SpeechRecognitionInstance,
 } from "@/lib/dictee";
 import { IconeMicro } from "@/components/projet/icones";
-import { AIDE, BOUTON_CREUX, BOUTON_PLEIN_LARGE, CASE, CHAMP, ERREUR, FOCUS, LIBELLE, SELECT, puce } from "@/components/ui/recettes";
+import { AIDE, BOUTON_CLAIR, BOUTON_PLEIN_LARGE, CASE, CHAMP, ERREUR, FOCUS, LIBELLE, SELECT, puce } from "@/components/ui/recettes";
 import type { ImportanceNote } from "@/types";
 import { heure as ecrireHeure } from "@/lib/heure";
 
@@ -400,7 +400,7 @@ export function FormulaireNote({
                 type="button"
                 onClick={dicter}
                 disabled={dicteeEnCours}
-                className={`absolute bottom-2.5 right-2.5 ${BOUTON_CREUX}`}
+                className={`absolute bottom-2.5 right-2.5 ${BOUTON_CLAIR}`}
               >
                 <IconeMicro className="h-5 w-5" />
                 {dicteeEnCours ? "Un instant…" : "Dicter"}
@@ -412,7 +412,7 @@ export function FormulaireNote({
               <button
                 type="button"
                 onClick={arreterDictee}
-                className={`absolute bottom-2.5 right-2.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal px-5 font-display text-[18px] font-bold text-white ${FOCUS}`}
+                className={`absolute bottom-2.5 right-2.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal px-5 text-base font-semibold text-white ${FOCUS}`}
               >
                 <span aria-hidden className="h-3 w-3 rounded-full bg-white" />
                 J&apos;ai fini

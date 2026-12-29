@@ -26,7 +26,7 @@ export function PageAdmin({
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-1">
         <div className="min-w-0">
           <h1 className={TITRE_ECRAN}>{titre}</h1>
-          {phrase && <p className={`mt-3 max-w-2xl ${SECONDAIRE} sm:text-[20px]`}>{phrase}</p>}
+          {phrase && <p className={`mt-3 max-w-2xl ${SECONDAIRE} `}>{phrase}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </header>
@@ -52,7 +52,7 @@ export function Bloc({ titre, sousTitre, droite, children }: { titre: string; so
     <section className={`min-w-0 ${CARTE_PLEINE}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 basis-64">
-          <h3 className={`${TITRE_CARTE} first-letter:uppercase`}>{titre}</h3>
+          <h3 className={`${TITRE_CARTE} `}>{titre}</h3>
           {sousTitre && <p className={`mt-1.5 max-w-3xl ${SECONDAIRE}`}>{sousTitre}</p>}
         </div>
         {droite}

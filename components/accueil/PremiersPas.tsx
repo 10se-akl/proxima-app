@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CHOIX_CAPTURE } from "@/components/navigation/FeuilleCapture";
 import { IconeChevron } from "@/components/projet/icones";
-import { GROUPE, OUVRE, SECONDAIRE, TITRE_SECTION } from "@/components/ui/calme";
+import { GROUPE, OUVRE, SECONDAIRE, TITRE_SECTION } from "@/components/ui/recettes";
 
 // ============================================================
 // L'accueil d'un compte neuf (22/10, panel de 18 faux clients).

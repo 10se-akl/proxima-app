@@ -6,7 +6,7 @@ import { PageAdmin } from "@/components/admin/Cadre";
 import { LIBELLE_GENRE, type GenreAnnonce } from "@/lib/annonces";
 import {
   AIDE,
-  BOUTON_CREUX,
+  BOUTON_CLAIR,
   BOUTON_PLEIN,
   CARTE_PLEINE,
   CHAMP,
@@ -106,11 +106,11 @@ export function GestionAnnonces({
   return (
     <PageAdmin
       titre="Messages"
-      phrase="Il arrive dans la cloche de l’application et du site. Rien ne part par e-mail ni sur le téléphone."
+      phrase="Il dans la cloche de l’application et du site. Rien ne part par e-mail ni sur le téléphone."
     >
 
       {moduleManquant && (
-        <p className="mt-6 rounded-[24px] bg-signal-fond p-5 text-[17px] font-bold text-signal-fonce">
+        <p className="mt-6 rounded-xl border border-gris-clair bg-surface p-5 text-base font-semibold text-signal-fonce">
           Le Module 54 n’est pas encore passé : colle supabase/migrations/54-annonces.sql dans Supabase (SQL Editor), puis
           recharge la page.
         </p>
@@ -162,7 +162,7 @@ export function GestionAnnonces({
           <button type="submit" disabled={enCours || !titre.trim() || moduleManquant} className={BOUTON_PLEIN}>
             {enCours ? "Publication…" : "Publier"}
           </button>
-          {publie && <span className="text-[18px] font-bold text-succes">Publié. Il est dans les cloches.</span>}
+          {publie && <span className="text-base font-semibold text-succes">Publié. Il est dans les cloches.</span>}
         </div>
         {erreur && <p className={ERREUR}>{erreur}</p>}
       </form>
@@ -178,7 +178,7 @@ export function GestionAnnonces({
                 <div className="min-w-0">
                   <p className={TITRE_CARTE}>{a.titre}</p>
                   {a.texte && <p className={`mt-1 whitespace-pre-line ${SECONDAIRE}`}>{a.texte}</p>}
-                  <p className="mt-2 text-[16px] text-steel">
+                  <p className="mt-2 text-sm text-steel">
                     {LIBELLE_GENRE[a.genre]} · {formatDate.format(new Date(a.publiee_le))} ·{" "}
                     {a.organisation_id ? (nomDe.get(a.organisation_id) ?? "une entreprise") : "tous les comptes"} ·{" "}
                     <span className="tabular-nums">lu par {a.lues}</span>
@@ -186,7 +186,7 @@ export function GestionAnnonces({
                     {!a.active && " · retiré"}
                   </p>
                 </div>
-                <button type="button" onClick={() => basculer(a)} className={BOUTON_CREUX}>
+                <button type="button" onClick={() => basculer(a)} className={BOUTON_CLAIR}>
                   {a.active ? "Retirer" : "Remettre"}
                 </button>
               </div>

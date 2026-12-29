@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
-import { Fonctionnalites } from "@/components/marketing/fil/Fonctionnalites";
+import { Fonctionnalites } from "@/components/marketing/site/Fonctionnalites";
 
 // 25/09 — metaPage : adresse canonique et aperçu de partage propres à
 // la page (avant, ils étaient hérités de l'accueil). Voir lib/seo.ts.
@@ -12,7 +12,7 @@ export const metadata: Metadata = metaPage({
 });
 
 // La liste des fonctionnalités vit aussi dans les données structurées
-// globales (app/layout.tsx). La page : components/marketing/fil/Fonctionnalites.tsx.
+// globales (app/layout.tsx). La page : components/marketing/site/Fonctionnalites.tsx.
 export default function FonctionnalitesPage() {
   return <Fonctionnalites />;
 }

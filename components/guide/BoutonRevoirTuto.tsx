@@ -1,6 +1,6 @@
 "use client";
 
-import { BOUTON_CREUX } from "@/components/ui/recettes";
+import { BOUTON_CLAIR } from "@/components/ui/recettes";
 
 // Relance le mini-tuto du premier lancement (components/onboarding/
 // TutoPremierProjet.tsx), monté dans le tableau de bord. Design v3
@@ -10,7 +10,7 @@ export function BoutonRevoirTuto() {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("compyo:ouvrir-tuto"))}
-      className={BOUTON_CREUX}
+      className={BOUTON_CLAIR}
     >
       Refaire le tuto : créer un projet
     </button>

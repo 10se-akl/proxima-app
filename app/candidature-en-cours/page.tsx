@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "@/components/marketing/fil/Lien";
+import Link from "@/components/marketing/site/Lien";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
+import { CadreCompte } from "@/components/marketing/site/CadreCompte";
 import { BoutonDeconnexionAttente } from "./BoutonDeconnexionAttente";
 
 // ============================================================

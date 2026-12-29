@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BOUTON_CREUX, BOUTON_PLEIN, ERREUR, PANNEAU_NUIT, PANNEAU_VOUS } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN, ERREUR, CARTE_PLEINE } from "@/components/ui/recettes";
 
 // ============================================================
 // Bouton on/off pour l'écran de maintenance (voir app/api/admin/maintenance
@@ -46,14 +46,14 @@ export function ToggleMaintenance({ actifInitial }: { actifInitial: boolean }) {
 
   return (
     <div>
-      <div className={actif ? PANNEAU_NUIT : PANNEAU_VOUS}>
-        <p role="status" className="font-display text-[clamp(2.25rem,9vw,4rem)] font-extrabold leading-[0.92] tracking-[-0.03em]">
+      <div className={actif ? CARTE_PLEINE : CARTE_PLEINE}>
+        <p role="status" className="text-section font-semibold">
           {actif ? "Compyo est fermé." : "Compyo est ouvert."}
         </p>
-        <p className="mt-3 text-[19px]">
+        <p className="mt-3 text-base">
           {actif ? "Tout le monde, sauf toi, voit l'écran de maintenance." : "Tout le monde y accède normalement."}
         </p>
-        <button type="button" onClick={basculer} disabled={enCours} className={`mt-6 ${actif ? BOUTON_PLEIN : BOUTON_CREUX}`}>
+        <button type="button" onClick={basculer} disabled={enCours} className={`mt-6 ${actif ? BOUTON_PLEIN : BOUTON_CLAIR}`}>
           {enCours ? "Un instant…" : actif ? "Rouvrir Compyo" : "Fermer pour maintenance"}
         </button>
       </div>

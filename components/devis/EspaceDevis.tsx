@@ -8,17 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { IconeRetour } from "@/components/projet/icones";
-import {
-  BOUTON_TEXTE,
-  FOCUS,
-  PANNEAU_CLIENT,
-  PANNEAU_NOTE,
-  PANNEAU_NUIT,
-  PANNEAU_PRET,
-  PANNEAU_VOUS,
-  SECONDAIRE,
-  euros,
-} from "@/components/ui/recettes";
+import { BOUTON_TEXTE, FOCUS, CARTE_PLEINE, SECONDAIRE, euros } from "@/components/ui/recettes";
 import { ValiderDevis } from "@/components/dashboard/ValiderDevis";
 import { ApercuPdf } from "@/components/devis/ApercuPdf";
 import { SuiviDevis, type ProjetDuDevis } from "@/components/devis/SuiviDevis";
@@ -297,12 +287,12 @@ export function VueEspaceDevis({
   const masqueTelephone = estBrouillon ? "max-sm:hidden" : "";
   const panneauEtat =
     estBrouillon || devis.statut === "a_valider"
-      ? PANNEAU_PRET
+      ? CARTE_PLEINE
       : devis.statut === "refuse"
-        ? PANNEAU_CLIENT
+        ? CARTE_PLEINE
         : ["accepte", "en_cours", "termine"].includes(projet.statut)
-          ? PANNEAU_NUIT
-          : PANNEAU_VOUS;
+          ? CARTE_PLEINE
+          : CARTE_PLEINE;
   const scoreDevis =
     estBrouillon || devis.statut === "a_valider" ? (
       <ScoreDevis
@@ -321,21 +311,21 @@ export function VueEspaceDevis({
           projet, son numéro et son total : on ne les montre pas deux fois. */}
       <Link
         href={`/dashboard/demandes/${projet.id}`}
-        className={`mb-2 inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 font-display text-[18px] font-bold text-ink motion-safe:transition-colors active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper ${FOCUS} ${masqueTelephone}`}
+        className={`mb-2 inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 text-base font-semibold text-ink motion-safe:transition-colors active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper ${FOCUS} ${masqueTelephone}`}
       >
         <IconeRetour className="h-5 w-5 shrink-0" />
         {projet.nom_client}
       </Link>
       {erreurPdf && (
-        <p role="alert" className={`mb-2 px-3 text-[17px] font-bold text-signal-fonce ${masqueTelephone}`}>
+        <p role="alert" className={`mb-2 px-3 text-base font-semibold text-signal-fonce ${masqueTelephone}`}>
           {erreurPdf}
         </p>
       )}
       {/* Design v3 (24/10) : la question est une carte ; « Oui » reste en
           creux (le bouton plein de l'écran est celui de l'envoi, plus bas). */}
       {questionEnvoi && devis.statut === "a_valider" && (
-        <div className={`mb-2 ${PANNEAU_NOTE}`}>
-          <p className="font-display text-[26px] font-extrabold leading-none tracking-[-0.03em] text-ink">Ce devis est parti chez le client ?</p>
+        <div className={`mb-2 ${CARTE_PLEINE}`}>
+          <p className="text-section font-semibold text-ink">Ce devis est parti chez le client ?</p>
           <p className={`${SECONDAIRE} mt-0.5`}>Il sera noté envoyé et figé tel quel.</p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="secondary" onClick={noterEnvoye} loading={envoiEnCours} disabled={envoiEnCours}>
@@ -350,7 +340,7 @@ export function VueEspaceDevis({
               Pas encore
             </button>
           </div>
-          {erreurEnvoi && <p role="alert" className="mt-2 text-[17px] font-semibold text-signal-fonce">{erreurEnvoi}</p>}
+          {erreurEnvoi && <p role="alert" className="mt-2 text-base font-semibold text-signal-fonce">{erreurEnvoi}</p>}
         </div>
       )}
 
@@ -370,7 +360,7 @@ export function VueEspaceDevis({
               role="tab"
               aria-selected={vue === cle}
               onClick={() => setVue(cle)}
-              className={`min-h-12 rounded-full px-3 font-display text-[18px] font-bold motion-safe:transition-colors ${FOCUS} ${
+              className={`min-h-12 rounded-full px-3 text-base font-semibold motion-safe:transition-colors ${FOCUS} ${
                 vue === cle ? "bg-ink text-paper" : "text-ink"
               }`}
             >
@@ -390,25 +380,25 @@ export function VueEspaceDevis({
         <section
           className={`min-w-0 space-y-2 ${estBrouillon && vue === "apercu" ? "hidden max-sm:block xl:block" : ""}`}
         >
-          <header className={`arrive flex flex-col justify-between gap-8 xl:min-h-[21rem] ${panneauEtat} ${masqueTelephone}`}>
+          <header className={`flex flex-col justify-between gap-8 xl:min-h-[21rem] ${panneauEtat} ${masqueTelephone}`}>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-ink px-4 py-2.5 font-display text-[17px] font-bold leading-none text-paper">{statut.texte}</span>
-                <h1 className="font-display text-[21px] font-bold leading-tight text-ink">Devis n°&nbsp;{devis.numero}</h1>
+                <span className="rounded-full bg-ink px-4 py-2.5 text-base font-semibold text-paper">{statut.texte}</span>
+                <h1 className="text-carte font-semibold text-ink">Devis n°&nbsp;{devis.numero}</h1>
               </div>
-              <p className="mt-6 whitespace-nowrap font-display text-[clamp(3rem,15.5vw,6rem)] font-extrabold leading-[0.84] tracking-[-0.06em] tabular-nums text-ink sm:text-[clamp(4rem,8vw,6rem)] xl:text-[clamp(3.5rem,6vw,6.5rem)]">
+              <p className="mt-6 whitespace-nowrap text-titre font-semibold tabular-nums text-ink">
                 {euros(totalAffiche, true)}
               </p>
-              <p className="mt-4 font-display text-[23px] font-bold leading-tight text-ink">
+              <p className="mt-4 text-carte font-semibold text-ink">
                 {projet.nom_client} <span className="font-medium text-steel">· TTC</span>
               </p>
               {versions.length > 0 && (
-                <p className="mt-2 text-[17px] text-steel">
+                <p className="mt-2 text-base text-steel">
                   Autres versions&nbsp;:{" "}
                   {versions.map((v, i) => (
                     <span key={v.id}>
                       {i > 0 && ", "}
-                      <Link href={adresseEspaceDevis(v.id)} className={`font-bold text-ink underline decoration-2 underline-offset-4 ${FOCUS}`}>
+                      <Link href={adresseEspaceDevis(v.id)} className={`font-semibold text-ink underline decoration-2 underline-offset-4 ${FOCUS}`}>
                         n°&nbsp;{v.numero}
                       </Link>
                     </span>
@@ -479,10 +469,10 @@ export function VueEspaceDevis({
         </section>
 
         <aside
-          className={`sur-client min-w-0 rounded-[28px] rounded-bl-[8px] bg-client p-4 sm:rounded-[36px] sm:rounded-bl-[8px] sm:p-6 xl:sticky xl:top-2 ${estBrouillon ? "max-sm:hidden" : ""} ${estBrouillon && vue === "edition" ? "hidden xl:block" : ""}`}
+          className={`min-w-0 rounded-xl border border-gris-clair bg-surface p-4 sm:rounded-xl sm:p-6 xl:sticky xl:top-2 ${estBrouillon ? "max-sm:hidden" : ""} ${estBrouillon && vue === "edition" ? "hidden xl:block" : ""}`}
           aria-label="Aperçu du PDF"
         >
-          <p className="mb-4 px-1 font-display text-[21px] font-bold leading-tight text-ink">
+          <p className="mb-4 px-1 text-carte font-semibold text-ink">
             {estBrouillon
               ? "Aperçu exact du PDF, mis à jour à chaque modification."
               : "Le PDF tel que votre client le reçoit."}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
-import { PageFil, TitrePage } from "@/components/marketing/fil/Fil";
+import { Page, Tete } from "@/components/marketing/site/Page";
 import { CarteMentale } from "@/components/carte-mentale/CarteMentale";
 import { CATEGORIES } from "@/lib/retours/taxonomie";
 
@@ -39,22 +39,21 @@ export default async function CarteMentalePage() {
   const estAdmin = Boolean(user && user.email === process.env.ADMIN_EMAIL);
 
   return (
-    <PageFil>
-      <TitrePage question="Qui décide de la suite ?" reponse="Vos retours.">
-        <p className="fil-accroche">
-          Chaque retour sera analysé, regroupé avec les retours similaires, et aidera à décider des prochaines
-          améliorations. Les informations des autres artisans resteront toujours anonymes.
-        </p>
-        {/* SEO/GEO (05/09) — les bulles sont chargées côté client : les
+    <Page>
+      <Tete
+        titre="Les retours des artisans"
+        texte="Chaque retour sera analysé, regroupé avec les retours similaires, et aidera à décider des prochaines améliorations. Les informations des autres artisans resteront toujours anonymes."
+      >
+        {/* SEO/GEO (05/09) — les retours sont chargés côté client : les
             catégories, elles, sont une liste fixe (lib/retours/taxonomie.ts),
             on peut donc les citer sans rien inventer. */}
         <p className="sr-only">
           Catégories de retours suivies ici : {CATEGORIES.map((c) => c.label).join(", ")}.
         </p>
-      </TitrePage>
-      <section className="fil-section fil-cadre">
+      </Tete>
+      <div className="k-cadre k-suite">
         <CarteMentale estAdmin={estAdmin} />
-      </section>
-    </PageFil>
+      </div>
+    </Page>
   );
 }

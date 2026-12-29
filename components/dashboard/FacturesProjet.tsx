@@ -228,7 +228,7 @@ export function FacturesProjet({
 
   // Règle 11 : la forme vide d'une ligne, pas un mot.
   if (chargement) {
-    return <div className="mt-3 h-20 rounded-[24px] bg-paper-warm" aria-busy="true" aria-label="Chargement des factures" />;
+    return <div className="mt-3 h-20 rounded-xl bg-paper-warm" aria-busy="true" aria-label="Chargement des factures" />;
   }
 
   // Somme SANS filtrer sur le statut, volontairement : une facture annulée
@@ -261,10 +261,10 @@ export function FacturesProjet({
       {factures.length > 0 && (
         <div className="mt-2 flex flex-col gap-1.5">
           {factures.map((f) => (
-            <div key={f.id} className="rounded-[24px] rounded-bl-[7px] bg-surface px-5 py-4">
+            <div key={f.id} className="rounded-xl bg-surface px-5 py-4">
               <div className="flex min-h-12 items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-display text-[20px] font-bold leading-tight text-ink">
+                  <p className="text-carte font-semibold text-ink">
                     {LIBELLE_TYPE[f.type]} n°&nbsp;{f.numero}
                   </p>
                   <p className={`mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 ${SECONDAIRE}`}>
@@ -277,7 +277,7 @@ export function FacturesProjet({
                     )}
                   </p>
                 </div>
-                <p className={`shrink-0 whitespace-nowrap text-[24px] leading-none ${MONTANT}`}>{formatEuros(f.total_ttc)}</p>
+                <p className={`shrink-0 whitespace-nowrap text-section ${MONTANT}`}>{formatEuros(f.total_ttc)}</p>
               </div>
               <div className="-ml-3 flex flex-wrap">
                 <button
@@ -414,9 +414,9 @@ export function FacturesProjet({
       )}
 
       {afficherFormAcompte && depassement && (
-        <div role="alert" className="mt-3 sur-pret rounded-[24px] rounded-bl-[7px] bg-pret p-5 text-ink">
-          <p className="font-display text-[20px] font-extrabold leading-tight">Attention : cet acompte dépasse le devis.</p>
-          <p className="mt-1 text-[17px] text-ink">
+        <div role="alert" className="mt-3 rounded-xl border border-gris-clair bg-surface p-5 text-ink">
+          <p className="text-carte font-semibold">Attention : cet acompte dépasse le devis.</p>
+          <p className="mt-1 text-base text-ink">
             Avec lui, {formatEuros(depassement.total)} seront facturés sur un devis de {formatEuros(depassement.plafond)}
             {depassement.deja > 0 ? ` (dont ${formatEuros(depassement.deja)} déjà en acompte)` : ""}. La facture de solde ne sera
             plus possible sur ce devis.
@@ -429,7 +429,7 @@ export function FacturesProjet({
               className={BOUTON_CREUX_SUR_TEINTE}
             >
               {creationEnCours === "acompte" && (
-                <span className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
+                <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
               )}
               {creationEnCours === "acompte" ? "Création…" : "Créer quand même"}
             </button>

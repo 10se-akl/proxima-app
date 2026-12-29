@@ -14,11 +14,9 @@ import { PROMESSE, RESUME } from "@/lib/site";
 //   artisan qui doit rester joignable/vérifier l'heure sur chantier ne
 //   souhaite pas perdre. "standalone" retire déjà la barre d'adresse du
 //   navigateur (l'objectif "oublier que c'est un site") sans cacher l'OS.
-// - theme_color reprend --c-signal (terracotta, la couleur de marque),
-//   pas le fond crème : c'est la couleur qui teinte la barre de statut
-//   Android et la bordure de la fenêtre — un accent de marque visible y
-//   a plus de sens qu'un ton neutre.
-// - background_color = --c-paper (fond crème) : c'est la couleur affichée
+// - theme_color = le fond de la page : la barre d'état d'Android se fond
+//   dans l'application.
+// - background_color = --c-paper (le fond de la page) : c'est la couleur affichée
 //   une fraction de seconde entre le tap sur l'icône et le premier rendu
 //   React, avant même que le CSS soit chargé — donc idéalement identique
 //   au fond réel de l'app pour qu'aucun flash de couleur ne soit visible.
@@ -32,8 +30,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#F6F5F2", // design v3 : le fond de l'application
-    theme_color: "#F6F5F2", // design v3 : la barre d'état se fond dans l'appli
+    background_color: "#F7F8FA", // le fond de l'application
+    theme_color: "#F7F8FA", // la barre d'état se fond dans l'appli
     lang: "fr-FR",
     icons: [
       { src: "/icons/icon-72.png", sizes: "72x72", type: "image/png" },

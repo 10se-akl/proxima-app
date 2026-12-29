@@ -1,15 +1,13 @@
-import Link from "@/components/marketing/fil/Lien";
-import { fr } from "@/components/marketing/fil/fr";
+import Link from "./Lien";
 import { FICHES_METIERS } from "@/lib/metiersPages";
-import { totalLigne, totaux } from "@/components/marketing/metiers/exemplesMetiers";
-import { Entete } from "./Entete";
-import { Pied } from "./Pied";
+import { totaux } from "@/components/marketing/metiers/exemplesMetiers";
+import { DevisExemple, euros } from "./DevisExemple";
 import { ReponsePrete, Semaine } from "./Gestes";
-import "./calme.css";
+import { Etape, Etapes, INSCRIPTION, Page, Photo, Questions, Section, type QuestionReponse } from "./Page";
 
 // ============================================================
-// L'accueil au style calme (29/12/2026, demande d'Axel) : « comme un bon
-// logiciel, pas une affiche ». Couleurs et tailles : app/calme.css.
+// L'accueil (29/12/2026, demande d'Axel) : « comme un bon logiciel, pas une
+// affiche ». Mise en page : site.css. Couleurs : app/globals.css.
 //
 // Un seul chantier, du premier message à la facture, une étape à la fois :
 // un titre, une phrase, une carte. Mme Dupont et Thomas Durand sont inventés
@@ -18,8 +16,6 @@ import "./calme.css";
 // (outils-apercu/, données inventées). Chaque phrase décrit une fonction qui
 // existe : en retirer une de l'application, c'est la retirer ici.
 // ============================================================
-
-const INSCRIPTION = "/demander-acces";
 
 // Un dépannage crédible ; inventé, comme tous les exemples du site.
 const DEVIS_FUITE = {
@@ -32,7 +28,7 @@ const DEVIS_FUITE = {
   ],
 };
 
-const QUESTIONS: { question: string; reponse: string; lien?: { href: string; texte: string } }[] = [
+const QUESTIONS: QuestionReponse[] = [
   {
     question: "C’est combien ?",
     reponse:
@@ -60,30 +56,10 @@ const QUESTIONS: { question: string; reponse: string; lien?: { href: string; tex
   },
 ];
 
-function euros(n: number): string {
-  const [entier, centimes] = n.toFixed(2).split(".");
-  return `${entier.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")},${centimes}\u00a0€`;
-}
-
-function Etape({ quand, titre, texte, children }: { quand: string; titre: string; texte: string; children: React.ReactNode }) {
-  return (
-    <li className="k-etape">
-      <div className="k-etape-texte">
-        <p className="k-quand">{fr(quand)}</p>
-        <h3>{fr(titre)}</h3>
-        <p>{fr(texte)}</p>
-      </div>
-      <div>{children}</div>
-    </li>
-  );
-}
-
 export function Accueil() {
   const somme = totaux(DEVIS_FUITE);
   return (
-    <div data-calme className="k-site">
-      <Entete />
-      <main id="contenu">
+    <Page>
         <section className="k-cadre k-haut">
           <div>
             <h1>
@@ -122,7 +98,7 @@ export function Accueil() {
               <h2 id="titre-exemple">Un chantier, du message à la&nbsp;facture</h2>
               <p>Mme Dupont a une fuite sous l’évier. Voici ce que Compyo prépare, et ce que vous faites.</p>
             </div>
-            <ol className="k-etapes">
+            <Etapes>
               <Etape
                 quand="Mardi, 12h40"
                 titre="Elle vous écrit"
@@ -136,41 +112,12 @@ export function Accueil() {
                 titre="Le devis est préparé"
                 texte="Il part de sa demande, de vos notes et de vos tarifs. Vous corrigez, vous relisez, et elle signe en ligne."
               >
-                <div className="k-carte">
-                  <p className="k-carte-tete">
-                    <b>Devis n°&nbsp;2026-014</b>
-                    <span className="k-attente">À relire</span>
-                  </p>
-                  <ul className="k-lignes">
-                    {DEVIS_FUITE.lignes.map((l) => (
-                      <li key={l.designation}>
-                        <span>
-                          {fr(l.designation)}
-                          {l.quantite !== 1 && (
-                            <small>
-                              {l.quantite}&nbsp;{l.unite} × {euros(l.prixUnitaire)}
-                            </small>
-                          )}
-                        </span>
-                        <span>{euros(totalLigne(l))}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <dl className="k-totaux">
-                    <div>
-                      <dt>Total HT</dt>
-                      <dd>{euros(somme.ht)}</dd>
-                    </div>
-                    <div>
-                      <dt>TVA {DEVIS_FUITE.tvaPct}&nbsp;%</dt>
-                      <dd>{euros(somme.tva)}</dd>
-                    </div>
-                    <div>
-                      <dt>Total TTC</dt>
-                      <dd>{euros(somme.ttc)}</dd>
-                    </div>
-                  </dl>
-                </div>
+                <DevisExemple
+                  titre={<>Devis n°&nbsp;2026-014</>}
+                  etat={<span className="k-attente">À relire</span>}
+                  lignes={DEVIS_FUITE.lignes}
+                  tvaPct={DEVIS_FUITE.tvaPct}
+                />
               </Etape>
 
               <Etape
@@ -219,22 +166,17 @@ export function Accueil() {
                   </dl>
                 </div>
               </Etape>
-            </ol>
+            </Etapes>
           </div>
         </section>
 
         <section className="k-section" aria-labelledby="titre-vous">
           <div className="k-cadre k-deux">
-            {/* Photo libre (Pexels) : la personne ne recommande pas Compyo. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="k-photo"
-              src="/site/camion-560.webp"
-              srcSet="/site/camion-560.webp 560w, /site/camion-1000.webp 1000w"
-              sizes="(min-width: 900px) 500px, 100vw"
+            <Photo
+              nom="camion"
+              grand={1000}
+              cadrage="60% 55%"
               alt="Un artisan en casquette fait sa pause, assis dans sa camionnette."
-              loading="lazy"
-              decoding="async"
             />
             <div>
               <h2 id="titre-vous">C’est toujours vous qui&nbsp;décidez</h2>
@@ -275,46 +217,9 @@ export function Accueil() {
           </div>
         </section>
 
-        <section className="k-section" id="questions" aria-labelledby="titre-questions">
-          <div className="k-cadre k-cote">
-            <div className="k-intro">
-              <h2 id="titre-questions">Vos questions</h2>
-              <p>
-                <Link href="/questions-frequentes">Toutes les questions</Link>
-              </p>
-            </div>
-            <div className="k-carte k-questions">
-              {QUESTIONS.map((q) => (
-                <details key={q.question}>
-                  <summary>
-                    <h3>{fr(q.question)}</h3>
-                  </summary>
-                  <p>
-                    {fr(q.reponse)}
-                    {q.lien && (
-                      <>
-                        {" "}
-                        <Link href={q.lien.href}>{q.lien.texte}</Link>
-                      </>
-                    )}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="k-section k-fin" aria-labelledby="titre-fin">
-          <div className="k-cadre">
-            <h2 id="titre-fin">Essayez avec le dernier message d’un vrai client</h2>
-            <p>Vous créez votre compte, puis vous donnez le message à Compyo.</p>
-            <Link className="k-bouton" href={INSCRIPTION}>
-              Essayer gratuitement
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Pied />
-    </div>
+        <Section titre="Vos questions" id="questions" intro={<Link href="/questions-frequentes">Toutes les questions</Link>}>
+          <Questions liste={QUESTIONS} />
+        </Section>
+    </Page>
   );
 }

@@ -2,103 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Valeurs des tokens de couleur, en triplets RGB (sans la fonction rgb())
-   pour que Tailwind puisse y appliquer une opacité via <alpha-value> —
-   voir tailwind.config.ts. Le mode sombre ne redéfinit QUE ces variables :
-   aucune classe utilitaire (bg-paper, text-ink...) n'a besoin de changer
-   dans les composants, elle se met à jour automatiquement selon que
-   <html> porte la classe .dark ou non (voir ThemeToggle.tsx). "signal" et
-   ses variantes restent volontairement identiques dans les deux modes :
-   c'est la couleur de marque, elle ne doit pas changer d'identité selon
-   le thème (comme sur la plupart des sites qui gardent leur couleur
-   d'accent stable en mode sombre). */
+/* ============================================================
+   Le style de Compyo, site et application (30/12/2026, demande d'Axel) :
+   « calme, propre et professionnel, comme un bon logiciel, pas une affiche ».
+
+   Les couleurs, exactement celles demandées, et rien d'autre :
+     fond #F7F8FA · cartes #FFFFFF · bordures #E5E7EB
+     texte #14213D · texte secondaire #4B5563
+     action #1D4ED8 (la seule couleur d'action)
+     vert #15803D  = validé, payé
+     ambre #B45309 = à faire, en retard
+   Pas de rouge, pas de teinte de fond, pas d'aplat vif, pas de dégradé.
+   Les tailles : texte 16-17 px, jamais sous 14 ; titre 34 px au téléphone,
+   52 au plus sur ordinateur ; sections 26 et 36 au plus ; graisse 600-700.
+
+   Les couleurs sont des triplets RGB, pour que Tailwind y applique une
+   opacité (tailwind.config.ts). Le mode sombre ne change QUE ces valeurs.
+   Classes à composer : components/ui/recettes.ts (application) et
+   components/marketing/calme/calme.css (site). Le pourquoi :
+   docs/design-app.md et docs/marque-site.md.
+   ============================================================ */
 :root {
-  --c-paper: 250 248 245; /* blanc cassé */
-  --c-paper-warm: 243 237 230;
-  --c-ink: 31 41 55; /* anthracite, texte principal en mode clair */
-  --c-steel: 92 112 128;
-  --c-gris-clair: 232 232 232;
-  --c-contour: 130 127 121;
-  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23424855' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6F5F2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  --c-signal: 201 107 74; /* terracotta */
-  --c-action: 35 86 196; /* 02/11 : le bleu du cordeau, partout */
-  --c-action-ombre: 23 62 150;
+  color-scheme: light;
+  --c-paper: 247 248 250;
+  --c-surface: 255 255 255;
+  --c-gris-clair: 229 231 235;
+  --c-paper-warm: 229 231 235; /* creux : squelettes, avatars */
+  --c-ink: 20 33 61;
+  --c-steel: 75 85 99;
+  --c-contour: 75 85 99; /* le contour d'un champ : on doit voir où taper */
+  --c-action: 29 78 216;
+  --c-lien: 29 78 216;
   --c-sur-action: 255 255 255;
-  --c-signal-clair: 232 197 182;
-  --c-signal-fonce: 168 86 58;
-  --c-anthracite: 31 41 55; /* fixe, ne s'inverse jamais avec le mode */
-  --c-surface: 255 255 255; /* blanc pur, cartes/panneaux élevés */
-  /* Audit pré-bêta (09/09), point 🟡 n°23 — statuts sémantiques (succès,
-     avertissement) jusqu'ici en hex brut (#2F8F5B, #D9861A) directement
-     dans les composants : jamais recalibrés pour le mode sombre, rendu
-     parfois peu lisible. Même logique que --c-signal juste au-dessus :
-     couleur sémantique, volontairement IDENTIQUE dans les deux modes
-     (pas redéfinie dans .dark ci-dessous) plutôt qu'une surface neutre. */
-  --c-succes: 47 143 91; /* vert — ex. message de succès */
-  --c-alerte-orange: 217 134 26; /* orange — ex. "devis périmé" */
-  /* Refonte visuelle (04/10, maquette d'Axel) — le cadre de l'application
-     (barre latérale, bandeau du haut sur téléphone, en-tête de l'accueil)
-     est bleu nuit dans les deux modes ; "anthracite" reste au site
-     vitrine, qui ne change pas. Bleu et violet servent aux pastilles
-     d'icônes (une couleur par sorte de chose : rendez-vous, devis,
-     factures) — jamais au texte seul. */
-  --c-nuit: 15 23 42;
-  --c-bleu: 59 130 246;
-  --c-violet: 139 92 246;
-  /* Design v3 : hors de l'application (connexion…), une carte garde un
-     contour fin, comme avant (Card.tsx utilise ombre-douce). */
-  --ombre-douce: 0 0 0 1px rgb(var(--c-ink) / 0.15);
-  --ombre-feuille: 0 -8px 32px -12px rgb(0 0 0 / 0.25);
-  /* Design v3 : teintes d'étiquettes (le bloc de l'application les redéfinit). */
-  --c-succes-fond: 226 242 232;
-  --c-alerte-fond: 251 239 216;
-  --c-bleu-fond: 230 238 251;
-  --c-violet-fond: 239 235 251;
-  --c-signal-fond: 251 234 225;
+  --c-succes: 21 128 61;
+  --c-alerte-orange: 180 83 9;
+  /* Pas de rouge : un retard, une urgence ou une erreur est en ambre. */
+  --c-signal: 180 83 9;
+  --c-signal-fonce: 180 83 9;
+  --c-nuit: 20 33 61;
+  --ombre-carte: 0 1px 2px rgb(20 33 61 / 0.05);
+  --ombre-feuille: 0 12px 32px -12px rgb(20 33 61 / 0.25);
+  --voile: 20 33 61;
+  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
-
+/* Le mode sombre n'est pas dans la demande : la même idée, sur le bleu nuit
+   du texte. L'application suit le réglage du téléphone, il en faut un. */
 .dark {
-  /* Les valeurs précédentes (21 23 26, 28 31 36...) étaient neutres avec une
-     légère dominante bleue — correct techniquement, mais visuellement froid
-     et un peu "morne" comparé au reste de l'identité Compyo (terracotta
-     chaud). On réchauffe légèrement chaque teinte de fond vers le brun/
-     terracotta (R > G > B au lieu de gris neutre), pour que le mode sombre
-     ressemble à un mode sombre "café/atelier" plutôt qu'un gris-bleu de
-     dashboard générique — sans toucher à --c-signal, qui reste la même
-     couleur de marque dans les deux modes. */
-  /* Refonte visuelle (04/10) — retour d'Axel, maquette à l'appui : le
-     sombre "café/atelier" laisse la place à un bleu nuit, plus net et plus
-     moderne, sur lequel le terracotta ressort mieux. Le site vitrine garde
-     le sien (.theme-sombre-fixe, plus bas). */
-  --c-paper: 13 22 38; /* fond de page bleu nuit */
-  --c-paper-warm: 18 29 49;
-  --c-ink: 241 245 249;
-  --c-steel: 148 163 189;
-  --c-gris-clair: 37 51 77;
-  --c-contour: 118 116 111;
-  --c-surface: 21 33 55; /* cartes, un cran plus clair que le fond */
-  --c-nuit: 10 17 31;
+  color-scheme: dark;
+  --c-paper: 13 21 38;
+  --c-surface: 20 33 61;
+  --c-gris-clair: 45 60 94;
+  --c-paper-warm: 45 60 94;
+  --c-ink: 247 248 250;
+  --c-steel: 196 204 217;
+  --c-contour: 196 204 217;
+  --c-action: 37 99 235;
+  --c-lien: 158 188 255;
+  --c-succes: 98 205 137;
+  --c-alerte-orange: 243 178 92;
+  --c-signal: 243 178 92;
+  --c-signal-fonce: 243 178 92;
+  --c-nuit: 5 9 18;
+  --ombre-carte: none;
+  --ombre-feuille: 0 0 0 1px rgb(45 60 94);
+  --voile: 5 9 18;
+  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4CCD9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
-
-/* Animation d'entrée de la landing page (voir IntroAnimation.tsx) — version
-   2, refonte "premium" (référence Apple / Linear / Raycast / Vercel).
-   100% CSS/SVG : pas de nouvelle dépendance (Framer Motion envisagé mais
-   écarté, voir le commentaire en tête d'IntroAnimation.tsx), pas de
-   Three.js. Le symbole se construit (arc, étincelles, cœur), "respire"
-   une fois complet, le nom glisse à côté avec un flou-vers-net, puis tout
-   le groupe se réduit et glisse jusqu'au vrai logo de l'en-tête pendant
-   que le site apparaît derrière. */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 25/09 — masqué seulement une fois la page prête (.reveal-pret, posé
-     par components/marketing/Cadre.tsx) : sans JavaScript, ou avant son
-     chargement, tout le contenu est visible. */
-  .reveal-pret .reveal:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
   /* Scroll fluide pour les liens d'ancrage vers les sections de
      /fonctionnalites (#devis, #import, #planning, #notes-vocales) — un
      saut brutal fait "cassé" sur ce genre de site vitrine. Volontairement
@@ -178,25 +150,6 @@
   }
 }
 
-/* Cache/révèle le reste du site pendant l'animation d'entrée (voir
-   IntroAnimation.tsx). La classe n'est ajoutée que par JavaScript, et
-   seulement si l'animation va réellement jouer — donc par défaut (JS
-   désactivé, animation déjà vue dans la session, ou prefers-reduced-motion)
-   le site est visible immédiatement, sans dépendre de cette règle. */
-#compyo-site {
-  opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
-}
-@media (prefers-reduced-motion: no-preference) {
-  #compyo-site {
-    transition:
-      opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 780ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
 /* Compense le header sticky (h-16 = 64px) pour que le titre d'une section
    ciblée par une ancre n'arrive pas caché derrière lui. Depuis la refonte
    multi-pages, seules les 4 ancres de /fonctionnalites (voir app/
@@ -249,14 +202,8 @@
        sous-arbre, quoi qu'il arrive au reste de la page — sans toucher à
        la structure du composant. Repéré lors du polish visuel de la zone
        devis (voir DevisPreview). */
-    --c-paper: 250 248 245;
-    --c-paper-warm: 243 237 230;
-    --c-ink: 31 41 55;
-    --c-steel: 92 112 128;
-    --c-gris-clair: 232 232 232;
-    --c-surface: 255 255 255;
     background: #fff !important;
-    color: #1f2937 !important;
+    color: #14213d !important;
   }
   #devis-imprimable img,
   .doc-imprimable img {
@@ -276,25 +223,28 @@
   }
 }
 
-/* Le devis (components/devis/DocumentDevis.tsx) reste un document papier
-   en mode sombre aussi : mêmes valeurs que :root, redéclarées au plus près
-   pour l'emporter sur .dark. */
-/* Design v3 (24/10) : le document reste une page blanche à l'encre, dans
-   les deux thèmes, avec les valeurs claires du design v3. */
-.document-papier {
-  --c-paper: 246 245 242;
-  --c-paper-warm: 237 235 230;
-  --c-ink: 20 25 36;
-  --c-steel: 66 72 85;
-  --c-gris-clair: 226 224 219;
-  --c-contour: 130 127 121;
+/* Le devis et la facture restent une page blanche, dans les deux thèmes, avec
+   les couleurs claires et leurs propres tailles (celles de l'impression). */
+.document-papier,
+.doc-imprimable {
+  --c-paper: 247 248 250;
+  --c-paper-warm: 247 248 250;
+  --c-ink: 20 33 61;
+  --c-steel: 75 85 99;
+  --c-gris-clair: 229 231 235;
+  --c-contour: 75 85 99;
   --c-surface: 255 255 255;
-  --c-signal: 184 76 36;
-  --c-signal-fonce: 146 58 24;
-  --c-succes: 18 96 58;
-  --c-succes-fond: 226 242 232;
-  --c-alerte-fond: 251 239 216;
-  --c-signal-fond: 251 234 225;
+  --c-lien: 29 78 216;
+  --c-signal: 180 83 9;
+  --c-signal-fonce: 180 83 9;
+  --c-alerte-orange: 180 83 9;
+  --c-succes: 21 128 61;
+  --t-xs: 0.75rem;
+  --t-xs-lh: 1rem;
+  --t-sm: 0.875rem;
+  --t-sm-lh: 1.25rem;
+  --t-base: 1rem;
+  --t-base-lh: 1.5rem;
   color-scheme: light;
 }
 @media print {
@@ -420,7 +370,7 @@
    d'installation) se posent au-dessus d'elle plutôt que dessus. */
 @media (max-width: 639px) {
   html:has([data-barre-bas]) {
-    --barre-bas: 5.75rem;
+    --barre-bas: 4.5rem;
   }
   /* 27/09 — Pendant la saisie, la barre du bas s'efface : sur iPhone (et
      certains navigateurs Android), une barre fixe peut remonter au-dessus
@@ -437,258 +387,29 @@
   }
 }
 
-/* ============================================================
-   L'application : « Le fil » (29/12/2026) — docs/design-app.md.
-   La même matière que le site : une page blanche, des panneaux de couleur
-   à un coin pointu, des titres d'affiche. Trois couleurs, un sens chacune :
-     gris  (client) = ça vient du client ;
-     jaune (pret)   = Compyo l'a préparé, à relire ;
-     vert  (envoi)  = c'est vous qui envoyez (tous les boutons d'action).
-   Le noir (nuit) porte la navigation et « Maintenant ». Le rouge ne dit que
-   « en retard », « urgent » ou une erreur. Aucune autre teinte.
-   Limité à l'application : le tableau de bord porte data-da="atelier" (nom
-   gardé : bancs, captures et feuilles en dépendent), et les valeurs sont
-   posées sur <html> (:has) pour que les feuilles, rendues dans <body>, les
-   reçoivent aussi. Le document du devis (.document-papier) ne change pas.
-   ============================================================ */
-html:has([data-da="atelier"]) {
-  color-scheme: light;
-  --t-xs: 0.9375rem; /* plancher : text-xs = 15 px dans l'application */
-  --t-xs-lh: 1.25rem;
-  --app-titre: "Gabarito", "Gabarito Secours", Arial, sans-serif;
-  --app-texte: "Atkinson Site", "Gabarito", Verdana, sans-serif;
-  --c-paper: 255 255 255; /* la page : blanche, le plus lisible au soleil */
-  --c-surface: 235 240 242; /* un panneau neutre */
-  --c-paper-warm: 219 227 230; /* creux : boutons secondaires, tuiles */
-  --c-client: 219 227 230;
-  --c-pret: 255 214 31;
-  --c-envoi: 6 122 60;
-  --c-ink: 14 21 18; /* 18:1 sur la page */
-  --c-steel: 66 77 81; /* le seul gris de texte (8,7:1 page, 6,7:1 gris client) */
-  --c-gris-clair: 203 213 217; /* filets (décor seulement) */
-  --c-action: 6 122 60; /* le vert de l'envoi (blanc dessus 5,4:1) */
-  --c-action-ombre: 7 92 46;
-  --c-sur-action: 255 255 255;
-  --c-contour: 98 107 114; /* contour des champs : 5,4:1 */
-  --c-nuit: 14 21 18;
-  --c-anthracite: 14 21 18;
-  --c-signal: 194 36 27; /* en retard, urgent, erreur (blanc dessus 6:1) */
-  --c-signal-fonce: 168 28 20;
-  --c-signal-clair: 255 180 171;
-  --c-succes: 5 98 48; /* c'est fait, c'est payé */
-  --c-alerte-orange: 92 68 0; /* à relire, à compléter */
-  --c-bleu: 40 54 60; /* chez le client */
-  --c-violet: 40 54 60;
-  /* Graphiques de l'administration seulement : deux teintes de plus que le
-     sens (gris, jaune, vert, noir, rouge), pour distinguer des courbes. */
-  --c-graph-bleu: 28 92 184;
-  --c-graph-ambre: 168 98 0;
-  /* Teintes d'étiquettes, opaques. */
-  --c-succes-fond: 190 232 206;
-  --c-alerte-fond: 255 214 31;
-  --c-bleu-fond: 203 213 217;
-  --c-violet-fond: 203 213 217;
-  --c-signal-fond: 255 221 216;
-  /* Aucune ombre : les panneaux tiennent par leur couleur. */
-  --ombre-douce: 0 0 0 0 transparent;
-  --ombre-feuille: 0 -8px 40px -12px rgb(14 21 18 / 0.35);
-  --coche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-  /* Le chevron des listes déroulantes (recettes : SELECT). */
-  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1512' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-html.dark:has([data-da="atelier"]) {
-  color-scheme: dark;
-  --c-paper: 20 27 24;
-  --c-surface: 33 43 39;
-  --c-paper-warm: 50 63 58;
-  --c-client: 46 58 63;
-  --c-ink: 243 246 244;
-  --c-steel: 190 201 197;
-  --c-gris-clair: 60 74 68;
-  --c-action: 8 131 65; /* blanc dessus 4,8:1 */
-  --c-action-ombre: 6 100 50;
-  --c-contour: 134 149 143;
-  --c-nuit: 4 7 6; /* plus profond que la page */
-  --c-anthracite: 4 7 6;
-  --c-signal: 205 48 38;
-  --c-signal-fonce: 255 168 157;
-  --c-succes: 126 214 160;
-  --c-alerte-orange: 255 214 31;
-  --c-bleu: 214 223 227;
-  --c-violet: 214 223 227;
-  --c-graph-bleu: 130 180 255;
-  --c-graph-ambre: 255 176 64;
-  --c-succes-fond: 22 66 42;
-  --c-alerte-fond: 70 59 8;
-  --c-bleu-fond: 58 71 77;
-  --c-violet-fond: 58 71 77;
-  --c-signal-fond: 84 30 24;
-  --ombre-feuille: 0 0 0 1px rgb(255 255 255 / 0.1);
-  --chevron-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3F6F4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-/* Sur un panneau de couleur, les jetons changent de valeur : un composant
-   posé dessus (texte, bouton, champ, étiquette) s'accorde tout seul, en
-   clair comme en sombre. Classes posées par les recettes PANNEAU_*. */
-html:has([data-da="atelier"]) .sur-client {
-  --c-paper-warm: 255 255 255;
-  --c-surface: 255 255 255;
-  --c-gris-clair: 178 192 198;
-  --c-bleu-fond: 255 255 255;
-}
-html.dark:has([data-da="atelier"]) .sur-client {
-  --c-paper-warm: 67 82 88;
-  --c-surface: 58 71 77;
-  --c-gris-clair: 84 100 106;
-  --c-bleu-fond: 67 82 88;
-}
-html:has([data-da="atelier"]) .sur-pret {
-  color-scheme: light;
-  --c-paper: 255 255 255;
-  --c-surface: 255 255 255;
-  --c-paper-warm: 255 255 255;
-  --c-ink: 14 21 18;
-  --c-steel: 58 52 6;
-  --c-gris-clair: 214 176 0;
-  --c-contour: 92 80 8;
-  --c-action: 6 122 60;
-  --c-signal-fonce: 150 20 12;
-  --c-signal-fond: 255 255 255;
-  --c-succes: 5 84 41;
-  --c-succes-fond: 255 255 255;
-  --c-alerte-orange: 58 52 6;
-  --c-alerte-fond: 255 255 255;
-  --c-bleu: 14 21 18;
-  --c-bleu-fond: 255 255 255;
-}
-html:has([data-da="atelier"]) :is(.sur-vous, .sur-nuit) {
-  color-scheme: dark;
-  --c-ink: 255 255 255;
-  --c-steel: 238 247 242;
-  --c-paper: 14 21 18;
-  --c-gris-clair: 77 160 116;
-  --c-contour: 200 226 211;
-  --c-paper-warm: 5 98 48;
-  --c-surface: 5 98 48;
-  --c-action: 255 255 255;
-  --c-sur-action: 14 21 18;
-  --c-signal-fonce: 255 214 209;
-  --c-succes: 255 255 255;
-  --c-succes-fond: 5 98 48;
-}
-html:has([data-da="atelier"]) .sur-nuit {
-  --c-steel: 190 201 196;
-  --c-gris-clair: 62 74 69;
-  --c-paper-warm: 41 52 47;
-  --c-surface: 30 40 36;
-  --c-action: 255 214 31;
-  --c-sur-action: 14 21 18;
-  --c-succes: 126 214 160;
-  --c-succes-fond: 22 66 42;
-  --c-signal-fonce: 255 180 171;
-}
-/* Les polices du site : Gabarito pour les titres, les boutons et les
-   chiffres, Atkinson pour le texte (l, I, 1, O et 0 bien distincts). */
-html:has([data-da="atelier"]) body,
-html:has([data-da="atelier"]) .font-sans,
-html:has([data-da="atelier"]) .font-mono {
-  font-family: var(--app-texte);
-}
-html:has([data-da="atelier"]) .font-display {
-  font-family: var(--app-titre);
-  letter-spacing: -0.025em;
-}
-/* Le document du devis et de la facture reste sobre : Inter, comme avant. */
-html:has([data-da="atelier"]) :is(.document-papier, .doc-imprimable),
-html:has([data-da="atelier"]) :is(.document-papier, .doc-imprimable) :is(.font-sans, .font-display, .font-mono) {
-  font-family: var(--font-app), Inter, ui-sans-serif, system-ui, sans-serif;
-}
-html:has([data-da="atelier"]) body {
-  background-color: rgb(var(--c-paper));
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-tap-highlight-color: transparent;
-}
-/* Un texte courant à 17 px, un détail à 16 : lisible à bout de bras. Le
-   document du devis garde ses tailles d'impression. */
-:where(html:has([data-da="atelier"])) :is(.text-sm, .text-\[14px\], .text-\[15px\]):where(:not(.doc-imprimable, .doc-imprimable *, .document-papier, .document-papier *)) {
-  font-size: 1rem;
-  line-height: 1.4rem;
-}
-:where(html:has([data-da="atelier"])) .text-base:where(:not(.doc-imprimable, .doc-imprimable *, .document-papier, .document-papier *)) {
-  font-size: 1.0625rem;
-  line-height: 1.5rem;
-}
-/* Le geste d'un panneau : il se tasse sous le doigt. */
-@media (prefers-reduced-motion: no-preference) {
-  html:has([data-da="atelier"]) :is(.panneau-lien, .bulle) {
-    transition: border-radius 0.18s ease, transform 0.18s ease, filter 0.18s ease;
-  }
-  html:has([data-da="atelier"]) .panneau-lien:active {
-    transform: scale(0.985);
-  }
-  /* Les panneaux arrivent l'un après l'autre, comme des messages. */
-  html:has([data-da="atelier"]) .arrive {
-    animation: arrive 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
-    animation-delay: calc(var(--i, 0) * 60ms);
-  }
-}
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(26px) scale(0.98);
-  }
-}
-
-/* Plancher de lisibilité (accessibilité, 23/10) : rien sous 13 px dans
-   l'application, sauf le document du devis, qui garde sa mise en page
-   d'impression. 29/12 : le plancher passe à 15 px. */
-/* Attention (audit 25/10) : seuls hover: et dark: (deux classes) passent
-   au-dessus de ce plancher ; une variante de largeur (sm:, lg:) NON. */
-/* :where() garde la force d'une seule classe : un hover:, sm: ou dark: posé
-   sur l'élément l'emporte toujours. text-xs passe par la variable --t-xs
-   (tailwind.config.ts). */
-:where(html:has([data-da="atelier"])) :is(.text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\], .text-\[13px\]):where(:not(.doc-imprimable, .doc-imprimable *)) {
-  font-size: 0.9375rem;
-  line-height: 1.25rem;
-}
-/* Le document du devis garde ses tailles d'impression. */
-.doc-imprimable {
-  --t-xs: 0.75rem;
-  --t-xs-lh: 1rem;
-}
-/* Plus de gris obtenu par transparence de l'encre (2,5 à 4,5:1) : le texte
-   « estompé » prend le seul gris de texte, à 7:1 et plus. */
-:where(html:has([data-da="atelier"])) :is(.text-ink\/30, .text-ink\/35, .text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55, .text-ink\/60, .text-ink\/65, .text-ink\/70):where(:not(.doc-imprimable, .doc-imprimable *)) {
-  color: rgb(var(--c-steel));
-}
-/* Fini les capitales espacées en petit : elles se lisent mal après 50 ans. */
-:where(html:has([data-da="atelier"])) .uppercase:where(:not(.doc-imprimable, .doc-imprimable *)) {
-  text-transform: none;
-  letter-spacing: 0;
-}
 /* Rien ne se sélectionne en tenant le doigt sur un bouton ou un onglet. */
-html:has([data-da="atelier"]) :is(button, nav a, [role="tab"]) {
+:is(button, nav a, [role="tab"]) {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
-/* Aucun flou dans l'application (performance sur Android d'entrée de
-   gamme, et « pas de verre dépoli ») : les fonds deviennent opaques. */
-html:has([data-da="atelier"]) :is(.backdrop-blur, .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg) {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+/* Le logo d'une seule couleur, celle du texte. */
+svg[aria-label="Compyo"] > path {
+  stroke: currentColor;
+}
+svg[aria-label="Compyo"] g > path {
+  fill: currentColor;
 }
 
-.ombre-douce {
-  box-shadow: var(--ombre-douce);
+.ombre-carte {
+  box-shadow: var(--ombre-carte);
 }
 .ombre-feuille {
   box-shadow: var(--ombre-feuille);
 }
 
-/* Design v3 (24/10) — ouvrir une fiche « pousse » l'écran : 180 ms
-   d'apparition, opacité et 8 px de glissement, rien si l'artisan a demandé
-   moins d'animations (app/dashboard/demandes/[id]/template.tsx). */
+/* Ouvrir une fiche « pousse » l'écran : 180 ms, opacité et 8 px de
+   glissement (app/dashboard/demandes/[id]/template.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   .entree-ecran {
     /* backwards, pas both : une animation qui reste appliquée fait du
@@ -706,104 +427,4 @@ html:has([data-da="atelier"]) :is(.backdrop-blur, .backdrop-blur-sm, .backdrop-b
     opacity: 1;
     transform: none;
   }
-}
-
-/* ============================================================
-   Le site public : « Le fil » (28/12/2026) — docs/marque-site.md.
-   La page est une conversation. Trois couleurs, un sens chacune :
-     gris  = le client (ou l'artisan qui pose une question) ;
-     jaune = préparé par Compyo ;
-     vert  = envoyé par vous (et donc tous les boutons d'action).
-   Rien d'autre n'a de couleur ; le rouge ne sert qu'aux erreurs.
-   Les composants et leurs classes : components/marketing/fil/.
-   Ici, les jetons : la connexion, l'inscription et les pages qui utilisent
-   encore les classes Tailwind (bg-paper, text-ink…) suivent toutes seules.
-   ============================================================ */
-@font-face{font-family:"Gabarito";src:url("/fonts/site/gabarito-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-/* Atkinson Next sans ses chiffres (zéro barré, comme ci-dessus) : ils
-   viennent de Gabarito, la police suivante. */
-@font-face{font-family:"Atkinson Site";src:url("/fonts/site/atkinson-next-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-002F,U+003A-FFFF}
-@font-face{font-family:"Gabarito Secours";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:94%}
-html.site-fil {
-  color-scheme: light;
-  --fil-client: #dbe3e6;
-  --fil-pret: #ffd61f;
-  --fil-envoi: #067a3c;
-  --fil-envoi-n: #075c2e;
-  --fil-trait: #aab6bb;
-  --fil-nuit: #0e1512;
-  --fil-titre: "Gabarito", "Gabarito Secours", Arial, sans-serif;
-  --fil-texte: "Atkinson Site", "Gabarito", Verdana, sans-serif;
-  --c-paper: 255 255 255;
-  --c-paper-warm: 230 234 237;
-  --c-surface: 255 255 255;
-  --c-ink: 16 22 19;
-  --c-steel: 70 80 84;
-  --c-gris-clair: 230 234 237;
-  --c-contour: 98 107 114;
-  --c-signal: 179 38 30; /* sur le site : les erreurs, rien d'autre */
-  --c-signal-fonce: 179 38 30;
-  --c-signal-clair: 255 180 171;
-  --c-signal-fond: 253 236 234;
-  --c-anthracite: 19 24 28;
-  --c-nuit: 19 24 28;
-  --c-succes: 11 122 62;
-  --c-alerte-orange: 122 70 0;
-  --c-bleu: 75 84 91;
-  --c-action: 11 122 62;
-  --c-action-ombre: 7 92 46;
-  --c-sur-action: 255 255 255;
-  --ombre-douce: 0 0 0 2px rgb(230 234 237);
-}
-/* Le site en sombre, quand on le choisit (clair par défaut). Le jaune et le
-   vert ne bougent pas : ce sont eux qui portent le sens. */
-html.dark.site-fil {
-  color-scheme: dark;
-  --fil-client: #2b343a;
-  --fil-trait: #5d6a72;
-  --c-paper: 19 24 28;
-  --c-paper-warm: 43 52 58;
-  --c-surface: 28 35 40;
-  --c-ink: 240 243 245;
-  --c-steel: 184 194 201;
-  --c-gris-clair: 43 52 58;
-  --c-contour: 132 144 152;
-  --c-signal: 255 180 171;
-  --c-signal-fonce: 255 180 171;
-  --c-signal-fond: 74 28 24;
-  --c-succes: 114 209 154;
-  --c-alerte-orange: 238 182 92;
-  --c-bleu: 184 194 201;
-  --ombre-douce: 0 0 0 2px rgb(43 52 58);
-}
-html.site-fil body {
-  background: rgb(var(--c-paper));
-  color: rgb(var(--c-ink));
-  font-family: var(--fil-texte);
-}
-html.site-fil :is(.font-sans, .font-mono) { font-family: var(--fil-texte); }
-html.site-fil .font-display { font-family: var(--fil-titre); letter-spacing: -0.01em; }
-html.site-fil .font-mono.uppercase:not(.tabular-nums) {
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 600;
-}
-/* Lisibilité (15/11/2026) : sur le site, rien de courant sous 17 px et pas
-   de texte à moitié transparent. Sert aux écrans écrits avec Tailwind
-   (connexion, inscription, installation) ; les pages du fil ont leurs
-   propres tailles (fil.css). */
-html.site-fil body :where(.text-sm, .text-\[14px\], .text-\[15px\]) {
-  font-size: 1.0625rem;
-  line-height: 1.5;
-}
-html.site-fil body :where(.text-base) {
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
-html.site-fil body :where(.text-xs, .text-\[12px\], .text-\[13px\], .text-\[11px\], .text-\[10px\]) {
-  font-size: 1rem;
-  line-height: 1.45;
-}
-html.site-fil body :where(.text-ink\/80, .text-ink\/75, .text-ink\/70, .text-ink\/65, .text-ink\/60, .text-ink\/55, .text-ink\/50, .text-ink\/45, .text-ink\/40) {
-  color: rgb(var(--c-steel));
 }

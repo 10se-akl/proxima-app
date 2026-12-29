@@ -73,15 +73,6 @@ export default async function DashboardLayout({
       {/* Design v3 : le thème suit le téléphone tant qu'on n'a rien choisi. */}
       <ThemeAppli />
       <Sidebar nomArtisan={profil?.nom ?? user.email ?? ""} nbEnRetard={nbEnRetard ?? 0} />
-      {/* Fond de l'app (06/09) — retour d'Axel : l'app "ne donne pas envie
-          de l'ouvrir" comparée au site vitrine, qui lui a du relief (voir
-          LandingImmersive). Un dégradé radial très discret (12% d'opacité,
-          couleur de marque signal-clair, identique dans les deux thèmes
-          car "signal" ne s'inverse jamais avec le mode) apporte un peu de
-          la même chaleur sans jamais gêner la lisibilité du contenu, qui
-          reste posé sur des cartes bg-surface opaques par-dessus.
-          04/10 — pas en mode sombre : sur le bleu nuit, ce halo rosé
-          salissait le fond. */}
       {/* pb : sur téléphone, le contenu ne passe jamais sous la barre du
           bas (voir Sidebar.tsx), zone de sécurité du téléphone comprise. */}
       {/* min-w-0 (27/09) : à côté de la barre latérale (tablette, téléphone

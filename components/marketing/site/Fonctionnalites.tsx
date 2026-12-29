@@ -1,12 +1,11 @@
-import Link from "@/components/marketing/fil/Lien";
-import { fr } from "./fr";
-import { Echange, Ecran, PageFil, Plan, TitrePage } from "./Fil";
+import Link from "./Lien";
+import { Ecran, Etape, Etapes, Liste, Page, Points, Section, Tete } from "./Page";
 
 // ============================================================
 // « Ce que ça fait » (/fonctionnalites). Chaque fonction part de ce que
-// l'artisan dirait (gris), puis de ce que Compyo prépare (jaune) ; le reste
-// tient dans une fiche technique, comme celle d'un outil. À la fin, ce que
-// Compyo ne fait pas, dit franchement.
+// l'artisan dirait, puis de ce que Compyo prépare, avec le vrai écran à côté ;
+// le reste tient en quelques points. À la fin, ce que Compyo ne fait pas, dit
+// franchement.
 //
 // Les ancres #import, #notes-vocales, #devis, #factures, #planning et
 // #aujourdhui sont gardées : d'autres pages y renvoient. Chaque phrase
@@ -122,13 +121,13 @@ const FONCTIONS: Fonction[] = [
   },
 ];
 
-const FICHE: Array<[string, string]> = [
-  ["Métiers", "17, et la rénovation. Les questions à poser avant de chiffrer changent de l’un à l’autre."],
-  ["Postes fréquents", "Compyo retient ce que vous chiffrez souvent, avec votre prix."],
-  ["Devis express", "À remplir à la main, pour un dépannage chiffré sur place."],
-  ["Oublis", "Dépose, protection, évacuation : proposés, jamais ajoutés tout seuls."],
-  ["Rappel d’entretien", "Dans 3, 6 ou 12 mois, pour les contrats et les visites qui reviennent."],
-  ["Compte rendu dicté", "Compyo en tire les tâches qui restent et un message pour le client, à relire."],
+const FICHE: { titre: string; texte: string }[] = [
+  { titre: "Métiers", texte: "17, et la rénovation. Les questions à poser avant de chiffrer changent de l’un à l’autre." },
+  { titre: "Postes fréquents", texte: "Compyo retient ce que vous chiffrez souvent, avec votre prix." },
+  { titre: "Devis express", texte: "À remplir à la main, pour un dépannage chiffré sur place." },
+  { titre: "Oublis", texte: "Dépose, protection, évacuation : proposés, jamais ajoutés tout seuls." },
+  { titre: "Rappel d’entretien", texte: "Dans 3, 6 ou 12 mois, pour les contrats et les visites qui reviennent." },
+  { titre: "Compte rendu dicté", texte: "Compyo en tire les tâches qui restent et un message pour le client, à relire." },
 ];
 
 const PAS_ENCORE: string[] = [
@@ -140,66 +139,41 @@ const PAS_ENCORE: string[] = [
 
 export function Fonctionnalites() {
   return (
-    <PageFil>
-      <TitrePage question="Ça fait quoi, exactement ?" reponse="Du premier message|à la facture payée." />
-
-      <div className="fil-pile">
-        {FONCTIONS.map((f) => (
-          <section key={f.id} id={f.id} className="fil-fonction" aria-label={fr(f.titre)}>
-            <Plan de="client">
-              <div className="fil-dans">
-                <p className="fil-grand">{fr(f.dit)}</p>
-              </div>
-            </Plan>
-            <Plan de="compyo">
-              <div className="fil-cote">
-                <div className="fil-dans">
-                  <h2 className="fil-moyen">{fr(f.titre)}</h2>
-                  <p>{fr(f.texte)}</p>
-                  <ul>
-                    {f.points.map((p) => (
-                      <li key={p}>{fr(p)}</li>
-                    ))}
-                  </ul>
-                </div>
-                <Ecran {...f.ecran} />
-              </div>
-            </Plan>
-          </section>
-        ))}
+    <Page>
+      <Tete
+        titre="Ce que fait Compyo"
+        texte="Du premier message à la facture payée. À chaque étape, Compyo prépare, vous relisez, vous envoyez."
+      />
+      <div className="k-cadre k-suite">
+        <Etapes>
+          {FONCTIONS.map((f) => (
+            <Etape key={f.id} id={f.id} quand={`« ${f.dit} »`} titre={f.titre} texte={f.texte} points={f.points}>
+              <Ecran {...f.ecran} />
+            </Etape>
+          ))}
+        </Etapes>
       </div>
-      <Plan de="vous">
-        <h2 className="fil-geant">Vous relisez. Vous envoyez.</h2>
-      </Plan>
 
-      <section className="fil-section fil-cadre" aria-labelledby="titre-fiche">
-        <h2 id="titre-fiche" className="fil-h2">
-          Et tout ça aussi.
-        </h2>
-        <dl className="fil-fiche">
-          {FICHE.map(([nom, texte]) => (
-            <div key={nom}>
-              <dt>{nom}</dt>
-              <dd>{fr(texte)}</dd>
-            </div>
-          ))}
-          <div>
-            <dt>Vos données</dt>
-            <dd>
-              Chaque entreprise ne voit que les siennes. Ni vendues, ni partagées à des fins commerciales.{" "}
-              <Link href="/confiance">Où elles sont, qui y a accès</Link>
-            </dd>
-          </div>
-        </dl>
-      </section>
+      <Section titre="Et aussi" id="fiche">
+        <Points
+          liste={[
+            ...FICHE,
+            {
+              titre: "Vos données",
+              texte: (
+                <>
+                  Chaque entreprise ne voit que les siennes. Ni vendues, ni partagées à des fins commerciales.{" "}
+                  <Link href="/confiance">Où elles sont, qui y a accès</Link>
+                </>
+              ),
+            },
+          ]}
+        />
+      </Section>
 
-      <Echange question="Et ce que ça ne fait pas ?">
-        <ul className="fil-liste">
-          {PAS_ENCORE.map((p) => (
-            <li key={p}>{fr(p)}</li>
-          ))}
-        </ul>
-      </Echange>
-    </PageFil>
+      <Section titre="Ce que Compyo ne fait pas" id="pas-encore">
+        <Liste points={PAS_ENCORE} />
+      </Section>
+    </Page>
   );
 }

@@ -203,7 +203,7 @@ export function GraphiqueTemps({
     <div className="relative" ref={boite}>
       <svg
         viewBox={`0 0 ${largeur} ${hauteur}`}
-        className="block h-auto w-full touch-none select-none focus:outline-none rounded-[12px] focus-visible:ring-[3px] focus-visible:ring-ink"
+        className="block h-auto w-full touch-none select-none focus:outline-none rounded-[10px] focus-visible:ring-[3px] focus-visible:ring-ink"
         role="img"
         aria-label={`${titre}. Glisser pour se déplacer, double-cliquer ou Ctrl + molette pour zoomer.`}
         tabIndex={0}
@@ -328,7 +328,7 @@ export function GraphiqueTemps({
       </svg>
       {jourSurvole !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-10 min-w-[12rem] rounded-[16px] bg-paper px-4 py-3 text-[15px] text-ink ring-2 ring-ink"
+          className="pointer-events-none absolute top-2 z-10 min-w-[12rem] rounded-xl bg-paper px-4 py-3 text-sm text-ink ring-2 ring-gris-clair"
           style={(X(jourSurvole) / largeur) > 0.6 ? { right: `${(1 - X(jourSurvole) / largeur) * 100 + 2}%` } : { left: `${(X(jourSurvole) / largeur) * 100 + 2}%` }}
         >
           <p className="mb-1 text-steel">
@@ -420,7 +420,7 @@ export function Navigateur({
         aria-valuemax={total - 1}
         aria-valuenow={a}
         aria-valuetext={`du ${dateDuJour(a).toLocaleDateString("fr-FR", { timeZone: "UTC" })} au ${dateDuJour(b).toLocaleDateString("fr-FR", { timeZone: "UTC" })}`}
-        className="absolute top-0 h-[54px] cursor-grab rounded-[12px] border-[3px] border-ink bg-ink/[0.06] active:cursor-grabbing focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+        className="absolute top-0 h-[54px] cursor-grab rounded-[10px] border border-gris-clair bg-ink/[0.06] active:cursor-grabbing focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         style={{ left: `${(a / (total - 1)) * 100}%`, width: `${Math.max(1.5, ((b - a) / (total - 1)) * 100)}%` }}
         onKeyDown={(e) => {
           const pasJours = Math.max(1, Math.round((b - a) / 5));

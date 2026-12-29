@@ -6,13 +6,8 @@ type FieldProps = {
   required?: boolean;
 };
 
-// rounded-xl + anneau de focus coloré (au lieu d'un simple changement de
-// couleur de bordure) — cohérent avec Button.tsx et Card.tsx repolis.
-// 08/10 (passe de finition) — 16 px au lieu de 14 : sous 16 px, l'iPhone
-// zoome toute la page dès qu'on touche le champ. 48 px de haut, le focus
-// en encre (règle 18), le libellé en acier sans opacité (règle 4).
-// Design v3 (24/10) : les recettes CHAMP (surface blanche, contour fin,
-// rayon 14, focus à l'encre) et LIBELLE (15 px, à l'encre, au-dessus).
+// 08/10 — 16 px au moins : en dessous, l'iPhone zoome toute la page dès
+// qu'on touche le champ.
 const CLASSE_CHAMP = `${CHAMP} py-3`;
 const CLASSE_LIBELLE = LIBELLE;
 

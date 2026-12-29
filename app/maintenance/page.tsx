@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CadreCompte } from "@/components/marketing/fil/CadreCompte";
+import { CadreCompte } from "@/components/marketing/site/CadreCompte";
 
 // ============================================================
 // Écran de maintenance (Module 23, supabase/schema.sql + middleware.ts).
@@ -20,10 +20,11 @@ export default function MaintenancePage() {
   return (
     <CadreCompte
       titre="Compyo fait une pause."
-      texte="Une mise à jour est en cours. Revenez dans quelques minutes : vos données n’ont pas bougé."
+      texte="Une mise à jour est en cours. Revenez dans quelques minutes : vos données n’ont pas bougé."
       retour={null}
+      carte={false}
     >
-      <a href="/" className="fil-bouton">
+      <a href="/" className="k-bouton">
         Réessayer
       </a>
     </CadreCompte>

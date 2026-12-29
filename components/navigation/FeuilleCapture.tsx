@@ -72,11 +72,11 @@ export function LigneChoix({ c, surFermer }: { c: Choix; surFermer: () => void }
     <Link
       href={c.href}
       onClick={surFermer}
-      className={`r-carte flex min-h-[5.75rem] items-center gap-4 rounded-[28px] rounded-bl-[8px] bg-surface px-4 py-4 active:bg-paper-warm sm:hover:bg-paper-warm motion-safe:transition-colors ${FOCUS}`}
+      className={`r-carte flex min-h-[5.75rem] items-center gap-4 rounded-xl bg-surface px-4 py-4 active:bg-paper-warm sm:hover:bg-paper-warm motion-safe:transition-colors ${FOCUS}`}
     >
       <span className={`${TUILE_ICONE} !h-14 !w-14`}>{c.icone}</span>
       <span className="min-w-0 flex-1">
-        <span className="r-ligne-titre block font-display text-[23px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">{c.libelle}</span>
+        <span className="r-ligne-titre block text-carte font-semibold text-ink">{c.libelle}</span>
         <span className={`mt-0.5 block leading-snug ${SECONDAIRE}`}>{c.detail}</span>
       </span>
       <IconeChevron className="h-5 w-5 shrink-0 text-steel" />

@@ -61,7 +61,9 @@
 // simple changement de logique ne suffit pas à purger ce qui est déjà
 // stocké sur les appareils existants — seul un changement de nom de cache
 // déclenche le ménage déjà en place dans l'event "activate" ci-dessous.
-const VERSION_CACHE = "compyo-v2";
+// v3 (29/12/2026) : nouveau design. Sans changer ce numéro, un téléphone déjà
+// équipé garderait l'ancienne page « Pas de réseau » (et sa phrase fausse).
+const VERSION_CACHE = "compyo-v3";
 const CACHE_STATIQUE = `${VERSION_CACHE}-statique`;
 const CACHE_PAGES = `${VERSION_CACHE}-pages`;
 const PAGE_HORS_LIGNE = "/hors-ligne";

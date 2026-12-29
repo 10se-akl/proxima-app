@@ -19,7 +19,7 @@ type Fonction = {
   titre: string;
   texte: string;
   points: string[];
-  ecran: { nom: string; alt: string; hauteur?: number; format?: "coupe" | "fin" | "bas" };
+  ecran: { nom: string; alt: string; hauteur?: number; format?: "coupe" | "haut" | "fin" | "bas" };
 };
 
 const FONCTIONS: Fonction[] = [
@@ -66,7 +66,7 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "devis-ia",
-      hauteur: 622,
+      hauteur: 532,
       format: "bas",
       alt: "Écran de Compyo : « Visite prévue », sur un projet pas encore chiffré, le bouton « Préparer le devis » et la mention « Vous relisez avant l’envoi ».",
     },
@@ -84,7 +84,7 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "devis-relance",
-      hauteur: 978,
+      hauteur: 804,
       format: "bas",
       alt: "Écran de Compyo : « Devis sans réponse, envoyé il y a 7 jours », avec le bouton « Préparer une relance ».",
     },
@@ -100,7 +100,7 @@ const FONCTIONS: Fonction[] = [
     ],
     ecran: {
       nom: "planning-semaine",
-      alt: "Écran de Compyo : le planning jour par jour, avec les trois rendez-vous d’aujourd’hui en noir, puis ceux de demain.",
+      alt: "Écran de Compyo : le planning jour par jour, avec les trois rendez-vous d’aujourd’hui, puis ceux de demain.",
     },
   },
   {
@@ -115,8 +115,8 @@ const FONCTIONS: Fonction[] = [
     ecran: {
       nom: "journee-maintenant",
       hauteur: 2000,
-      format: "fin",
-      alt: "Écran de Compyo : « Aujourd’hui », avec le prochain rendez-vous en grand, 10 h chez M. Bernard, et le bouton « Y aller ».",
+      format: "haut",
+      alt: "Écran de Compyo : « Aujourd’hui », avec « Coller son message », puis le prochain rendez-vous, 10 h chez M. Bernard, et le bouton « Y aller ».",
     },
   },
 ];
@@ -146,9 +146,17 @@ export function Fonctionnalites() {
       />
       <div className="k-cadre k-suite">
         <Etapes>
-          {FONCTIONS.map((f) => (
-            <Etape key={f.id} id={f.id} quand={`« ${f.dit} »`} titre={f.titre} texte={f.texte} points={f.points}>
-              <Ecran {...f.ecran} />
+          {FONCTIONS.map((f, i) => (
+            <Etape
+              key={f.id}
+              id={f.id}
+              niveau="h2"
+              quand={`« ${f.dit} »`}
+              titre={f.titre}
+              texte={f.texte}
+              points={f.points}
+            >
+              <Ecran {...f.ecran} prioritaire={i === 0} />
             </Etape>
           ))}
         </Etapes>

@@ -35,7 +35,7 @@
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.k-site h3 {
+.k-site :is(h3, .k-etape-texte > h2) {
   font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
   font-weight: 600;
   line-height: 1.25;
@@ -234,7 +234,7 @@
   color: rgb(var(--c-steel));
   font-size: 1rem;
 }
-.k-etape-texte > h3 + p {
+.k-etape-texte > :is(h2, h3) + p {
   max-width: 34em;
   margin-top: 0.75rem;
   color: rgb(var(--c-steel));
@@ -665,6 +665,9 @@
   border-radius: 16px;
   background: rgb(var(--c-surface));
   box-shadow: var(--ombre-carte);
+}
+.k-etapes .k-ecran.haut {
+  max-height: 36.5rem;
 }
 .k-ecran.fin {
   display: flex;

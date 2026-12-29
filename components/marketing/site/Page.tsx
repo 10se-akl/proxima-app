@@ -115,7 +115,8 @@ export function Ligne({ titre, children }: { titre: string; children: React.Reac
   );
 }
 
-/** Une étape : quand, ce qui se passe, et une carte ou une image à côté. */
+/** Une étape : quand, ce qui se passe, et une carte ou une image à côté.
+ *  `niveau` : h2 quand les étapes suivent directement le titre de la page. */
 export function Etapes({ children }: { children: React.ReactNode }) {
   return <ol className="k-etapes">{children}</ol>;
 }
@@ -125,6 +126,7 @@ export function Etape({
   texte,
   id,
   points,
+  niveau: Titre = "h3",
   children,
 }: {
   quand: string;
@@ -132,13 +134,14 @@ export function Etape({
   texte: string;
   id?: string;
   points?: string[];
+  niveau?: "h2" | "h3";
   children: React.ReactNode;
 }) {
   return (
     <li className="k-etape" id={id}>
       <div className="k-etape-texte">
         <p className="k-quand">{fr(quand)}</p>
-        <h3>{fr(titre)}</h3>
+        <Titre>{fr(titre)}</Titre>
         <p>{fr(texte)}</p>
         {points && <Liste points={points} />}
       </div>
@@ -204,24 +207,27 @@ export function Photo({
 }
 
 /** Une vraie capture de l'application (public/guide/, version téléphone
- *  claire). `coupe` : le haut d'un écran entier ; `fin` : le bas d'un écran
+ *  claire). `coupe` : le haut d'un écran entier (`haut` : un peu plus) ; `fin` : le bas d'un écran
  *  entier (une feuille ouverte) ; `bas` : un morceau d'écran. */
 export function Ecran({
   nom,
   alt,
   hauteur = 1688,
   format = "coupe",
+  prioritaire = false,
 }: {
   /** Le nom du fichier sans « -telephone-clair.webp ». */
   nom: string;
   alt: string;
   hauteur?: number;
-  format?: "coupe" | "fin" | "bas";
+  format?: "coupe" | "haut" | "fin" | "bas";
+  /** La première image de la page : chargée tout de suite. */
+  prioritaire?: boolean;
 }) {
   return (
     <div className={`k-ecran ${format}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/guide/${nom}-telephone-clair.webp`} alt={alt} width={780} height={hauteur} loading="lazy" decoding="async" />
+      <img src={`/guide/${nom}-telephone-clair.webp`} alt={alt} width={780} height={hauteur} loading={prioritaire ? "eager" : "lazy"} decoding="async" />
     </div>
   );
 }

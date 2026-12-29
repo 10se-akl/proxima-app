@@ -23,16 +23,19 @@ export default function CommentCaFonctionnePage() {
       <div className="k-cadre k-suite">
         <Etapes>
           <Etape
+            niveau="h2"
             quand="Le premier contact"
             titre="Le client écrit, comme d’habitude"
             texte="Il écrit ou il appelle : rien à installer de son côté. Vous collez son message ou vous dictez une note, et le projet est prêt avec son nom, son adresse et son besoin. Vous relisez avant de créer."
           >
             <Ecran
               nom="nouveau-coller"
+              prioritaire
               alt="Écran de Compyo : « Coller un message », avec le message d’un client et le bouton « Préparer le projet »."
             />
           </Etape>
           <Etape
+            niveau="h2"
             quand="Sur le chantier"
             titre="Vous dictez, Compyo range"
             texte="Vous prenez vos photos et vous dictez en sortant, pendant que tout est frais. S’il manque une mesure, un matériau ou un accès à confirmer, c’est repéré avant le devis."
@@ -40,6 +43,7 @@ export default function CommentCaFonctionnePage() {
             <Photo nom="chantier" grand={1000} cadrage="50% 40%" alt="Un artisan en salopette rouge, au travail devant un mur." />
           </Etape>
           <Etape
+            niveau="h2"
             quand="Le devis, puis la facture"
             titre="Les postes sont là, avec vos prix"
             texte="Les montants viennent d’un calcul fixe fondé sur vos tarifs, jamais d’une estimation. Ensuite, chacun fait sa part."
@@ -60,6 +64,7 @@ export default function CommentCaFonctionnePage() {
             </dl>
           </Etape>
           <Etape
+            niveau="h2"
             quand="Deux ans plus tard"
             titre="Il vous rappelle, tout est là"
             texte="Messages, photos, notes et devis sont restés dans son projet."

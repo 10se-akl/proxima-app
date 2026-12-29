@@ -21,7 +21,7 @@ export default function CommentCaFonctionnePage() {
       <TitrePage question="Comment ça marche ?" reponse="Chacun fait sa part." />
 
       {/* La légende de tout le site, et de l'application : trois couleurs. */}
-      <div className="fil-duo trois">
+      <div className="fil-duo trois legende">
         <Plan de="client">
           <div className="fil-dans">
             <p className="fil-grand">Gris</p>
@@ -61,11 +61,13 @@ export default function CommentCaFonctionnePage() {
                   créer.
                 </p>
               </div>
-              <Ecran
-                nom="nouveau-choix"
-                format="fin"
-                alt="Écran de Compyo, nouveau projet : coller un message, envoyer une photo ou une capture, ou écrire soi-même."
-              />
+              {/* Sur téléphone, la phrase suffit : la page doit rester courte. */}
+              <div className="hidden min-[900px]:block">
+                <Ecran
+                  nom="nouveau-coller"
+                  alt="Écran de Compyo : « Coller un message », avec le message d’un client et le bouton « Préparer le projet »."
+                />
+              </div>
             </div>
           </Plan>
         </div>
@@ -96,7 +98,7 @@ export default function CommentCaFonctionnePage() {
         <Plan de="compyo">
           <div className="fil-dans">
             <span className="fil-qui">Compyo</span>
-            <h2 className="fil-geant">Les postes sont là, avec vos prix.</h2>
+            <h2 className="fil-grand">Les postes sont là, avec vos prix.</h2>
             <p>Les montants viennent d’un calcul fixe fondé sur vos tarifs, jamais d’une estimation.</p>
           </div>
         </Plan>

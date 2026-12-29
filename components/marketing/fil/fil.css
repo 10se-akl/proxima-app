@@ -376,3 +376,6 @@ button.fil-jour.libre:hover{background:rgb(255 255 255/.5)}
 }
 .fil-installe{max-width:none;padding:0}
 .fil-installe>div,.fil-installe>details{border:0;box-shadow:none;border-radius:clamp(26px,2.8vw,42px)}
+
+/* La légende des couleurs (Comment ça marche) : trois pastilles côte à côte au téléphone. */
+@media(max-width:699px){.fil-duo.legende{grid-template-columns:repeat(3,minmax(0,1fr))}.fil-duo.legende .fil-plan{padding:22px 14px 20px;border-radius:28px 28px 28px 8px}.fil-duo.legende .fil-plan.vous{border-radius:28px 28px 8px 28px}.fil-duo.legende .fil-dans{gap:8px;align-content:start}.fil-duo.legende .fil-grand{font-size:clamp(27px,8.4vw,36px)}.fil-duo.legende .fil-dans p:not([class]){font-size:17px;line-height:1.3}}

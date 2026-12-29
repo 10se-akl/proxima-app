@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { TON_BULLE, type Ton } from "@/components/accueil/Blocs";
-import { CARTE, FORME_ETIQUETTE, euros } from "@/components/ui/recettes";
+import { ETIQUETTE, FORME_ETIQUETTE, MONTANT, OUVRE, euros, type Ton } from "@/components/ui/recettes";
 
 // ============================================================
-// Une ligne de devis ou de facture (22/10, panel de 18 faux clients).
-//
-// 29/12 (« Le fil ») : une bulle par document, le montant en affiche, à la
-// couleur de qui c'est le tour. Sur ordinateur, les mêmes informations sur
-// une seule ligne.
+// Une ligne de devis ou de facture (22/10, panel de 18 faux clients) : qui,
+// où ça en est, le montant. Au téléphone, sur deux lignes ; sur ordinateur,
+// en colonnes.
 // ============================================================
 
-/** Le montant d'un document (avec centimes), sans coupure (25/10 : passe
- *  par euros() des recettes). Un résumé (sous-titre) utilise euros(n). */
+/** Le montant d'un document (avec centimes), sans coupure. Un résumé
+ *  (sous-titre) utilise euros(n). */
 export const formatEuros = (n: number) => euros(n, true);
 
 export function LigneDocument({
@@ -21,10 +18,7 @@ export function LigneDocument({
   date,
   montant,
   etat,
-  ton = "neutre",
 }: {
-  /** 29/12 — la couleur de la bulle : jaune, à vous ; vert, c'est parti. */
-  ton?: Ton;
   href: string;
   client: string;
   /** « D-2026-087 », « Acompte F-2026-031 »… */
@@ -33,37 +27,33 @@ export function LigneDocument({
   date: string;
   /** TTC. */
   montant: number;
-  etat: { texte: string; classe: string };
+  etat: { texte: string; ton: Ton };
 }) {
   // « envoyé le 16 oct. » → « 16 oct. » sur téléphone : la place manque.
   const dateCourte = date.replace(/^\S+ le /, "");
-  const pastille = <span className={`${FORME_ETIQUETTE} ${etat.classe}`}>{etat.texte}</span>;
+  const etiquette = <span className={`${FORME_ETIQUETTE} ${ETIQUETTE[etat.ton]}`}>{etat.texte}</span>;
   return (
     <Link
       href={href}
-      className={`${CARTE} ${TON_BULLE[ton]} block px-5 py-4 active:brightness-95 sm:hover:brightness-95 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper lg:grid lg:min-h-[5.5rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,15rem)_10.5rem_13rem] lg:items-center lg:gap-6 lg:px-7`}
+      className={`block px-4 py-4 sm:px-5 lg:grid lg:min-h-[4.75rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_11rem_8rem] lg:items-center lg:gap-6 ${OUVRE}`}
     >
       {/* 25/10 — le nom et le numéro passent à la ligne plutôt que d'être
           coupés : police agrandie comprise. */}
-      <span className="flex items-start justify-between gap-3">
-        <span className="line-clamp-2 min-w-0 break-words text-carte font-semibold text-ink">{client}</span>
-        <span className="shrink-0 lg:hidden">{pastille}</span>
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="line-clamp-2 min-w-0 break-words text-base font-semibold text-ink">{client}</span>
+        <span className={`shrink-0 lg:hidden ${MONTANT}`}>{formatEuros(montant)}</span>
       </span>
-      <span className="mt-3 flex items-end justify-between gap-3 lg:mt-0 lg:block">
+      <span className="mt-1 flex items-baseline justify-between gap-3 lg:mt-0 lg:block">
         {/* 25/10 — « F-2026-034 » ne se coupe jamais au trait d'union. */}
-        <span className="line-clamp-2 min-w-0 break-words text-sm leading-snug text-steel">
+        <span className="min-w-0 break-words text-sm text-steel">
           {numero.replace(/-/g, "‑")}
-          <span className="block">
-            <span className="lg:hidden">{dateCourte}</span>
-            <span className="hidden lg:inline">{date}</span>
-          </span>
+          <span className="whitespace-nowrap lg:hidden"> · {dateCourte}</span>
+          <span className="hidden lg:block">{date}</span>
         </span>
-        <span className="shrink-0 whitespace-nowrap text-section font-semibold tabular-nums text-ink lg:hidden">
-          {formatEuros(montant)}
-        </span>
+        <span className="shrink-0 lg:hidden">{etiquette}</span>
       </span>
-      <span className="hidden lg:block">{pastille}</span>
-      <span className="hidden whitespace-nowrap text-right text-section font-semibold tabular-nums text-ink lg:block">{formatEuros(montant)}</span>
+      <span className="hidden lg:block">{etiquette}</span>
+      <span className={`hidden text-right lg:block ${MONTANT}`}>{formatEuros(montant)}</span>
     </Link>
   );
 }

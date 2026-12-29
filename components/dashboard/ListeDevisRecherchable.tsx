@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LigneDocument } from "@/components/dashboard/LigneDocument";
 import Link from "next/link";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CLAIR, CHAMP, CARTE_PLEINE, euros, puce } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CARTE_PLEINE, CHAMP, GROUPE, TITRE_CARTE, euros, puce } from "@/components/ui/recettes";
 import { adresseEspaceDevis } from "@/lib/devis/actions";
 import { statutAffiche } from "@/lib/devis/statut";
 
@@ -106,11 +106,9 @@ export function ListeDevisRecherchable({
           className={CHAMP}
         />
 
-        {/* 27/09 — Des pastilles au pouce (44 px) sur une seule rangée qui
-            défile, plutôt que de petites étiquettes de 24 px sur deux lignes. */}
-        {/* Design v3 (24/10) : la rangée déborde jusqu'au bord de l'écran
-            (16 px, puis 20 px dès 400 px, comme la grille de la page). */}
-        <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {/* Une seule rangée qui défile au téléphone, jusqu'au bord de
+            l'écran. */}
+        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {LABEL_STATUT_FILTRE.map((f) => (
             <button
               key={f.cle}
@@ -125,30 +123,26 @@ export function ListeDevisRecherchable({
         </div>
       </EnTetePage>
 
-      {/* Refonte visuelle (04/10) : la liste dans une carte. Design v3
-          (24/10) : la carte des recettes, les lignes séparées du filet. */}
-      <div className="mt-4">
-        <div className="flex flex-col gap-2">
+      <div className="mt-6">
         {filtres.length === 0 ? (
-          // 29/12 (« Le fil ») : l'état vide est un panneau, comme les autres.
           <div className={CARTE_PLEINE}>
-            <p className="max-w-2xl text-section font-semibold [text-wrap:balance]">
+            <p className={`max-w-xl [text-wrap:balance] ${TITRE_CARTE}`}>
               {devisList.length === 0
-                ? "Aucun devis pour le moment. Générez-en un depuis un projet."
+                ? "Aucun devis pour le moment. Préparez-en un depuis un projet."
                 : "Aucun devis pour ce filtre."}
             </p>
             {devisList.length === 0 ? (
-              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CLAIR}`}>
+              <Link href="/dashboard/demandes" className={`mt-5 ${BOUTON_CLAIR}`}>
                 Voir mes projets
               </Link>
             ) : (
-              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CLAIR}`}>
+              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-5 ${BOUTON_CLAIR}`}>
                 Voir tous les devis
               </button>
             )}
           </div>
         ) : (
-          <>
+          <div className={GROUPE}>
             {filtres.map((d) => (
               <LigneDocument
                 key={d.id}
@@ -162,12 +156,10 @@ export function ListeDevisRecherchable({
                 }
                 montant={Number(d.total_estime ?? 0)}
                 etat={statutAffiche(d, d.demandes?.statut)}
-                ton={correspondFiltre(d, "a_traiter") ? "pret" : correspondFiltre(d, "envoye") ? "vous" : "neutre"}
               />
             ))}
-          </>
+          </div>
         )}
-        </div>
       </div>
     </div>
   );

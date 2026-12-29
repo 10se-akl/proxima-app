@@ -35,10 +35,8 @@ export function AstucePartage() {
 
   if (!visible) return null;
 
-  // Design v3 (24/10) : un encart en creux (plus de saumon ni d'émoji), le
-  // texte en 15 px lisible, la croix en vrai bouton de 48 px.
   return (
-    <div className={`mb-4 flex items-center justify-between gap-2 py-1 pl-4 pr-1 ${CREUX}`}>
+    <div className={`flex items-center justify-between gap-2 py-1 pl-4 pr-1 ${CREUX}`}>
       <p className="py-2 text-base leading-snug text-ink [text-wrap:pretty]">
         <span className="font-semibold">Astuce&nbsp;:</span> la prochaine fois, essayez WhatsApp/SMS →{" "}
         <strong>Partager</strong> → <strong>Compyo</strong>. Compyo prépare le projet, vous validez.

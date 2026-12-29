@@ -11,7 +11,18 @@ import {
 import type { LigneEditee, TarifsEditeur } from "@/components/devis/EditeurLignes";
 import { libellePrix, nombreSaisi, texteDepuisNombre } from "@/components/devis/formatLigne";
 import { estPrixCompyo } from "@/lib/devis/qualite";
-import { AIDE, BOUTON_ALERTE, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, CHAMP, CREUX, FOCUS, LIBELLE, MONTANT, euros } from "@/components/ui/recettes";
+import {
+  AIDE,
+  BOUTON_ALERTE,
+  BOUTON_CLAIR,
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  CHAMP,
+  CREUX,
+  LIBELLE,
+  MONTANT,
+  euros,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // La feuille d'une ligne (refonte du 03/10, duel F lot 3) : toucher une
@@ -29,11 +40,7 @@ import { AIDE, BOUTON_ALERTE, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, CHAMP, CREUX, FO
 // pousse que des nombres : sinon le champ sauterait à chaque touche.
 // ============================================================
 
-// Design v3 (24/10) : les recettes (champ à contour fin, libellé, bouton
-// plein en bas, retrait en bouton d'alerte jamais plein) ; les − / + sont
-// des boutons en creux de 56 px. 25/10 : rayon 20 (grand bouton), hauteur
-// minimale plutôt que fixe (le texte agrandi ne déborde plus).
-const BOUTON_PAS = `grid h-16 w-16 shrink-0 place-items-center rounded-full bg-ink text-section font-semibold text-paper active:opacity-80 motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS}`;
+const BOUTON_PAS = `${BOUTON_CLAIR} w-14 text-carte disabled:opacity-40`;
 
 // Le champ chiffré : contour lisible (jeton `contour`), l'unité à droite,
 // chiffres à chasse fixe.
@@ -172,7 +179,7 @@ function ContenuLigne({
                   inputMode="decimal"
                   enterKeyHint="done"
                   autoComplete="off"
-                  className="min-w-0 flex-1 bg-transparent text-section font-semibold tabular-nums text-ink outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-carte font-semibold tabular-nums text-ink outline-none"
                 />
                 <span className="shrink-0 text-base text-steel">{ligne.unite}</span>
               </div>
@@ -196,25 +203,25 @@ function ContenuLigne({
                 inputMode="decimal"
                 enterKeyHint="done"
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent text-section font-semibold tabular-nums text-ink outline-none"
+                className="min-w-0 flex-1 bg-transparent text-carte font-semibold tabular-nums text-ink outline-none"
               />
               <span className="shrink-0 text-base text-steel">€</span>
             </div>
-            {/* Refonte (03/10, duel F lot 4) — ce prix n'est pas le vôtre : il
+            {/* Ce prix n'est pas le vôtre : il
                 disparaît dès que vous en tapez un. */}
             {estPrixCompyo(ligne) && <p className={AIDE}>Prix de référence Compyo, à ajuster.</p>}
           </div>
         </>
       )}
 
-      <div className="mt-7 flex min-h-12 items-baseline justify-between gap-3">
+      <div className="mt-6 flex min-h-12 items-baseline justify-between gap-3">
         <span className="text-base text-steel">Cette ligne</span>
-        <span className={`whitespace-nowrap text-titre ${MONTANT}`}>
+        <span className={`text-section ${MONTANT}`}>
           {euros(ligne.total, true)}
         </span>
       </div>
 
-      {/* Design v3 (24/10) — le retrait d'abord (en creux d'alerte, avec sa
+      {/* Le retrait d'abord (en creux d'alerte, avec sa
           question), « Enregistrer » tout en bas, sous le pouce. */}
       <div className="mt-4 flex flex-col gap-3">
         {question ? (

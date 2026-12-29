@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { IconeCoche } from "@/components/projet/icones";
 import { vibrer, vibrerEchec } from "@/lib/retour";
 import { BOUTON_CLAIR, BOUTON_TEXTE, CARTE } from "@/components/ui/recettes";
-import { CLASSE_BLOC, CLASSE_LIGNES, LIGNES_MAX, Titre, VoirTout, aCouper } from "./BlocsCalmes";
+import { CLASSE_BLOC, CLASSE_LIGNES, LIGNES_MAX, Titre, VoirTout, aCouper } from "./Blocs";
 
 // ============================================================
 // Fait, trace, repos (refonte 03/10 — duel C lot 4, duel H lot 3 ; règles

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IconeCoche, IconeLieu } from "@/components/projet/icones";
 import { BOUTON_CLAIR, BOUTON_PLEIN, CARTE_PLEINE, PAGE, SURTITRE, TITRE_CARTE, TITRE_ECRAN } from "@/components/ui/recettes";
-import { CLASSE_BLOC, FinLien, Ligne, Titre } from "./BlocsCalmes";
+import { CLASSE_BLOC, FinLien, Ligne, Titre } from "./Blocs";
 import { ListeDepliable } from "./ListeDepliable";
 import { ListeAujourdhui, type ElementJour } from "./ListeAujourdhui";
 import { ARegler, type ElementARegler } from "./ARegler";
@@ -9,7 +9,7 @@ import { TraceAccueil } from "./TraceAccueil";
 import { PremiersPas } from "./PremiersPas";
 import { RafraichirAuRetour } from "./RafraichirAuRetour";
 import { BandeauAccueil } from "./BandeauAccueil";
-import type { ChantierAccueil } from "./ChantiersAccueil";
+import type { ProjetEnLigne } from "./LigneProjet";
 import { ProjetsAccueil } from "./ProjetsAccueil";
 import { ChiffresMois, type ChiffresDuMois } from "./ChiffresMois";
 
@@ -100,7 +100,7 @@ export function VueAccueil({
   soir?: boolean;
   /** 23/10 — l'« À retenir » du premier rendez-vous de demain. */
   demainRetenir?: string | null;
-  chantiers: ChantierAccueil[];
+  chantiers: ProjetEnLigne[];
   nbChantiers: number;
 }) {
   // En haut, à côté du geste principal : une seule chose à la fois.

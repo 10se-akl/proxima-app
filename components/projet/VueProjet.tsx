@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
+import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { statutAffiche } from "@/lib/devis/statut";
 import { dateLongue } from "@/lib/devis/modeleDocument";
 import { BOUTON_CREUX_SUR_TEINTE } from "./Blocs";

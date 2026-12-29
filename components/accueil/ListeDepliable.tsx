@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { CLASSE_LIGNES, LIGNES_MAX, VoirTout, aCouper } from "./BlocsCalmes";
+import { CLASSE_LIGNES, LIGNES_MAX, VoirTout, aCouper } from "./Blocs";
 
 /** Trois lignes, puis « Voir les N » qui ouvre le reste sur place : une
  *  liste mêlée (devis, factures, projets) n'a pas de page « tout voir ». */

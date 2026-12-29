@@ -59,7 +59,7 @@ export default async function FacturesPage({ searchParams }: { searchParams?: { 
         }
         pied={
           factures.length > 0 ? (
-            <a href="/api/factures/export-comptable" className={`mt-3 sm:hidden ${BOUTON_TEXTE}`}>
+            <a href="/api/factures/export-comptable" className={`-ml-3 mt-4 sm:hidden ${BOUTON_TEXTE}`}>
               <IconeExport />
               Export comptable (CSV)
             </a>

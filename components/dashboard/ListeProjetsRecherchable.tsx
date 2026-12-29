@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { DemandeCard } from "@/components/dashboard/DemandeCard";
 import { BoutonCapture } from "@/components/accueil/BoutonCapture";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CLAIR, BOUTON_TEXTE, CHAMP, CARTE_PLEINE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE, CARTE_PLEINE, CHAMP, GROUPE, TITRE_CARTE } from "@/components/ui/recettes";
 import type { Projet } from "@/types";
 
 export function ListeProjetsRecherchable({
@@ -75,30 +75,27 @@ export function ListeProjetsRecherchable({
 
       {astuce && <div className="mt-4">{astuce}</div>}
 
-      {/* 29/12 (« Le fil ») : une bulle par projet, à la couleur de qui c'est
-          le tour (ChantiersAccueil.tsx, tonDuProjet). Deux colonnes sur
-          ordinateur. */}
-      <ul className="mt-4 grid gap-2 xl:grid-cols-2">
-        {filtres.length === 0 ? (
-          <li className={`flex flex-col items-start xl:col-span-2 ${CARTE_PLEINE}`}>
-            <p className="max-w-[14em] text-section font-semibold">
-              {projets.length === 0 ? "Aucun projet pour le moment." : "Aucun résultat pour cette recherche."}
-            </p>
-            {/* L'état vide ouvre la même feuille que le [+] de la navigation. */}
-            {projets.length === 0 ? (
-              <div className="mt-6">
-                <BoutonCapture />
-              </div>
-            ) : recherche.trim() ? (
-              <button type="button" onClick={() => setRecherche("")} className={`mt-6 ${BOUTON_CLAIR}`}>
-                Effacer la recherche
-              </button>
-            ) : null}
-          </li>
-        ) : (
-          tries.map((p) => <DemandeCard key={p.id} demande={p} photo={photos[p.id] ?? null} info={infos[p.id] ?? null} />)
-        )}
-      </ul>
+      {filtres.length === 0 ? (
+        <div className={`mt-6 ${CARTE_PLEINE}`}>
+          <p className={TITRE_CARTE}>{projets.length === 0 ? "Aucun projet pour le moment." : "Aucun résultat pour cette recherche."}</p>
+          {/* L'état vide ouvre la même feuille que le [+] de la navigation. */}
+          {projets.length === 0 ? (
+            <div className="mt-5">
+              <BoutonCapture />
+            </div>
+          ) : recherche.trim() ? (
+            <button type="button" onClick={() => setRecherche("")} className={`mt-5 ${BOUTON_CLAIR}`}>
+              Effacer la recherche
+            </button>
+          ) : null}
+        </div>
+      ) : (
+        <ul className={`mt-6 ${GROUPE}`}>
+          {tries.map((p) => (
+            <DemandeCard key={p.id} demande={p} photo={photos[p.id] ?? null} info={infos[p.id] ?? null} />
+          ))}
+        </ul>
+      )}
 
       {/* Tout en bas : l'historique ne se met jamais entre l'artisan et ses
           chantiers en cours. */}
@@ -106,7 +103,7 @@ export function ListeProjetsRecherchable({
         <button
           type="button"
           onClick={() => setAfficherTermines(!afficherTermines)}
-          className={`mt-3 ${BOUTON_TEXTE}`}
+          className={`-ml-3 mt-3 ${BOUTON_TEXTE}`}
         >
           {afficherTermines
             ? "Masquer les projets terminés"

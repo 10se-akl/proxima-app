@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import type { Ton } from "@/components/accueil/Blocs";
 import { LigneDocument } from "@/components/dashboard/LigneDocument";
 import { resumerAEncaisser } from "@/lib/argent";
 import { aujourdhuiParis } from "@/lib/moisParis";
 import Link from "next/link";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CLAIR, CHAMP, CARTE_PLEINE, euros, puce } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CARTE_PLEINE, CHAMP, GROUPE, TITRE_CARTE, euros, puce, type Ton } from "@/components/ui/recettes";
 import type { Facture } from "@/types";
 
 type FactureAvecClient = Pick<
@@ -38,23 +37,23 @@ function jourParis(): string {
   return `${j.annee}-${String(j.mois + 1).padStart(2, "0")}-${String(j.jour).padStart(2, "0")}`;
 }
 
-function statutAffiche(f: FactureAvecClient, aujourdHui: string): { texte: string; classe: string } {
+function statutAffiche(f: FactureAvecClient, aujourdHui: string): { texte: string; ton: Ton } {
   // Un avoir est créé « émis » (creer_avoir_et_annuler, schema.sql) : il ne
   // s'encaisse pas, il annule. Il le dit, avant tout le reste.
-  if (f.type === "avoir") return { texte: "Avoir", classe: "bg-paper-warm text-steel" };
-  if (f.statut === "payee") return { texte: "Payée", classe: "bg-paper text-succes" };
-  if (f.statut === "annulee") return { texte: "Annulée", classe: "bg-paper-warm text-steel" };
+  if (f.type === "avoir") return { texte: "Avoir", ton: "neutre" };
+  if (f.statut === "payee") return { texte: "Payée", ton: "succes" };
+  if (f.statut === "annulee") return { texte: "Annulée", ton: "neutre" };
   // Module 40 (11/09) — une relance a déjà été PROPOSÉE à l'artisan pour
   // cette facture (voir app/api/cron/relance-factures). Même nuance neutre
   // que "Émise", seul le texte change : pas de rouge, pas de compteur de
   // retard — ce badge informe, il ne met pas la pression.
   const enRetard = !!f.date_echeance && f.date_echeance < aujourdHui;
-  if (enRetard) return { texte: f.notifie_relance_le ? "En retard · relancée" : "En retard", classe: "bg-paper text-alerte-orange" };
-  if (f.notifie_relance_le) return { texte: "Relancée", classe: "bg-paper-warm text-steel" };
+  if (enRetard) return { texte: f.notifie_relance_le ? "En retard · relancée" : "En retard", ton: "attention" };
+  if (f.notifie_relance_le) return { texte: "Relancée", ton: "neutre" };
   // 22/10 (panel) — « Émise » ne disait pas si c'était payé, envoyé ou en
   // retard. L'échéance passée se voit (même règle que l'accueil,
   // resumerAEncaisser) ; sinon, ce qu'on attend : l'argent.
-  return { texte: "À encaisser", classe: "bg-paper-warm text-steel" };
+  return { texte: "À encaisser", ton: "neutre" };
 }
 
 // ============================================================
@@ -70,13 +69,6 @@ type CleFiltre = (typeof LABEL_STATUT_FILTRE)[number]["cle"];
  *  « Toutes ». */
 export function filtreFacturesDepuis(statut: string | null | undefined): CleFiltre {
   return LABEL_STATUT_FILTRE.find((f) => f.cle === statut)?.cle ?? "tous";
-}
-
-/** 29/12 — jaune : en retard, à relancer ; vert : partie, chez le client ;
- *  neutre : payée ou annulée. */
-function tonFacture(etat: string): Ton {
-  if (etat === "En retard") return "pret";
-  return etat === "À encaisser" ? "vous" : "neutre";
 }
 
 export function ListeFacturesRecherchable({
@@ -124,11 +116,9 @@ export function ListeFacturesRecherchable({
           className={CHAMP}
         />
 
-        {/* 27/09 — Des pastilles au pouce (44 px) sur une seule rangée qui
-            défile, plutôt que de petites étiquettes de 24 px sur deux lignes. */}
-        {/* Design v3 (24/10) : la rangée déborde jusqu'au bord de l'écran
-            (16 px, puis 20 px dès 400 px, comme la grille de la page). */}
-        <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {/* Une seule rangée qui défile au téléphone, jusqu'au bord de
+            l'écran. */}
+        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {LABEL_STATUT_FILTRE.map((f) => (
             <button
               key={f.cle}
@@ -143,30 +133,26 @@ export function ListeFacturesRecherchable({
         </div>
       </EnTetePage>
 
-      {/* Refonte visuelle (04/10) : la liste dans une carte. Design v3
-          (24/10) : la carte des recettes, les lignes séparées du filet. */}
-      <div className="mt-4">
-        <div className="flex flex-col gap-2">
+      <div className="mt-6">
         {filtres.length === 0 ? (
-          // 29/12 (« Le fil ») : l'état vide est un panneau, comme les autres.
           <div className={CARTE_PLEINE}>
-            <p className="max-w-2xl text-section font-semibold [text-wrap:balance]">
+            <p className={`max-w-xl [text-wrap:balance] ${TITRE_CARTE}`}>
               {factures.length === 0
                 ? "Aucune facture pour le moment. Créez-en une depuis un projet dont le devis a été accepté."
                 : "Aucune facture pour ce filtre."}
             </p>
             {factures.length === 0 ? (
-              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CLAIR}`}>
+              <Link href="/dashboard/demandes" className={`mt-5 ${BOUTON_CLAIR}`}>
                 Voir mes projets
               </Link>
             ) : (
-              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CLAIR}`}>
+              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-5 ${BOUTON_CLAIR}`}>
                 Voir toutes les factures
               </button>
             )}
           </div>
         ) : (
-          <>
+          <div className={GROUPE}>
             {filtres.map((f) => (
               <LigneDocument
                 key={f.id}
@@ -176,12 +162,10 @@ export function ListeFacturesRecherchable({
                 date={`émise le ${new Date(f.date_emission).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`}
                 montant={Number(f.total_ttc ?? 0)}
                 etat={statutAffiche(f, aujourdHui)}
-                ton={tonFacture(statutAffiche(f, aujourdHui).texte)}
               />
             ))}
-          </>
+          </div>
         )}
-        </div>
       </div>
       {pied}
     </div>

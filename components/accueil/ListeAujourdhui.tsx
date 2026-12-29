@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { marquerNoteTerminee } from "@/lib/notes";
 import { changerStatutEvenement } from "@/components/planning/actionsEvenement";
-import { Ligne } from "./BlocsCalmes";
+import { Ligne } from "./Blocs";
 import { BlocAvecTrace, FinCoche, FinMot, useTraceAccueil } from "./TraceAccueil";
 import { heure as ecrireHeure } from "@/lib/heure";
 

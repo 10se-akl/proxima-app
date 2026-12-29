@@ -14,7 +14,9 @@ import { IconePlus, IconeRetour } from "@/components/projet/icones";
 import {
   AIDE,
   BOUTON_CLAIR,
+  BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
+  BOUTON_TEXTE_DISCRET,
   CARTE_PLEINE,
   CASE,
   COMPTEUR,
@@ -26,7 +28,6 @@ import {
   TITRE_SECTION,
   euros,
   puce,
-  BOUTON_TEXTE_DISCRET,
 } from "@/components/ui/recettes";
 import { RevueDevis } from "@/components/devis/RevueDevis";
 import type { ContexteCompletion } from "@/components/devis/CompletionMention";
@@ -40,7 +41,7 @@ const formatEuros = (n: number) => euros(n, true);
 // Le bouton « Valider » : le seul plein de l'écran. Sur téléphone, il porte
 // le total à droite ; sur ordinateur, il reprend sa largeur naturelle.
 // 25/10 : rayon 20, la forme de tout grand bouton (recettes.ts).
-const BOUTON_VALIDER = `flex min-h-16 w-full items-center justify-between gap-3 rounded-xl bg-action px-7 text-carte font-semibold text-sur-action ring-4 ring-paper active:brightness-90 sm:justify-center sm:ring-0 motion-safe:transition-[border-radius] disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS}`;
+const BOUTON_VALIDER = `${BOUTON_PLEIN_LARGE} max-sm:justify-between sm:w-auto`;
 
 // Refonte (03/10, duel F lot 3) — de quoi afficher la revue sur téléphone
 // (components/devis/RevueDevis.tsx), que l'espace devis connaît et que cet
@@ -318,12 +319,7 @@ export function ValiderDevis({
             avant ; sur téléphone, il n'apparaît qu'avec l'éditeur complet. */}
         {score}
 
-        {/* Design v3 (24/10) — l'éditeur n'est plus une seule grande carte
-            bordée : des blocs posés sur le fond, chacun avec son titre
-            (le total, l'objet, les lignes, les prix, les conditions, le
-            récapitulatif), comme le reste de l'application. Même contenu,
-            même ordre. */}
-        <div className={`flex flex-col gap-8 ${score ? "mt-8" : ""}`}>
+        <div className={`flex flex-col gap-10 ${score ? "mt-10" : ""}`}>
           <div>
             {revue && (
               <button
@@ -339,8 +335,8 @@ export function ValiderDevis({
                 du devis" disait "relis et confirme", pas "modifie". Axel lui-même,
                 qui a construit l'écran, en avait conclu qu'on ne pouvait rien y
                 écrire — aucun artisan ne l'aurait découvert seul. */}
-            <h2 className={`${TITRE_SECTION} px-3 [text-wrap:balance]`}>Modifier le devis</h2>
-            <p className={`${SECONDAIRE} mt-2 px-3 [text-wrap:pretty]`}>
+            <h2 className={`${TITRE_SECTION} [text-wrap:balance]`}>Modifier le devis</h2>
+            <p className={`${SECONDAIRE} mt-1 [text-wrap:pretty]`}>
               Changez tout ce que vous voulez : lignes, prix, conditions. Rien n&apos;est envoyé au
               client avant que vous validiez.
             </p>
@@ -363,26 +359,25 @@ export function ValiderDevis({
               soir doit pouvoir le voir en un coup d'œil AVANT de dérouler le
               détail, sans que ce détail (le vrai garde-fou anti-erreur) soit
               raccourci ou retiré pour autant — il reste identique plus bas.
-              Recalculé en direct (useMemo totaux) à chaque modification.
-              Design v3 (24/10) : le gros chiffre, 32 px, comme « À encaisser ». */}
+              Recalculé en direct (useMemo totaux) à chaque modification. */}
           <div className={`${CARTE_PLEINE} sm:hidden`}>
             <p className="text-base text-steel">Total TTC&nbsp;· mis à jour en direct</p>
-            <p className="mt-3 whitespace-nowrap text-titre font-semibold tabular-nums">
+            <p className="mt-1 whitespace-nowrap text-titre font-semibold tabular-nums">
               {formatEuros(totaux.total_ttc)}
             </p>
           </div>
 
           {devis.parametres_configures === false && (
-            <div className="rounded-xl border border-gris-clair bg-surface px-5 py-4 text-ink">
-              <p className="text-carte font-semibold">Paramètres d&apos;entreprise non configurés</p>
-              <p className="mt-1 text-base text-ink [text-wrap:pretty]">
+            <div className={CARTE_PLEINE}>
+              <p className="text-base font-semibold text-alerte-orange">Paramètres d&apos;entreprise non configurés</p>
+              <p className="mt-1 text-base text-steel [text-wrap:pretty]">
                 Ce devis a été chiffré avec des valeurs par défaut (tarif horaire, marge, TVA) —
                 vérifiez qu&apos;elles correspondent bien aux vôtres avant de l&apos;envoyer, ou{" "}
                 <a
                   href="/dashboard/parametres"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`font-semibold underline decoration-ink/30 underline-offset-4 ${FOCUS}`}
+                  className={`font-medium text-lien underline underline-offset-4 ${FOCUS}`}
                 >
                   configurez votre entreprise
                 </a>{" "}
@@ -403,7 +398,7 @@ export function ValiderDevis({
           </div>
 
           <section>
-            <h2 className={`${TITRE_SECTION} mb-4 px-3 flex items-baseline gap-2`}>
+            <h2 className={`${TITRE_SECTION} mb-4 flex items-baseline gap-2`}>
               Les lignes <span className={COMPTEUR}>{lignes.length}</span>
             </h2>
             <EditeurLignes
@@ -439,7 +434,7 @@ export function ValiderDevis({
           </section>
 
           <section>
-            <h2 className={`${TITRE_SECTION} mb-4 px-3`}>Prix et marge</h2>
+            <h2 className={`${TITRE_SECTION} mb-4`}>Prix et marge</h2>
             <div className={`${CARTE_PLEINE} grid gap-4 sm:grid-cols-3`}>
               <Field
                 label="Déplacement (€)"
@@ -469,8 +464,8 @@ export function ValiderDevis({
           </section>
 
           <section>
-            <h2 className={`${TITRE_SECTION} px-3 [text-wrap:balance]`}>Conditions de l&apos;offre</h2>
-            <p className={`${SECONDAIRE} mb-4 mt-2 px-3 [text-wrap:pretty]`}>
+            <h2 className={`${TITRE_SECTION} [text-wrap:balance]`}>Conditions de l&apos;offre</h2>
+            <p className={`${SECONDAIRE} mb-4 mt-1 [text-wrap:pretty]`}>
               Reprises de vos paramètres — modifiables pour ce devis seulement.
             </p>
             <div className={CARTE_PLEINE}>
@@ -559,7 +554,7 @@ export function ValiderDevis({
           </section>
 
           <section>
-            <h2 className={`${TITRE_SECTION} mb-4 px-3`}>Récapitulatif</h2>
+            <h2 className={`${TITRE_SECTION} mb-4`}>Récapitulatif</h2>
             <div className={CARTE_PLEINE}>
               <dl className="flex flex-col">
                 <div className="flex min-h-10 items-center justify-between gap-3">
@@ -585,8 +580,8 @@ export function ValiderDevis({
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.montant_tva)}</dd>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between gap-3 border-t border-gris-clair pt-3">
-                  <dt className="text-carte font-semibold text-ink">Total TTC</dt>
-                  <dd className={`whitespace-nowrap text-titre ${MONTANT}`}>
+                  <dt className="text-base font-semibold text-ink">Total TTC</dt>
+                  <dd className={`text-section ${MONTANT}`}>
                     {formatEuros(totaux.total_ttc)}
                   </dd>
                 </div>
@@ -604,16 +599,16 @@ export function ValiderDevis({
 
           {suggestionsRestantes.length > 0 && (
             <section>
-              <h2 className={`${TITRE_SECTION} px-3 [text-wrap:balance]`}>Postes probablement oubliés</h2>
-              <p className={`${SECONDAIRE} mb-4 mt-2 px-3 [text-wrap:pretty]`}>
+              <h2 className={`${TITRE_SECTION} [text-wrap:balance]`}>Postes probablement oubliés</h2>
+              <p className={`${SECONDAIRE} mb-4 mt-1 [text-wrap:pretty]`}>
                 Déjà chiffrés selon vos paramètres — à vous de juger si c&apos;est pertinent ici.
               </p>
               <div className={GROUPE}>
                 {suggestionsRestantes.map((s, i) => (
                   <div key={`${s.description}-${i}`} className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
                     <div className="min-w-0 flex-1 basis-40">
-                      <p className="text-base font-semibold text-ink">{s.description}</p>
-                      <p className="text-base tabular-nums text-steel">{formatEuros(s.total)}</p>
+                      <p className="text-base font-medium text-ink">{s.description}</p>
+                      <p className="text-sm tabular-nums text-steel">{formatEuros(s.total)}</p>
                     </div>
                     <div className="-mr-3 flex shrink-0 items-center gap-1">
                       <button type="button" onClick={() => ignorerSuggestion(i)} className={BOUTON_TEXTE_DISCRET}>
@@ -637,13 +632,12 @@ export function ValiderDevis({
           {/* 27/09 — Sur téléphone, un devis de vingt lignes faisait défiler
               longtemps avant de trouver « Valider ». Le bouton reste sous le
               pouce, au-dessus de la barre du bas, avec le total à jour ; une
-              erreur s'affiche juste au-dessus de lui, là où on regarde.
-              Design v3 (24/10) : le seul bouton plein de l'écran, sans halo. */}
-          <div className="sticky bottom-[calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+1.75rem)] z-10 sm:static">
+              erreur s'affiche juste au-dessus de lui, là où on regarde. */}
+          <div className="sticky bottom-[calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+0.75rem)] z-10 sm:static">
             {erreur && (
               <p
                 role="alert"
-                className="mb-2 rounded-xl border border-gris-clair bg-surface px-5 py-3 text-base font-semibold text-signal-fonce sm:bg-transparent sm:p-0 sm:ring-0"
+                className="mb-2 rounded-xl border border-gris-clair bg-surface px-4 py-3 text-base font-medium text-alerte-orange sm:border-0 sm:bg-transparent sm:p-0"
               >
                 {erreur}
               </p>

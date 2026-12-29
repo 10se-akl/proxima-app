@@ -27,7 +27,8 @@ import {
   SECONDAIRE,
   puce,
 } from "@/components/ui/recettes";
-import { LABEL_STATUT, LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
+import { LABEL_STATUT } from "@/components/dashboard/DemandeCard";
+import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 
 // Revue métier (06/09) — élargi de 7 à 18 branches, une par métier
 // désormais couvert par TypeChantier (voir types/index.ts). "clim"/

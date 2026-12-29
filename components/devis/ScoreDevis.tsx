@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { IconeChevron } from "@/components/projet/icones";
-import { BOUTON_TEXTE, FOCUS } from "@/components/ui/recettes";
+import { IconeChevron, IconeCoche } from "@/components/projet/icones";
+import { BOUTON_TEXTE, CARTE, OUVRE, TITRE_CARTE } from "@/components/ui/recettes";
 import type { EvaluationDevis, PointQualite } from "@/lib/devis/qualite";
 import { COMPLETIONS, CompletionMention, type ContexteCompletion } from "./CompletionMention";
 
@@ -23,30 +23,21 @@ import { COMPLETIONS, CompletionMention, type ContexteCompletion } from "./Compl
 function Ligne({ point, completion }: { point: PointQualite; completion?: ContexteCompletion }) {
   const surPlace = point.niveau !== "ok" && completion && COMPLETIONS[point.id];
   return (
-    <li className="rounded-xl bg-paper px-5 py-4">
-      <div className="flex items-start gap-3">
-        <span
-          aria-hidden
-          className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-base font-semibold ${
-            point.niveau === "attention" ? "bg-signal text-white" : "bg-paper text-[#0e1512]"
-          }`}
-        >
-          !
-        </span>
-        {/* L'état n'était porté que par la couleur de la pastille : on le dit
+    <li className="py-5">
+      <p className="flex items-center gap-2.5 text-base font-semibold text-ink [text-wrap:pretty]">
+        {/* L'état n'est pas porté que par la couleur du point : on le dit
             aussi au lecteur d'écran. */}
-        <p className="min-w-0 flex-1 pt-0.5 text-carte font-semibold text-ink [text-wrap:pretty]">
-          <span className="sr-only">À corriger : </span>
-          {point.libelle}
-        </p>
-      </div>
+        <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${point.niveau === "attention" ? "bg-alerte-orange" : "bg-contour"}`} />
+        <span className="sr-only">{point.niveau === "attention" ? "À corriger : " : "Conseil : "}</span>
+        {point.libelle}
+      </p>
       {surPlace ? (
         <CompletionMention pointId={point.id} contexte={completion} />
       ) : (
-        <p className="mt-2 text-base leading-snug text-steel [text-wrap:pretty]">{point.detail}</p>
+        <p className="mt-1 text-base text-steel [text-wrap:pretty]">{point.detail}</p>
       )}
       {point.lien && !surPlace && (
-        <Link href={point.lien.href} className={`-ml-3 mt-1 ${BOUTON_TEXTE}`}>
+        <Link href={point.lien.href} className={`-ml-3 ${BOUTON_TEXTE}`}>
           {point.lien.texte}
         </Link>
       )}
@@ -54,14 +45,14 @@ function Ligne({ point, completion }: { point: PointQualite; completion?: Contex
   );
 }
 
-/** Ce qui est en ordre ne prend pas de place : des pastilles, à la suite. */
+/** Ce qui est en ordre ne prend pas de place : à la suite, coché. */
 function EnOrdre({ points }: { points: PointQualite[] }) {
   if (points.length === 0) return null;
   return (
-    <ul className="mt-3 flex flex-wrap gap-1.5">
+    <ul className="flex flex-wrap gap-x-5 gap-y-1.5 py-4">
       {points.map((p) => (
-        <li key={p.id} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-paper px-4 py-1.5 text-sm text-succes">
-          <span aria-hidden className="font-semibold">✓</span>
+        <li key={p.id} className="inline-flex items-center gap-1.5 text-sm text-steel">
+          <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
           <span className="sr-only">OK : </span>
           {p.libelle}
         </li>
@@ -80,51 +71,38 @@ export function ScoreDevis({ evaluation, completion }: { evaluation: EvaluationD
   const n = evaluation.aVerifier;
 
   return (
-    <div className="rounded-xl bg-surface p-5 sm:rounded-xl sm:p-7">
+    <div className={`${CARTE} overflow-hidden`}>
       <button
         type="button"
         onClick={() => setOuvert((o) => !o)}
         aria-expanded={ouvert}
-        className={`-m-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-xl p-2 text-left ${FOCUS}`}
+        className={`flex w-full items-center gap-4 px-5 py-4 text-left sm:px-6 ${OUVRE}`}
       >
-        <span
-          aria-hidden
-          className={`grid h-16 w-16 shrink-0 place-items-center rounded-full text-section font-semibold ${
-            n === 0 ? "bg-paper text-ink" : "bg-paper text-[#0e1512]"
-          }`}
-        >
-          {n === 0 ? "✓" : n}
-        </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-section font-semibold text-ink">
-            {n > 0 && <span className="sr-only">{n} </span>}
-            {n === 0 ? "Tout est en ordre" : `${n > 1 ? "points" : "point"} à vérifier`}
-          </span>
-          <span className="mt-1.5 block text-sm leading-snug text-steel [text-wrap:pretty]">
-            Vous restez libre d&apos;envoyer ce devis tel quel.
-          </span>
+          <span className={`block ${TITRE_CARTE}`}>{n === 0 ? "Tout est en ordre" : `${n} ${n > 1 ? "points" : "point"} à vérifier`}</span>
+          <span className="mt-0.5 block text-sm text-steel [text-wrap:pretty]">Vous restez libre d&apos;envoyer ce devis tel quel.</span>
         </span>
-        <IconeChevron className={`h-6 w-6 shrink-0 text-ink motion-safe:transition-transform ${ouvert ? "-rotate-90" : "rotate-90"}`} />
+        <IconeChevron className={`h-5 w-5 shrink-0 text-steel motion-safe:transition-transform ${ouvert ? "-rotate-90" : "rotate-90"}`} />
       </button>
 
       {ouvert && (
-        <div className="mt-5">
-          <ul className="flex flex-col gap-2">
+        <div className="border-t border-gris-clair px-5 sm:px-6">
+          <ul className="divide-y divide-gris-clair">
             {aRevoir(evaluation.conformite).map((p) => (
               <Ligne key={p.id} point={p} completion={completion} />
             ))}
           </ul>
           <EnOrdre points={enOrdre(evaluation.conformite)} />
           {evaluation.lisibilite.length > 0 && (
-            <>
-              <p className="mt-6 text-carte font-semibold text-ink">Ce que votre client comprendra</p>
-              <ul className="mt-3 flex flex-col gap-2 empty:hidden">
+            <div className="border-t border-gris-clair pt-4">
+              <p className="text-base font-semibold text-ink">Ce que votre client comprendra</p>
+              <ul className="divide-y divide-gris-clair empty:hidden">
                 {aRevoir(evaluation.lisibilite).map((p) => (
                   <Ligne key={p.id} point={p} completion={completion} />
                 ))}
               </ul>
               <EnOrdre points={enOrdre(evaluation.lisibilite)} />
-            </>
+            </div>
           )}
         </div>
       )}

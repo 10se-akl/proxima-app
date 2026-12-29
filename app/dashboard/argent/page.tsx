@@ -1,14 +1,23 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getOrganisationId } from "@/lib/organisation";
-import type { ReactNode } from "react";
 import { aplatirClient, calculerArgent, JOURS_PAUSE_RELANCE, type LigneEnAttente } from "@/lib/argent";
-import { CLASSE_FIN_ENVOI, FinRelancer, TON_BULLE, type Ton } from "@/components/accueil/Blocs";
-import { BlocDepliable } from "@/components/accueil/BlocDepliable";
+import { CLASSE_BLOC, CLASSE_LIGNES, FinLien, LIGNES_MAX, Ligne, Titre, VoirTout, aCouper } from "@/components/accueil/Blocs";
+import { ListeDepliable } from "@/components/accueil/ListeDepliable";
 import { LienAncre } from "@/components/accueil/LienAncre";
-import { CLASSE_PAGE_LARGE } from "@/components/ui/EnTetePage";
 import { IconeChevron } from "@/components/projet/icones";
-import { BOUTON_PLEIN, CARTE, FOCUS, CARTE_PLEINE, euros } from "@/components/ui/recettes";
+import {
+  BOUTON_CLAIR,
+  BOUTON_PLEIN,
+  CARTE_PLEINE,
+  GROUPE,
+  LIGNE,
+  OUVRE,
+  PAGE,
+  TITRE_CARTE,
+  TITRE_ECRAN,
+  euros,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // Argent (refonte 03/10 — duel B, lot 2).
@@ -23,9 +32,6 @@ import { BOUTON_PLEIN, CARTE, FOCUS, CARTE_PLEINE, euros } from "@/components/ui
 //   4. À facturer (lot 4) : les chantiers terminés dont le devis accepté
 //      n'est pas encore entièrement facturé, avec « Facturer » ;
 //   5. en pied : Tous les devis · Toutes les factures · Bilan du mois.
-// Aucune pastille : rien ici n'est urgent au point de clignoter.
-// Design v3 (24/10) : le gros chiffre de l'accueil, et chaque ligne porte
-// son montant à droite.
 // Les lignes viennent de lib/argent.ts, la fonction que l'accueil appelle.
 // ============================================================
 
@@ -85,106 +91,100 @@ export default async function ArgentPage() {
     aEncaisser.enRetard > 0 ? `${aEncaisser.enRetard} ${aEncaisser.enRetard > 1 ? "factures" : "facture"} en retard` : null;
 
   return (
-    // 29/12 (« Le fil ») : ce qu'on vous doit prend tout le haut de l'écran,
-    // en vert (c'est parti chez le client). Dessous, des bulles : jaune, à
-    // vous d'agir ; vert, chez le client.
-    <div className={CLASSE_PAGE_LARGE}>
-      <h1 className="sr-only">Argent</h1>
+    <div className={PAGE}>
+      <h1 className={TITRE_ECRAN}>Argent</h1>
 
-      <section aria-label="À encaisser" className={`-mx-1 flex flex-col justify-between gap-10 sm:mx-0 lg:min-h-[24rem] ${CARTE_PLEINE}`}>
-        {aEncaisser.nombre > 0 ? (
-          <>
-            <p className="text-section font-semibold">On vous doit</p>
-            <div>
-              {retard && (
-                <p className="mb-5 inline-flex items-center rounded-full bg-white px-5 py-3 text-base font-semibold text-[#a81c14]">dont {retard}</p>
-              )}
-              <p className="whitespace-nowrap text-titre font-semibold tabular-nums">
-                {euros(Math.round(aEncaisser.total))}
+      <section aria-label="À encaisser" className={`mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between ${CARTE_PLEINE}`}>
+        <div>
+          <h2 className="text-base text-steel">On vous doit</h2>
+          {aEncaisser.nombre > 0 ? (
+            <>
+              <p className="mt-1 whitespace-nowrap text-titre font-semibold tabular-nums text-ink">{euros(Math.round(aEncaisser.total))}</p>
+              <p className="mt-1 text-sm text-steel">
+                TTC, sur {aEncaisser.nombre} {aEncaisser.nombre > 1 ? "factures émises" : "facture émise"}
               </p>
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-base">
-                  TTC, sur {aEncaisser.nombre} {aEncaisser.nombre > 1 ? "factures émises" : "facture émise"}
-                </p>
-                <Link href="/dashboard/factures?statut=emise" className={BOUTON_PLEIN}>
-                  Voir {aEncaisser.nombre > 1 ? "les factures" : "la facture"}
-                </Link>
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="text-section font-semibold">On vous doit</p>
-            <p className="text-titre font-semibold">Rien.</p>
-          </>
+              {retard && <p className="mt-0.5 text-sm font-medium text-alerte-orange">dont {retard}</p>}
+            </>
+          ) : (
+            <p className={`mt-1 ${TITRE_CARTE}`}>Rien pour le moment.</p>
+          )}
+        </div>
+        {aEncaisser.nombre > 0 && (
+          <Link href="/dashboard/factures?statut=emise" className={BOUTON_PLEIN}>
+            Voir {aEncaisser.nombre > 1 ? "les factures" : "la facture"}
+          </Link>
         )}
       </section>
 
       <div className="gap-x-8 lg:grid lg:grid-cols-2 lg:items-start">
-      {/* 2. En attente du client, au complet. */}
-      {enAttente.length > 0 && (
-        <BlocDepliable
-          titre="En attente du client"
-          lignes={enAttente.map((l) => (
-            <LigneArgent
-              key={l.id}
-              href={l.href}
-              principal={l.nom}
-              secondaire={detailEnAttente(l)}
-              montant={l.montant}
-              ton="vous"
-              fin={l.relance ? <FinRelancer href={l.relance} /> : undefined}
+        {/* 2. En attente du client, au complet. */}
+        {enAttente.length > 0 && (
+          <section aria-label="En attente du client" className={CLASSE_BLOC}>
+            <Titre titre="En attente du client" nombre={enAttente.length} />
+            <ListeDepliable
+              lignes={enAttente.map((l) => (
+                <Ligne
+                  key={l.id}
+                  href={l.href}
+                  principal={l.nom}
+                  secondaire={detailEnAttente(l)}
+                  montant={montantCourt(l.montant)}
+                  fin={l.relance ? <FinLien href={l.relance} libelle="Relancer" /> : undefined}
+                  dessous
+                />
+              ))}
             />
-          ))}
-        />
-      )}
+          </section>
+        )}
 
-      {/* 3. Devis à envoyer (et à relire avant). */}
-      {devisAEnvoyer.length > 0 && (
-        <BlocDepliable
-          titre="Devis à envoyer"
-          lienTous="/dashboard/devis?statut=a_traiter"
-          lignes={devisAEnvoyer.map((d) => (
-            <LigneArgent
-              key={d.id}
-              href={d.href}
-              principal={d.nom}
-              secondaire={d.quoi === "Devis à relire" ? "À relire" : "Prêt à envoyer"}
-              montant={d.montant}
-              ton="pret"
+        {/* 3. Devis à envoyer (et à relire avant). */}
+        {devisAEnvoyer.length > 0 && (
+          <section aria-label="Devis à envoyer" className={CLASSE_BLOC}>
+            <Titre titre="Devis à envoyer" nombre={devisAEnvoyer.length} />
+            <div className={CLASSE_LIGNES}>
+              {(aCouper(devisAEnvoyer.length) ? devisAEnvoyer.slice(0, LIGNES_MAX) : devisAEnvoyer).map((d) => (
+                <Ligne
+                  key={d.id}
+                  href={d.href}
+                  principal={d.nom}
+                  secondaire={d.quoi === "Devis à relire" ? "À relire" : "Prêt à envoyer"}
+                  montant={montantCourt(d.montant)}
+                />
+              ))}
+            </div>
+            {aCouper(devisAEnvoyer.length) && <VoirTout nombre={devisAEnvoyer.length} href="/dashboard/devis?statut=a_traiter" />}
+          </section>
+        )}
+
+        {/* 4. À facturer : le chantier est fini, le client a dit oui, et tout
+            n'est pas encore facturé. « Facturer » ouvre la fiche sur son bloc
+            Facturation ; la facture se crée là, comme avant. */}
+        {aFacturer.length > 0 && (
+          <section aria-label="À facturer" className={CLASSE_BLOC}>
+            <Titre titre="À facturer" nombre={aFacturer.length} />
+            <ListeDepliable
+              lignes={aFacturer.map((l) => (
+                <Ligne
+                  key={l.demandeId}
+                  href={l.href}
+                  principal={l.nom}
+                  secondaire={`Reste à facturer · ${l.jours} j`}
+                  montant={montantCourt(l.solde)}
+                  fin={
+                    <LienAncre href={l.href} ancre="facturation" className={BOUTON_CLAIR}>
+                      Facturer
+                    </LienAncre>
+                  }
+                  dessous
+                />
+              ))}
             />
-          ))}
-        />
-      )}
-
-      {/* 4. À facturer : le chantier est fini, le client a dit oui, et tout
-          n'est pas encore facturé. « Facturer » ouvre la fiche sur son bloc
-          Facturation ; la facture se crée là, comme avant. */}
-      {aFacturer.length > 0 && (
-        <BlocDepliable
-          titre="À facturer"
-          lignes={aFacturer.map((l) => (
-            <LigneArgent
-              key={l.demandeId}
-              href={l.href}
-              principal={l.nom}
-              secondaire={`Reste à facturer · ${l.jours} j`}
-              montant={l.solde}
-              ton="pret"
-              fin={
-                <LienAncre href={l.href} ancre="facturation" className={CLASSE_FIN_ENVOI}>
-                  Facturer
-                </LienAncre>
-              }
-            />
-          ))}
-        />
-      )}
-
+          </section>
+        )}
       </div>
 
-      {/* Les listes complètes : trois portes, pas trois mots. */}
-      <nav aria-label="Listes" className="mt-10 grid gap-2 sm:grid-cols-3">
+      {/* Les listes complètes. */}
+      <nav aria-label="Listes" className={`${CLASSE_BLOC} ${GROUPE}`}>
         {(
           [
             ["/dashboard/devis", "Tous les devis"],
@@ -192,13 +192,9 @@ export default async function ArgentPage() {
             ["/dashboard/bilan", "Bilan du mois"],
           ] as const
         ).map(([href, libelle]) => (
-          <Link
-            key={href}
-            href={href}
-            className={`flex min-h-[4.5rem] items-center justify-between gap-3 rounded-xl border border-gris-clair bg-surface px-6 text-carte font-semibold text-ink sm:min-h-[9rem] sm:items-end sm:py-6 ${FOCUS}`}
-          >
+          <Link key={href} href={href} className={`justify-between text-base font-medium text-ink ${LIGNE} ${OUVRE}`}>
             {libelle}
-            <IconeChevron className="h-7 w-7 shrink-0" />
+            <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
           </Link>
         ))}
       </nav>
@@ -206,47 +202,10 @@ export default async function ArgentPage() {
   );
 }
 
-/** 29/12 — une ligne d'argent, une bulle : qui, quoi, et le montant en gros
- *  sous le nom (le chiffre se lit d'un coup d'œil, sans coupure) ; le geste
- *  (Relancer, Facturer) reste hors du lien. */
-function LigneArgent({
-  href,
-  principal,
-  secondaire,
-  montant,
-  fin,
-  ton = "neutre",
-}: {
-  ton?: Ton;
-  href: string;
-  principal: string;
-  secondaire: string;
-  montant: number | null;
-  fin?: ReactNode;
-}) {
-  return (
-    <div className={`${CARTE} ${TON_BULLE[ton]} flex items-end gap-2`}>
-      <Link
-        href={href}
-        className="min-w-0 flex-1 rounded-xl py-4 pl-5 pr-2 active:bg-ink/10 sm:hover:bg-ink/[0.06] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink"
-      >
-        <span className="line-clamp-2 block text-carte font-semibold text-ink">{principal}</span>
-        <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-steel">{secondaire}</span>
-        {montant != null && (
-          <span className="mt-3 block whitespace-nowrap text-section font-semibold tabular-nums text-ink">
-            {euros(montant, !Number.isInteger(montant))}
-          </span>
-        )}
-      </Link>
-      {fin && <span className="flex shrink-0 items-center pb-3.5 pr-3.5">{fin}</span>}
-    </div>
-  );
-}
+/** Le montant exact quand il a des centimes, sinon rond. */
+const montantCourt = (n: number | null) => (n == null ? undefined : euros(n, !Number.isInteger(n)));
 
-// « Facture · 12 j · relancée » : court, pour tenir à côté du montant et
-// de « Relancer » (règle 2). Design v3 (24/10) : le montant est à droite
-// de la ligne, il ne se répète plus dans le détail ; le repère « 12 j »
-// (l'ancienne colonne de gauche) passe dans le détail.
+// « Facture · 12 j · relancée » : le montant est à droite de la ligne.
 function detailEnAttente(l: LigneEnAttente): string {
   return [
     l.genre === "facture" ? "Facture" : "Devis",

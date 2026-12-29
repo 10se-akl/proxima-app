@@ -8,7 +8,7 @@ import { FeuilleDeplacer, type EvenementADeplacer } from "@/components/planning/
 import { FeuilleMessageClient, type DemandeMessage } from "@/components/projet/FeuilleMessageClient";
 import { cloturerChantier, noterChantierPasTermine } from "@/components/dashboard/ConfirmerClotureProjet";
 import { annulerPause, classerProjet, mettreEnPause, reprendreProjet } from "@/lib/projetEnSommeil";
-import { Ligne } from "./BlocsCalmes";
+import { Ligne } from "./Blocs";
 import { BlocAvecTrace, FinCoche, FinMot, useTraceAccueil } from "./TraceAccueil";
 import { heure as ecrireHeure } from "@/lib/heure";
 

@@ -13,7 +13,7 @@ import { NotesVocales } from "@/components/dashboard/NotesVocales";
 import { PropositionUrgence } from "@/components/dashboard/PropositionUrgence";
 import { ChampAppareil, EtatEnvoiPhotos, PhotosProjet, idChampAppareil, useEnvoiPhotos } from "@/components/dashboard/PhotosProjet";
 import type { TimelineItem } from "@/components/dashboard/Timeline";
-import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
+import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { adresseEspaceDevis, dupliquerDevis as creerNouvelleVersion } from "@/lib/devis/actions";
 import { choisirDevisAFacturer } from "@/lib/devis/versions";
 import { obtenirChecklist } from "@/lib/checklistsMetier";

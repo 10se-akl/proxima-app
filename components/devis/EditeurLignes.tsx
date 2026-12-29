@@ -15,17 +15,19 @@ import {
   BOUTON_CLAIR_LARGE,
   BOUTON_ICONE,
   BOUTON_TEXTE,
+  BOUTON_TEXTE_DISCRET,
   CHAMP,
+  CHAMP_COMPACT,
   ETIQUETTE,
   FORME_ETIQUETTE,
   GROUPE,
+  LIGNE,
   MONTANT,
+  OUVRE,
   SECONDAIRE,
+  SELECT,
   TITRE_CARTE,
   euros,
-  CHAMP_COMPACT,
-  SELECT,
-  BOUTON_TEXTE_DISCRET,
 } from "@/components/ui/recettes";
 
 // Tarifs de l'artisan : sans eux (paramètres pas encore chargés), l'éditeur
@@ -88,17 +90,15 @@ const champ = CHAMP_COMPACT;
 // 27/09 — 48 px partout (32 px avant) : la croix de suppression est collée
 // au libellé, un pouce ne doit pas la toucher par erreur.
 const boutonIcone = `${BOUTON_ICONE} disabled:cursor-not-allowed disabled:opacity-40`;
-// Design v3 (25/10) : plus de lien souligné utilisé comme bouton. Une action
-// vraiment discrète (« Retirer le lot ») = le bouton texte, en steel.
-const boutonDiscret = BOUTON_TEXTE.replace("text-ink", "text-steel");
+const boutonDiscret = `-ml-3 ${BOUTON_TEXTE_DISCRET}`;
 // Les listes déroulantes : l'apparence maison (chevron steel), le <select>
 // natif. Dans une colonne de ~100 px, un peu moins de marge à gauche et à
 // droite du chevron.
 const selectColonne = SELECT.replace("pl-4 pr-10", "pl-3 pr-9");
 const selectLot = `${SELECT.replace("w-full ", "").replace("pl-4 pr-10", "pl-3 pr-9")} w-auto max-w-[11rem] truncate`;
-const libelleColonne = "mb-1 block text-base text-steel";
+const libelleColonne = "mb-1 block text-sm text-steel";
 // La rangée « + Ajouter une ligne », dernière ligne du groupe.
-const rangeeAjout = `flex min-h-[4.5rem] w-full items-center gap-3 px-4 text-left text-carte font-semibold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.03] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+const rangeeAjout = `w-full text-left text-base font-semibold text-lien ${LIGNE} ${OUVRE}`;
 
 export function EditeurLignes({
   lignes,
@@ -253,10 +253,6 @@ export function EditeurLignes({
   }
 
   // ---- rendu -----------------------------------------------------------
-  // Design v3 (24/10) : une ligne = une rangée d'un groupe (carte unique,
-  // filets entre les lignes), plus des cartes bordées empilées. Libellés des
-  // colonnes en 13 px gris lisible (10 px pâle avant), montant de la ligne
-  // en 17 px aligné à droite, chiffres à chasse fixe.
   function carteLigne(ligne: LigneEditee, position: number, nombreDansGroupe: number) {
     // Ligne d'ajustement minimum : calculée, pas saisie (voir
     // avecMinimumAJour). Ses montants sont en lecture seule ; l'artisan
@@ -264,10 +260,9 @@ export function EditeurLignes({
     const ajustement = Boolean(tarifs) && estLigneAjustementMinimum(ligne);
     const uniteTemps = estUniteJour(ligne.unite) ? "jour" : estUniteHeure(ligne.unite) ? "heure" : "autre";
     return (
-      <div key={ligne.cle} className="px-4 py-4">
-        {/* Design v3 (25/10) : « Proposée par l'IA » n'est plus répétée sur
-            chaque ligne — une seule phrase en tête du lot (voir enteteIA) ;
-            ici, une petite étincelle devant la description suffit. */}
+      <div key={ligne.cle} className="px-4 py-5 sm:px-5">
+        {/* Une seule phrase « avec l'IA » en tête du lot (enteteIA) ; ici, une
+            petite étincelle devant la description suffit. */}
         {ligne.unite === "jour" && (
           <div className="mb-2 flex flex-wrap gap-1.5">
             <span
@@ -280,7 +275,7 @@ export function EditeurLignes({
         )}
         <div className="flex items-start gap-1">
           {!ligne.manuelle && (
-            <span className="grid h-12 w-5 shrink-0 place-items-center text-ink" title="Ligne proposée avec l'IA, à relire">
+            <span className="grid h-12 w-5 shrink-0 place-items-center text-steel" title="Ligne proposée avec l'IA, à relire">
               <IconeEtincelle className="h-4 w-4" />
               <span className="sr-only">Ligne proposée avec l&apos;IA</span>
             </span>
@@ -290,7 +285,7 @@ export function EditeurLignes({
             onChange={(e) => modifier(ligne.cle, "description", e.target.value)}
             placeholder="Description du poste"
             aria-label="Description du poste"
-            className={`${CHAMP} min-w-0 flex-1 font-semibold`}
+            className={`${CHAMP} min-w-0 flex-1 font-medium`}
           />
           <button
             type="button"
@@ -436,7 +431,7 @@ export function EditeurLignes({
               <option value="">Hors lot</option>
             </select>
           )}
-          <p className={`ml-auto whitespace-nowrap pl-2 text-section ${MONTANT}`}>{formatEuros(ligne.total)}</p>
+          <p className={`ml-auto whitespace-nowrap pl-2 text-carte ${MONTANT}`}>{formatEuros(ligne.total)}</p>
         </div>
       </div>
     );
@@ -444,22 +439,19 @@ export function EditeurLignes({
 
   // Rendu bien visible le 13/09 : l'artisan doit voir d'emblée qu'il peut
   // ajouter ses propres lignes, pas seulement accepter celles de l'IA.
-  // Design v3 (24/10) : la dernière rangée du groupe, avec son « + ».
   const boutonAjouter = (lotId: string | null, libelle: string) => (
     <button type="button" onClick={() => ajouter(lotId)} className={rangeeAjout}>
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-paper" aria-hidden>
-        <IconePlus className="h-5 w-5" />
-      </span>
+      <IconePlus className="h-5 w-5 shrink-0" />
       {libelle}
     </button>
   );
 
-  // Design v3 (25/10) : une seule mention de l'IA en tête d'un groupe qui
+  // Une seule mention de l'IA en tête d'un groupe qui
   // contient des lignes proposées (au lieu d'une pastille par ligne).
   const enteteIA = (groupe: LigneEditee[]) =>
     groupe.some((l) => !l.manuelle) && (
       <p className="flex min-h-12 items-center gap-2 px-4 py-2 text-base text-steel [text-wrap:pretty]">
-        <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
+        <IconeEtincelle className="h-4 w-4 shrink-0 text-steel" />
         Lignes proposées avec l&apos;IA, relisez les prix
       </p>
     );
@@ -474,7 +466,7 @@ export function EditeurLignes({
           {boutonAjouter(null, "Ajouter une ligne")}
         </div>
         {lignes.length >= 2 && (
-          <button type="button" onClick={organiserEnLots} className={`${BOUTON_TEXTE} mt-1 text-left`}>
+          <button type="button" onClick={organiserEnLots} className={`${BOUTON_TEXTE} -ml-3 mt-1 text-left`}>
             Organiser en lots (cuisine, salle de bain, électricité…)
           </button>
         )}
@@ -541,7 +533,7 @@ export function EditeurLignes({
                 <span className={SECONDAIRE}>
                   {lignesDuLot.length} ligne{lignesDuLot.length > 1 ? "s" : ""} · sous-total
                 </span>
-                <span className={`whitespace-nowrap text-section ${MONTANT}`}>{formatEuros(sousTotal)}</span>
+                <span className={`${MONTANT}`}>{formatEuros(sousTotal)}</span>
               </div>
 
               {!replie && (

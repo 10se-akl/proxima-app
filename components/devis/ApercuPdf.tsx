@@ -5,6 +5,7 @@ import type * as PdfJs from "pdfjs-dist";
 import { DocumentDevis } from "@/components/devis/DocumentDevis";
 import { genererPdfDevis } from "@/components/devis/pdf/genererPdf";
 import type { ModeleDevis } from "@/lib/devis/modeleDocument";
+import { CREUX } from "@/components/ui/recettes";
 
 // ============================================================
 // Aperçu du devis (17/09) — pas une imitation : on fabrique le vrai PDF,
@@ -164,16 +165,15 @@ export function ApercuPdf({ modele, delai = 450 }: { modele: ModeleDevis; delai?
         // chargement, navigateur trop ancien) : on montre le même devis en
         // version web plutôt qu'un écran vide.
         <div>
-          <p className="mb-3 rounded-xl bg-paper px-4 py-3 text-base text-[#0e1512] [text-wrap:pretty]">
+          <p className={`mb-3 px-4 py-3 text-base text-ink [text-wrap:pretty] ${CREUX}`}>
             L&apos;aperçu PDF n&apos;a pas pu s&apos;afficher. Voici le même devis en version web.
           </p>
           <DocumentDevis modele={modele} id="devis-apercu-secours" />
         </div>
       ) : pages.length === 0 ? (
-        // Design v3 (24/10) : une page blanche calme, sans clignotement en
-        // boucle.
-        <div className="aspect-[210/297] w-full rounded-[6px] bg-white">
-          <p className="pt-[40%] text-center text-base text-[#424d51]">Préparation du PDF…</p>
+        // Une page blanche calme, sans clignotement en boucle.
+        <div className="aspect-[210/297] w-full rounded-lg border border-gris-clair bg-paper">
+          <p className="pt-[40%] text-center text-base text-steel">Préparation du PDF…</p>
         </div>
       ) : (
         <div className={`space-y-4 motion-safe:transition-opacity motion-safe:duration-200 ${etat === "mise_a_jour" ? "opacity-75" : ""}`}>
@@ -183,19 +183,19 @@ export function ApercuPdf({ modele, delai = 450 }: { modele: ModeleDevis; delai?
               key={i}
               src={url}
               alt={`Page ${i + 1} sur ${pages.length} du devis`}
-              className="block w-full rounded-[6px] bg-white"
+              className="block w-full rounded-lg border border-gris-clair bg-white"
             />
           ))}
         </div>
       )}
 
       {etat === "mise_a_jour" && pages.length > 0 && (
-        <span className="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 text-sm font-semibold text-paper">
+        <span className="absolute right-3 top-3 rounded-lg border border-gris-clair bg-surface px-3 py-1 text-sm font-medium text-ink shadow-carte">
           Mise à jour…
         </span>
       )}
       {etat === "erreur" && pages.length > 0 && (
-        <p className="mt-2 text-base text-signal-fonce [text-wrap:pretty]">
+        <p className="mt-2 text-base text-alerte-orange [text-wrap:pretty]">
           La dernière modification n&apos;a pas pu être affichée. Elle sera reprise à la prochaine.
         </p>
       )}

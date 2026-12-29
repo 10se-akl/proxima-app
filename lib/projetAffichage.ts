@@ -1,5 +1,4 @@
 import type { Projet, StatutProjet } from "@/types";
-import type { CouleurPastille } from "@/components/ui/Pastille";
 import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { heure as ecrireHeure } from "@/lib/heure";
 
@@ -9,18 +8,16 @@ import { heure as ecrireHeure } from "@/lib/heure";
 // la même façon.
 // ============================================================
 
-/** L'étape en mots de chantier, et sa couleur. Orange : ça attend
- *  l'artisan ; bleu : ça attend le client ; vert : c'est signé, le
- *  chantier tourne ou il est fini (22/10, panels : « Accepté » était violet
- *  ici et vert dans les devis — « le vert c'est oui »). */
-export const ETAPE_PROJET: Record<StatutProjet, { libelle: string; couleur: CouleurPastille }> = {
-  nouveau: { libelle: "À cadrer", couleur: "orange" },
-  analyse: { libelle: "Devis à préparer", couleur: "orange" },
-  devis_genere: { libelle: "Devis à relire", couleur: "orange" },
-  devis_envoye: { libelle: "Devis envoyé", couleur: "bleu" },
-  accepte: { libelle: "Accepté", couleur: "vert" },
-  en_cours: { libelle: "En cours", couleur: "vert" },
-  termine: { libelle: "Terminé", couleur: "vert" },
+/** L'étape en mots de chantier. Sa couleur se décide dans la ligne
+ *  (components/accueil/LigneProjet.tsx). */
+export const ETAPE_PROJET: Record<StatutProjet, { libelle: string }> = {
+  nouveau: { libelle: "À cadrer" },
+  analyse: { libelle: "Devis à préparer" },
+  devis_genere: { libelle: "Devis à relire" },
+  devis_envoye: { libelle: "Devis envoyé" },
+  accepte: { libelle: "Accepté" },
+  en_cours: { libelle: "En cours" },
+  termine: { libelle: "Terminé" },
 };
 
 // La colonne demandes.statut n'a pas de contrainte SQL (schema.sql) : les
@@ -32,10 +29,10 @@ export const ETAPE_PROJET: Record<StatutProjet, { libelle: string; couleur: Coul
 const ANCIENS_STATUTS: Record<string, StatutProjet> = { nouvelle: "nouveau", analysee: "analyse" };
 
 /** L'étape d'un statut, quel qu'il soit : jamais undefined. */
-export function etapeDe(statut: string | null | undefined): { libelle: string; couleur: CouleurPastille } {
+export function etapeDe(statut: string | null | undefined): { libelle: string } {
   if (statut && Object.prototype.hasOwnProperty.call(ETAPE_PROJET, statut)) return ETAPE_PROJET[statut as StatutProjet];
   if (statut && Object.prototype.hasOwnProperty.call(ANCIENS_STATUTS, statut)) return ETAPE_PROJET[ANCIENS_STATUTS[statut]];
-  return { libelle: "En préparation", couleur: "bleu" };
+  return { libelle: "En préparation" };
 }
 
 /** « Lyon · 69003 » depuis une adresse postale, sinon son dernier morceau. */

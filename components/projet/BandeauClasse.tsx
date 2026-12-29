@@ -33,9 +33,9 @@ export function BandeauClasse({ projetId, depuis, surRepris }: { projetId: strin
   }
 
   return (
-    // Design v3 (24/10) : une carte, et « Reprendre » en creux — le bouton
+    // « Reprendre » n'est pas plein : le bouton
     // plein de l'écran reste celui de « Maintenant ».
-    <section aria-label="Projet rangé" className={`mt-2 flex flex-wrap items-center gap-x-4 gap-y-3 ${CARTE_PLEINE}`}>
+    <section aria-label="Projet rangé" className={`mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 ${CARTE_PLEINE}`}>
       <p className="min-w-0 flex-1 text-base text-ink">
         <span className="font-semibold">Projet rangé</span>
         <span className="text-steel"> le {JOUR.format(new Date(depuis))} : il n&apos;apparaît plus sur l&apos;accueil.</span>

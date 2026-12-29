@@ -12,7 +12,7 @@ import { euros } from "@/components/ui/recettes";
 //
 // Deux séries seulement, toujours les mêmes couleurs : signé (à l'encre)
 // et encaissé (en vert, la couleur de l'argent qui rentre — design v3,
-// 24/10 : plus de terracotta). Au-delà, un graphique ne se lit plus en deux
+// 24/10). Au-delà, un graphique ne se lit plus en deux
 // secondes — c'est tout le temps qu'un artisan lui donnera. Pas de
 // dégradé ; les graduations et les repères restent discrets (steel, filet).
 //
@@ -40,7 +40,7 @@ function Barre({ valeur, max, couleur }: { valeur: number; max: number; couleur:
   return (
     <div
       aria-hidden
-      className={`w-full max-w-[2.75rem] rounded-t-2xl ${couleur}`}
+      className={`w-full max-w-[1.75rem] rounded-t-[4px] ${couleur}`}
       style={{ height: `${hauteur}%` }}
     />
   );
@@ -56,7 +56,7 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
         {/* Graduations, en vrais textes */}
         <div
           aria-hidden
-          className="flex h-52 shrink-0 flex-col justify-between whitespace-nowrap text-right text-sm tabular-nums text-steel sm:h-72"
+          className="flex h-44 shrink-0 flex-col justify-between whitespace-nowrap text-right text-sm tabular-nums text-steel sm:h-56"
         >
           <span>{euros(max)}</span>
           <span>{euros(max / 2)}</span>
@@ -65,27 +65,24 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
 
         <div className="relative min-w-0 flex-1">
           {/* Lignes de repère : haut, milieu, base */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-52 sm:h-72">
-            <div className="absolute inset-x-0 top-[6px] border-t-2 border-gris-clair" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-44 sm:h-56">
+            <div className="absolute inset-x-0 top-0 border-t border-gris-clair" />
             <div className="absolute inset-x-0 top-1/2 border-t border-gris-clair" />
-            <div className="absolute inset-x-0 bottom-0 border-t-[3px] border-gris-clair" />
+            <div className="absolute inset-x-0 bottom-0 border-t border-contour" />
           </div>
 
-          <div className="relative flex h-52 items-end sm:h-72">
+          <div className="relative flex h-44 items-end sm:h-56">
             {points.map((p) => {
               const actif = memeMois(p.mois, moisActif);
               return (
                 <div
                   key={`${p.mois.annee}-${p.mois.mois}`}
-                  // 25/10 — toutes les barres dans les couleurs de la légende
-                  // (les mois passés étaient grisés par opacité : l'encre
-                  // devenait grise et ne répondait plus à la légende). Le
-                  // mois regardé se repère à un fond en creux et à son nom
-                  // en gras.
-                  className={`flex h-full flex-1 items-end justify-center gap-[3px] rounded-t-2xl px-1 ${actif ? "bg-paper" : ""}`}
+                  // Le mois regardé se repère à un fond en creux et à son nom
+                  // en gras ; les barres gardent les couleurs de la légende.
+                  className={`flex h-full flex-1 items-end justify-center gap-[3px] rounded-t-lg px-1 ${actif ? "bg-paper" : ""}`}
                 >
                   <Barre valeur={p.signe} max={max} couleur="bg-ink" />
-                  <Barre valeur={p.encaisse} max={max} couleur="bg-paper" />
+                  <Barre valeur={p.encaisse} max={max} couleur="bg-succes" />
                 </div>
               );
             })}
@@ -113,10 +110,10 @@ export function GraphiqueActivite({ points, moisActif }: { points: Point[]; mois
 
       <figcaption className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-steel">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-4 w-4 rounded-[5px] bg-ink" /> Signé (devis acceptés)
+          <span aria-hidden className="h-3 w-3 rounded-[3px] bg-ink" /> Signé (devis acceptés)
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-4 w-4 rounded-[5px] bg-paper" /> Encaissé (factures payées)
+          <span aria-hidden className="h-3 w-3 rounded-[3px] bg-succes" /> Encaissé (factures payées)
         </span>
       </figcaption>
 

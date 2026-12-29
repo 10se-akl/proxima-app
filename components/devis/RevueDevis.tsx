@@ -10,7 +10,21 @@ import { FeuilleLigne } from "@/components/devis/FeuilleLigne";
 import type { TarifsEditeur } from "@/components/devis/EditeurLignes";
 import { lignesAvecValeur, lignesSansLigne } from "@/components/devis/lignesEdition";
 import { detailLigne } from "@/components/devis/formatLigne";
-import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, COMPTEUR, CREUX, FOCUS, MONTANT, CARTE_PLEINE, TITRE_SECTION, euros } from "@/components/ui/recettes";
+import {
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  BOUTON_TEXTE_DISCRET,
+  CARTE_PLEINE,
+  COMPTEUR,
+  CREUX,
+  FOCUS,
+  GROUPE,
+  LIGNE,
+  MONTANT,
+  OUVRE,
+  TITRE_SECTION,
+  euros,
+} from "@/components/ui/recettes";
 import type { EditionDevis } from "@/components/devis/useEditionDevis";
 import type { ModeleDevis } from "@/lib/devis/modeleDocument";
 import { lignesADoute, type EvaluationDevis, type PointQualite } from "@/lib/devis/qualite";
@@ -39,10 +53,10 @@ const LIGNES_AU_PREMIER_ECRAN = 5;
 // insécables) ; l'orange d'alerte est un jeton qui change avec le thème.
 const formatEuros = (n: number) => euros(n, true);
 
-const ALERTE = "font-semibold text-signal-fonce";
+const ALERTE = "font-medium text-alerte-orange";
 // Design v3 (25/10) : « Prix Compyo » n'est pas une erreur (un prix de
 // référence à ajuster) : en steel, pas dans la couleur d'alerte.
-const classeSignal = (id: string) => (id === "prix_compyo" ? "font-semibold text-steel" : ALERTE);
+const classeSignal = (id: string) => (id === "prix_compyo" ? "font-medium text-steel" : ALERTE);
 
 // Ce qui manque, dit en deux mots — seuls les points « attention » de la
 // conformité (une mention obligatoire, la TVA contradictoire…) arrivent ici.
@@ -77,18 +91,15 @@ function Rangee({
   onClick?: () => void;
   href?: string;
 }) {
-  // La recette de la ligne (langage-interface, règle 7) : 64 px, toute la
-  // ligne est la cible. Design v3 (24/10) : une rangée d'un groupe (le
-  // conteneur porte la carte), la description sur deux lignes au plus au
-  // lieu d'être coupée, le montant en 17 px aligné à droite.
-  const classe = `flex min-h-[5rem] w-full min-w-0 items-center gap-3 px-5 py-3.5 text-left active:bg-ink/10 sm:hover:bg-ink/10 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+  // Toute la ligne est la cible ; la description sur deux lignes au plus.
+  const classe = `w-full min-w-0 text-left ${LIGNE} ${OUVRE}`;
   const contenu = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 text-carte font-semibold text-ink">{principal}</span>
-        {detail && <span className="mt-1 block text-sm leading-snug text-steel">{detail}</span>}
+        <span className="line-clamp-2 text-base font-medium text-ink">{principal}</span>
+        {detail && <span className="mt-0.5 block text-sm text-steel">{detail}</span>}
       </span>
-      {montant && <span className={`shrink-0 whitespace-nowrap text-carte ${MONTANT}`}>{montant}</span>}
+      {montant && <span className={`shrink-0 ${MONTANT}`}>{montant}</span>}
       {fin}
     </>
   );
@@ -173,13 +184,13 @@ export function RevueDevis({
       <div className="mb-2 flex items-center justify-between gap-2">
         <Link
           href={lienProjet}
-          className={`inline-flex min-h-12 min-w-0 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 text-base font-semibold text-ink active:bg-ink/15 ${FOCUS}`}
+          className={`-ml-3 min-w-0 ${BOUTON_TEXTE_DISCRET}`}
         >
           <IconeRetour className="h-5 w-5 shrink-0" />
           {/* Un nom de client ne se coupe pas : deux lignes au plus. */}
           <span className="line-clamp-2 break-words">{nomClient}</span>
         </Link>
-        <button type="button" onClick={() => setPdfOuvert(true)} className={`shrink-0 ${BOUTON_TEXTE}`}>
+        <button type="button" onClick={() => setPdfOuvert(true)} className={`-mr-3 shrink-0 ${BOUTON_TEXTE}`}>
           Voir le PDF
         </button>
       </div>
@@ -188,7 +199,7 @@ export function RevueDevis({
           relues à l'ouverture se disent, avec la sortie (même comportement
           que l'éditeur complet). */}
       {retrouve && (
-        <div className={`${CREUX} mb-2 px-5 py-2`} role="status">
+        <div className={`${CREUX} mb-4 px-4 py-2`} role="status">
           <p className="pt-2 text-base text-ink">Vos modifications ont été retrouvées.</p>
           <button type="button" onClick={revenirAuDevisEnregistre} className={`-ml-3 ${BOUTON_TEXTE}`}>
             Revenir au devis enregistré
@@ -196,29 +207,28 @@ export function RevueDevis({
         </div>
       )}
 
-      {/* 29/12 (« Le fil ») : jaune, Compyo l'a préparé ; le total en affiche.
-          Un appui montre comment on arrive du prix au total. */}
-      <section className={`${CARTE_PLEINE}`}>
-        <p className="text-carte font-semibold">Devis n°&nbsp;{numero}</p>
-        <p className="mt-4 whitespace-nowrap text-titre font-semibold tabular-nums">
+      {/* Un appui montre comment on arrive du prix au total. */}
+      <section className={CARTE_PLEINE}>
+        <p className="text-base text-steel">Devis n°&nbsp;{numero}</p>
+        <p className="mt-1 whitespace-nowrap text-titre font-semibold tabular-nums">
           {formatEuros(totaux.total_ttc)}
         </p>
         <button
           type="button"
           onClick={() => setRecapOuvert(true)}
-          className={`-mb-2 mt-4 flex min-h-12 w-full items-center gap-2 rounded-xl text-left text-base leading-snug ${FOCUS}`}
+          className={`-mb-2 mt-2 flex min-h-12 w-full items-center gap-2 rounded-lg text-left text-sm text-steel ${FOCUS}`}
         >
           <span className="min-w-0 flex-1">
             TTC. Vos prix {formatEuros(totaux.sous_total_ht)} + {totaux.deplacement > 0 ? "déplacement, " : ""}marge, TVA
           </span>
-          <IconeChevron className="h-6 w-6 shrink-0" />
+          <IconeChevron className="h-5 w-5 shrink-0" />
         </button>
       </section>
 
       {/* Chiffré sans les tarifs de l'artisan : ses prix sont ceux par
           défaut de Compyo, il doit le savoir avant de valider. */}
       {parametresNonConfigures && (
-        <div className="mt-2 overflow-hidden rounded-xl border border-gris-clair bg-surface">
+        <div className={`mt-4 ${GROUPE}`}>
           <Rangee
             principal={<span className={ALERTE}>Paramètres non configurés</span>}
             detail="Prix chiffrés avec des valeurs par défaut"
@@ -229,7 +239,7 @@ export function RevueDevis({
       )}
 
       {premier && (
-        <div className="mt-2 overflow-hidden rounded-xl border border-gris-clair bg-surface">
+        <div className={`mt-4 ${GROUPE}`}>
           <Rangee
             principal={<span className={ALERTE}>{TITRE_MANQUE[premier.id] ?? premier.libelle}</span>}
             detail={detailManque(premier)}
@@ -245,14 +255,14 @@ export function RevueDevis({
         </div>
       )}
 
-      <h2 className={`${TITRE_SECTION} mt-9 flex items-baseline gap-2 px-3`}>
+      <h2 className={`${TITRE_SECTION} mt-10 flex items-baseline gap-2`}>
         Les lignes <span className={COMPTEUR}>{nombreLignes}</span>
       </h2>
 
       {nombreLignes === 0 ? (
-        <p className="mt-2.5 text-base text-steel">Aucune ligne.</p>
+        <p className="mt-3 text-base text-steel">Aucune ligne.</p>
       ) : (
-        <div className="mt-4 flex flex-col gap-2 [&>*]:rounded-[26px] [&>*]:rounded-bl-[8px] [&>*]:bg-surface">
+        <div className={`mt-4 ${GROUPE}`}>
           {visibles.map(({ ligne, signal }) => (
             <Rangee
               key={ligne.cle}
@@ -271,24 +281,24 @@ export function RevueDevis({
       )}
 
       {cachees > 0 && (
-        <button type="button" onClick={() => setToutVoir(true)} className={`mt-1 ${BOUTON_TEXTE}`}>
+        <button type="button" onClick={() => setToutVoir(true)} className={`-ml-3 mt-1 ${BOUTON_TEXTE}`}>
           Voir {cachees === 1 ? "l'autre" : `les ${cachees} autres`}
         </button>
       )}
       {toutVoir && rangees.length > LIGNES_AU_PREMIER_ECRAN && (
-        <button type="button" onClick={() => setToutVoir(false)} className={`mt-1 ${BOUTON_TEXTE}`}>
+        <button type="button" onClick={() => setToutVoir(false)} className={`-ml-3 mt-1 ${BOUTON_TEXTE}`}>
           Voir moins
         </button>
       )}
 
       <div className="mt-2">
-        <button type="button" onClick={onToutModifier} className={BOUTON_TEXTE}>
+        <button type="button" onClick={onToutModifier} className={`-ml-3 ${BOUTON_TEXTE}`}>
           Modifier tout le devis
         </button>
         {/* L'anti-oubli (postes probablement oubliés) vit dans l'éditeur
             complet : on le dit, pour qu'on ne le rate pas. */}
         {suggestionsRestantes.length > 0 && (
-          <p className="px-3 text-base text-steel">
+          <p className="text-base text-steel">
             {suggestionsRestantes.length === 1
               ? "1 poste peut-être oublié"
               : `${suggestionsRestantes.length} postes peut-être oubliés`}
@@ -297,19 +307,13 @@ export function RevueDevis({
       </div>
 
       {/* Le bas de l'écran, au-dessus de la barre de navigation : seules les
-          lignes défilent, le bouton reste sous le pouce. Le fond couvre le
-          rebord de la barre, et laisse la place du « + » qui dépasse
-          (même mesure que l'ancien bouton « Valider ce devis »). */}
-      <div className="fixed inset-x-2 z-30 rounded-xl bg-paper p-1 [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom))]">
+          lignes défilent, le bouton reste sous le pouce. */}
+      <div className="fixed inset-x-0 z-30 border-t border-gris-clair bg-surface px-4 py-3 [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom))]">
         {erreur && (
-          <p className="px-4 pb-2 pt-1 text-base font-semibold text-signal-fonce" role="alert">
+          <p className="pb-2 text-base font-medium text-alerte-orange" role="alert">
             {erreur}
           </p>
         )}
-        {/* Le seul bouton plein de l'écran : 56 px, pleine largeur.
-            Design v3 (25/10) : la recette du grand bouton (rayon 20) au lieu
-            d'une pilule étirée ; même roue et même désactivation pendant
-            l'enregistrement qu'avec <Button loading>. */}
         <button type="button" onClick={onValider} disabled={enregistrement} className={BOUTON_PLEIN_LARGE}>
           {enregistrement && (
             <span
@@ -352,8 +356,8 @@ export function RevueDevis({
             </div>
           ))}
           <div className="mt-1 flex min-h-14 items-center justify-between gap-3 border-t border-gris-clair pt-1">
-            <dt className="text-carte font-semibold text-ink">Total TTC</dt>
-            <dd className={`whitespace-nowrap text-section ${MONTANT}`}>{formatEuros(totaux.total_ttc)}</dd>
+            <dt className="text-base font-semibold text-ink">Total TTC</dt>
+            <dd className={`text-carte ${MONTANT}`}>{formatEuros(totaux.total_ttc)}</dd>
           </div>
         </dl>
         <p className="mt-2 text-base text-steel [text-wrap:pretty]">Sur le PDF, la marge est dans chaque prix.</p>

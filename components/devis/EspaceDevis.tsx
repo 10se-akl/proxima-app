@@ -8,7 +8,19 @@ import { Button } from "@/components/ui/Button";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { IconeRetour } from "@/components/projet/icones";
-import { BOUTON_TEXTE, FOCUS, CARTE_PLEINE, SECONDAIRE, euros } from "@/components/ui/recettes";
+import {
+  BOUTON_TEXTE,
+  BOUTON_TEXTE_DISCRET,
+  CARTE_PLEINE,
+  ERREUR,
+  ETIQUETTE,
+  FOCUS,
+  FORME_ETIQUETTE,
+  PAGE,
+  SECONDAIRE,
+  TITRE_CARTE,
+  euros,
+} from "@/components/ui/recettes";
 import { ValiderDevis } from "@/components/dashboard/ValiderDevis";
 import { ApercuPdf } from "@/components/devis/ApercuPdf";
 import { SuiviDevis, type ProjetDuDevis } from "@/components/devis/SuiviDevis";
@@ -285,14 +297,6 @@ export function VueEspaceDevis({
   // l'éditeur complet (sur téléphone, il n'apparaît qu'avec lui : la revue
   // n'a plus d'anneau) ; à l'étape « à envoyer », il garde sa place d'avant.
   const masqueTelephone = estBrouillon ? "max-sm:hidden" : "";
-  const panneauEtat =
-    estBrouillon || devis.statut === "a_valider"
-      ? CARTE_PLEINE
-      : devis.statut === "refuse"
-        ? CARTE_PLEINE
-        : ["accepte", "en_cours", "termine"].includes(projet.statut)
-          ? CARTE_PLEINE
-          : CARTE_PLEINE;
   const scoreDevis =
     estBrouillon || devis.statut === "a_valider" ? (
       <ScoreDevis
@@ -302,30 +306,26 @@ export function VueEspaceDevis({
     ) : null;
 
   return (
-    // 29/12 (« Le fil ») — le devis est un panneau à la couleur de son état
-    // (jaune : à relire ; vert : parti ; noir : signé), le total en affiche ;
-    // à droite, le document posé sur le gris du client.
-    <div className="min-w-0 px-2 pb-10 pt-1 sm:p-2 sm:pb-14">
+    // À gauche, le devis et ce qu'il reste à faire ; à droite, le document.
+    <div className={PAGE}>
       {/* Refonte (03/10, duel F lot 3) — sur téléphone, le brouillon a sa
           propre revue (components/devis/RevueDevis.tsx), avec son retour au
           projet, son numéro et son total : on ne les montre pas deux fois. */}
       <Link
         href={`/dashboard/demandes/${projet.id}`}
-        className={`mb-2 inline-flex min-h-12 items-center gap-1.5 rounded-full bg-surface pl-3 pr-5 text-base font-semibold text-ink motion-safe:transition-colors active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper ${FOCUS} ${masqueTelephone}`}
+        className={`-ml-3 mb-2 max-w-full ${BOUTON_TEXTE_DISCRET} ${masqueTelephone}`}
       >
         <IconeRetour className="h-5 w-5 shrink-0" />
-        {projet.nom_client}
+        <span className="truncate">{projet.nom_client}</span>
       </Link>
       {erreurPdf && (
-        <p role="alert" className={`mb-2 px-3 text-base font-semibold text-signal-fonce ${masqueTelephone}`}>
+        <p role="alert" className={`mb-3 ${ERREUR} ${masqueTelephone}`}>
           {erreurPdf}
         </p>
       )}
-      {/* Design v3 (24/10) : la question est une carte ; « Oui » reste en
-          creux (le bouton plein de l'écran est celui de l'envoi, plus bas). */}
       {questionEnvoi && devis.statut === "a_valider" && (
-        <div className={`mb-2 ${CARTE_PLEINE}`}>
-          <p className="text-section font-semibold text-ink">Ce devis est parti chez le client ?</p>
+        <div className={`mb-4 ${CARTE_PLEINE}`}>
+          <p className={TITRE_CARTE}>Ce devis est parti chez le client ?</p>
           <p className={`${SECONDAIRE} mt-0.5`}>Il sera noté envoyé et figé tel quel.</p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="secondary" onClick={noterEnvoye} loading={envoiEnCours} disabled={envoiEnCours}>
@@ -340,14 +340,12 @@ export function VueEspaceDevis({
               Pas encore
             </button>
           </div>
-          {erreurEnvoi && <p role="alert" className="mt-2 text-base font-semibold text-signal-fonce">{erreurEnvoi}</p>}
+          {erreurEnvoi && <p role="alert" className={ERREUR}>{erreurEnvoi}</p>}
         </div>
       )}
 
       {estBrouillon && (
-        // Design v3 (24/10) : une bascule en creux, l'onglet actif en surface.
-        // 25/10 : en pilule, comme tout bouton compact.
-        <div className="mb-2 grid grid-cols-2 gap-1 rounded-full bg-paper-warm p-1.5 max-sm:hidden xl:hidden" role="tablist">
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-paper-warm p-1 max-sm:hidden xl:hidden" role="tablist">
           {(
             [
               ["edition", "Modifier"],
@@ -360,8 +358,8 @@ export function VueEspaceDevis({
               role="tab"
               aria-selected={vue === cle}
               onClick={() => setVue(cle)}
-              className={`min-h-12 rounded-full px-3 text-base font-semibold motion-safe:transition-colors ${FOCUS} ${
-                vue === cle ? "bg-ink text-paper" : "text-ink"
+              className={`min-h-12 rounded-[10px] px-3 text-base font-medium motion-safe:transition-colors ${FOCUS} ${
+                vue === cle ? "bg-surface text-lien shadow-carte" : "text-steel"
               }`}
             >
               {libelle}
@@ -371,34 +369,28 @@ export function VueEspaceDevis({
       )}
 
       <div
-        className="grid items-start gap-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+        className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
       >
         {/* Sur téléphone, le brouillon n'a plus d'onglets : la revue (ou
             l'éditeur complet) est toujours là, le PDF s'ouvre depuis la
             revue (« Voir le PDF »). Même si l'onglet « Aperçu » avait été
             choisi avant de tourner le téléphone. */}
         <section
-          className={`min-w-0 space-y-2 ${estBrouillon && vue === "apercu" ? "hidden max-sm:block xl:block" : ""}`}
+          className={`min-w-0 space-y-4 ${estBrouillon && vue === "apercu" ? "hidden max-sm:block xl:block" : ""}`}
         >
-          <header className={`flex flex-col justify-between gap-8 xl:min-h-[21rem] ${panneauEtat} ${masqueTelephone}`}>
+          <header className={`flex flex-col gap-5 ${CARTE_PLEINE} ${masqueTelephone}`}>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-ink px-4 py-2.5 text-base font-semibold text-paper">{statut.texte}</span>
-                <h1 className="text-carte font-semibold text-ink">Devis n°&nbsp;{devis.numero}</h1>
-              </div>
-              <p className="mt-6 whitespace-nowrap text-titre font-semibold tabular-nums text-ink">
-                {euros(totalAffiche, true)}
-              </p>
-              <p className="mt-4 text-carte font-semibold text-ink">
-                {projet.nom_client} <span className="font-medium text-steel">· TTC</span>
-              </p>
+              <span className={`${FORME_ETIQUETTE} ${ETIQUETTE[statut.ton]}`}>{statut.texte}</span>
+              <h1 className={`mt-1 ${TITRE_CARTE}`}>Devis n°&nbsp;{devis.numero}</h1>
+              <p className="mt-3 whitespace-nowrap text-titre font-semibold tabular-nums text-ink">{euros(totalAffiche, true)}</p>
+              <p className="mt-1 text-base text-steel">TTC · {projet.nom_client}</p>
               {versions.length > 0 && (
-                <p className="mt-2 text-base text-steel">
+                <p className="mt-1 text-base text-steel">
                   Autres versions&nbsp;:{" "}
                   {versions.map((v, i) => (
                     <span key={v.id}>
                       {i > 0 && ", "}
-                      <Link href={adresseEspaceDevis(v.id)} className={`font-semibold text-ink underline decoration-2 underline-offset-4 ${FOCUS}`}>
+                      <Link href={adresseEspaceDevis(v.id)} className={`font-medium text-lien underline underline-offset-4 ${FOCUS}`}>
                         n°&nbsp;{v.numero}
                       </Link>
                     </span>
@@ -469,13 +461,13 @@ export function VueEspaceDevis({
         </section>
 
         <aside
-          className={`min-w-0 rounded-xl border border-gris-clair bg-surface p-4 sm:rounded-xl sm:p-6 xl:sticky xl:top-2 ${estBrouillon ? "max-sm:hidden" : ""} ${estBrouillon && vue === "edition" ? "hidden xl:block" : ""}`}
+          className={`min-w-0 xl:sticky xl:top-6 ${CARTE_PLEINE} ${estBrouillon ? "max-sm:hidden" : ""} ${estBrouillon && vue === "edition" ? "hidden xl:block" : ""}`}
           aria-label="Aperçu du PDF"
         >
-          <p className="mb-4 px-1 text-carte font-semibold text-ink">
+          <p className="mb-4 text-base font-semibold text-ink">
             {estBrouillon
-              ? "Aperçu exact du PDF, mis à jour à chaque modification."
-              : "Le PDF tel que votre client le reçoit."}
+              ? "Aperçu du PDF, à jour à chaque modification"
+              : "Le PDF que votre client reçoit"}
           </p>
           <div className="xl:max-h-[calc(100vh-8rem)] xl:overflow-y-auto">
             <ApercuPdf modele={modele} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
+import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { IconeChevron } from "@/components/projet/icones";
 import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, ERREUR, ETIQUETTE, FORME_ETIQUETTE, SECONDAIRE, TITRE_ECRAN } from "@/components/ui/recettes";
 

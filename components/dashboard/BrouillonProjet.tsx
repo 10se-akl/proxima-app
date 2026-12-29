@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { LABEL_TYPE_CHANTIER } from "@/components/dashboard/DemandeCard";
+import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { IconeCrayon } from "@/components/projet/icones";
 import {
   BOUTON_PLEIN_LARGE,

@@ -20,7 +20,16 @@ import { devisAccepte } from "@/lib/devis/statut";
 import { numeroWhatsApp, ouvrirMessage, type Canal } from "@/lib/messagesClient";
 import { Feuille } from "@/components/projet/Feuille";
 import { IconeCoche } from "@/components/projet/icones";
-import { BOUTON_ALERTE, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, CARTE_PLEINE, SECONDAIRE } from "@/components/ui/recettes";
+import {
+  BOUTON_ALERTE,
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  CARTE_PLEINE,
+  CREUX,
+  ERREUR,
+  SECONDAIRE,
+  TITRE_CARTE,
+} from "@/components/ui/recettes";
 import type { Devis, ParametresEntreprise } from "@/types";
 
 // ============================================================
@@ -33,14 +42,10 @@ import type { Devis, ParametresEntreprise } from "@/types";
 // moyen qu'il veut.
 // ============================================================
 
-// Design v3 (24/10) : chaque étape est une carte (surface + ombre douce),
-// un seul bouton plein, le reste en creux ; les boutons s'empilent en
-// pleine largeur sur téléphone, côte à côte sur ordinateur.
-const GRAND_TITRE = "text-section font-semibold text-ink [text-wrap:balance]";
-const RANGEE_BOUTONS = "mt-6 flex flex-col gap-2 [&>button]:min-h-16 [&>button]:rounded-xl [&>button]:text-carte";
+// Chaque étape est une carte : un seul bouton plein, les autres clairs,
+// empilés au téléphone, à la suite sur ordinateur.
+const RANGEE_BOUTONS = "mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap";
 // Une action tertiaire après une question (« Le noter comme envoyé »).
-// Design v3 (25/10) : plus de lien souligné utilisé comme bouton — le bouton
-// texte (encre, sans soulignement).
 const LIEN_ACTION = `${BOUTON_TEXTE} disabled:cursor-not-allowed disabled:opacity-60`;
 // La roue d'un bouton en cours (même dessin que <Button loading>).
 const ROUE = "h-3.5 w-3.5 shrink-0 motion-safe:animate-spin rounded-full border border-current border-t-transparent";
@@ -189,7 +194,7 @@ export function SuiviDevis({
   }
 
   const erreurAffichee = erreur && (
-    <p role="alert" className="mt-3 text-base font-semibold text-signal-fonce">
+    <p role="alert" className={ERREUR}>
       {erreur}
     </p>
   );
@@ -199,7 +204,7 @@ export function SuiviDevis({
     const sansContact = !projet.telephone_client?.trim() && !projet.email_client?.trim();
     return (
       <section className={CARTE_PLEINE}>
-        <h2 className={GRAND_TITRE}>Prêt à partir</h2>
+        <h2 className={TITRE_CARTE}>Prêt à partir</h2>
         <p className={`${SECONDAIRE} mt-1`}>Une fois parti, le devis ne se modifie plus.</p>
         {sansContact && (
           <p className={`${SECONDAIRE} mt-3`}>Pas de numéro pour ce client : partagez le lien vous-même.</p>
@@ -252,8 +257,7 @@ export function SuiviDevis({
           surFermer={() => setQuestionEnvoi(null)}
         >
           <p className="text-base text-steel [text-wrap:pretty]">Le devis partira sans, et ne se modifiera plus.</p>
-          {/* Design v3 (24/10) : le bouton plein (le geste prudent) en bas,
-              sous le pouce, comme dans les autres feuilles. */}
+          {/* Le bouton plein (le geste prudent) en bas, sous le pouce. */}
           <div className="mt-5 flex flex-col gap-2">
             <button
               type="button"
@@ -282,22 +286,18 @@ export function SuiviDevis({
   if (accepte) {
     return (
       <section className={CARTE_PLEINE}>
-        <div className="flex items-start gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-ink" aria-hidden>
-            <IconeCoche className="h-8 w-8" />
-          </span>
-          <div className="min-w-0">
-            <h2 className={GRAND_TITRE}>Devis accepté</h2>
-            <p className={`${SECONDAIRE} mt-3`}>
-              {devis.signe_le
-                ? `Signé en ligne${devis.signature_nom ? ` par ${devis.signature_nom}` : ""} le ${dateLongue(devis.signe_le)}.`
-                : projet.accepte_le
-                  ? `Accepté le ${dateLongue(projet.accepte_le)}.`
-                  : "Le client a donné son accord."}
-            </p>
-          </div>
-        </div>
-        <p className={`${SECONDAIRE} mt-4`}>
+        <h2 className={`flex items-center gap-2 ${TITRE_CARTE}`}>
+          <IconeCoche className="h-6 w-6 shrink-0 text-succes" />
+          Devis accepté
+        </h2>
+        <p className={`${SECONDAIRE} mt-1`}>
+          {devis.signe_le
+            ? `Signé en ligne${devis.signature_nom ? ` par ${devis.signature_nom}` : ""} le ${dateLongue(devis.signe_le)}.`
+            : projet.accepte_le
+              ? `Accepté le ${dateLongue(projet.accepte_le)}.`
+              : "Le client a donné son accord."}
+        </p>
+        <p className={`${SECONDAIRE} mt-1`}>
           La suite se passe sur le projet : acompte, factures et suivi du chantier.
         </p>
         <div className={RANGEE_BOUTONS}>
@@ -315,7 +315,7 @@ export function SuiviDevis({
   if (devis.statut === "refuse") {
     return (
       <section className={CARTE_PLEINE}>
-        <h2 className={GRAND_TITRE}>Devis refusé</h2>
+        <h2 className={TITRE_CARTE}>Devis refusé</h2>
         <p className={`${SECONDAIRE} mt-1`}>
           Si le client a seulement tiqué sur un poste ou sur le prix, repartez de celui-ci.
         </p>
@@ -334,9 +334,9 @@ export function SuiviDevis({
 
   // ---- Envoyé, en attente -------------------------------------------------
   return (
-    <div className="space-y-2">
-      <section className="rounded-xl bg-surface p-5 sm:rounded-xl sm:p-7">
-        <h2 className={GRAND_TITRE}>En attente de la réponse du client</h2>
+    <div className="space-y-4">
+      <section className={CARTE_PLEINE}>
+        <h2 className={TITRE_CARTE}>En attente de la réponse du client</h2>
         <p className={`${SECONDAIRE} mt-1`}>
           {devis.envoye_le ? `Noté envoyé le ${dateLongue(devis.envoye_le)}` : "Noté envoyé"}
           {fin && (
@@ -371,23 +371,20 @@ export function SuiviDevis({
           </p>
         )}
 
-        {/* Design v3 (24/10) : un sous-titre en clair (plus de capitales
-            espacées), le message dans un encart en creux, lisible en 15 px. */}
-        <div className="mt-7">
-          <h3 className="text-section font-semibold text-ink">Transmettre le devis</h3>
+        <div className="mt-5 border-t border-gris-clair pt-5">
+          <h3 className="text-base font-semibold text-ink">Transmettre le devis</h3>
           <p className={`${SECONDAIRE} mt-1`}>
             Le lien permet à votre client de lire le devis et de le signer en ligne.
           </p>
-          {/* Votre message, prêt : une bulle verte, comme dans la conversation. */}
-          <div className="ml-6 mt-4 rounded-xl border border-gris-clair bg-surface px-5 pb-2 pt-4 text-ink">
-            <p className="whitespace-pre-line break-words text-base leading-[1.45]">{messageClient(devis, projet, nomEntreprise)}</p>
+          <div className={`mt-4 px-4 pb-1 pt-4 text-ink ${CREUX}`}>
+            <p className="whitespace-pre-line break-words text-base">{messageClient(devis, projet, nomEntreprise)}</p>
             <button type="button" onClick={() => copier("message")} className={`${BOUTON_TEXTE} -ml-3 mt-1`}>
               {copie === "message" ? "✓ Message copié" : "Copier ce message"}
             </button>
           </div>
-          <div className="mt-3 flex flex-col gap-2 [&>button]:min-h-16 [&>button]:rounded-xl [&>button]:text-carte">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             {partageLienPossible && (
-              <Button onClick={partagerLien}>Partager (SMS, WhatsApp, mail…)</Button>
+              <Button onClick={partagerLien}>Partager le devis</Button>
             )}
             <Button variant="secondary" onClick={() => copier("lien")}>
               {copie === "lien" ? "✓ Lien copié" : "Copier le lien"}
@@ -397,13 +394,13 @@ export function SuiviDevis({
       </section>
 
       <section className={CARTE_PLEINE}>
-        <h2 className={GRAND_TITRE}>Le client a répondu&nbsp;?</h2>
+        <h2 className={TITRE_CARTE}>Le client a répondu&nbsp;?</h2>
         <p className={`${SECONDAIRE} mt-1`}>
           S&apos;il signe en ligne, c&apos;est automatique. Sinon, notez sa réponse ici.
         </p>
         {confirmerRefus ? (
-          <div className={"mt-6 rounded-xl bg-paper p-5"}>
-            <p className="text-carte font-semibold text-ink">Noter ce devis comme refusé ?</p>
+          <div className={`mt-5 p-4 ${CREUX}`}>
+            <p className="text-base font-semibold text-ink">Noter ce devis comme refusé ?</p>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
               {/* Une réponse négative n'est jamais pleine : creux d'alerte. */}
               <button
@@ -428,7 +425,7 @@ export function SuiviDevis({
             </div>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 gap-2 [&>button:last-child]:col-span-2 [&>button]:min-h-16 [&>button]:rounded-xl [&>button]:text-carte">
+          <div className="mt-5 grid grid-cols-2 gap-2 max-sm:[&>button:last-child]:col-span-2 sm:flex sm:flex-wrap">
             <Button
               variant="secondary"
               onClick={() => executer("accepte", () => marquerDevisAccepte(ctx, { demandeId: projet.id }))}
@@ -446,7 +443,7 @@ export function SuiviDevis({
             </Button>
           </div>
         )}
-        <p className={`${SECONDAIRE} mt-4 flex flex-wrap items-center gap-x-1`}>
+        <p className={`${SECONDAIRE} mt-3 flex flex-wrap items-center gap-x-1`}>
           Pas de nouvelles&nbsp;?
           <Link href={`/dashboard/demandes/${projet.id}`} className={LIEN_ACTION}>
             Préparer une relance depuis le projet

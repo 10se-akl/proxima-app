@@ -85,7 +85,7 @@ export function CompletionMention({
 }: {
   pointId: string;
   contexte: ContexteCompletion;
-  /** Design v3 (24/10) : seule action d'une feuille → bouton plein, pleine
+  /** Seule action d'une feuille → bouton plein, pleine
    *  largeur ; dans le score (à côté de « Valider »), il reste en creux
    *  pour garder un seul bouton plein par écran. */
   principal?: boolean;
@@ -132,8 +132,8 @@ export function CompletionMention({
   }
 
   return (
-    <form onSubmit={enregistrer} className="mt-2">
-      <p className="text-base leading-snug text-steel [text-wrap:pretty]">{definition.raison}</p>
+    <form onSubmit={enregistrer} className="mt-1">
+      <p className="text-base text-steel [text-wrap:pretty]">{definition.raison}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {definition.champs.map((c) => (
           <div key={c.cle}>
@@ -154,10 +154,7 @@ export function CompletionMention({
         ))}
       </div>
       {erreur && <p className={ERREUR}>{erreur}</p>}
-      {/* Design v3 (25/10) : dans le score, six « Enregistrer » grisés
-          s'empilaient sur ordinateur. Le bouton n'apparaît qu'une fois les
-          champs remplis (même condition qu'avant pour l'activer : `complet`) ;
-          tant qu'il n'y a rien à enregistrer, rien ne s'affiche. Dans une
+      {/* Le bouton n'apparaît qu'une fois les champs remplis ; dans une
           feuille (seule action), il reste visible, désactivé. */}
       {(principal || complet || enCours) && (
         <button

@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { VueAccueil, type ActionAccueil, type LigneASuivre } from "@/components/accueil/VueAccueil";
 import type { ElementJour } from "@/components/accueil/ListeAujourdhui";
 import type { ElementARegler } from "@/components/accueil/ARegler";
-import type { ChantierAccueil } from "@/components/accueil/ChantiersAccueil";
+import type { ProjetEnLigne } from "@/components/accueil/LigneProjet";
 import type { Projet } from "@/types";
 import { etapeDe, lieuDe, prochainRendezVous, quoiDe } from "@/lib/projetAffichage";
 import { getOrganisationId } from "@/lib/organisation";
@@ -667,7 +667,7 @@ export default async function DashboardHome() {
       console.error("Accueil : miniatures indisponibles", erreur);
     }
   }
-  const chantiers: ChantierAccueil[] = visibles.map((p) => {
+  const chantiers: ProjetEnLigne[] = visibles.map((p) => {
     const rdv = prochainRdv.get(p.id);
     const photo = p.photos?.[0];
     return {
@@ -676,7 +676,6 @@ export default async function DashboardHome() {
       quoi: quoiDe(p),
       lieu: lieuDe(p.adresse_client),
       etape: etapeDe(p.statut).libelle,
-      couleur: etapeDe(p.statut).couleur,
       statut: p.statut,
       info: rdv ? prochainRendezVous(rdv, maintenant) : null,
       telephone: p.telephone_client,

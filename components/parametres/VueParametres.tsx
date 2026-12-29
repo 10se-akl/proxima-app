@@ -725,7 +725,7 @@ function GroupeReplie({
           onClick={surBasculer}
           aria-expanded={ouvert}
           aria-controls={`groupe-${id}`}
-          className={`flex w-full items-end justify-between gap-3 rounded-[28px] p-5 text-left active:bg-ink/10 sm:rounded-[36px] sm:p-7 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink ${ouvert ? "" : "min-h-[6rem] lg:min-h-[11rem]"}`}
+          className={`flex w-full items-center justify-between gap-3 rounded-[28px] p-5 lg:items-end text-left active:bg-ink/10 sm:rounded-[36px] sm:p-7 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink ${ouvert ? "" : "min-h-[6rem] lg:min-h-[11rem]"}`}
         >
           <span className="min-w-0 flex-1">
             <span className={`block font-display font-extrabold leading-[0.95] tracking-[-0.035em] ${ouvert ? "text-[clamp(2.1rem,9vw,3rem)]" : "text-[clamp(1.75rem,7.5vw,2.4rem)]"}`}>{titre}</span>

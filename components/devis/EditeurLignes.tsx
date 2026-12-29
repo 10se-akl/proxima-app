@@ -80,7 +80,7 @@ const boutonDiscret = BOUTON_TEXTE.replace("text-ink", "text-steel");
 // droite du chevron.
 const selectColonne = SELECT.replace("pl-4 pr-10", "pl-3 pr-9");
 const selectLot = `${SELECT.replace("w-full ", "").replace("pl-4 pr-10", "pl-3 pr-9")} w-auto max-w-[11rem] truncate`;
-const libelleColonne = "mb-1 block text-[15px] text-steel";
+const libelleColonne = "mb-1 block text-[17px] text-steel";
 // La rangée « + Ajouter une ligne », dernière ligne du groupe.
 const rangeeAjout = `flex min-h-[4.5rem] w-full items-center gap-3 px-4 text-left font-display text-[20px] font-bold text-ink active:bg-ink/10 sm:hover:bg-ink/[0.03] motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
 
@@ -366,7 +366,7 @@ export function EditeurLignes({
                 onChange={(e) => modifier(ligne.cle, "explication", e.target.value)}
                 placeholder="Explication courte (facultative)"
                 aria-label="Explication de la ligne, visible par le client"
-                className={`${CHAMP} min-w-0 flex-1 text-[15px]`}
+                className={`${CHAMP} min-w-0 flex-1 text-[17px]`}
               />
               <button
                 type="button"
@@ -442,7 +442,7 @@ export function EditeurLignes({
   // contient des lignes proposées (au lieu d'une pastille par ligne).
   const enteteIA = (groupe: LigneEditee[]) =>
     groupe.some((l) => !l.manuelle) && (
-      <p className="flex min-h-12 items-center gap-2 px-4 py-2 text-[15px] text-steel [text-wrap:pretty]">
+      <p className="flex min-h-12 items-center gap-2 px-4 py-2 text-[17px] text-steel [text-wrap:pretty]">
         <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
         Lignes proposées avec l&apos;IA, relisez les prix
       </p>
@@ -489,7 +489,7 @@ export function EditeurLignes({
                 >
                   <IconeChevron className={`h-5 w-5 motion-safe:transition-transform ${replie ? "" : "rotate-90"}`} />
                 </button>
-                <span className="shrink-0 pr-1 text-[15px] font-semibold tabular-nums text-steel">{indexLot + 1}.</span>
+                <span className="shrink-0 pr-1 text-[17px] font-semibold tabular-nums text-steel">{indexLot + 1}.</span>
                 <input
                   value={lot.nom}
                   onChange={(e) => renommerLot(lot.id, e.target.value)}

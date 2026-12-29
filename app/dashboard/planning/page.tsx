@@ -7,8 +7,9 @@ import { GrilleAgenda } from "@/components/planning/GrilleAgenda";
 import { AgendaMobile } from "@/components/planning/AgendaMobile";
 import { PlanifierDepuisLien } from "@/components/planning/PlanifierDepuisLien";
 import { getOrganisationId } from "@/lib/organisation";
-import { recupererAlertesMeteoSemaine } from "@/lib/meteo";
+import { recupererAlertesMeteoSemaine, TYPES_CHANTIER_METEO_SENSIBLES } from "@/lib/meteo";
 import {
+  cleParis,
   fenetreGlissante,
   fenetreSemaine,
   instantParis,
@@ -99,6 +100,12 @@ export default async function PlanningPage({
   const joursGlissants = glissante.jours.map((c) => instantParis(c));
   const joursSemaine = calendaire.jours.map((c) => instantParis(c));
   const evenementsSemaine = dans(calendaire);
+  // 29/12 — le bandeau ne sortait que d'après la météo : une semaine vide
+  // annonçait un chantier à risque. Il faut un chantier extérieur ce jour-là.
+  const chantierMenace = evenementsSemaine.some((e) => {
+    const type = e.demandes?.type_chantier;
+    return !!type && TYPES_CHANTIER_METEO_SENSIBLES.includes(type) && !!alertesMeteo[cleParis(e.date_heure)]?.risque;
+  });
   const premier = calendaire.jours[0];
   const dernier = calendaire.jours[6];
   // 25/10 : espaces insécables, la date ne se coupe pas entre le jour et le mois.
@@ -165,7 +172,7 @@ export default async function PlanningPage({
             orange, vert) faisait doublon avec celle de la grille
             (GrilleAgenda, LEGENDE, en jetons) et ne prenait pas les mêmes
             couleurs : retirée. Reste la phrase météo, quand elle sert. */}
-        {Object.values(alertesMeteo).some((m) => m.risque) && (
+        {chantierMenace && (
           <p className="mt-4 inline-block rounded-[24px] rounded-bl-[7px] bg-pret px-5 py-3 text-[17px] text-[#0e1512]">
             <span className="font-display font-bold">Météo à risque</span> sur un chantier extérieur&nbsp;:
             cliquez le rendez-vous pour prévenir le client.

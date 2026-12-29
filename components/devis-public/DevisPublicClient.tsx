@@ -111,7 +111,7 @@ function PavéSignature({ canvasRef }: { canvasRef: React.RefObject<HTMLCanvasEl
         <button
           type="button"
           onClick={effacer}
-          className={`inline-flex min-h-12 items-center rounded-full px-4 text-[17px] font-bold text-steel motion-safe:transition-colors active:bg-ink/10 sm:hover:bg-ink/[0.06] ${FOCUS}`}
+          className={`inline-flex min-h-12 items-center rounded-full px-4 text-[17px] font-bold text-[#46524d] motion-safe:transition-colors active:bg-black/10 sm:hover:bg-black/5 ${FOCUS}`}
         >
           Effacer
         </button>

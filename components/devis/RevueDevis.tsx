@@ -247,7 +247,7 @@ export function RevueDevis({
             onClick={sePrecise ? () => setMentionOuverte(true) : !premier.lien ? onToutModifier : undefined}
             fin={
               <>
-                {manques.length > 1 && <span className="shrink-0 text-[15px] tabular-nums text-steel">+{manques.length - 1}</span>}
+                {manques.length > 1 && <span className="shrink-0 text-[17px] tabular-nums text-steel">+{manques.length - 1}</span>}
                 <IconeChevron className="h-4 w-4 shrink-0 text-steel" />
               </>
             }
@@ -298,7 +298,7 @@ export function RevueDevis({
         {/* L'anti-oubli (postes probablement oubliés) vit dans l'éditeur
             complet : on le dit, pour qu'on ne le rate pas. */}
         {suggestionsRestantes.length > 0 && (
-          <p className="px-3 text-[15px] text-steel">
+          <p className="px-3 text-[17px] text-steel">
             {suggestionsRestantes.length === 1
               ? "1 poste peut-être oublié"
               : `${suggestionsRestantes.length} postes peut-être oubliés`}
@@ -366,7 +366,7 @@ export function RevueDevis({
             <dd className={`whitespace-nowrap text-[34px] tracking-[-0.045em] ${MONTANT}`}>{formatEuros(totaux.total_ttc)}</dd>
           </div>
         </dl>
-        <p className="mt-2 text-[15px] text-steel [text-wrap:pretty]">Sur le PDF, la marge est dans chaque prix.</p>
+        <p className="mt-2 text-[17px] text-steel [text-wrap:pretty]">Sur le PDF, la marge est dans chaque prix.</p>
       </Feuille>
 
       {/* Compléter la mention sur place : l'écriture va dans les mêmes

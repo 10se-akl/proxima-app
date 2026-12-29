@@ -190,12 +190,12 @@ export function ApercuPdf({ modele, delai = 450 }: { modele: ModeleDevis; delai?
       )}
 
       {etat === "mise_a_jour" && pages.length > 0 && (
-        <span className="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 text-[13px] font-semibold text-paper">
+        <span className="absolute right-3 top-3 rounded-full bg-ink px-3 py-1 font-display text-[16px] font-bold text-paper">
           Mise à jour…
         </span>
       )}
       {etat === "erreur" && pages.length > 0 && (
-        <p className="mt-2 text-sm text-signal-fonce [text-wrap:pretty]">
+        <p className="mt-2 text-[17px] text-signal-fonce [text-wrap:pretty]">
           La dernière modification n&apos;a pas pu être affichée. Elle sera reprise à la prochaine.
         </p>
       )}

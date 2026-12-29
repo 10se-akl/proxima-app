@@ -185,7 +185,7 @@ function ContenuLigne({
                   autoComplete="off"
                   className="min-w-0 flex-1 bg-transparent font-display text-[28px] font-extrabold tabular-nums text-ink outline-none"
                 />
-                <span className="shrink-0 text-[15px] text-steel">{ligne.unite}</span>
+                <span className="shrink-0 text-[17px] text-steel">{ligne.unite}</span>
               </div>
               <button type="button" onClick={() => bougerQuantite(1)} aria-label="Une unité de plus" className={BOUTON_PAS}>
                 +
@@ -209,7 +209,7 @@ function ContenuLigne({
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent font-display text-[28px] font-extrabold tabular-nums text-ink outline-none"
               />
-              <span className="shrink-0 text-[15px] text-steel">€</span>
+              <span className="shrink-0 text-[17px] text-steel">€</span>
             </div>
             {/* Refonte (03/10, duel F lot 4) — ce prix n'est pas le vôtre : il
                 disparaît dès que vous en tapez un. */}
@@ -219,7 +219,7 @@ function ContenuLigne({
       )}
 
       <div className="mt-7 flex min-h-12 items-baseline justify-between gap-3">
-        <span className="text-[15px] text-steel">Cette ligne</span>
+        <span className="text-[17px] text-steel">Cette ligne</span>
         <span className={`whitespace-nowrap text-[44px] leading-none tracking-[-0.05em] ${MONTANT}`}>
           {euros(ligne.total, true)}
         </span>

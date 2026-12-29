@@ -349,7 +349,7 @@ export function VueEspaceDevis({
               Pas encore
             </button>
           </div>
-          {erreurEnvoi && <p role="alert" className="mt-2 text-[15px] font-semibold text-signal-fonce">{erreurEnvoi}</p>}
+          {erreurEnvoi && <p role="alert" className="mt-2 text-[17px] font-semibold text-signal-fonce">{erreurEnvoi}</p>}
         </div>
       )}
 

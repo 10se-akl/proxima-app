@@ -114,8 +114,8 @@ export default async function ArgentPage() {
           </>
         ) : (
           <>
-            <p className="font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold leading-none tracking-[-0.035em]">À encaisser</p>
-            <p className="font-display text-[clamp(3rem,15vw,7rem)] font-extrabold leading-[0.85] tracking-[-0.055em]">Rien à encaisser.</p>
+            <p className="font-display text-[clamp(1.75rem,8vw,3rem)] font-extrabold leading-none tracking-[-0.035em]">On vous doit</p>
+            <p className="font-display text-[clamp(3.5rem,20vw,9rem)] font-extrabold leading-[0.85] tracking-[-0.055em]">Rien.</p>
           </>
         )}
       </section>

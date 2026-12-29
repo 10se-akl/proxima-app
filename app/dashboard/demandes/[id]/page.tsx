@@ -1411,7 +1411,7 @@ export default function DetailDemandePage({
           apresMaintenant:
             demande.statut === "termine" && TYPES_CHANTIER_RAPPEL_RECURRENT.includes(demande.type_chantier) ? (
               <div className="mt-4 border-t border-gris-clair pt-3">
-                <p className="text-[15px] font-semibold text-ink">Rappel de suivi</p>
+                <p className="text-[17px] font-semibold text-ink">Rappel de suivi</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {PRESETS_RAPPEL_RECURRENT.map(({ mois, libelle }) => (
                     <button
@@ -1430,7 +1430,7 @@ export default function DetailDemandePage({
                 </div>
                 <div aria-live="polite">
                   {rappelRecurrentCree !== null && (
-                    <p className="mt-2 flex items-center gap-2 text-[15px] text-ink">
+                    <p className="mt-2 flex items-center gap-2 text-[17px] text-ink">
                       <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
                       <span>
                         Rappel programmé, {PRESETS_RAPPEL_RECURRENT.find((p) => p.mois === rappelRecurrentCree)?.libelle.toLowerCase()}
@@ -1479,10 +1479,10 @@ export default function DetailDemandePage({
       <Feuille ouverte={feuilleReponse} titre={genreReponse === "relanceDevis" ? "Relance préparée" : "Message préparé"} surFermer={() => setFeuilleReponse(false)}>
         {chargementReponse && !brouillonReponse && (
           <div aria-busy="true" aria-label="Rédaction en cours">
-            <Skeleton className="h-44 rounded-2xl" />
+            <Skeleton className="h-44 rounded-[30px] rounded-br-[8px]" />
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Skeleton className="h-14 rounded-2xl" />
-              <Skeleton className="h-14 rounded-2xl" />
+              <Skeleton className="h-24 rounded-[26px] rounded-bl-[7px]" />
+              <Skeleton className="h-24 rounded-[26px] rounded-bl-[7px]" />
             </div>
           </div>
         )}

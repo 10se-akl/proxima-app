@@ -333,7 +333,7 @@ export function ValiderDevis({
 
             {retrouve && (
               <div className={`${CREUX} mt-4 flex flex-wrap items-center gap-x-3 px-4 py-1`}>
-                <span className="py-2 text-[15px] text-ink">Vos modifications non validées ont été retrouvées.</span>
+                <span className="py-2 text-[17px] text-ink">Vos modifications non validées ont été retrouvées.</span>
                 <button type="button" onClick={revenirAuDevisEnregistre} className={`${BOUTON_TEXTE} -ml-3`}>
                   Revenir au devis enregistré
                 </button>
@@ -361,7 +361,7 @@ export function ValiderDevis({
           {devis.parametres_configures === false && (
             <div className="sur-pret rounded-[26px] rounded-bl-[8px] bg-pret px-5 py-4 text-ink">
               <p className="font-display text-[21px] font-bold">Paramètres d&apos;entreprise non configurés</p>
-              <p className="mt-1 text-[15px] text-ink [text-wrap:pretty]">
+              <p className="mt-1 text-[17px] text-ink [text-wrap:pretty]">
                 Ce devis a été chiffré avec des valeurs par défaut (tarif horaire, marge, TVA) —
                 vérifiez qu&apos;elles correspondent bien aux vôtres avant de l&apos;envoyer, ou{" "}
                 <a
@@ -549,11 +549,11 @@ export function ValiderDevis({
             <div className={CARTE_PLEINE}>
               <dl className="flex flex-col">
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[15px] text-steel">Sous-total HT</dt>
+                  <dt className="text-[17px] text-steel">Sous-total HT</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.sous_total_ht)}</dd>
                 </div>
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[15px] text-steel">Déplacement</dt>
+                  <dt className="text-[17px] text-steel">Déplacement</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.deplacement)}</dd>
                 </div>
                 {/* Audit "vérification systématique" (10/09) — cette ligne
@@ -563,11 +563,11 @@ export function ValiderDevis({
                     artisan qui vérifie le calcul à la main sur cet écran précis
                     tombait sur un total qu'il ne pouvait pas reconstituer. */}
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[15px] text-steel">Marge ({totaux.marge_pct}&nbsp;%)</dt>
+                  <dt className="text-[17px] text-steel">Marge ({totaux.marge_pct}&nbsp;%)</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.montant_marge)}</dd>
                 </div>
                 <div className="flex min-h-10 items-center justify-between gap-3">
-                  <dt className="text-[15px] text-steel">TVA ({totaux.tva_pct}&nbsp;%)</dt>
+                  <dt className="text-[17px] text-steel">TVA ({totaux.tva_pct}&nbsp;%)</dt>
                   <dd className="whitespace-nowrap text-base tabular-nums text-ink">{formatEuros(totaux.montant_tva)}</dd>
                 </div>
                 <div className="mt-2 flex items-baseline justify-between gap-3 border-t border-gris-clair pt-3">
@@ -599,7 +599,7 @@ export function ValiderDevis({
                   <div key={`${s.description}-${i}`} className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
                     <div className="min-w-0 flex-1 basis-40">
                       <p className="text-base font-semibold text-ink">{s.description}</p>
-                      <p className="text-[15px] tabular-nums text-steel">{formatEuros(s.total)}</p>
+                      <p className="text-[17px] tabular-nums text-steel">{formatEuros(s.total)}</p>
                     </div>
                     <div className="-mr-3 flex shrink-0 items-center gap-1">
                       <button type="button" onClick={() => ignorerSuggestion(i)} className={BOUTON_TEXTE_DISCRET}>
@@ -608,7 +608,7 @@ export function ValiderDevis({
                       <button
                         type="button"
                         onClick={() => ajouterSuggestion(i)}
-                        className={`${BOUTON_CREUX} text-[15px]`}
+                        className={`${BOUTON_CREUX} text-[17px]`}
                       >
                         <IconePlus className="h-4 w-4" />
                         Ajouter

@@ -2,10 +2,15 @@
 
 import { useState } from "react";
 import { LigneDocument } from "@/components/dashboard/LigneDocument";
-import { IconeDocument } from "@/components/ui/Icones";
 import Link from "next/link";
 import { EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CREUX, CARTE, CHAMP, SECONDAIRE, TUILE_ICONE, euros, puce } from "@/components/ui/recettes";
+import {
+  BOUTON_CREUX,
+  CHAMP,
+  PANNEAU_CLIENT,
+  euros,
+  puce,
+} from "@/components/ui/recettes";
 import { adresseEspaceDevis } from "@/lib/devis/actions";
 import { statutAffiche } from "@/lib/devis/statut";
 
@@ -131,23 +136,19 @@ export function ListeDevisRecherchable({
       <div className="mt-4">
         <div className="flex flex-col gap-2">
         {filtres.length === 0 ? (
-          // Design v3 (24/10) : l'état vide — une tuile d'icône neutre, une
-          // phrase, un geste (en creux : le plein reste au [+] de la barre).
-          <div className="flex flex-col items-center px-5 py-10 text-center">
-            <span className={TUILE_ICONE} aria-hidden>
-              <IconeDocument taille={20} />
-            </span>
-            <p className={`mt-3 max-w-xs ${SECONDAIRE}`}>
+          // 29/12 (« Le fil ») : l'état vide est un panneau, comme les autres.
+          <div className={PANNEAU_CLIENT}>
+            <p className="max-w-2xl font-display text-[clamp(1.75rem,8vw,2.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">
               {devisList.length === 0
                 ? "Aucun devis pour le moment. Générez-en un depuis un projet."
                 : "Aucun devis pour ce filtre."}
             </p>
             {devisList.length === 0 ? (
-              <Link href="/dashboard/demandes" className={`mt-4 ${BOUTON_CREUX}`}>
+              <Link href="/dashboard/demandes" className={`mt-6 ${BOUTON_CREUX}`}>
                 Voir mes projets
               </Link>
             ) : (
-              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-4 ${BOUTON_CREUX}`}>
+              <button type="button" onClick={() => { setFiltre("tous"); setRecherche(""); }} className={`mt-6 ${BOUTON_CREUX}`}>
                 Voir tous les devis
               </button>
             )}

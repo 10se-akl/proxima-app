@@ -74,7 +74,7 @@ export function MenuCompte({ nom, surDeconnexion }: { nom: string; surDeconnexio
         {/* Un petit visuel dans une grande cible (règle 17). */}
         <span
           aria-hidden
-          className="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-sm font-semibold text-paper"
+          className="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-[16px] font-bold text-paper"
         >
           {initialesCompte(nom)}
         </span>

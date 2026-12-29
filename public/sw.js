@@ -63,7 +63,8 @@
 // déclenche le ménage déjà en place dans l'event "activate" ci-dessous.
 // v3 (29/12/2026) : nouveau design. Sans changer ce numéro, un téléphone déjà
 // équipé garderait l'ancienne page « Pas de réseau » (et sa phrase fausse).
-const VERSION_CACHE = "compyo-v3";
+// v4 (30/12/2026) : style calme, mêmes noms de fichiers pour les captures du guide.
+const VERSION_CACHE = "compyo-v4";
 const CACHE_STATIQUE = `${VERSION_CACHE}-statique`;
 const CACHE_PAGES = `${VERSION_CACHE}-pages`;
 const PAGE_HORS_LIGNE = "/hors-ligne";

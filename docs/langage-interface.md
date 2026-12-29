@@ -1,5 +1,9 @@
 # Langage de l'interface
 
+> **29/12/2026 : pour les couleurs, les formes et les tailles, la référence est `docs/design-app.md`
+> (« Le fil »).** Les règles d'ici sur la densité, les mots et les gestes restent valables ; ses
+> exemples de classes et de couleurs décrivent l'ancienne application.
+
 > Ces règles valent pour tout écran de l'application connectée. Elles viennent de l'arbitrage du duel H (`refonte-maquettes/duel-H/arbitrage.md`).
 >
 > Le test : **Gérard, 57 ans, sur un Android d'entrée de gamme, au soleil, avec des gants, comprend quoi faire en deux secondes, d'une main.**

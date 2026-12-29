@@ -1,9 +1,8 @@
 # La fiche de marque du site Compyo : « Le fil »
 
-Écrite le 14/11/2026, **réécrite le 28/12/2026** : Axel a choisi la direction « Le fil » parmi trois.
-Elle remplace le « carnet de chantier » sur tout le site public. **À lire avant toute retouche du
-site.** Pour l'application, la référence reste `docs/langage-interface.md` : elle garde le carnet
-jusqu'à sa propre refonte.
+Écrite le 14/11/2026, réécrite le 28/12/2026 quand Axel a choisi « Le fil », **poussée à fond le
+29/12/2026** : la bulle est devenue l'écran. **À lire avant toute retouche du site.** L'application
+parle la même langue : `docs/design-app.md`.
 
 ## L'idée
 
@@ -29,19 +28,24 @@ inventés, ce qui n'existe pas encore est rangé à part (`/beta`).
 **Le test des cinq secondes :** on cache l'écran, la personne doit dire « c'est pour les artisans,
 ça prépare les réponses, les devis et les factures ».
 
-## Une forme : la bulle. Un sens par couleur
+## Une forme : le panneau. Un sens par couleur
 
-| Bulle | Couleur | Ce qu'elle veut dire | Côté |
+Une page est une pile de panneaux géants, bord à bord, à 8 px les uns des autres et du bord de
+l'écran. Chaque panneau est une bulle de message agrandie jusqu'à prendre toute la largeur, avec un
+seul coin pointu, du côté de celui qui parle.
+
+| Panneau | Couleur | Ce qu'il veut dire | Coin pointu |
 |---|---|---|---|
-| `client` | gris `#E6EAED` | le client écrit, ou le visiteur pose sa question | gauche |
-| `compyo` | jaune `#FFDC3E` | Compyo l'a préparé, ce n'est pas parti | gauche |
-| `vous` | vert `#0B7A3E`, texte blanc | vous l'envoyez, ou le site répond | droite |
-| `note` | contour noir | ce que l'artisan dicte | droite |
+| `client` | gris `#DBE3E6` | le client écrit, ou le visiteur pose sa question | bas gauche |
+| `compyo` | jaune `#FFD61F` | Compyo l'a préparé, ce n'est pas parti | bas gauche |
+| `vous` | vert `#067A3C`, texte blanc | vous l'envoyez, ou le site répond | bas droite |
+| `nuit` | noir `#0E1512`, texte blanc | le pied de page, la promesse | bas gauche |
+| `note` | contour noir | ce que l'artisan dicte | bas droite |
 
 - **Le vert est aussi la couleur du bouton** : appuyer, c'est envoyer. Jamais de vert pour décorer.
 - Le jaune ne sert qu'à ce que Compyo prépare. Le rouge (`--c-signal`) ne sert qu'aux erreurs.
-- Les textes longs ne vont pas dans une bulle : la question en bulle grise, la réponse en texte
-  sur blanc (`Longue`). Sinon tout crie et plus rien ne se lit.
+- Un panneau porte une phrase géante (`fil-geant` : de 60 à 190 px ; `fil-grand` : de 39 à 106 px)
+  et peu de texte. Si ça ne tient pas, on coupe le texte, pas la taille.
 - Fond blanc : c'est ce qui se lit le mieux au soleil. Le mode sombre existe, il ne s'impose pas.
 
 ## Polices
@@ -62,11 +66,15 @@ capture doit dire ce qu'elle montre** : « Jeudi est libre » a été en place a
 occupé, et les deux relecteurs l'ont vu. Jamais de téléphone dessiné, d'illustration au trait, d'emoji en guise d'icône,
 ni d'image générée payante sans l'accord d'Axel.
 
+L'accueil a aussi des **photos libres** (Pexels, `public/site/`) : un artisan au volant, au chantier, le
+soir à table. Elles montrent un moment, jamais un client de Compyo : ne rien écrire qui le laisse
+croire. Pas de photo sur « À propos ».
+
 ## Mouvement
 
-Un seul : une bulle encore sous l'écran arrive quand on descend (0,28 s, une fois,
-`Arrivees.tsx`). Le titre ne bouge jamais : il doit être là tout de suite. Rien ne bouge avec
-`prefers-reduced-motion`, et rien n'est caché sans JavaScript ni à l'impression.
+- À l'ouverture, les panneaux du premier écran montent l'un après l'autre (0,6 s en tout).
+- Ensuite, une bulle encore sous l'écran arrive quand on descend (0,3 s, une fois, `Arrivees.tsx`).
+- Rien ne bouge avec `prefers-reduced-motion`, et rien n'est caché sans JavaScript ni à l'impression.
 
 ## Texte
 
@@ -103,8 +111,9 @@ que se pose l'artisan (« Ça va faire mon métier à ma place ? »), et la rép
 Tout est dans `components/marketing/fil/` ; les couleurs sont dans `app/globals.css`, bloc
 « Le site public » (`html.site-fil`).
 
-- `Fil.tsx` : `PageFil` (la page entière), `TitrePage`, `Fil`, `Moment`, `Bulle`, `Ecran`,
-  `Questions`, `Longue`, `Prose`, `Appel` (la fin de page).
+- `Accueil.tsx` : l'accueil. `Fil.tsx` : `PageFil` (la page entière), `TitrePage`, `Plan` (un
+  panneau), `Photo`, `Scene`, `Bulle`, `Ecran`, `Questions`, `Longue`, `Prose`, `Appel` (la fin).
+- `fil.css` : les formes et les tailles (`--fil-geant`, `--fil-grand`, `--fil-moyen`).
 - `CadreCompte.tsx` : connexion, inscription, mot de passe.
 - `Lien.tsx` : **toujours ce lien-là sur le site**, pas `next/link`, qui télécharge d'avance
   toutes les pages visées et faisait tomber la note de vitesse de 96 à 90.
@@ -116,8 +125,8 @@ Tout est dans `components/marketing/fil/` ; les couleurs sont dans `app/globals.
 1. `npx tsc --noEmit`, les tests, `npm run build`.
 2. Les pages touchées à 360, 390, 768 et 1440 px, en clair et en sombre : aucun débordement,
    cibles de 48 px de haut, contraste de 4,5:1.
-3. Lighthouse mobile : 95 ou plus. Au 28/12/2026 : accueil 96, fonctionnalités 96, plombier 97,
-   inscription 96, comparatif 96, questions 97.
+3. Lighthouse mobile : 95 ou plus. Au 29/12/2026 : accueil 97, fonctionnalités 95, plombier 96,
+   inscription 96, installer 96.
 4. La grille, sans complaisance (fort, moyen, absent) : un point de vue ; la typographie ; la
    couleur (un sens chacune) ; la hiérarchie ; les images vraies ; le texte court et vrai ; le
    mouvement ; le téléphone pensé à 360 px.

@@ -32,7 +32,8 @@ export type VarianteMark = "couleur" | "mono" | "blanc" | "noir";
 
 const COULEURS: Record<VarianteMark, { arc: string; forme: string }> = {
   couleur: { arc: "#C96B4A", forme: "#E8C5B6" },
-  mono: { arc: "#1F2937", forme: "#1F2937" },
+  // 29/12 : la couleur du texte voisin, pour rester visible en mode sombre.
+  mono: { arc: "currentColor", forme: "currentColor" },
   blanc: { arc: "#FFFFFF", forme: "#FFFFFF" },
   noir: { arc: "#1F2937", forme: "#1F2937" },
 };

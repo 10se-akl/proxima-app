@@ -3,13 +3,9 @@
 import { lienEmail } from "@/lib/contact";
 import { useCallback, useEffect, useState } from "react";
 import {
-  AIDE,
   BOUTON_CREUX,
-  BOUTON_PLEIN,
+  BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
-  CARTE,
-  SECONDAIRE,
-  TITRE_SECTION,
 } from "@/components/ui/recettes";
 import {
   declencherInstallation,
@@ -115,6 +111,10 @@ function instructions(moteur: MoteurRestreint, plateforme: Plateforme): string[]
     "Si cette ligne n’existe pas, c’est que ce navigateur ne sait pas installer d’application : ouvrez cette page dans Chrome.",
   ];
 }
+
+/** Écrit en grand sur le panneau jaune de la page : ce que Compyo prépare. */
+const TITRE = "font-display text-[clamp(2.4rem,9.5vw,5rem)] font-extrabold leading-[0.9] tracking-[-0.045em] [text-wrap:balance]";
+const TEXTE = "max-w-[34em] text-[19px] leading-snug sm:text-[21px]";
 
 export function AssistantInstallation() {
   const [etat, setEtat] = useState<Etat>("chargement");
@@ -264,19 +264,17 @@ export function AssistantInstallation() {
 
   const etapes = instructions(moteur, plateforme);
 
-  // Design v3 (24/10) : une carte (surface, ombre douce, sans contour), des
-  // titres de bloc, le texte en gris lisible (plus d'opacité d'encre), les
-  // numéros d'étape en tuile neutre (plus de saumon), un seul bouton plein,
-  // le reste en creux ou en bouton texte, et rien sous 13 px.
+  // 29/12, « Le fil » : écrit en grand à même le panneau jaune de la page,
+  // un seul bouton vert, chaque étape dans sa bulle blanche.
   return (
-    <div className="mx-auto max-w-xl px-5 sm:px-8">
-      <div className={`p-6 sm:p-8 ${CARTE}`}>
-        {etat === "chargement" && <p className={SECONDAIRE}>Vérification de votre navigateur…</p>}
+    <div className="text-ink [--c-ink:14_21_18] [--c-steel:58_52_6]">
+      <div className="max-w-4xl">
+        {etat === "chargement" && <p className={TEXTE}>Vérification de votre navigateur…</p>}
 
         {etat === "reussie" && (
           <div>
-            <p className={TITRE_SECTION}>C’est installé.</p>
-            <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
+            <p className={TITRE}>C’est installé.</p>
+            <p className={`mt-4 ${TEXTE}`}>
               Compyo est maintenant sur votre écran d’accueil, avec vos autres applications.
               Ouvrez-le depuis son icône : plus de barre d’adresse, plus de navigateur.
             </p>
@@ -285,8 +283,8 @@ export function AssistantInstallation() {
 
         {etat === "deja-installee" && (
           <div>
-            <p className={TITRE_SECTION}>Compyo est déjà installé.</p>
-            <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
+            <p className={TITRE}>Compyo est déjà installé.</p>
+            <p className={`mt-4 ${TEXTE}`}>
               Vous lisez cette page depuis l’application. Rien à faire de plus.
             </p>
           </div>
@@ -294,18 +292,18 @@ export function AssistantInstallation() {
 
         {etat === "prete" && (
           <div>
-            <p className={TITRE_SECTION}>
+            <p className={TITRE}>
               {plateforme === "desktop" ? "Installer Compyo sur cet ordinateur" : "Installer Compyo sur ce téléphone"}
             </p>
-            <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
+            <p className={`mt-4 ${TEXTE}`}>
               {plateforme === "desktop"
                 ? "Compyo s’ouvrira dans sa propre fenêtre, depuis votre bureau ou votre barre des tâches."
                 : "Compyo s’ajoute à votre écran d’accueil, comme une vraie application : un appui et c’est ouvert, même avec une mauvaise connexion."}
             </p>
-            <button type="button" onClick={installer} disabled={enCours} className={`mt-6 w-full sm:w-auto ${BOUTON_PLEIN}`}>
+            <button type="button" onClick={installer} disabled={enCours} className={`mt-8 w-full sm:w-auto sm:px-10 ${BOUTON_PLEIN_LARGE}`}>
               {enCours ? "Installation…" : "Installer Compyo"}
             </button>
-            <p className={AIDE}>
+            <p className="mt-4 max-w-[36em] text-[17px] leading-snug">
               Votre navigateur vous demandera de confirmer. Rien ne s’installe sans votre accord.
             </p>
           </div>
@@ -313,12 +311,12 @@ export function AssistantInstallation() {
 
         {etat === "manuelle" && (
           <div>
-            <p className={TITRE_SECTION}>
+            <p className={TITRE}>
               {bloqueParAndroid
                 ? "Samsung Internet ne peut pas installer Compyo"
                 : `Installer Compyo avec ${nomNavigateur(moteur, plateforme)}`}
             </p>
-            <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
+            <p className={`mt-4 ${TEXTE}`}>
               {bloqueParAndroid ? (
                 <>
                   Si vous avez vu « Appli non sécurisée et bloquée », ce n’est pas Compyo :
@@ -337,15 +335,15 @@ export function AssistantInstallation() {
             {/* Le vrai chemin de sortie, avant les explications : un
                 bouton qui rouvre cette page dans Chrome. */}
             {lienChrome && (moteur === "samsung_internet" || bloqueParAndroid) && (
-              <a href={lienChrome} className={`mt-5 w-full sm:w-auto ${BOUTON_PLEIN}`}>
+              <a href={lienChrome} className={`mt-6 w-full sm:w-auto sm:px-10 ${BOUTON_PLEIN_LARGE}`}>
                 Ouvrir cette page dans Chrome
               </a>
             )}
 
             <ol className="mt-5 flex flex-col gap-3">
               {etapes.map((etape, i) => (
-                <li key={i} className="flex gap-3 text-base leading-relaxed text-ink">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper-warm text-[13px] font-semibold tabular-nums text-ink">
+                <li key={i} className="flex items-start gap-4 rounded-[24px] rounded-bl-[6px] bg-white px-5 py-4 text-[18px] leading-snug text-[#0e1512] sm:text-[20px]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0e1512] font-display text-[20px] font-extrabold leading-none tabular-nums text-white">
                     {i + 1}
                   </span>
                   {etape}
@@ -356,7 +354,7 @@ export function AssistantInstallation() {
             {/* Marche partout, même sans Chrome : l'adresse, à coller
                 soi-même dans un autre navigateur. */}
             {plateforme === "android" && (
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-gris-clair pt-4">
+              <div className="mt-6 flex flex-wrap items-center gap-2">
                 <button type="button" onClick={copierAdresse} className={BOUTON_CREUX}>
                   {adresseCopiee ? "Adresse copiée" : "Copier l’adresse de la page"}
                 </button>
@@ -376,15 +374,15 @@ export function AssistantInstallation() {
       {/* Le diagnostic : visible par tous, mais replié. Ce n'est pas de la
           décoration — c'est ce qu'on demande à un bêta-testeur de copier
           quand "ça ne marche pas", plutôt que de deviner à distance. */}
-      <details className={`mt-4 px-5 py-3 ${CARTE}`}>
-        <summary className="flex min-h-12 cursor-pointer items-center text-[15px] font-semibold text-ink">
+      <details className="mt-10 max-w-4xl">
+        <summary className="inline-flex min-h-12 cursor-pointer items-center font-display text-[18px] font-bold text-ink underline decoration-2 underline-offset-4">
           Ça ne marche pas ? Ouvrez le diagnostic
         </summary>
-        <p className={`mt-2 leading-relaxed ${SECONDAIRE}`}>
+        <p className={`mt-4 ${TEXTE}`}>
           Voici ce que répond votre navigateur. Copiez ces lignes et envoyez-les-nous : elles disent
           exactement ce qui bloque.
         </p>
-        <pre className="mt-3 overflow-x-auto rounded-[14px] bg-paper-warm p-3 font-mono text-[13px] leading-relaxed text-ink">
+        <pre className="mt-3 overflow-x-auto rounded-[22px] rounded-bl-[6px] bg-white p-4 font-mono text-[15px] leading-relaxed text-[#0e1512]">
           {diagnostic.length ? diagnostic.join("\n") : "Relevé en cours…"}
         </pre>
         <div className="mt-3 flex flex-wrap items-center gap-2 pb-1">

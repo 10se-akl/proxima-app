@@ -1,5 +1,7 @@
 # Design v3 « Compagnon » (23/10/2026)
 
+> **Remplacé le 29/12/2026 par `docs/design-app.md` (« Le fil »).** Gardé pour l'historique.
+
 Refonte visuelle complète de l'application (pas du site vitrine), demandée par Axel. Synthèse de sept visions
 (direction artistique, UX mobile terrain, design system, accessibilité, performance, accueil, applis natives), puis
 relue par un relecteur de code et un regard extérieur. Les fonctions, la logique métier et les parcours ne changent pas.

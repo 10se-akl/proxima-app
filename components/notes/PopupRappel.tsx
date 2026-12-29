@@ -144,7 +144,7 @@ export function FenetreRappel({
       aria-modal="true"
       aria-label="Rappel"
     >
-      <div className="w-full sur-pret rounded-t-[36px] bg-pret p-7 [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[36px] sm:rounded-bl-[8px] sm:[padding-bottom:1.5rem]">
+      <div className="dessus r-feuille w-full sur-pret rounded-t-[36px] bg-pret p-7 [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[36px] sm:rounded-bl-[8px] sm:[padding-bottom:1.5rem]">
         {/* 08/10 (passe de finition) — le langage de l'application : un
             surtitre en acier, le rappel en titre de feuille, le client
             en détail, sans « Projet : ». */}

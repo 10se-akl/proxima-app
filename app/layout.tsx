@@ -2,6 +2,7 @@ import { EMAIL_CONTACT } from "@/lib/contact";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./calme.css";
 import { PROMESSE, RESUME, SITE_URL } from "@/lib/site";
 import { InstallPWA } from "@/components/pwa/InstallPWA";
 import { MiseAJourPWA } from "@/components/pwa/MiseAJourPWA";

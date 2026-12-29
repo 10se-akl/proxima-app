@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 // tous.
 // ============================================================
 
-const LIENS = [
+export const LIENS_PIED = [
   { href: "/fonctionnalites", label: "Ce que ça fait" },
   { href: "/metiers", label: "Les métiers" },
   { href: "/comment-ca-fonctionne", label: "Comment ça marche" },
@@ -36,7 +36,7 @@ export function Pied() {
         </p>
         <nav aria-label="Toutes les pages">
           <ul>
-            {LIENS.map((l) => (
+            {LIENS_PIED.map((l) => (
               <li key={l.href}>
                 <Link href={l.href}>{l.label}</Link>
               </li>

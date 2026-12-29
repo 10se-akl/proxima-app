@@ -51,7 +51,7 @@ export function IndiceDefilement() {
       aria-label="Voir la suite plus bas"
       // Design v3 (24/10) : une flèche discrète (surface, ombre douce, gris
       // lisible), immobile — plus de pastille encre qui rebondit en boucle.
-      className="fixed left-1/2 z-30 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-full bg-white text-nuit ring-[2.5px] ring-nuit active:brightness-90 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:hidden [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+0.75rem)]"
+      className="indice-defilement fixed left-1/2 z-30 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-full bg-white text-nuit ring-[2.5px] ring-nuit active:brightness-90 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:hidden [bottom:calc(var(--barre-bas,0px)+env(safe-area-inset-bottom)+0.75rem)]"
     >
       <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />

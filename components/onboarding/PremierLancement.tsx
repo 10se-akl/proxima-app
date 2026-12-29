@@ -110,7 +110,7 @@ export function PremierLancement() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="titre-premier-lancement"
-        className="onboarding-entree relative w-full sur-pret rounded-t-[36px] bg-pret p-6 text-ink ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[44px] sm:rounded-bl-[10px] sm:p-9"
+        className="onboarding-entree dessus r-feuille relative w-full sur-pret rounded-t-[36px] bg-pret p-6 text-ink ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[44px] sm:rounded-bl-[10px] sm:p-9"
       >
         <h2 id="titre-premier-lancement" className="font-display text-[clamp(2.5rem,12vw,3.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">
           {ordinateur ? "Compyo sur votre ordinateur" : "Compyo sur votre téléphone"}

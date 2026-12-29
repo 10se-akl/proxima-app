@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { IconeCoche } from "@/components/projet/icones";
 import { vibrer, vibrerEchec } from "@/lib/retour";
-import { CLASSE_BOUTON_TEXTE, CLASSE_CARTE_BLOC, CLASSE_FIN_TEXTE, CLASSE_GROUPE, LIGNES_MAX, TitreBloc } from "./Blocs";
+import { BOUTON_CLAIR, BOUTON_TEXTE, CARTE } from "@/components/ui/calme";
+import { CLASSE_BLOC, CLASSE_LIGNES, LIGNES_MAX, Titre, VoirTout, aCouper } from "./BlocsCalmes";
 
 // ============================================================
 // Fait, trace, repos (refonte 03/10 — duel C lot 4, duel H lot 3 ; règles
@@ -140,27 +141,23 @@ function LigneTrace() {
   const { trace, erreurTrace, enCours, annuler } = useTraceAccueil();
   if (!trace) return null;
   return (
-    <div className="sur-vous arrive flex min-h-[4.5rem] items-center gap-3 rounded-[26px] rounded-br-[8px] bg-envoi py-2 pl-5 pr-2 font-display text-[19px] font-bold text-white">
-      <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-envoi">
-        <IconeCoche className="h-5 w-5" />
-      </span>
+    <div className="flex min-h-[4.75rem] flex-wrap items-center gap-x-3 py-2 pl-4 pr-2 sm:pl-5">
+      <IconeCoche className="h-6 w-6 shrink-0 text-succes" />
       {/* 25/10 — sur deux lignes plutôt que coupé (police agrandie). */}
-      <span className="line-clamp-2 min-w-0 flex-1 break-words">{trace.texte}</span>
-      {erreurTrace && (
-        <span className="shrink-0 text-base font-bold text-signal-fonce">Pas enregistré</span>
-      )}
+      <span className="line-clamp-2 min-w-0 flex-1 break-words text-base font-medium text-ink">{trace.texte}</span>
+      {erreurTrace && <span className="shrink-0 text-sm font-semibold text-alerte-orange">Pas enregistré</span>}
       {trace.annuler && (
-        <button type="button" onClick={() => void annuler()} disabled={enCours !== null} className={`${CLASSE_BOUTON_TEXTE} shrink-0 disabled:opacity-60`}>
+        <button type="button" onClick={() => void annuler()} disabled={enCours !== null} className={BOUTON_TEXTE}>
           {erreurTrace ? "Réessayer" : "Annuler"}
         </button>
       )}
       {trace.lien &&
         (trace.lien.href ? (
-          <Link href={trace.lien.href} className={`${CLASSE_BOUTON_TEXTE} shrink-0`}>
+          <Link href={trace.lien.href} className={BOUTON_TEXTE}>
             {trace.lien.libelle}
           </Link>
         ) : (
-          <button type="button" onClick={trace.lien.surClic} className={`${CLASSE_BOUTON_TEXTE} shrink-0`}>
+          <button type="button" onClick={trace.lien.surClic} className={BOUTON_TEXTE}>
             {trace.lien.libelle}
           </button>
         ))}
@@ -169,23 +166,18 @@ function LigneTrace() {
 }
 
 /** Un bloc de l'accueil avec sa trace : le titre et son nombre, la trace du
- *  dernier geste fait ici, cinq lignes au plus puis « Voir les N » (sur
+ *  dernier geste fait ici, trois lignes au plus puis « Voir les N » (sur
  *  place, ou vers `lienTous`). Sans ligne, il ne reste que la trace. */
 export function BlocAvecTrace({
   bloc,
   titre,
   lignes,
   lienTous,
-  icone,
-  sansTitre = false,
 }: {
   bloc: BlocTrace;
   titre: string;
   lignes: ReactNode[];
   lienTous?: string;
-  icone?: ReactNode;
-  /** Design v3 : posé sous le titre commun « À faire » (VueAccueil). */
-  sansTitre?: boolean;
 }) {
   const { trace } = useTraceAccueil();
   const [ouvert, setOuvert] = useState(false);
@@ -193,48 +185,44 @@ export function BlocAvecTrace({
 
   if (lignes.length === 0) {
     return avecTrace ? (
-      <div className={sansTitre ? "mt-4" : "mt-10"}>
+      <div className={`${CLASSE_BLOC} ${CARTE}`}>
         <LigneTrace />
       </div>
     ) : null;
   }
 
-  const visibles = ouvert ? lignes : lignes.slice(0, LIGNES_MAX);
+  const coupe = !ouvert && aCouper(lignes.length);
   return (
-    <section className={sansTitre ? "" : CLASSE_CARTE_BLOC} aria-label={titre}>
-      {!sansTitre && <TitreBloc titre={titre} nombre={lignes.length} icone={icone} />}
-      <div className={CLASSE_GROUPE}>
+    <section className={CLASSE_BLOC} aria-label={titre}>
+      <Titre titre={titre} nombre={lignes.length} />
+      <div className={CLASSE_LIGNES}>
         {avecTrace && <LigneTrace />}
-        {visibles}
+        {coupe ? lignes.slice(0, LIGNES_MAX) : lignes}
       </div>
-      {lignes.length > LIGNES_MAX &&
-        !ouvert &&
-        (lienTous ? (
-          <Link href={lienTous} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
-            Voir les {lignes.length}
-          </Link>
-        ) : (
-          <button type="button" onClick={() => setOuvert(true)} aria-expanded={false} className={`mt-2 ${CLASSE_BOUTON_TEXTE}`}>
-            Voir les {lignes.length}
-          </button>
-        ))}
+      {coupe && <VoirTout nombre={lignes.length} href={lienTous} surClic={() => setOuvert(true)} />}
     </section>
   );
 }
 
-/** La coche d'une ligne (colonne de fin de 56 px, règle 7). */
-export function FinCoche({ libelle, surFait, occupe }: { libelle: string; surFait: () => void; occupe: boolean }) {
+/** « Fait » : un rond à cocher seul, ou le mot quand il est à côté d'un
+ *  autre geste (`mot`). */
+export function FinCoche({ libelle, surFait, occupe, mot = false }: { libelle: string; surFait: () => void; occupe: boolean; mot?: boolean }) {
+  if (mot)
+    return (
+      <button type="button" onClick={surFait} disabled={occupe} aria-label={`Fait : ${libelle}`} className={BOUTON_CLAIR}>
+        <IconeCoche className="h-5 w-5" /> Fait
+      </button>
+    );
   return (
     <button
       type="button"
       onClick={surFait}
       disabled={occupe}
       aria-label={`Fait : ${libelle}`}
-      className="group grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full disabled:opacity-60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink"
+      className="group grid h-12 w-12 shrink-0 place-items-center rounded-full disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lien"
     >
-      {/* Le rond à cocher : un trait à 3:1 et plus (il se voit au soleil). */}
-      <span className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink text-transparent group-active:border-envoi group-active:bg-envoi group-active:text-white sm:group-hover:border-envoi sm:group-hover:bg-envoi sm:group-hover:text-white">
-        <IconeCoche className="h-5 w-5" />
+      <span className="grid h-7 w-7 place-items-center rounded-full border-[1.5px] border-steel text-transparent motion-safe:transition-colors group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes">
+        <IconeCoche className="h-4 w-4" />
       </span>
     </button>
   );
@@ -243,7 +231,7 @@ export function FinCoche({ libelle, surFait, occupe }: { libelle: string; surFai
 /** Une action en toutes lettres en fin de ligne (Demain, Pas fait, Oui…). */
 export function FinMot({ libelle, aria, surClic, occupe }: { libelle: string; aria?: string; surClic: () => void; occupe: boolean }) {
   return (
-    <button type="button" onClick={surClic} disabled={occupe} aria-label={aria} className={`${CLASSE_FIN_TEXTE} disabled:opacity-60`}>
+    <button type="button" onClick={surClic} disabled={occupe} aria-label={aria} className={BOUTON_CLAIR}>
       {libelle}
     </button>
   );

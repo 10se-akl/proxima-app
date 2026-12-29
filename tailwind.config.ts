@@ -37,6 +37,9 @@ const config: Config = {
         action: "rgb(var(--c-action) / <alpha-value>)",
         "action-ombre": "rgb(var(--c-action-ombre) / <alpha-value>)",
         "sur-action": "rgb(var(--c-sur-action) / <alpha-value>)",
+        // 29/12 (style calme) — un lien ou un geste écrit en couleur : le bleu
+        // de l'action, éclairci en mode sombre. Ailleurs, l'action elle-même.
+        lien: "rgb(var(--c-lien, var(--c-action)) / <alpha-value>)",
         // Nouveau : pour les blocs volontairement toujours sombres (pied de
         // page, section "Pourquoi Compyo") qui doivent rester un accent
         // anthracite constant, dans les DEUX modes — contrairement à "ink"

@@ -8,9 +8,7 @@ import { FeuilleDeplacer, type EvenementADeplacer } from "@/components/planning/
 import { FeuilleMessageClient, type DemandeMessage } from "@/components/projet/FeuilleMessageClient";
 import { cloturerChantier, noterChantierPasTermine } from "@/components/dashboard/ConfirmerClotureProjet";
 import { annulerPause, classerProjet, mettreEnPause, reprendreProjet } from "@/lib/projetEnSommeil";
-import { Pastille } from "@/components/ui/Pastille";
-import { IconeCloche } from "@/components/projet/icones";
-import { LigneAccueil } from "./Blocs";
+import { Ligne } from "./BlocsCalmes";
 import { BlocAvecTrace, FinCoche, FinMot, useTraceAccueil } from "./TraceAccueil";
 import { heure as ecrireHeure } from "@/lib/heure";
 
@@ -72,7 +70,7 @@ function jourHeure(iso: string): string {
   return `${JOUR.format(new Date(iso))} ${ecrireHeure(iso)}`;
 }
 
-export function ARegler({ elements, sansTitre = false }: { elements: ElementARegler[]; sansTitre?: boolean }) {
+export function ARegler({ elements }: { elements: ElementARegler[] }) {
   const supabase = createClient();
   const { masques, erreurs, enCours, faire, poserTrace } = useTraceAccueil();
   const [aDeplacer, setADeplacer] = useState<(EvenementADeplacer & { cle: string; demandeId: string | null }) | null>(null);
@@ -166,15 +164,9 @@ export function ARegler({ elements, sansTitre = false }: { elements: ElementAReg
     <>
       <BlocAvecTrace
         bloc="aregler"
-        sansTitre={sansTitre}
         // 22/10 (panel) — « À régler » se lisait « à payer » (15 faux
         // clients sur 18). Chaque ligne demande de confirmer : c'est fait ?
-        titre="À confirmer"
-        icone={
-          <Pastille couleur="orange" variante="doux" taille="petite">
-            <IconeCloche className="h-4 w-4" />
-          </Pastille>
-        }
+        titre="C'est fait ?"
         lignes={visibles.map((e) => {
           const reessayer = erreurs.get(e.cle);
           let fin;
@@ -200,7 +192,7 @@ export function ARegler({ elements, sansTitre = false }: { elements: ElementAReg
           else
             fin = (
               <>
-                <FinCoche libelle={e.principal} surFait={() => fait(e)} occupe={occupe} />
+                <FinCoche mot libelle={e.principal} surFait={() => fait(e)} occupe={occupe} />
                 {e.genre === "rdv" ? (
                   <FinMot
                     libelle="Pas fait"
@@ -221,9 +213,9 @@ export function ARegler({ elements, sansTitre = false }: { elements: ElementAReg
               </>
             );
           return (
-            <LigneAccueil
+            <Ligne
               key={e.cle}
-              ton="note"
+              dessous
               href={e.href}
               principal={e.principal}
               secondaire={e.secondaire}

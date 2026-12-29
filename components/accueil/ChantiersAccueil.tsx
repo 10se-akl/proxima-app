@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import type { CouleurPastille } from "@/components/ui/Pastille";
 import { IconeLieu, IconeMessage, IconeTelephone } from "@/components/projet/icones";
 import { numeroSms, numeroWhatsApp } from "@/lib/messagesClient";
-import { CLASSE_CARTE_BLOC, CLASSE_GROUPE, TON_BULLE, TitreBloc, type Ton } from "./Blocs";
+import { TON_BULLE, type Ton } from "./Blocs";
 import { Priorite } from "@/components/ui/Priorite";
-import { BOUTON_TEXTE, BULLE } from "@/components/ui/recettes";
+import { BULLE } from "@/components/ui/recettes";
 
 // ============================================================
-// « Mes projets » sur l'accueil (refonte visuelle 04/10, maquette d'Axel).
+// Une ligne de projet (refonte visuelle 04/10, maquette d'Axel), pour la page
+// Projets. L'accueil a la sienne, au style calme (ProjetsAccueil.tsx,
+// 29/12/2026).
 //
 // Les chantiers en cours, les plus récemment touchés d'abord : la photo
 // (on reconnaît un chantier avant de lire le nom), qui, quoi, où, l'étape
@@ -40,7 +42,7 @@ export type ChantierAccueil = {
 
 /** « Rendez-vous aujourd'hui à 14h » devient « auj. 14h » : sur téléphone,
  *  l'heure doit tenir à côté de l'étape. */
-function infoCourte(info: string): string {
+export function infoCourte(info: string): string {
   // 25/10 — insécable : la date ne se coupe plus (« auj. … », « lun. 1… ») ;
   // si elle ne tient pas à côté de l'étape, elle passe entière à la ligne.
   return info.replace(/^Rendez-vous /, "").replace(/^aujourd'hui/, "auj.").replace(" à ", " ").replace(/ /g, " ");
@@ -57,27 +59,7 @@ export function tonDuProjet(statut: string | undefined): Ton {
   return "client";
 }
 
-export function ChantiersAccueil({ chantiers, total }: { chantiers: ChantierAccueil[]; total: number }) {
-  if (chantiers.length === 0) return null;
-  return (
-    <section aria-label="Mes projets" className={CLASSE_CARTE_BLOC}>
-      <div className="flex items-end justify-between gap-3">
-        <TitreBloc titre="Mes projets" nombre={total} />
-        <Link href="/dashboard/demandes" className={`-my-2 ${BOUTON_TEXTE}`}>
-          Voir tous
-        </Link>
-      </div>
-      <ul className={CLASSE_GROUPE}>
-        {chantiers.map((c) => (
-          <LigneChantier key={c.id} c={c} compact />
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/** Une bulle de projet : l'accueil et la page Projets la partagent.
- *  `compact` (l'accueil) : seulement « Appeler » à droite. */
+/** Une bulle de projet. `compact` : seulement « Appeler » à droite. */
 export function LigneChantier({ c, compact = false }: { c: ChantierAccueil; compact?: boolean }) {
   const whatsapp = c.telephone ? numeroWhatsApp(c.telephone) : null;
   const tel = c.telephone ? numeroSms(c.telephone) : "";

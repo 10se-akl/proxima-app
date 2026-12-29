@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage } from "@/lib/seo";
 import { PROMESSE, RESUME } from "@/lib/site";
-import { Accueil } from "@/components/marketing/fil/Accueil";
+import { Accueil } from "@/components/marketing/calme/Accueil";
 
 // ============================================================
 // Refonte navigation (Module 16, voir supabase/schema.sql) : Axel veut que
@@ -11,7 +11,7 @@ import { Accueil } from "@/components/marketing/fil/Accueil";
 // détecte simplement la session et affiche "Dashboard" à la place de
 // "Connexion"/"Rejoindre la bêta".
 //
-// 28/12/2026 — L'accueil est « Le fil » : components/marketing/fil/Accueil.tsx.
+// 29/12/2026 — L'accueil passe au style calme : components/marketing/calme/.
 // ============================================================
 
 // Titre « absolu » : le gabarit « %s — Compyo » du layout l'aurait doublé.

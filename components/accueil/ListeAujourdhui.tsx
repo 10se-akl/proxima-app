@@ -3,9 +3,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { marquerNoteTerminee } from "@/lib/notes";
 import { changerStatutEvenement } from "@/components/planning/actionsEvenement";
-import { Pastille } from "@/components/ui/Pastille";
-import { IconeCalendrier } from "@/components/projet/icones";
-import { LigneAccueil } from "./Blocs";
+import { Ligne } from "./BlocsCalmes";
 import { BlocAvecTrace, FinCoche, FinMot, useTraceAccueil } from "./TraceAccueil";
 import { heure as ecrireHeure } from "@/lib/heure";
 
@@ -53,17 +51,12 @@ export function ListeAujourdhui({ elements }: { elements: ElementJour[] }) {
     <BlocAvecTrace
       bloc="aujourdhui"
       titre="Aujourd'hui"
-      icone={
-        <Pastille couleur="bleu" variante="doux" taille="petite">
-          <IconeCalendrier className="h-4 w-4" />
-        </Pastille>
-      }
       lienTous="/dashboard/planning"
       lignes={visibles.map((e) => {
         const reessayer = erreurs.get(e.cle);
         const cochable = e.genre !== "rdv";
         return (
-          <LigneAccueil
+          <Ligne
             key={e.cle}
             href={e.href}
             repere={ecrireHeure(e.date)}

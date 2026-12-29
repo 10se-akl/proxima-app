@@ -167,7 +167,7 @@ export function Feuille({
             annoncerNavigation();
           }
         }}
-        className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[36px] bg-paper ombre-feuille outline-none feuille-panneau sm:rounded-[40px] sm:rounded-bl-[10px] ${
+        className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[36px] bg-paper ombre-feuille outline-none feuille-panneau dessus sm:rounded-[40px] sm:rounded-bl-[10px] ${
           large ? "sm:max-w-2xl" : "sm:max-w-lg"
         }`}
       >

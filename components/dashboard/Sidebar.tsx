@@ -14,6 +14,7 @@ import { Feuille } from "@/components/projet/Feuille";
 import { IconeChevron, IconePlus, IconePoints } from "@/components/projet/icones";
 import { FeuilleCapture } from "@/components/navigation/FeuilleCapture";
 import { MenuCompte, ouvrirRetour } from "@/components/navigation/MenuCompte";
+import { NavigationCalme } from "./NavigationCalme";
 import {
   IconeAccueil,
   IconeDossier,
@@ -239,6 +240,31 @@ export function Sidebar({ nomArtisan, nbEnRetard = 0 }: { nomArtisan: string; nb
   const plusActif = SECONDAIRES.some((l) => estActif(pathname, l.href));
   // 05/11/2026 — « Aujourd'hui » a sa cloche dans son bandeau.
   const clocheDansLaPage = pathname === "/dashboard";
+
+  // 29/12 — « Aujourd'hui » passe au style calme en premier (app/calme.css) ;
+  // les autres écrans gardent la navigation ci-dessous en attendant l'avis
+  // d'Axel.
+  if (pathname === "/dashboard") {
+    return (
+      <>
+        <NavigationCalme
+          destinations={[...DESTINATIONS, ARGENT].map((l) => ({
+            ...l,
+            actif: l.href === ARGENT.href ? argentActif(pathname) : estActif(pathname, l.href),
+            retard: l.href === "/dashboard" ? nbEnRetard : 0,
+          }))}
+          aide={AIDE_ET_REGLAGES.map((l) => ({ ...l, actif: false }))}
+          nomArtisan={nomArtisan}
+          clocheDansLaPage={clocheDansLaPage}
+          libelleCapture={libelleCapture}
+          capturer={capturer}
+          nouveauProjet={() => setCaptureOuverte(true)}
+          deconnexion={handleLogout}
+        />
+        <FeuilleCapture ouverte={captureOuverte} surFermer={() => setCaptureOuverte(false)} />
+      </>
+    );
+  }
 
   return (
     <>

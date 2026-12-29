@@ -14,7 +14,9 @@
 //   - un seul bouton vert plein par écran ; le secondaire est cerclé ;
 //   - titres et chiffres en Gabarito, très gros ; rien sous 15 px ;
 //   - cibles ≥ 48 px ; pas de flou, pas de dégradé ;
-//   - `dark:` seulement en dernier recours (les jetons changent déjà).
+//   - `dark:` seulement en dernier recours (les jetons changent déjà) ;
+//   - les classes « r-… » ne font rien ici : elles servent au style calme
+//     (app/calme.css) à apaiser ce qui s'ouvre par-dessus « Aujourd'hui ».
 // ============================================================
 
 /** L'anneau de focus clavier, partout. */
@@ -42,7 +44,7 @@ export const CARTE = "rounded-[28px] bg-surface";
 /** Un panneau neutre avec sa marge intérieure standard. */
 export const CARTE_PLEINE = "rounded-[28px] bg-surface p-5 sm:p-6";
 /** Une liste groupée : des lignes empilées, séparées d'un vide franc. */
-export const GROUPE = "overflow-hidden rounded-[28px] bg-surface divide-y-[3px] divide-paper";
+export const GROUPE = "r-carte overflow-hidden rounded-[28px] bg-surface divide-y-[3px] divide-paper";
 /** Une zone en creux (encart, rappel, état vide discret). */
 export const CREUX = "rounded-[24px] bg-paper-warm";
 /** Une bulle dans une liste de bulles (Aujourd'hui, Projets). */
@@ -52,11 +54,11 @@ export const BULLE = "bulle rounded-[26px]";
 
 // Le bouton du site : une bulle au coin pointu, en Gabarito.
 const BASE =
-  "inline-flex items-center justify-center gap-2 font-display font-bold leading-tight motion-safe:transition-[border-radius,background-color,filter] motion-safe:duration-150 disabled:cursor-not-allowed disabled:opacity-60";
+  "r-bouton inline-flex items-center justify-center gap-2 font-display font-bold leading-tight motion-safe:transition-[border-radius,background-color,filter] motion-safe:duration-150 disabled:cursor-not-allowed disabled:opacity-60";
 const COMPACT = `${BASE} min-h-[3.25rem] rounded-[26px] px-5 text-[18px]`;
 const LARGE = `${BASE} min-h-16 w-full rounded-[32px] px-6 text-[21px]`;
 const PLEIN = "!rounded-br-[8px] bg-action text-sur-action active:!rounded-br-[26px] active:brightness-90 sm:hover:!rounded-br-[26px]";
-const EN_CREUX = "bg-transparent text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper";
+const EN_CREUX = "r-cercle bg-transparent text-ink ring-[2.5px] ring-inset ring-ink active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper";
 const EN_SURFACE = EN_CREUX;
 
 /** L'action principale de l'écran (un seul par écran), en vert. */
@@ -72,7 +74,7 @@ export const BOUTON_CREUX_SURFACE = `${COMPACT} ${EN_SURFACE} ${FOCUS}`;
 /** Une action destructrice ou d'alerte (jamais pleine). */
 export const BOUTON_ALERTE = `${COMPACT} bg-transparent text-signal-fonce ring-[2.5px] ring-inset ring-signal-fonce active:bg-signal-fond ${FOCUS}`;
 /** Une action tertiaire en toutes lettres (« Voir les 8 », « Annuler »). */
-const BASE_TEXTE = `inline-flex min-h-12 items-center gap-1 rounded-full px-3 font-display font-bold underline decoration-2 underline-offset-[5px] active:bg-ink/10 sm:hover:bg-ink/[0.08] motion-safe:transition-colors ${FOCUS}`;
+const BASE_TEXTE = `r-texte inline-flex min-h-12 items-center gap-1 rounded-full px-3 font-display font-bold underline decoration-2 underline-offset-[5px] active:bg-ink/10 sm:hover:bg-ink/[0.08] motion-safe:transition-colors ${FOCUS}`;
 export const BOUTON_TEXTE = `${BASE_TEXTE} text-[18px] text-ink`;
 /** La même, plus discrète : « Ignorer », « Retirer le lot ». */
 export const BOUTON_TEXTE_DISCRET = `${BASE_TEXTE} text-[17px] text-steel`;
@@ -141,7 +143,7 @@ export const MONTANT = "font-display font-extrabold tabular-nums text-ink";
 // ---- États -----------------------------------------------------------------
 
 /** La tuile d'icône neutre devant une ligne (48 × 48). */
-export const TUILE_ICONE = "grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-paper";
+export const TUILE_ICONE = "r-icone grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-paper";
 
 export type Ton = "neutre" | "succes" | "attention" | "info" | "urgent" | "facture";
 

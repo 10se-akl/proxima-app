@@ -1,0 +1,223 @@
+/* ============================================================
+   Le style calme (29/12/2026, demande d'Axel) : « calme, propre et
+   professionnel, comme un bon logiciel, pas une affiche ».
+
+   Pour l'instant sur DEUX écrans seulement, le temps qu'Axel donne son avis :
+   l'accueil du site et « Aujourd'hui ». Un écran entre dans ce style quand sa
+   racine porte `data-calme` ; tous les autres gardent « Le fil ».
+
+   Les couleurs, exactement celles demandées, et rien d'autre :
+     fond #F7F8FA · cartes #FFFFFF · bordures #E5E7EB
+     texte #14213D · texte secondaire #4B5563
+     action #1D4ED8 (la seule couleur d'action)
+     vert #15803D  = validé, payé
+     ambre #B45309 = à faire, en retard
+   Pas de rouge, pas de teinte de fond, pas d'aplat vif, pas de dégradé.
+   Les tailles : texte 16-17 px, jamais sous 14 ; titre 34 px au téléphone,
+   52 au plus sur ordinateur ; sections 26 et 36 au plus ; graisse 600-700.
+   Classes à composer : components/ui/calme.ts (application) et
+   components/marketing/calme/calme.css (site).
+   ============================================================ */
+html:has([data-calme]) {
+  color-scheme: light;
+  --calme-police: var(--font-app), Inter, ui-sans-serif, system-ui, sans-serif;
+  --c-paper: 247 248 250;
+  --c-surface: 255 255 255;
+  --c-gris-clair: 229 231 235;
+  --c-paper-warm: 229 231 235; /* creux : squelettes, avatars */
+  --c-ink: 20 33 61;
+  --c-steel: 75 85 99;
+  --c-contour: 75 85 99;
+  --c-action: 29 78 216;
+  --c-action-ombre: 29 78 216;
+  --c-lien: 29 78 216;
+  --c-sur-action: 255 255 255;
+  --c-succes: 21 128 61;
+  --c-alerte-orange: 180 83 9;
+  /* Le rouge disparaît : un retard ou une erreur est en ambre. */
+  --c-signal: 180 83 9;
+  --c-signal-fonce: 180 83 9;
+  --c-signal-clair: 229 231 235;
+  --c-bleu: 75 85 99;
+  --c-violet: 75 85 99;
+  --c-succes-fond: 247 248 250;
+  --c-alerte-fond: 247 248 250;
+  --c-bleu-fond: 247 248 250;
+  --c-violet-fond: 247 248 250;
+  --c-signal-fond: 247 248 250;
+  --c-client: 229 231 235;
+  --c-pret: 255 255 255;
+  --c-envoi: 21 128 61;
+  --c-nuit: 20 33 61;
+  --c-anthracite: 20 33 61;
+  --ombre-carte: 0 1px 2px rgb(20 33 61 / 0.05);
+  --ombre-douce: 0 1px 2px rgb(20 33 61 / 0.05);
+  --ombre-feuille: 0 12px 32px -12px rgb(20 33 61 / 0.25);
+}
+/* Le mode sombre n'est pas dans la demande : la même idée, sur le bleu nuit
+   du texte. L'application suit le réglage du téléphone, il lui en faut une. */
+html.dark:has([data-calme]) {
+  color-scheme: dark;
+  --c-paper: 13 21 38;
+  --c-surface: 20 33 61;
+  --c-gris-clair: 45 60 94;
+  --c-paper-warm: 45 60 94;
+  --c-ink: 247 248 250;
+  --c-steel: 196 204 217;
+  --c-contour: 196 204 217;
+  --c-action: 37 99 235;
+  --c-lien: 158 188 255;
+  --c-succes: 98 205 137;
+  --c-alerte-orange: 243 178 92;
+  --c-signal: 180 83 9;
+  --c-signal-fonce: 243 178 92;
+  --c-signal-clair: 45 60 94;
+  --c-bleu: 196 204 217;
+  --c-violet: 196 204 217;
+  --c-succes-fond: 13 21 38;
+  --c-alerte-fond: 13 21 38;
+  --c-bleu-fond: 13 21 38;
+  --c-violet-fond: 13 21 38;
+  --c-signal-fond: 13 21 38;
+  --c-client: 45 60 94;
+  --c-pret: 20 33 61;
+  --c-nuit: 5 9 18;
+  --c-anthracite: 5 9 18;
+  --ombre-carte: none;
+  --ombre-douce: none;
+  --ombre-feuille: 0 0 0 1px rgb(45 60 94);
+}
+
+html:has([data-calme]) body {
+  background-color: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
+}
+html:has([data-calme]) :is(body, .font-sans, .font-mono, .font-display) {
+  font-family: var(--calme-police);
+  letter-spacing: normal;
+}
+
+/* ------------------------------------------------------------
+   Ce qui s'ouvre PAR-DESSUS « Aujourd'hui » (la feuille du [+], le compte,
+   la cloche, « Déplacer », le rappel, le premier lancement) sert aussi aux
+   autres écrans, écrits pour « Le fil ». Plutôt que de les dédoubler, on
+   les apaise ici. À retirer quand toute l'application sera au calme : les
+   recettes (components/ui/recettes.ts) prendront alors ces valeurs.
+   ------------------------------------------------------------ */
+html:has([data-calme]) :is(.sur-client, .sur-pret, .sur-vous, .sur-nuit) {
+  color-scheme: inherit;
+  --c-paper: inherit;
+  --c-surface: inherit;
+  --c-paper-warm: inherit;
+  --c-ink: inherit;
+  --c-steel: inherit;
+  --c-gris-clair: inherit;
+  --c-contour: inherit;
+  --c-action: inherit;
+  --c-sur-action: inherit;
+  --c-signal-fonce: inherit;
+  --c-signal-fond: inherit;
+  --c-succes: inherit;
+  --c-succes-fond: inherit;
+  --c-alerte-orange: inherit;
+  --c-alerte-fond: inherit;
+  --c-bleu: inherit;
+  --c-bleu-fond: inherit;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+}
+html:has([data-calme]) .dessus :is(.font-extrabold, .font-black) {
+  font-weight: 700;
+}
+html:has([data-calme]) .dessus .font-bold {
+  font-weight: 600;
+}
+html:has([data-calme]) .dessus :is(h2, [class*="text-[clamp("]) {
+  font-size: 1.625rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+html:has([data-calme]) .dessus:is(.feuille-panneau, .r-feuille) {
+  border-radius: 16px 16px 0 0;
+}
+@media (min-width: 640px) {
+  html:has([data-calme]) .dessus:is(.feuille-panneau, .r-feuille) {
+    border-radius: 16px;
+  }
+}
+/* Les boutons, les lignes et les cartes des recettes. */
+html:has([data-calme]) .r-bouton {
+  min-height: 3rem !important;
+  border-radius: 10px !important;
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+}
+html:has([data-calme]) .r-cercle {
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gris-clair)) !important;
+  background-color: rgb(var(--c-surface));
+  color: rgb(var(--c-ink));
+}
+html:has([data-calme]) .r-texte {
+  color: rgb(var(--c-lien));
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  border-radius: 10px;
+}
+html:has([data-calme]) .r-carte {
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gris-clair));
+}
+html:has([data-calme]) .r-icone {
+  border-radius: 10px;
+  background-color: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
+}
+html:has([data-calme]) .r-ligne-titre {
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: normal !important;
+}
+html:has([data-calme]) .feuille-voile {
+  background-color: rgb(20 33 61 / 0.45);
+}
+/* « Nouveau » n'est ni à faire ni en retard : pas d'ambre. */
+html:has([data-calme]) .r-nouveau {
+  color: rgb(var(--c-ink));
+}
+html:has([data-calme]) .r-cloche {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(var(--c-gris-clair));
+}
+/* Le logo à la couleur du texte : le terracotta n'est pas dans la palette. */
+html:has([data-calme]) svg[aria-label="Compyo"] > path {
+  stroke: currentColor;
+}
+html:has([data-calme]) svg[aria-label="Compyo"] g > path {
+  fill: currentColor;
+}
+/* « Il y a la suite plus bas » : un petit rond dans l'angle, qui ne couvre ni
+   un bouton ni un nombre. La cible, elle, garde ses 48 px. */
+html:has([data-calme]) .indice-defilement {
+  left: auto;
+  right: 0.5rem;
+  bottom: calc(var(--barre-bas, 0px) + env(safe-area-inset-bottom));
+  transform: none;
+  background: none;
+  box-shadow: none;
+  color: rgb(var(--c-ink));
+}
+html:has([data-calme]) .indice-defilement svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background-color: rgb(var(--c-surface));
+  box-shadow: 0 0 0 1px rgb(var(--c-gris-clair)), var(--ombre-carte);
+}
+@media (max-width: 639px) {
+  html:has([data-calme]):has([data-barre-bas]) {
+    --barre-bas: 4.5rem;
+  }
+}

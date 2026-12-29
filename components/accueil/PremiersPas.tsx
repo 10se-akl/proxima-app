@@ -1,7 +1,9 @@
 "use client";
 
-import { CHOIX_CAPTURE, LigneChoix } from "@/components/navigation/FeuilleCapture";
-import { PANNEAU_PRET } from "@/components/ui/recettes";
+import Link from "next/link";
+import { CHOIX_CAPTURE } from "@/components/navigation/FeuilleCapture";
+import { IconeChevron } from "@/components/projet/icones";
+import { GROUPE, OUVRE, SECONDAIRE, TITRE_SECTION } from "@/components/ui/calme";
 
 // ============================================================
 // L'accueil d'un compte neuf (22/10, panel de 18 faux clients).
@@ -14,14 +16,23 @@ import { PANNEAU_PRET } from "@/components/ui/recettes";
 
 export function PremiersPas() {
   return (
-    <section aria-label="Créer votre premier projet" className={PANNEAU_PRET}>
-      <p className="font-display text-[30px] font-extrabold leading-[1] tracking-[-0.03em] text-ink">Un client vous a écrit ? Partez de son message :</p>
-      <div className="mt-5 flex flex-col gap-2">
+    <section aria-label="Créer votre premier projet">
+      <h2 className={TITRE_SECTION}>Un client vous a écrit&nbsp;?</h2>
+      <p className="mt-2 text-base text-steel">Partez de son message. Compyo prépare la fiche du client, et vous relisez avant que rien ne parte.</p>
+      <ul className={`mt-6 ${GROUPE}`}>
         {CHOIX_CAPTURE.map((c) => (
-          <LigneChoix key={c.href} c={c} surFermer={() => {}} />
+          <li key={c.href}>
+            <Link href={c.href} className={`flex min-h-[5.25rem] items-center gap-4 px-4 py-4 sm:px-5 ${OUVRE}`}>
+              <span className="shrink-0 text-lien">{c.icone}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-base font-semibold text-ink">{c.libelle}</span>
+                <span className={`mt-0.5 block ${SECONDAIRE}`}>{c.detail}</span>
+              </span>
+              <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
+            </Link>
+          </li>
         ))}
-      </div>
-      <p className="mt-4 text-[17px] leading-snug text-steel">Compyo prépare la fiche du client. Vous relisez avant que rien ne parte.</p>
+      </ul>
     </section>
   );
 }

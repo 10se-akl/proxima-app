@@ -367,7 +367,7 @@ const FAUX_BOUTON =
  *  quand c'est lui qu'il faut toucher. */
 function Fenetre({ children, bouton }: { children: ReactNode; bouton?: ReactNode }) {
   return (
-    <div className="flex min-h-[300px] w-full flex-1 overflow-hidden rounded-xl border border-gris-clair bg-paper md:aspect-[16/11] md:min-h-0 md:flex-none">
+    <div className="flex min-h-[300px] w-full flex-1 overflow-hidden rounded-xl border border-gris-clair bg-paper md:min-h-[24rem] md:flex-none">
       <div className="flex w-[38%] max-w-[11.5rem] shrink-0 flex-col gap-3 border-r border-gris-clair bg-surface p-3" aria-hidden={bouton ? undefined : true}>
         <div className="flex items-center gap-1.5 text-ink">
           <CompyoMark variante="mono" taille={16} />
@@ -391,7 +391,7 @@ function Fenetre({ children, bouton }: { children: ReactNode; bouton?: ReactNode
 
 function Champ({ nom, valeur }: { nom: string; valeur: string }) {
   return (
-    <p className="flex min-h-11 items-center justify-between gap-3 px-3.5 text-sm">
+    <p className="flex min-h-11 items-center justify-between gap-3 px-3.5 py-1.5 text-sm">
       <span className="text-steel">{nom}</span>
       <span className="min-w-0 break-words text-right font-medium text-ink">{valeur}</span>
     </p>

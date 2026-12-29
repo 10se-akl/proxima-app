@@ -427,7 +427,7 @@ export function VueParametres({
             </div>
             {estEntrepreneurIndividuel(form.forme_juridique) && (
               <p className="mt-4 text-base text-steel">
-                Entrepreneur individuel : la mention « EI » sera ajoutée automatiquement à côté de
+                Entrepreneur individuel : la mention «&nbsp;EI&nbsp;» sera ajoutée automatiquement à côté de
                 votre nom, comme la loi l&apos;exige.
               </p>
             )}

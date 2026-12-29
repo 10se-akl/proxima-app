@@ -64,7 +64,7 @@ export const COMPLETIONS: Record<string, { raison: string; champs: Champ[] }> = 
     ],
   },
   forme_juridique: {
-    raison: "Pour la mention « EI », obligatoire depuis 2022 — votre forme juridique.",
+    raison: "Pour la mention « EI », obligatoire depuis 2022 — votre forme juridique.",
     champs: [{ cle: "forme_juridique", label: "Forme juridique", placeholder: "Ex : Micro-entrepreneur, SARL…" }],
   },
 };

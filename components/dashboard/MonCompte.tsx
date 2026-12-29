@@ -229,6 +229,9 @@ export function MonCompte() {
               onChange={(e) => setMetier(e.target.value)}
               className={SELECT}
             >
+              {/* Un métier hors de la liste reste affiché : sans lui, le premier
+                  de la liste s'affichait et « Enregistrer » le remplaçait. */}
+              {!METIERS.includes(metier) && <option value={metier}>{metier || "Choisir…"}</option>}
               {METIERS.map((m) => (
                 <option key={m} value={m}>
                   {m}

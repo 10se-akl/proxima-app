@@ -166,25 +166,25 @@ export const SECTIONS: SectionGuide[] = [
   {
     id: "planning",
     titre: "Votre planning",
-    resume: "Vos rendez-vous, et la météo de vos chantiers.",
+    resume: "Vos rendez-vous, et la météo annoncée.",
     etapes: [
       {
         capture: "planning-semaine",
         alt: "Le planning des sept prochains jours, jour par jour.",
         texte:
-          "Vos sept prochains jours, aujourd'hui en noir : touchez un rendez-vous pour l'ouvrir (appeler, prévenir le client, noter « Fait »), ou un jour libre, plus bas, pour y planifier quelque chose.",
+          "Vos sept prochains jours, l'un sous l'autre : touchez un rendez-vous pour l'ouvrir (appeler, prévenir le client, noter « Fait »), ou un jour libre, plus bas, pour y planifier quelque chose.",
         texteOrdinateur: "Votre semaine en grille : cliquez sur un rendez-vous pour l'ouvrir.",
       },
       {
         capture: "planning-planifier",
-        alt: "La fenêtre « Quand ? » : une tuile par jour, le moment, et le bouton Planifier.",
+        alt: "La fenêtre « Quand ? » : le jour, le moment, et le bouton Planifier.",
         texte:
           "Depuis un projet : « … » puis « Planifier un rendez-vous ». Choisissez le jour, ① le moment (matin, après-midi, journée ou une heure précise), puis ② « Planifier ». Compyo propose ensuite de prévenir le client.",
       },
       {
         capture: "planning-meteo",
         alt: "Un rendez-vous avec une alerte météo et le bouton « Prévenir le client ».",
-        texte: "Pluie ou vent annoncés sur un chantier extérieur ? « Prévenir le client » prépare le message, vous l'envoyez.",
+        texte: "Pluie ou vent annoncés le jour d'un chantier extérieur ? « Prévenir le client » prépare le message, vous l'envoyez.",
       },
     ],
   },
@@ -195,7 +195,7 @@ export const SECTIONS: SectionGuide[] = [
     etapes: [
       {
         capture: "journee-maintenant",
-        alt: "L'écran Aujourd'hui : coller le message d'un client, puis « Maintenant », le prochain rendez-vous en noir.",
+        alt: "L'écran Aujourd'hui : coller le message d'un client, puis « Maintenant », le prochain rendez-vous.",
         texte:
           "Chaque jour, l'accueil vous dit quoi faire maintenant, avec l'itinéraire en un appui. Dessous : le reste de votre journée, ce qui attend une réponse de vous et ce qu'on vous doit.",
       },
@@ -206,9 +206,9 @@ export const SECTIONS: SectionGuide[] = [
       },
       {
         capture: "journee-aregler",
-        alt: "Le bloc « C'est fait ? » : une note passée, un rond à cocher et « Demain ».",
+        alt: "Le bloc « C'est fait ? » : une note passée, « Fait » et « Demain ».",
         texte:
-          "Ce qui est passé sans réponse attend dans « C'est fait ? » : ① touchez le rond, c'est fait, ou ② « Demain ». Le soir, quand tout est réglé, l'écran vous le dit.",
+          "Ce qui est passé sans réponse attend dans « C'est fait ? » : ① « Fait », ou ② « Demain ». Le soir, quand tout est réglé, l'écran vous le dit.",
       },
     ],
   },

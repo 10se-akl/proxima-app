@@ -37,7 +37,7 @@ const REPONSES: Reponse[] = [
     reponse:
       "Le site et l’application sont chez Vercel. La base de données, avec vos données et celles de vos clients, est chez Supabase, dans l’Union européenne (région de Stockholm, en Suède). Elles sont chiffrées pendant leur transport et à leur stockage.",
     suite:
-      "Quand Compyo prépare un projet, une réponse ou un devis, le message, la capture ou les notes sont envoyés à Anthropic, aux États-Unis, dont l’IA fait la lecture. Le nom du client peut y figurer.",
+      "Quand Compyo prépare un projet, une réponse ou un devis, le message, la capture ou les notes sont envoyés à l’IA d’Anthropic, une société américaine. Le nom du client peut y figurer.",
   },
   {
     question: "Qui peut les voir ?",
@@ -48,7 +48,13 @@ const REPONSES: Reponse[] = [
   {
     question: "Et si j’arrête Compyo ?",
     reponse:
-      "Vos devis et vos factures s’enregistrent en PDF, un par un, et la liste de vos factures sort dans un fichier pour tableur. Il n’y a pas encore de bouton pour tout récupérer d’un coup. Le plus sûr : gardez une copie de chaque devis signé et de chaque facture.",
+      "Vos devis et vos factures s’enregistrent en PDF, un par un, et la liste de vos factures sort dans un fichier pour tableur. Il n’y a pas encore de bouton pour tout récupérer d’un coup. Le plus sûr : gardez une copie de chaque devis signé et de chaque facture. Pour fermer votre compte, un e-mail suffit : vos données sont effacées en un mois au plus.",
+  },
+  {
+    question: "Et si Compyo s’arrête ?",
+    reponse:
+      "Vous êtes prévenu par e-mail au moins 30 jours avant, pour avoir le temps d’enregistrer vos devis et vos factures. Vos données sont ensuite effacées. C’est écrit dans les conditions d’utilisation.",
+    lien: { href: "/cgu", texte: "Les conditions d’utilisation" },
   },
   {
     question: "C’est impossible à pirater ?",

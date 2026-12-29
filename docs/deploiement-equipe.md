@@ -380,6 +380,24 @@ commit;
 
 Les identifiants se lisent dans Authentication › Users (pour les personnes) et `select id, nom from organisations;`.
 
+### Fermer un compte et effacer l'entreprise (RGPD)
+
+Promis dans la politique de confidentialité et les CGU depuis le 29/12/2026 : **un mois au plus** après la demande. **Écrit mais pas encore essayé : le jouer d'abord sur le projet Supabase de test.** Rien ne se récupère après.
+
+1. La demande vient de l'adresse du compte. Répondre en rappelant d'enregistrer les devis et les factures en PDF, et attendre le « c'est bon » de l'artisan.
+2. Regarder ce qui va partir (lecture seule) :
+   ```sql
+   select o.id, o.nom,
+          (select count(*) from demandes d where d.organisation_id = o.id) as projets,
+          (select count(*) from factures f where f.organisation_id = o.id) as factures
+     from organisations o where o.nom ilike '%NOM%';
+   ```
+3. Dans Storage, effacer le dossier de l'entreprise dans `photos` et `logos` (et les captures jointes à ses avis dans `retours`).
+4. Effacer l'entreprise : `delete from organisations where id = 'ID_ENTREPRISE';` (la cascade emporte projets, devis et factures dans la même instruction, voir la migration 51).
+5. Effacer son inscription (`delete from candidatures where user_id = 'ID';`), puis la personne dans Authentication › Users.
+
+**À tenir à la main, rien n'est automatique :** les comptes sans connexion depuis deux ans (prévenir d'abord, Authentication › Users, « Last sign in »), et les inscriptions en attente ou refusées trois ans après le dernier échange. Compyo a ouvert en 2026 : première échéance en 2028.
+
 ### Supprimer les données d'un ancien membre (RGPD) : on anonymise
 
 Depuis la migration 51, la base refuse de supprimer un compte qui a écrit quelque chose (ses notes, devis et factures appartiennent à l'entreprise et doivent rester). On **anonymise** à la place. À écrire dans la politique de confidentialité : « À votre départ d'une équipe, votre nom est remplacé par « Ancien membre » et votre compte est fermé ; ce que vous avez écrit pour l'entreprise reste à l'entreprise. »

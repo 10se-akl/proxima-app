@@ -447,8 +447,12 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
                   <p className="mt-6 text-[16px] leading-relaxed text-steel [text-wrap:pretty]">
                     En cliquant sur « J&apos;accepte ce devis », vous déclarez l&apos;avoir reçu avant
                     l&apos;exécution des travaux et vous l&apos;acceptez dans les conditions décrites
-                    ci-dessus (bon pour accord). Votre nom, l&apos;horodatage et votre signature sont
-                    enregistrés comme preuve d&apos;acceptation.
+                    ci-dessus (bon pour accord). Votre nom, la date et l&apos;heure, votre signature, votre
+                    adresse IP et le type de votre navigateur sont gardés avec le devis comme preuve
+                    d&apos;acceptation.{" "}
+                    <a href="/politique-de-confidentialite#client-d-un-artisan" className="underline underline-offset-4">
+                      Vos données
+                    </a>
                   </p>
 
                   {confirmerRefus ? (

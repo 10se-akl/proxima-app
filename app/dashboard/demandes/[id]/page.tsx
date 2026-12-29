@@ -284,7 +284,7 @@ export default function DetailDemandePage({
       setDemande(demandeData as Projet);
       const versions = (devisData as Devis[] | null) ?? [];
       setDevis(versions[0] ?? null);
-      setDevisAFacturer(choisirDevisAFacturer(versions));
+      setDevisAFacturer(choisirDevisAFacturer(versions, (demandeData as Projet).accepte_le));
       setNotesVocales((notesData as NoteVocale[]) ?? []);
       setEvenementsProjet((evenementsData as EvenementProjet[]) ?? []);
       setNotes(notesProjet);
@@ -1194,8 +1194,12 @@ export default function DetailDemandePage({
     accuse_whatsapp: () => {},
   };
 
+  // 29/12 — « devis envoyé » avec un devis déjà signé : une nouvelle version
+  // attend sa réponse pendant le chantier. Les factures restent là.
   const factures =
-    devisAFacturer && ["accepte", "en_cours", "termine"].includes(demande.statut) ? (
+    devisAFacturer &&
+    (["accepte", "en_cours", "termine"].includes(demande.statut) ||
+      (demande.statut === "devis_envoye" && devisAFacturer.signe_le)) ? (
       <FacturesProjet
         devis={devisAFacturer}
         nomClient={demande.nom_client}

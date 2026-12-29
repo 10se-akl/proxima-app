@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { autreVersionSignee, estRemplace, type VersionDevis } from "@/lib/devis/versions";
+import { accordSurAutreVersion, estRemplace, type VersionDevis } from "@/lib/devis/versions";
 
 // ============================================================
 // Versions d'un devis vues depuis la page publique (12/11). Le lien du
@@ -21,13 +21,16 @@ export async function etatDesVersions(
     .eq("id", devisId)
     .maybeSingle();
   if (!ceDevis) return rien;
-  const { data: versions } = await admin
-    .from("devis")
-    .select("id, statut, created_at, envoye_le, signe_le")
-    .eq("demande_id", ceDevis.demande_id);
+  const [{ data: versions }, { data: projet }] = await Promise.all([
+    admin.from("devis").select("id, statut, created_at, envoye_le, signe_le").eq("demande_id", ceDevis.demande_id),
+    admin.from("demandes").select("statut, accepte_le").eq("id", ceDevis.demande_id).maybeSingle(),
+  ]);
   const autres = (versions ?? []) as VersionDevis[];
   return {
     remplace: estRemplace(ceDevis as VersionDevis, autres),
-    autreVersionSignee: autreVersionSignee(ceDevis as VersionDevis, autres) !== null,
+    autreVersionSignee: accordSurAutreVersion(ceDevis as VersionDevis, autres, {
+      statut: projet?.statut ?? "",
+      accepte_le: projet?.accepte_le ?? null,
+    }),
   };
 }

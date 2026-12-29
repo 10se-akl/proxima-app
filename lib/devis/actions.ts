@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { figerMentionsLegales } from "@/lib/moteur-metier/genererFacture";
+import { reprendreApresRefus } from "@/lib/devis/apresRefus";
 import { SITE_URL } from "@/lib/site";
 import type { Devis, ParametresEntreprise } from "@/types";
 
@@ -135,6 +136,7 @@ export async function marquerDevisRefuse(
   if (error || !data || data.length === 0) {
     return { ok: false, erreur: "Impossible d'enregistrer le refus du devis. Réessayez." };
   }
+  await reprendreApresRefus(ctx.supabase, devisId, demandeId);
   await evenement(ctx, demandeId, "devis_refuse", "Devis refusé par le client");
   return { ok: true };
 }

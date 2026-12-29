@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { reprendreApresRefus } from "@/lib/devis/apresRefus";
 import { etatDesVersions } from "@/lib/devis/versionsServeur";
 
 // ============================================================
@@ -94,6 +95,12 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
       { error: error.message || "Impossible d'enregistrer votre réponse. Réessayez." },
       { status: 400 }
     );
+  }
+
+  // 29/12 — Version refusée en cours de chantier : l'accord d'avant tient.
+  if (reponse === "refuse") {
+    const { data: refuse } = await admin.from("devis").select("demande_id").eq("id", params.id).maybeSingle();
+    if (refuse?.demande_id) await reprendreApresRefus(admin, params.id, refuse.demande_id);
   }
 
   return NextResponse.json({ ok: true });

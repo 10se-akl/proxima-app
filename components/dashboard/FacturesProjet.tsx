@@ -353,11 +353,13 @@ export function FacturesProjet({
               // 21/09 — Pré-rempli avec l'acompte SIGNÉ (« 30 %, soit
               // 307,31 € »), calculé par la même fonction que le devis :
               // l'artisan facture exactement ce que son client a accepté,
-              // sans refaire le calcul de tête. Seulement pour le premier
+              // sans refaire le calcul de tête. Avec un point : un champ de
+              // type « number » refuse la virgule et s'affichait vide, alors
+              // que « Créer » facturait bien le montant (29/12). Seulement pour le premier
               // acompte, et toujours modifiable.
               const dejaUnAcompte = factures.some((f) => f.type === "acompte" && f.statut !== "annulee");
               if (!montantAcompte && devis.acompte_pct && devis.acompte_pct > 0 && !dejaUnAcompte) {
-                setMontantAcompte(calculerAcompteSigne(devis.total_estime, devis.acompte_pct).toFixed(2).replace(".", ","));
+                setMontantAcompte(calculerAcompteSigne(devis.total_estime, devis.acompte_pct).toFixed(2));
               }
               setAfficherFormAcompte(true);
             }}

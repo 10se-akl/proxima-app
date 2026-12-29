@@ -1,3 +1,4 @@
+import { dateFr, jourIsoParis } from "@/lib/formatFr";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getOrganisationId } from "@/lib/organisation";
@@ -53,7 +54,7 @@ export async function GET() {
       f.numero,
       f.type,
       f.statut,
-      new Date(f.date_emission).toLocaleDateString("fr-FR"),
+      dateFr(f.date_emission),
       nomClient ?? "",
       Number(f.sous_total_ht).toFixed(2).replace(".", ","),
       Number(f.tva_pct).toString().replace(".", ","),
@@ -72,7 +73,7 @@ export async function GET() {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="compyo-factures-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="compyo-factures-${jourIsoParis()}.csv"`,
     },
   });
 }

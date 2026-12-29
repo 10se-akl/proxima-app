@@ -1,3 +1,4 @@
+import { montantFr } from "@/lib/formatFr";
 import { anneeParis } from "@/lib/moisParis";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
@@ -133,7 +134,7 @@ export async function POST(_request: NextRequest, { params }: { params: { id: st
     organisationId,
     type: "avoir_cree",
     titre: `Avoir n° ${numero} créé pour la facture n° ${factureOriginale.numero}`,
-    detail: `${totaux.total_ttc.toFixed(2)} € TTC`,
+    detail: `${montantFr(totaux.total_ttc)} TTC`,
   });
 
   return NextResponse.json({ avoir });

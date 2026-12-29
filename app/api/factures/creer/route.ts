@@ -1,4 +1,5 @@
 import { anneeParis } from "@/lib/moisParis";
+import { montantFr } from "@/lib/formatFr";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getOrganisationId } from "@/lib/organisation";
@@ -11,7 +12,7 @@ import {
   formaterNumeroFacture,
 } from "@/lib/moteur-metier/genererFacture";
 import { PARAMETRES_PAR_DEFAUT } from "@/lib/moteur-metier/calculerDevis";
-import { autreVersionSignee } from "@/lib/devis/versions";
+import { autreVersionSignee, choisirDevisAFacturer } from "@/lib/devis/versions";
 import type { Facture, ParametresEntreprise, TypeFacture } from "@/types";
 
 // ============================================================
@@ -27,6 +28,8 @@ import type { Facture, ParametresEntreprise, TypeFacture } from "@/types";
 // - "facture" : la facture de solde, lignes du devis moins les acomptes
 //   déjà facturés sur ce même devis (calculé ici, jamais saisi à la main).
 // ============================================================
+
+const LECTURE_IMPOSSIBLE = "Vos factures n'ont pas pu être relues : rien n'a été créé. Réessayez dans un instant.";
 
 export async function POST(request: NextRequest) {
   let corps: {
@@ -95,7 +98,7 @@ export async function POST(request: NextRequest) {
   // dashboard/demandes/[id]/page.tsx), le devis lui-même reste "envoye".
   const { data: projet, error: erreurProjet } = await supabase
     .from("demandes")
-    .select("id, statut, nom_client, client_id")
+    .select("id, statut, accepte_le, nom_client, client_id")
     .eq("id", devis.demande_id)
     .eq("organisation_id", organisationId)
     .maybeSingle();
@@ -103,7 +106,11 @@ export async function POST(request: NextRequest) {
   if (erreurProjet || !projet) {
     return NextResponse.json({ error: "Projet introuvable" }, { status: 404 });
   }
-  if (!["accepte", "en_cours", "termine"].includes(projet.statut)) {
+  // 29/12 — Une nouvelle version envoyée en cours de chantier remet le projet
+  // à « devis envoyé » le temps que le client réponde. Le devis qu'il a DÉJÀ
+  // signé reste son accord : on peut continuer à le facturer.
+  const dejaSigne = projet.statut === "devis_envoye" && Boolean(devis.signe_le);
+  if (!["accepte", "en_cours", "termine"].includes(projet.statut) && !dejaSigne) {
     return NextResponse.json(
       { error: "Ce devis n'a pas encore été accepté par le client — impossible de le facturer." },
       { status: 400 }
@@ -122,13 +129,19 @@ export async function POST(request: NextRequest) {
   }
   // 12/11 — si le client a signé une AUTRE version de ce devis, c'est elle
   // qu'on facture, pas celle-ci.
-  const { data: versions } = await supabase
+  const { data: versions, error: erreurVersions } = await supabase
     .from("devis")
     .select("id, numero, statut, created_at, envoye_le, signe_le")
     .eq("demande_id", devis.demande_id)
     .eq("organisation_id", organisationId);
+  if (erreurVersions) {
+    console.error("Facture : versions du devis illisibles", erreurVersions);
+    return NextResponse.json({ error: LECTURE_IMPOSSIBLE }, { status: 503 });
+  }
+  // 29/12 — Sauf si le client a accepté celle-ci de vive voix APRÈS avoir
+  // signé l'ancienne (voir choisirDevisAFacturer).
   const versionSignee = autreVersionSignee(devis, versions ?? []);
-  if (versionSignee) {
+  if (versionSignee && choisirDevisAFacturer(versions ?? [], projet.accepte_le)?.id !== devis.id) {
     return NextResponse.json(
       {
         error: `Le client a signé le devis n° ${(versionSignee as { numero?: string }).numero ?? ""} : facturez celui-là. Rechargez la page.`,
@@ -189,13 +202,17 @@ export async function POST(request: NextRequest) {
     // (accepterDepassement), après un avertissement qui dit la conséquence.
     // Sans elle, on répond « depassement » : l'écran affiche l'avertissement
     // au lieu d'une erreur.
-    const { data: acomptesExistants } = await supabase
+    const { data: acomptesExistants, error: erreurAcomptes } = await supabase
       .from("factures")
       .select("total_ttc")
       .eq("demande_id", devis.demande_id)
       .eq("organisation_id", organisationId)
       .eq("type", "acompte")
       .neq("statut", "annulee");
+    if (erreurAcomptes) {
+      console.error("Facture : acomptes illisibles", erreurAcomptes);
+      return NextResponse.json({ error: LECTURE_IMPOSSIBLE }, { status: 503 });
+    }
     const montantAcomptesExistants = (acomptesExistants ?? []).reduce((s, f) => s + f.total_ttc, 0);
     if (!corps.accepterDepassement && montantAcomptesExistants + montantAcompteTTC! > plafondAcomptes + 0.01) {
       return NextResponse.json(
@@ -218,7 +235,7 @@ export async function POST(request: NextRequest) {
     // 12/11 — sur tout le projet (toutes versions du devis confondues), et
     // limit(1) plutôt que maybeSingle() : deux soldes existants feraient
     // échouer maybeSingle(), qui répondrait « aucun » et laisserait passer.
-    const { data: soldesExistants } = await supabase
+    const { data: soldesExistants, error: erreurSoldes } = await supabase
       .from("factures")
       .select("id, numero")
       .eq("demande_id", devis.demande_id)
@@ -226,6 +243,10 @@ export async function POST(request: NextRequest) {
       .eq("type", "facture")
       .neq("statut", "annulee")
       .limit(1);
+    if (erreurSoldes) {
+      console.error("Facture : soldes illisibles", erreurSoldes);
+      return NextResponse.json({ error: LECTURE_IMPOSSIBLE }, { status: 503 });
+    }
     const soldeExistant = soldesExistants?.[0];
     if (soldeExistant) {
       return NextResponse.json(
@@ -239,13 +260,20 @@ export async function POST(request: NextRequest) {
     // Facture de solde : on déduit les acomptes déjà facturés sur CE devis
     // (jamais saisi à la main — recalculé à chaque fois depuis les factures
     // existantes, pour ne jamais pouvoir oublier ou dupliquer une déduction).
-    const { data: acomptesLies } = await supabase
+    // 29/12 — Si cette lecture échoue, on s'arrête : sans elle, la facture
+    // partait au montant total, acompte non déduit, et une facture émise ne se
+    // corrige plus (il faut un avoir).
+    const { data: acomptesLies, error: erreurAcomptesLies } = await supabase
       .from("factures")
       .select("*")
       .eq("demande_id", devis.demande_id)
       .eq("organisation_id", organisationId)
       .eq("type", "acompte")
       .neq("statut", "annulee");
+    if (erreurAcomptesLies) {
+      console.error("Facture : acomptes à déduire illisibles", erreurAcomptesLies);
+      return NextResponse.json({ error: LECTURE_IMPOSSIBLE }, { status: 503 });
+    }
     lignesEtTva = genererLignesFactureComplete(devis, (acomptesLies ?? []) as Facture[], tvaImposee);
   }
 
@@ -341,7 +369,7 @@ export async function POST(request: NextRequest) {
     organisationId,
     type: "facture_creee",
     titre: type === "acompte" ? `Facture d'acompte n° ${numero} créée` : `Facture n° ${numero} créée`,
-    detail: `${totaux.total_ttc.toFixed(2)} € TTC`,
+    detail: `${montantFr(totaux.total_ttc)} TTC`,
   });
 
   return NextResponse.json({ facture });

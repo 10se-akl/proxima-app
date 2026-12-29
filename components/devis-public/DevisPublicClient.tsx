@@ -244,7 +244,10 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
   const remplace = !!devis?.remplace && !reponseEnregistree;
   // 12/11 — le projet est accepté, mais sur une AUTRE version : ne pas
   // écrire « Vous avez validé le devis n° X » pour celle-ci.
-  const autreSignee = !!devis?.autre_version_signee && !reponseEnregistree;
+  // 29/12 — Une version que CE client a refusée le reste, même si le chantier
+  // a repris sur l'accord précédent : ni « Remplacé », ni « Accepté ».
+  const refusee = devis?.devis_statut === "refuse" && !reponseEnregistree;
+  const autreSignee = !!devis?.autre_version_signee && !reponseEnregistree && !refusee;
   const reponseConnue =
     !!devis &&
     !remplace &&
@@ -256,6 +259,7 @@ export function DevisPublicClient({ devisId }: { devisId: string }) {
   const estAccepte =
     !!devis &&
     !autreSignee &&
+    !refusee &&
     (reponseEnregistree === "accepte" || ["accepte", "en_cours", "termine"].includes(devis.demande_statut ?? ""));
   // Les deux conditions que le client cherche avant de signer, reprises
   // telles quelles du document (aucun calcul ici).

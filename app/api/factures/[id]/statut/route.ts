@@ -1,3 +1,4 @@
+import { montantFr } from "@/lib/formatFr";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getOrganisationId } from "@/lib/organisation";
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     organisationId,
     type: "facture_payee",
     titre: `Facture n° ${facture.numero} marquée comme payée`,
-    detail: `${Number(facture.total_ttc).toFixed(2)} € TTC`,
+    detail: `${montantFr(Number(facture.total_ttc))} TTC`,
   });
 
   return NextResponse.json({ facture });

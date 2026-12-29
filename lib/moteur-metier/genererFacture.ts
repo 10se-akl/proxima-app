@@ -1,3 +1,4 @@
+import { dateFr } from "@/lib/formatFr";
 import type { Devis, Facture, LigneFacture, MentionsLegales, ParametresEntreprise } from "@/types";
 import { lignesDuDocument } from "@/lib/moteur-metier/prixDeVente";
 
@@ -56,7 +57,7 @@ export function genererLignesFactureComplete(
   // le document, jamais une simple soustraction silencieuse du total.
   for (const acompte of facturesAcompteLiees) {
     lignes.push({
-      description: `Déduction acompte facturé le ${new Date(acompte.date_emission).toLocaleDateString("fr-FR")} (facture n° ${acompte.numero})`,
+      description: `Déduction acompte facturé le ${dateFr(acompte.date_emission)} (facture n° ${acompte.numero})`,
       categorie: "forfait",
       quantite: 1,
       unite: "forfait",

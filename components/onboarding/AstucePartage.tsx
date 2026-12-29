@@ -39,7 +39,7 @@ export function AstucePartage() {
   // texte en 15 px lisible, la croix en vrai bouton de 48 px.
   return (
     <div className={`mb-4 flex items-center justify-between gap-2 py-1 pl-4 pr-1 ${CREUX}`}>
-      <p className="py-2 text-[15px] leading-snug text-ink [text-wrap:pretty]">
+      <p className="py-2 text-[17px] leading-snug text-ink [text-wrap:pretty]">
         <span className="font-semibold">Astuce&nbsp;:</span> la prochaine fois, essayez WhatsApp/SMS →{" "}
         <strong>Partager</strong> → <strong>Compyo</strong>. Compyo prépare le projet, vous validez.
       </p>

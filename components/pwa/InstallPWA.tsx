@@ -231,15 +231,15 @@ export function InstallPWA() {
   // textes à 15 px au moins, un bouton plein et un « Plus tard » en creux.
   return (
     <div className="pwa-carte-entree fixed inset-x-4 z-50 sm:inset-x-auto sm:right-6 sm:w-96 [bottom:calc(1rem+var(--barre-bas,0px)+env(safe-area-inset-bottom))] sm:[bottom:calc(1.5rem+env(safe-area-inset-bottom))]">
-      <div className="rounded-[20px] bg-surface p-4 ombre-feuille">
+      <div className="sur-nuit rounded-[34px] rounded-bl-[8px] bg-nuit p-5 text-white ombre-feuille">
         {installationReussie ? (
           <div className="flex items-center gap-3 py-1">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-succes-fond text-succes" aria-hidden="true">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-envoi text-white" aria-hidden="true">
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </span>
-            <p className="text-[15px] font-semibold text-ink">
+            <p className="font-display text-[19px] font-bold leading-tight">
               Compyo s&apos;installe sur votre téléphone…
             </p>
           </div>
@@ -250,7 +250,7 @@ export function InstallPWA() {
                 <IconeInstaller taille={20} />
               </span>
               <div className="min-w-0">
-                <p className="text-[17px] font-semibold leading-snug text-ink">
+                <p className="font-display text-[24px] font-extrabold leading-[1] tracking-[-0.03em]">
                   {plateforme === "desktop" ? "Installer Compyo sur cet ordinateur" : "Installer Compyo"}
                 </p>
                 <p className={`mt-1 leading-snug ${SECONDAIRE}`}>
@@ -276,7 +276,7 @@ export function InstallPWA() {
                 )}
               </div>
             </div>
-            <div className="mt-3 flex justify-end gap-2">
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={fermer} className={BOUTON_CREUX}>
                 Plus tard
               </button>

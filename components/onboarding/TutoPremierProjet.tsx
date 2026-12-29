@@ -38,7 +38,21 @@ import { BOUTON_CREUX_LARGE, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, TITRE_ECRAN } fro
 // ============================================================
 
 /** L'anneau qui montre où toucher (fixe, sans pulsation). */
-const CIBLE = "ring-2 ring-offset-2";
+const CIBLE = "ring-[4px] ring-offset-[3px]";
+
+/** 29/12 (« Le fil ») — le tuto apprend aussi les couleurs : gris, le client
+ *  écrit ; jaune, à vous d'agir ou à relire ; noir, maintenant ; vert,
+ *  c'est parti. Le fond de l'écran change avec l'étape. */
+const TON_ETAPE: Record<Etape, string> = {
+  intro: "sur-client bg-client text-ink",
+  plus: "sur-pret bg-pret text-ink",
+  choix: "sur-pret bg-pret text-ink",
+  lecture: "sur-pret bg-pret text-ink",
+  fiche: "sur-nuit bg-nuit text-white",
+  fin: "sur-vous bg-envoi text-white",
+};
+/** Dans la fausse application, on revient toujours aux jetons d'un fond clair. */
+const FAUX_ECRAN = "sur-client overflow-hidden bg-white text-ink";
 
 export const CLE_TUTO_VU = "compyo-tuto-premier-projet-vu";
 
@@ -109,14 +123,16 @@ export function TutoPremierProjet() {
       role="dialog"
       aria-modal="true"
       aria-label="Tuto : créer un projet"
-      className="fixed inset-0 z-[70] flex flex-col bg-paper sm:items-center sm:justify-center sm:bg-black/40 sm:p-6 sm:dark:bg-black/60"
+      className="fixed inset-0 z-[70] flex flex-col bg-paper p-2 sm:items-center sm:justify-center sm:bg-nuit/70 sm:p-6"
     >
-      <div className="flex h-full w-full flex-col bg-paper sm:h-auto sm:max-h-[92vh] sm:max-w-xl ombre-feuille sm:rounded-[28px] md:max-w-4xl">
+      <div
+        className={`flex h-full w-full flex-col rounded-[34px] motion-safe:transition-colors motion-safe:duration-300 sm:h-auto sm:max-h-[92vh] sm:max-w-xl sm:rounded-[44px] md:max-w-5xl ${etape === "fin" ? "!rounded-br-[8px]" : "!rounded-bl-[8px]"} ${TON_ETAPE[etape]}`}
+      >
         {/* En-tête : la progression et « Passer » */}
-        <div className="flex items-center justify-between px-4 pt-[calc(env(safe-area-inset-top)+0.75rem)] sm:px-8 sm:pt-6">
+        <div className="flex min-h-[4rem] items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+0.75rem)] sm:px-9 sm:pt-7">
           <div className="flex gap-1.5" aria-label={`Étape ${rang + 1} sur ${ORDRE.length}`}>
             {ORDRE.map((e, i) => (
-              <span key={e} className={`h-1.5 w-6 rounded-full ${i <= rang ? "bg-ink" : "bg-gris-clair"}`} />
+              <span key={e} className={`h-2.5 rounded-full motion-safe:transition-all ${i === rang ? "w-8" : "w-2.5"} ${i <= rang ? "bg-ink" : "bg-ink/25"}`} />
             ))}
           </div>
           {etape !== "fin" && (
@@ -130,7 +146,7 @@ export function TutoPremierProjet() {
           )}
         </div>
 
-        <div className="flex flex-1 flex-col overflow-y-auto px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-4 sm:px-8 sm:pb-8 md:min-h-[24rem] md:justify-center">
+        <div className="flex flex-1 flex-col overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-5 sm:px-9 sm:pb-9 md:min-h-[28rem] md:justify-center">
           {etape === "intro" && (
             <Ecran
               titre="Créons un projet ensemble."
@@ -139,11 +155,11 @@ export function TutoPremierProjet() {
             >
               <Maquette>
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-paper-warm text-ink" aria-hidden>
+                  <span className="grid h-16 w-16 place-items-center rounded-full bg-ink text-white" aria-hidden>
                     <IconeMessage className="h-7 w-7" />
                   </span>
-                  <p className="text-base font-semibold text-ink">Mme Garnier vous écrit sur WhatsApp.</p>
-                  <p className="text-sm text-steel">On va en faire un projet.</p>
+                  <p className="font-display text-[24px] font-extrabold leading-[1] tracking-[-0.03em] text-ink">Mme Garnier vous écrit sur WhatsApp.</p>
+                  <p className="text-[17px] text-steel">On va en faire un projet.</p>
                 </div>
               </Maquette>
             </Ecran>
@@ -151,22 +167,22 @@ export function TutoPremierProjet() {
 
           {etape === "plus" &&
             (grand ? (
-              <Ecran titre="Cliquez sur « Nouveau projet »." sousTitre={"En haut à gauche : c'est par là qu'arrive tout nouveau projet."}>
+              <Ecran titre={"Cliquez sur «\u00a0Nouveau projet\u00a0»."} sousTitre={"En haut à gauche : c'est par là qu'arrive tout nouveau projet."}>
                 <Fenetre
                   bouton={
                     <button
                       type="button"
                       onClick={() => setEtape("choix")}
-                      className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-ink text-xs font-semibold text-paper ring-signal ring-offset-surface ${CIBLE}`}
+                      className={`flex min-h-12 w-full items-center justify-center gap-1.5 rounded-[18px] rounded-bl-[5px] bg-pret font-display text-[15px] font-bold leading-tight text-ink ring-white ring-offset-nuit ${CIBLE}`}
                     >
                       <IconePlus className="h-3.5 w-3.5" /> Nouveau projet
                     </button>
                   }
                 >
                   <div className="flex-1 px-4 pt-4">
-                    <p className="text-sm font-bold text-ink">Aujourd&apos;hui</p>
-                    <div className="mt-3 h-10 rounded-[14px] bg-surface ombre-douce" />
-                    <div className="mt-2 h-10 rounded-[14px] bg-surface ombre-douce" />
+                    <p className="font-display text-[26px] font-extrabold tracking-[-0.04em] text-ink">Aujourd&apos;hui</p>
+                    <div className="mt-3 h-20 rounded-[20px] rounded-bl-[6px] bg-client" />
+                    <div className="mt-1.5 h-12 rounded-[18px] rounded-bl-[6px] bg-client" />
                   </div>
                 </Fenetre>
               </Ecran>
@@ -174,24 +190,24 @@ export function TutoPremierProjet() {
               <Ecran titre="Touchez le +" sousTitre="C'est par là qu'arrive tout nouveau projet.">
                 <Telephone>
                   <div className="flex-1 px-4 pt-4">
-                    <p className="text-base font-bold text-ink">Aujourd&apos;hui</p>
-                    <div className="mt-3 h-14 rounded-[16px] bg-surface ombre-douce" />
-                    <div className="mt-2 h-14 rounded-[16px] bg-surface ombre-douce" />
+                    <p className="font-display text-[30px] font-extrabold tracking-[-0.04em] text-ink">Aujourd&apos;hui</p>
+                    <div className="mt-3 h-24 rounded-[22px] rounded-bl-[6px] bg-client" />
+                    <div className="mt-1.5 h-14 rounded-[20px] rounded-bl-[6px] bg-client" />
                   </div>
-                  <div className="relative flex h-16 items-center justify-around border-t border-gris-clair bg-surface">
-                    <span className="h-2 w-10 rounded-full bg-gris-clair" />
-                    <span className="h-2 w-10 rounded-full bg-gris-clair" />
+                  <div className="relative m-2 flex h-[4.75rem] items-center justify-around rounded-[26px] bg-nuit px-2">
+                    <span className="h-2 w-9 rounded-full bg-white/35" />
+                    <span className="h-2 w-9 rounded-full bg-white/35" />
                     <button
                       type="button"
                       onClick={() => setEtape("choix")}
                       aria-label="Nouveau projet"
                       // Le même « + » que la vraie barre du bas (Sidebar.tsx).
-                      className={`-mt-4 grid h-14 w-14 place-items-center rounded-full bg-action text-sur-action ring-signal ring-offset-surface ${CIBLE}`}
+                      className={`grid h-14 w-16 place-items-center rounded-[20px] rounded-bl-[6px] bg-pret text-ink ring-white ring-offset-nuit ${CIBLE}`}
                     >
                       <IconePlus className="h-7 w-7" />
                     </button>
-                    <span className="h-2 w-10 rounded-full bg-gris-clair" />
-                    <span className="h-2 w-10 rounded-full bg-gris-clair" />
+                    <span className="h-2 w-9 rounded-full bg-white/35" />
+                    <span className="h-2 w-9 rounded-full bg-white/35" />
                   </div>
                 </Telephone>
               </Ecran>
@@ -200,10 +216,10 @@ export function TutoPremierProjet() {
           {etape === "choix" && (
             <Ecran titre="Choisissez comment il arrive." sousTitre="Les trois mènent au même projet.">
               <Maquette>
-                <div className={`flex flex-1 flex-col bg-black/40 ${grand ? "items-center justify-center p-4" : ""}`}>
+                <div className={`flex flex-1 flex-col bg-nuit/70 ${grand ? "items-center justify-center p-4" : ""}`}>
                   {!grand && <div className="flex-1" />}
-                  <div className={`bg-paper px-3 pb-3 pt-3 ombre-feuille ${grand ? "w-full max-w-[17rem] rounded-[20px]" : "rounded-t-[20px]"}`}>
-                    <p className="px-1 pb-2 text-base font-semibold text-ink">Nouveau projet</p>
+                  <div className={`bg-white px-3 pb-3 pt-4 ${grand ? "w-full max-w-[19rem] rounded-[28px] rounded-bl-[7px]" : "rounded-t-[28px]"}`}>
+                    <p className="px-2 pb-3 font-display text-[26px] font-extrabold leading-none tracking-[-0.03em] text-ink">Nouveau projet</p>
                     {(
                       [
                         ["coller", "Coller un message"],
@@ -218,7 +234,7 @@ export function TutoPremierProjet() {
                           setChoix(cle);
                           setEtape("lecture");
                         }}
-                        className={`mt-1.5 flex w-full items-center justify-between rounded-[14px] bg-surface px-3 text-left font-semibold text-ink ombre-douce first:mt-0 active:bg-paper-warm sm:hover:bg-paper-warm/60 motion-safe:transition-colors ${grand ? "min-h-11 text-sm" : "min-h-14 text-base"}`}
+                        className={`mt-1.5 flex w-full items-center justify-between rounded-[20px] rounded-bl-[6px] px-4 text-left font-display font-bold text-ink active:brightness-95 motion-safe:transition ${cle === "coller" ? "bg-client" : cle === "photo" ? "bg-pret" : "bg-white ring-[2.5px] ring-inset ring-ink"} ${grand ? "min-h-12 text-[17px]" : "min-h-[4rem] text-[20px]"}`}
                       >
                         {libelle}
                         <span aria-hidden className="text-steel">›</span>
@@ -239,31 +255,31 @@ export function TutoPremierProjet() {
               <Maquette>
                 <div className="flex-1 space-y-3 px-4 pt-4">
                   {choix === "photo" ? (
-                    <div className="rounded-[16px] bg-paper-warm p-3">
-                      <p className="text-xs text-steel">Capture d&apos;écran</p>
-                      <p className="mt-1 text-sm text-ink">{MESSAGE_CLIENT}</p>
+                    <div className="rounded-[22px] rounded-bl-[6px] bg-client p-4">
+                      <p className="text-[15px] text-steel">Capture d&apos;écran</p>
+                      <p className="mt-1 text-[17px] leading-snug text-ink">{MESSAGE_CLIENT}</p>
                     </div>
                   ) : choix === "ecrire" ? (
-                    <div className="rounded-[16px] bg-paper-warm p-3">
-                      <p className="text-xs text-steel">Vous avez écrit (ou dicté)</p>
-                      <p className="mt-1 text-sm text-ink">Garnier, plafond cuisine 12&nbsp;m², 06&nbsp;12&nbsp;34&nbsp;56&nbsp;78</p>
+                    <div className="rounded-[22px] rounded-br-[6px] p-4 ring-[2.5px] ring-inset ring-ink">
+                      <p className="text-[15px] text-steel">Vous avez écrit (ou dicté)</p>
+                      <p className="mt-1 text-[17px] leading-snug text-ink">Garnier, plafond cuisine 12&nbsp;m², 06&nbsp;12&nbsp;34&nbsp;56&nbsp;78</p>
                     </div>
                   ) : (
-                    <div className="ml-auto max-w-[85%] rounded-[16px] rounded-tr-sm bg-succes-fond p-3">
-                      <p className="text-sm text-ink">{MESSAGE_CLIENT}</p>
+                    <div className="mr-auto max-w-[94%] rounded-[22px] rounded-bl-[6px] bg-client p-4">
+                      <p className="text-[17px] leading-snug text-ink">{MESSAGE_CLIENT}</p>
                     </div>
                   )}
                   {lu ? (
-                    <div className="rounded-[16px] bg-surface px-3 py-1 ombre-douce">
+                    <div className="rounded-[22px] rounded-bl-[6px] bg-pret px-4 py-1.5">
                       <Champ nom="Client" valeur="Mme Garnier" />
                       <Champ nom="Téléphone" valeur={"06 12 34 56 78"} />
                       <Champ nom="Travaux" valeur={"Plafond de cuisine, 12 m²"} />
                     </div>
                   ) : (
                     <div className="space-y-2" aria-hidden>
-                      <div className="h-10 rounded-[14px] bg-paper-warm" />
-                      <div className="h-10 rounded-[14px] bg-paper-warm" />
-                      <div className="h-10 rounded-[14px] bg-paper-warm" />
+                      <div className="h-11 rounded-[18px] rounded-bl-[6px] bg-pret/50" />
+                      <div className="h-11 rounded-[18px] rounded-bl-[6px] bg-pret/50" />
+                      <div className="h-11 rounded-[18px] rounded-bl-[6px] bg-pret/50" />
                     </div>
                   )}
                 </div>
@@ -274,19 +290,18 @@ export function TutoPremierProjet() {
           {etape === "fiche" && (
             <Ecran titre="Le projet est créé." sousTitre="Rassurez le client en un geste.">
               <Maquette>
-                <div className="flex-1 px-4 pt-4">
-                  <p className="font-display text-2xl font-semibold text-ink">Mme Garnier</p>
-                  <p className="text-sm text-steel">Plafond de cuisine, 12&nbsp;m²</p>
-                  <div className="mt-4 rounded-[24px] bg-nuit p-4 text-white">
-                    <p className="flex items-center gap-1.5 text-sm font-semibold text-signal-clair">
-                      <span aria-hidden className="h-2 w-2 rounded-full bg-signal" />
-                      Maintenant
-                    </p>
-                    <p className="mt-1 text-base font-semibold">Nouvelle demande.</p>
+                <div className="flex-1 p-2">
+                  <div className="rounded-[26px] rounded-bl-[7px] bg-client p-4">
+                  <p className="font-display text-[36px] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink">Mme Garnier</p>
+                  <p className="mt-2 text-[17px] text-steel">Plafond de cuisine, 12&nbsp;m²</p>
+                  </div>
+                  <div className="mt-2 rounded-[26px] rounded-bl-[7px] bg-nuit p-4 text-white">
+                    <p className="font-display text-[17px] font-bold text-pret">Maintenant</p>
+                    <p className="mt-1 font-display text-[26px] font-extrabold leading-[1] tracking-[-0.03em]">Nouvelle demande.</p>
                     <button
                       type="button"
                       onClick={() => setEtape("fin")}
-                      className={`mt-3 min-h-12 w-full rounded-full bg-signal px-4 text-base font-semibold text-white ring-white ring-offset-nuit ${CIBLE}`}
+                      className={`mt-4 min-h-14 w-full rounded-[28px] rounded-br-[7px] bg-pret px-4 font-display text-[19px] font-bold text-ink ring-white ring-offset-nuit ${CIBLE}`}
                     >
                       Répondre&nbsp;: bien reçu
                     </button>
@@ -310,10 +325,10 @@ export function TutoPremierProjet() {
               }
             >
               <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-succes-fond text-succes" aria-hidden>
-                  <IconeCoche className="h-8 w-8" />
+                <span className="grid h-28 w-28 place-items-center rounded-full bg-white text-envoi" aria-hidden>
+                  <IconeCoche className="h-14 w-14" />
                 </span>
-                <ul className="space-y-2 text-base text-ink">
+                <ul className="space-y-2 text-[20px] leading-snug text-ink">
                   <li>{grand ? "1. Cliquez sur « Nouveau projet »" : "1. Touchez +"}</li>
                   <li>2. Choisissez comment ça arrive</li>
                   <li>3. Vérifiez, créez, répondez</li>
@@ -359,7 +374,7 @@ function Ecran({
     <div className="flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-10">
       <div>
         <h2 className={`${TITRE_ECRAN} [text-wrap:balance]`}>{titre}</h2>
-        <p className="mt-1 text-base text-steel [text-wrap:pretty]">{sousTitre}</p>
+        <p className="mt-3 text-[19px] leading-snug text-ink [text-wrap:pretty]">{sousTitre}</p>
         {action && <div className="mt-8 hidden md:block">{action}</div>}
       </div>
       <div className="mt-5 flex flex-1 flex-col md:mt-0">{children}</div>
@@ -371,7 +386,7 @@ function Ecran({
 /** Un faux téléphone, pour qu'on comprenne que c'est une démonstration. */
 function Telephone({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto flex min-h-[320px] w-full max-w-[300px] flex-1 flex-col overflow-hidden rounded-[28px] bg-paper ring-2 ring-gris-clair">
+    <div className={`mx-auto flex min-h-[340px] w-full max-w-[320px] flex-1 flex-col rounded-[34px] ring-[6px] ring-inset ring-nuit p-[6px] ${FAUX_ECRAN}`}>
       {children}
     </div>
   );
@@ -382,21 +397,21 @@ function Telephone({ children }: { children: ReactNode }) {
  *  « Nouveau projet » quand c'est lui qu'il faut toucher. */
 function Fenetre({ children, bouton }: { children: ReactNode; bouton?: ReactNode }) {
   return (
-    <div className="flex min-h-[300px] w-full flex-1 overflow-hidden rounded-[20px] bg-paper ring-2 ring-gris-clair md:aspect-[16/11] md:min-h-0 md:flex-none">
-      <div className="flex w-[34%] max-w-[11rem] shrink-0 flex-col gap-2 border-r border-gris-clair bg-surface p-3" aria-hidden={bouton ? undefined : true}>
+    <div className={`flex min-h-[300px] w-full flex-1 rounded-[28px] rounded-br-[7px] md:aspect-[16/11] md:min-h-0 md:flex-none ${FAUX_ECRAN}`}>
+      <div className="m-1.5 flex w-[36%] max-w-[12rem] shrink-0 flex-col gap-2 rounded-[22px] rounded-bl-[6px] bg-nuit p-3 text-white" aria-hidden={bouton ? undefined : true}>
         <div className="flex items-center gap-1.5 pb-1">
           <span aria-hidden>
             <CompyoMark variante="couleur" taille={14} />
           </span>
-          <span className="text-xs font-semibold text-ink">Compyo</span>
+          <span className="font-display text-[17px] font-extrabold tracking-[-0.04em]">Compyo</span>
         </div>
         {bouton ?? (
-          <span className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-ink text-xs font-semibold text-paper">
+          <span className="flex min-h-12 items-center justify-center gap-1.5 rounded-[18px] rounded-bl-[5px] bg-pret font-display text-[15px] font-bold leading-tight text-ink">
             <IconePlus className="h-3.5 w-3.5" /> Nouveau projet
           </span>
         )}
         {["Aujourd'hui", "Projets", "Planning", "Argent"].map((l) => (
-          <span key={l} className="px-1 text-xs text-steel">
+          <span key={l} className="px-1 font-display text-[15px] font-bold text-white/80">
             {l}
           </span>
         ))}
@@ -408,9 +423,9 @@ function Fenetre({ children, bouton }: { children: ReactNode; bouton?: ReactNode
 
 function Champ({ nom, valeur }: { nom: string; valeur: string }) {
   return (
-    <p className="flex min-h-10 items-center justify-between gap-3 border-t border-gris-clair text-sm first:border-t-0">
-      <span className="text-steel">{nom}</span>
-      <span className="min-w-0 break-words text-right font-semibold text-ink">{valeur}</span>
+    <p className="flex min-h-11 items-center justify-between gap-3 border-t-2 border-ink/15 text-[16px] first:border-t-0">
+      <span className="text-[rgb(74_64_16)]">{nom}</span>
+      <span className="min-w-0 break-words text-right font-display text-[17px] font-bold leading-tight text-ink">{valeur}</span>
     </p>
   );
 }

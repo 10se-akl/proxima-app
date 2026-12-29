@@ -12,8 +12,6 @@ import {
   ERREUR,
   FOCUS,
   SECONDAIRE,
-  TITRE_SECTION,
-  TUILE_ICONE,
 } from "@/components/ui/recettes";
 import { CATEGORIES, trouverCategorie, type Categorie, type SousCategorie } from "@/lib/retours/taxonomie";
 
@@ -146,7 +144,7 @@ function ModaleRetour({ onFermer }: { onFermer: () => void }) {
   // ombre douce) et un seul bouton plein par étape.
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6" onClick={onFermer}>
-      <div aria-hidden className="absolute inset-0 feuille-voile bg-black/40 dark:bg-black/60" />
+      <div aria-hidden className="absolute inset-0 feuille-voile bg-nuit/70" />
       <div
         role="dialog"
         aria-modal="true"
@@ -157,18 +155,18 @@ function ModaleRetour({ onFermer }: { onFermer: () => void }) {
         // — sans cette marge, son dernier bouton se retrouverait juste
         // au-dessus de la barre de geste du téléphone, difficile à
         // atteindre proprement du pouce.
-        className="fr-modale-entree relative max-h-[90vh] w-full overflow-y-auto rounded-t-[28px] bg-paper p-6 ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[28px] sm:p-7 sm:[padding-bottom:1.75rem]"
+        className="fr-modale-entree relative max-h-[90vh] w-full overflow-y-auto rounded-t-[36px] bg-paper p-5 ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-2xl sm:rounded-[44px] sm:rounded-bl-[10px] sm:p-8 sm:[padding-bottom:2rem]"
       >
         {confirme ? (
-          <div className="py-8 text-center">
-            <div className="fr-check-pop mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-succes-fond text-succes" aria-hidden>
-              <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <div className="sur-vous -m-3 rounded-[30px] rounded-br-[8px] bg-envoi p-6 text-white sm:p-8">
+            <div className="fr-check-pop mb-10 grid h-20 w-20 place-items-center rounded-full bg-white text-envoi" aria-hidden>
+              <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
             </div>
-            <p id="titre-retour" className={TITRE_SECTION}>Merci pour votre retour</p>
-            <p className={`mt-1.5 ${SECONDAIRE}`}>
-              Il vient d&apos;être rattaché à la carte mentale de Compyo.
+            <p id="titre-retour" className="font-display text-[clamp(2.25rem,11vw,3.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">Merci pour votre retour</p>
+            <p className={`mt-4 ${SECONDAIRE}`}>
+              Il est bien enregistré.
             </p>
             <button type="button" onClick={onFermer} className={`mt-6 ${BOUTON_PLEIN}`}>
               Fermer
@@ -178,9 +176,8 @@ function ModaleRetour({ onFermer }: { onFermer: () => void }) {
           <>
             <div className="mb-5 flex items-start justify-between gap-3">
               <div className="flex-1 pt-1">
-                <p className={`mb-1 ${SECONDAIRE}`}>Avis &amp; idées</p>
-                <h2 id="titre-retour" className={TITRE_SECTION}>
-                  Un souci, une idée ? Dites-nous tout
+                <h2 id="titre-retour" className="font-display text-[clamp(2.25rem,11vw,3.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-ink [text-wrap:balance]">
+                  Un souci, une idée&nbsp;? Dites-nous&nbsp;tout
                 </h2>
               </div>
               <button type="button" onClick={onFermer} aria-label="Fermer" className={`-mr-2 -mt-1 text-steel ${BOUTON_ICONE}`}>
@@ -195,7 +192,7 @@ function ModaleRetour({ onFermer }: { onFermer: () => void }) {
               {Array.from({ length: NB_ETAPES }, (_, i) => i + 1).map((n) => (
                 <div
                   key={n}
-                  className={`fr-progres-segment h-1.5 flex-1 rounded-full ${n <= etape ? "bg-ink" : "bg-gris-clair"}`}
+                  className={`fr-progres-segment h-2.5 flex-1 rounded-full ${n <= etape ? "bg-ink" : "bg-ink/20"}`}
                 />
               ))}
             </div>
@@ -248,7 +245,7 @@ function ModaleRetour({ onFermer }: { onFermer: () => void }) {
 function Question({ texte, aide }: { texte: string; aide?: string }) {
   return (
     <div className="mb-4">
-      <p className="text-[17px] font-semibold leading-snug text-ink">{texte}</p>
+      <p className="font-display text-[22px] font-bold leading-[1.1] text-ink">{texte}</p>
       {aide && <p className={`mt-0.5 ${SECONDAIRE}`}>{aide}</p>}
     </div>
   );
@@ -264,7 +261,7 @@ function EtapeCategorie({
   return (
     <div className="fr-etape-entree">
       <Question texte="Quel est le sujet de votre retour ?" />
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
         {CATEGORIES.map((c) => {
           const choisi = categorieSlug === c.slug;
           return (
@@ -273,14 +270,11 @@ function EtapeCategorie({
               type="button"
               onClick={() => onChoisir(c)}
               aria-pressed={choisi}
-              className={`flex min-h-[6.5rem] flex-col items-center justify-center gap-2 rounded-[20px] px-3 py-4 text-center motion-safe:transition-colors ${FOCUS} ${
-                choisi ? "bg-ink text-paper" : "bg-surface text-ink ombre-douce active:bg-paper-warm sm:hover:bg-paper-warm/60"
+              className={`flex min-h-[5rem] items-end rounded-[24px] rounded-bl-[7px] px-4 py-3.5 text-left motion-safe:transition-colors ${FOCUS} ${
+                choisi ? "bg-ink text-paper" : "sur-client bg-client text-ink active:brightness-95 sm:hover:brightness-95"
               }`}
             >
-              <span className={`${TUILE_ICONE} text-xl ${choisi ? "!bg-paper/15 !text-paper" : ""}`} aria-hidden="true">
-                {c.icone}
-              </span>
-              <span className="text-[15px] font-semibold leading-snug">{c.label}</span>
+              <span className="font-display text-[19px] font-bold leading-[1.05]">{c.label}</span>
             </button>
           );
         })}
@@ -304,7 +298,7 @@ function EtapeSousCategorie({
     <div className="fr-etape-entree">
       <BoutonRetourEtape onClick={onRetour} />
       <Question texte={`${categorie.label} — précisez`} />
-      <div className="overflow-hidden rounded-[20px] bg-surface ombre-douce divide-y divide-gris-clair">
+      <div className="flex flex-col gap-1.5">
         {categorie.sousCategories.map((s) => {
           const choisi = sousCategorieSlug === s.slug;
           return (
@@ -313,15 +307,15 @@ function EtapeSousCategorie({
               type="button"
               onClick={() => onChoisir(s)}
               aria-pressed={choisi}
-              className={`flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-base motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
-                choisi ? "bg-paper-warm font-semibold text-ink" : "text-ink active:bg-ink/10 sm:hover:bg-ink/5"
+              className={`flex min-h-[4rem] w-full items-center gap-3 rounded-[22px] rounded-bl-[6px] px-5 py-3 text-left font-display text-[19px] font-bold leading-tight motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
+                choisi ? "bg-ink text-paper" : "sur-client bg-client text-ink active:brightness-95 sm:hover:brightness-95"
               }`}
             >
               <span
-                className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${choisi ? "border-ink" : "border-steel"}`}
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-[2.5px] ${choisi ? "border-paper" : "border-ink"}`}
                 aria-hidden="true"
               >
-                {choisi && <span className="h-2.5 w-2.5 rounded-full bg-ink" />}
+                {choisi && <span className="h-3 w-3 rounded-full bg-paper" />}
               </span>
               {s.label}
             </button>
@@ -351,7 +345,7 @@ function EtapeImportance({
       {/* Design v3 (24/10) : le chiffre en grand, à l'encre (plus de pastille
           saumon dont la teinte variait), et le curseur natif à l'encre. */}
       <div className="flex flex-col items-center gap-3">
-        <p className="font-display text-4xl font-bold tabular-nums tracking-[-0.03em] text-ink" aria-hidden>
+        <p className="font-display text-[6.5rem] font-extrabold leading-none tabular-nums tracking-[-0.05em] text-ink" aria-hidden>
           {importance}
         </p>
         <input
@@ -364,7 +358,7 @@ function EtapeImportance({
           aria-label="Importance, de 1 à 10"
           className="h-12 w-full cursor-pointer accent-ink"
         />
-        <div className="flex w-full justify-between text-[13px] text-steel">
+        <div className="flex w-full justify-between text-[17px] text-steel">
           <span>1 · Pas important</span>
           <span>10 · Bloquant</span>
         </div>
@@ -412,14 +406,14 @@ function EtapePrecisions({
 
       <div className="mt-3">
         {fichier ? (
-          <div className="flex min-h-12 items-center justify-between gap-3 rounded-[14px] bg-paper-warm pl-4">
-            <span className="min-w-0 truncate text-[15px] text-ink">{fichier.name}</span>
+          <div className="flex min-h-12 items-center justify-between gap-3 rounded-[22px] bg-paper-warm pl-4">
+            <span className="min-w-0 truncate text-[17px] text-ink">{fichier.name}</span>
             <button type="button" onClick={() => onFichierChange(null)} className={`shrink-0 ${BOUTON_TEXTE}`}>
               Retirer
             </button>
           </div>
         ) : (
-          <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-paper-warm px-5 py-3 text-center text-[15px] font-semibold text-ink focus-within:ring-2 focus-within:ring-ink active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors">
+          <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-paper-warm px-5 py-3 text-center font-display text-[18px] font-bold text-ink focus-within:ring-2 focus-within:ring-ink active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" />
             </svg>
@@ -448,7 +442,7 @@ function BoutonRetourEtape({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className={`-ml-3 mb-2 inline-flex min-h-12 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold text-ink active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors ${FOCUS}`}
+      className={`-ml-3 mb-2 inline-flex min-h-12 items-center gap-1.5 rounded-full px-3 font-display text-[18px] font-bold text-ink active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors ${FOCUS}`}
     >
       <IconeRetour className="h-4 w-4" />
       Retour

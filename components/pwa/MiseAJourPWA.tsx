@@ -48,15 +48,15 @@ export function MiseAJourPWA() {
     <div className="pwa-carte-entree fixed inset-x-4 top-4 z-50 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[26rem] [top:calc(1rem+env(safe-area-inset-top))]">
       {/* Design v3 (24/10) : une carte (surface, ombre des feuilles, sans
           contour ni émoji), le texte en 15 px, un vrai bouton de 48 px. */}
-      <div className="flex items-center gap-3 rounded-[20px] bg-surface py-2 pl-4 pr-2 ombre-feuille">
-        <p className="min-w-0 flex-1 text-[15px] leading-snug text-ink">
+      <div className="flex items-center gap-3 sur-nuit rounded-[30px] bg-nuit py-2 pl-5 pr-2 text-white ombre-feuille">
+        <p className="min-w-0 flex-1 font-display text-[17px] font-bold leading-tight">
           Une nouvelle version de Compyo est disponible.
         </p>
         <button
           type="button"
           onClick={mettreAJour}
           disabled={miseAJourEnCours}
-          className={`shrink-0 !px-4 text-[15px] ${BOUTON_PLEIN}`}
+          className={`shrink-0 !px-4 ${BOUTON_PLEIN}`}
         >
           {miseAJourEnCours ? "Mise à jour…" : "Mettre à jour"}
         </button>

@@ -105,17 +105,17 @@ export function PremierLancement() {
   // secondaire en creux.
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div aria-hidden className="absolute inset-0 feuille-voile bg-black/40 dark:bg-black/60" />
+      <div aria-hidden className="absolute inset-0 feuille-voile bg-nuit/70" />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="titre-premier-lancement"
-        className="onboarding-entree relative w-full rounded-t-[28px] bg-paper p-6 ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-md sm:rounded-[28px] sm:p-8"
+        className="onboarding-entree relative w-full sur-pret rounded-t-[36px] bg-pret p-6 text-ink ombre-feuille [padding-bottom:calc(1.5rem+env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[44px] sm:rounded-bl-[10px] sm:p-9"
       >
-        <h2 id="titre-premier-lancement" className="font-display text-2xl font-bold tracking-[-0.02em] text-ink [text-wrap:balance]">
+        <h2 id="titre-premier-lancement" className="font-display text-[clamp(2.5rem,12vw,3.75rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink [text-wrap:balance]">
           {ordinateur ? "Compyo sur votre ordinateur" : "Compyo sur votre téléphone"}
         </h2>
-        <p className="mt-2 text-base text-steel [text-wrap:pretty]">
+        <p className="mt-4 text-[19px] leading-snug text-ink [text-wrap:pretty]">
           {bloqueAndroid
             ? "Sur ce téléphone, Compyo s'installe depuis Chrome : ouvrez cette page dans Chrome, puis « Installer »."
             : modeIOS

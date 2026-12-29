@@ -267,7 +267,7 @@ function BlocEvenement({
         }`}
         title={
           alerteMeteo
-            ? `⚠️ Météo à risque (${meteo?.resume}) — ${evenement.titre}`
+            ? `Météo à risque (${meteo?.resume}) — ${evenement.titre}`
             : [qui, evenement.titre].filter(Boolean).join(" · ")
         }
       >

@@ -1,6 +1,6 @@
 "use client";
 
-import { PAGE_ETROITE } from "@/components/ui/recettes";
+import { CARTE, GROUPE, PAGE_ETROITE } from "@/components/ui/recettes";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -340,17 +340,14 @@ export default function RevuePartagePage() {
   return (
     <div className={PAGE_ETROITE}>
       {/* 06/10 — pendant la préparation : le message lui-même, puis la
-          forme vide du récapitulatif (règle 11 : la forme, pas un mot).
-          Design v3 (24/10) : la forme vide est immobile (plus de pulsation
-          en boucle), dans la même liste groupée que le récapitulatif ; l'IA
-          se signale par l'étincelle et « avec l'IA ». */}
+          forme vide du récapitulatif (règle 11 : la forme, pas un mot). */}
       {(etape === "chargement" || etape === "analyse") && (
         <div aria-busy="true" aria-live="polite">
           <h1 className={TITRE_ECRAN}>Message reçu.</h1>
-          <p className="mt-3 flex items-center gap-1.5 text-base text-steel">
+          <p className="mt-2 flex items-center gap-1.5 text-base text-steel">
             {etape === "analyse" ? (
               <>
-                <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
+                <IconeEtincelle className="h-4 w-4 shrink-0" />
                 Le projet se prépare avec l&apos;IA.
               </>
             ) : (
@@ -358,15 +355,15 @@ export default function RevuePartagePage() {
             )}
           </p>
           {texteMessage?.trim() && (
-            <blockquote className={`mt-5 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-base leading-snug text-ink`}>
+            <blockquote className={`mt-6 px-4 py-3 text-base text-ink sm:px-5 ${CARTE}`}>
               <p className="line-clamp-4 whitespace-pre-line">{texteMessage.trim()}</p>
             </blockquote>
           )}
-          <ul className="mt-2 flex flex-col gap-1.5 rounded-xl border border-gris-clair bg-surface p-3 [&>li]:rounded-xl [&>li]:bg-white" aria-hidden>
+          <ul className={`mt-4 ${GROUPE}`} aria-hidden>
             {[40, 32, 56, 28].map((l, i) => (
               <li key={i} className="flex min-h-16 flex-col justify-center gap-2 px-4 py-3">
-                <span className="h-3 w-16 rounded-full bg-[#dbe3e6]" />
-                <span className="h-4 rounded-full bg-[#dbe3e6]" style={{ width: `${l}%` }} />
+                <span className="h-3 w-16 rounded bg-gris-clair" />
+                <span className="h-4 rounded bg-gris-clair" style={{ width: `${l}%` }} />
               </li>
             ))}
           </ul>

@@ -110,14 +110,12 @@ export function FeuilleDeplacer({
             <input type="time" required value={heure} onChange={(e) => setHeure(e.target.value)} className={CHAMP} />
           </label>
 
-          {/* Le bouton reste sous le pouce même si la liste des jours fait défiler la feuille.
-              Design v3 (24/10) : filet gris-clair, BOUTON_PLEIN_LARGE. */}
-          <div className="sticky bottom-[calc(-1.25rem_-_env(safe-area-inset-bottom))] -mx-5 -mb-[calc(1.25rem_+_env(safe-area-inset-bottom))] bg-paper px-5 pt-3 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">
-            <p aria-live="polite" className="min-h-5 text-base font-semibold text-signal-fonce">
+          {/* Le bouton reste sous le pouce même si la liste des jours fait défiler la feuille. */}
+          <div className="sticky bottom-[calc(-1.25rem_-_env(safe-area-inset-bottom))] -mx-5 -mb-[calc(1.25rem_+_env(safe-area-inset-bottom))] border-t border-gris-clair bg-surface px-5 pt-2 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">
+            <p aria-live="polite" className="min-h-5 text-sm font-medium text-alerte-orange">
               {erreur}
             </p>
             <button type="submit" disabled={enCours || !heure} className={`mt-1 py-3 ${BOUTON_PLEIN_LARGE}`}>
-              {/* Design v3 (25/10) : la date à confirmer ne disparaît jamais. */}
               <span className="line-clamp-2 text-center">{enCours ? "…" : `Déplacer à ${quandEnLettres(jour, aujourdhuiCle())}`}</span>
             </button>
           </div>

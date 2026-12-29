@@ -13,7 +13,6 @@ export type TimelineItem = {
 // amont (voir lib/timeline.ts et app/dashboard/demandes/[id]/page.tsx).
 export function Timeline({ items }: { items: TimelineItem[] }) {
   if (items.length === 0) {
-    // Design v3 (24/10) : le gris de texte unique, plus d'opacité d'encre.
     return <p className="text-base text-steel">Aucun événement pour l&apos;instant.</p>;
   }
 

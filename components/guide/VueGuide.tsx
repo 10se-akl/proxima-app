@@ -4,7 +4,17 @@ import { fr } from "@/components/marketing/site/fr";
 import { CaptureAnnotee } from "./CaptureAnnotee";
 import { BoutonRevoirTuto } from "./BoutonRevoirTuto";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CLAIR_LARGE, BOUTON_TEXTE, FOCUS, CARTE_PLEINE } from "@/components/ui/recettes";
+import {
+  BOUTON_CLAIR,
+  BOUTON_TEXTE_DISCRET,
+  CARTE,
+  CARTE_PLEINE,
+  CREUX,
+  LIGNE,
+  OUVRE,
+  SURTITRE,
+  TITRE_SECTION,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // Le guide (27/09) — « comment l'utiliser, avec des flèches, des images »
@@ -36,17 +46,14 @@ export function VueGuide() {
       </div>
 
       <nav aria-label="Sommaire du guide" className="mt-6">
-        <ol className="-mx-1 grid gap-2 sm:mx-0 sm:grid-cols-2 xl:grid-cols-4">
+        <ol className={`grid gap-px bg-gris-clair sm:grid-cols-2 ${CARTE} !bg-gris-clair overflow-hidden`}>
           {SECTIONS.map((s, i) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                className={`flex h-full items-center gap-5 sm:min-h-[15rem] sm:flex-col sm:items-start sm:justify-between ${i === 0 ? CARTE_PLEINE : CARTE_PLEINE} ${FOCUS}`}
-              >
-                <span className="min-w-[2.6rem] shrink-0 text-titre font-semibold tabular-nums">{i + 1}</span>
+            <li key={s.id} className="bg-surface">
+              <a href={`#${s.id}`} className={`h-full ${LIGNE} ${OUVRE}`}>
+                <span className="w-5 shrink-0 text-base font-semibold tabular-nums text-steel">{i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block text-carte font-semibold">{fr(s.titre)}</span>
-                  <span className="mt-1 block text-sm leading-snug text-steel">{fr(s.resume)}</span>
+                  <span className="block text-base font-semibold text-ink">{fr(s.titre)}</span>
+                  <span className="block text-sm text-steel">{fr(s.resume)}</span>
                 </span>
               </a>
             </li>
@@ -55,28 +62,28 @@ export function VueGuide() {
       </nav>
 
       {SECTIONS.map((s, i) => (
-        <section key={s.id} id={s.id} aria-labelledby={`titre-${s.id}`} className="-mx-1 mt-14 scroll-mt-2 sm:mx-0">
-          <header className={CARTE_PLEINE}>
-            <p className="text-base font-semibold">
+        <section key={s.id} id={s.id} aria-labelledby={`titre-${s.id}`} className="mt-14 scroll-mt-6">
+          <header>
+            <p className={SURTITRE}>
               {i + 1} sur {SECTIONS.length}
             </p>
-            <h2 id={`titre-${s.id}`} className="mt-6 text-titre font-semibold [text-wrap:balance]">
+            <h2 id={`titre-${s.id}`} className={TITRE_SECTION}>
               {s.titre}
             </h2>
-            <p className="mt-3 text-base leading-snug text-steel">{fr(s.resume)}</p>
+            <p className="mt-1 text-base text-steel">{fr(s.resume)}</p>
           </header>
 
-          <ol className="mt-2 flex flex-col gap-2">
+          <ol className="mt-5 flex flex-col gap-4">
             {s.etapes.map((e, j) => {
               const telephone = e.capture ? lireCapture(e.capture, "telephone") : null;
               const ordinateur = e.capture ? lireCapture(e.capture, "ordinateur") : null;
               return (
-                <li key={j} className={`grid items-center gap-6 rounded-xl border border-gris-clair bg-surface p-5 text-ink sm:rounded-xl sm:p-8 ${ordinateur ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-10" : ""}`}>
-                  <div className={`flex items-start gap-4 ${ordinateur ? "lg:flex-col" : ""}`}>
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-section font-semibold tabular-nums text-paper">
+                <li key={j} className={`grid gap-5 ${CARTE_PLEINE} ${ordinateur ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-10" : ""}`}>
+                  <div className="flex items-start gap-3">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gris-clair bg-paper text-sm font-semibold tabular-nums text-ink">
                       {j + 1}
                     </span>
-                    <p className="pt-1.5 text-carte font-semibold lg:pt-0">
+                    <p className="text-base text-ink">
                       <span className={e.texteOrdinateur ? "sm:hidden" : undefined}>{fr(e.texte)}</span>
                       {e.texteOrdinateur && <span className="hidden sm:inline">{fr(e.texteOrdinateur)}</span>}
                     </p>
@@ -97,7 +104,7 @@ export function VueGuide() {
           </ol>
 
           {s.astuce && (
-            <p className="mt-2 rounded-xl border border-gris-clair bg-surface px-6 py-5 text-base leading-snug text-ink">
+            <p className={`mt-4 px-4 py-3 text-base text-ink sm:px-5 ${CREUX}`}>
               <span className="font-semibold">Astuce · </span>
               {fr(s.astuce)}
             </p>
@@ -105,7 +112,7 @@ export function VueGuide() {
           {s.lien && (
             <Link
               href={s.lien.href}
-              className={`mt-3 ${BOUTON_CLAIR_LARGE}`}
+              className={`mt-4 ${BOUTON_CLAIR}`}
             >
               {s.lien.libelle}
             </Link>
@@ -113,7 +120,7 @@ export function VueGuide() {
 
           <a
             href="#sommaire"
-            className={`mt-3 ${BOUTON_TEXTE}`}
+            className={`-ml-3 mt-2 flex w-fit ${BOUTON_TEXTE_DISCRET}`}
           >
             Revenir au sommaire
           </a>

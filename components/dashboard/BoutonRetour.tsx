@@ -342,7 +342,7 @@ function EtapeImportance({
       <Question texte="Quelle importance a ce problème pour vous ?" aide="Un simple repère pour nous aider à prioriser." />
 
       <div className="flex flex-col items-center gap-3">
-        <p className="text-section font-semibold tabular-nums text-ink" aria-hidden>
+        <p className="text-carte font-semibold tabular-nums text-ink" aria-hidden>
           {importance}
         </p>
         <input
@@ -403,7 +403,7 @@ function EtapePrecisions({
 
       <div className="mt-3">
         {fichier ? (
-          <div className="flex min-h-12 items-center justify-between gap-3 rounded-xl bg-paper-warm pl-4">
+          <div className="flex min-h-12 items-center justify-between gap-3 rounded-[10px] border border-gris-clair bg-paper pl-4">
             <span className="min-w-0 truncate text-base text-ink">{fichier.name}</span>
             <button type="button" onClick={() => onFichierChange(null)} className={`shrink-0 ${BOUTON_TEXTE}`}>
               Retirer

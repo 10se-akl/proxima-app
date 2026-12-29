@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { getOrganisationId } from "@/lib/organisation";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { Button } from "@/components/ui/Button";
-import { BOUTON_TEXTE, ERREUR, CARTE_PLEINE, SECONDAIRE, TITRE_ECRAN } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, CARTE_PLEINE, ERREUR, TITRE_CARTE, TITRE_ECRAN } from "@/components/ui/recettes";
 import { heure as ecrireHeure, heureLue } from "@/lib/heure";
 
 type RdvPropose = { date: string; heure: string };
@@ -178,16 +178,16 @@ export function ConfirmationRdv({ projetId, nomClient, rdv }: Props) {
     <div className={CLASSE_PAGE_ETROITE}>
       <h1 className={TITRE_ECRAN}>Projet créé</h1>
       <section className={`mt-6 ${CARTE_PLEINE}`}>
-        <p className="text-section font-semibold [text-wrap:balance]">
-          {nomClient} propose le <span className="text-ink">{dateFormatee}</span> à{" "}
-          <span className="tabular-nums text-ink">{heureLue(rdv.heure)}</span>.
+        <p className={TITRE_CARTE}>
+          {nomClient} propose le {dateFormatee} à{" "}
+          <span className="tabular-nums">{heureLue(rdv.heure)}</span>.
         </p>
-        <p className={`mt-4 ${SECONDAIRE}`}>Ce créneau vous convient ?</p>
+        <p className="mt-1 text-base text-steel">Ce créneau vous convient ?</p>
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-          <Button onClick={accepterRdv} loading={traitementRdv} className="min-h-14 w-full sm:w-auto">
+          <Button onClick={accepterRdv} loading={traitementRdv} className="w-full sm:w-auto">
             Accepter ce créneau
           </Button>
-          <Button variant="secondary" onClick={proposerAutreDate} disabled={traitementRdv} className="min-h-14 w-full sm:w-auto">
+          <Button variant="secondary" onClick={proposerAutreDate} disabled={traitementRdv} className="w-full sm:w-auto">
             Choisir une autre date
           </Button>
         </div>

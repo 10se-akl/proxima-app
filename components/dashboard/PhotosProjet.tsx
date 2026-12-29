@@ -7,7 +7,7 @@ import { getOrganisationId } from "@/lib/organisation";
 import { compresserPhoto } from "@/lib/images/compresserPhoto";
 import { IconeCoche } from "@/components/projet/icones";
 import { BOUTON_CONTOUR, BOUTON_CREUX_SUR_TEINTE, BOUTON_TEXTE } from "@/components/projet/Blocs";
-import { BOUTON_PLEIN_LARGE, ERREUR } from "@/components/ui/recettes";
+import { BOUTON_PLEIN_LARGE, CREUX, ERREUR } from "@/components/ui/recettes";
 
 // ============================================================
 // Refonte (03/10, duel D lot 2) — prendre une photo depuis la fiche, en
@@ -224,8 +224,8 @@ export function EtatEnvoiPhotos({ envoi, surVoir }: { envoi: EnvoiPhotos; surVoi
   return (
     <div aria-live="polite">
       {envoi.ajoutees > 0 && (
-        <div className="mt-2 flex min-h-12 items-center gap-3 rounded-xl bg-paper pl-4 text-base text-ink">
-          <IconeCoche className="h-4 w-4 shrink-0 text-succes" />
+        <div className={`mt-3 flex min-h-12 items-center gap-3 pl-4 text-base text-ink ${CREUX}`}>
+          <IconeCoche className="h-5 w-5 shrink-0 text-succes" />
           <p className="line-clamp-2 min-w-0 flex-1 break-words py-1">
             {photos(envoi.ajoutees)} ajoutée{envoi.ajoutees > 1 ? "s" : ""}
           </p>
@@ -237,10 +237,8 @@ export function EtatEnvoiPhotos({ envoi, surVoir }: { envoi: EnvoiPhotos; surVoi
         </div>
       )}
       {envoi.erreur && (
-        // Design v3 (24/10) : la teinte d'alerte opaque, « Réessayer » en
-        // creux posé en surface (visible sur la teinte).
-        <div className="mt-2 flex min-h-14 items-center gap-3 rounded-xl bg-paper py-1 pl-4 pr-1 text-base">
-          <p className="min-w-0 flex-1 font-semibold text-signal-fonce">{envoi.erreur}</p>
+        <div className={`mt-3 flex min-h-14 items-center gap-3 py-1 pl-4 pr-1 text-base ${CREUX}`}>
+          <p className="min-w-0 flex-1 font-medium text-alerte-orange">{envoi.erreur}</p>
           {envoi.enAttente.length > 0 && (
             <button type="button" onClick={envoi.reessayer} className={`shrink-0 ${BOUTON_CREUX_SUR_TEINTE} px-4`}>
               Réessayer
@@ -350,7 +348,7 @@ export function PhotosProjet({
         <label
           htmlFor={idChampAppareil(demandeId)}
           aria-disabled={envoi.envoi}
-          className={`${BOUTON_PLEIN_LARGE} cursor-pointer sm:w-auto ${envoi.envoi ? "pointer-events-none opacity-60" : ""}`}
+          className={`${BOUTON_PLEIN_LARGE} cursor-pointer sm:!w-auto ${envoi.envoi ? "pointer-events-none opacity-60" : ""}`}
         >
           {envoi.envoi && (
             <span className="h-4 w-4 shrink-0 rounded-full border border-current border-t-transparent motion-safe:animate-spin" aria-hidden />
@@ -360,7 +358,7 @@ export function PhotosProjet({
         <label
           htmlFor={`photos-galerie-${demandeId}`}
           aria-disabled={envoi.envoi}
-          className={`${BOUTON_CONTOUR} min-h-14 cursor-pointer ${envoi.envoi ? "pointer-events-none opacity-60" : ""}`}
+          className={`${BOUTON_CONTOUR} cursor-pointer ${envoi.envoi ? "pointer-events-none opacity-60" : ""}`}
         >
           Choisir dans la galerie
         </label>
@@ -380,7 +378,7 @@ export function PhotosProjet({
       */}
       {erreurUrls && chemins.length > 0 && (
         <div className="mt-4 flex items-center gap-3 text-base">
-          <span className="min-w-0 flex-1 font-semibold text-signal-fonce">Photos pas chargées.</span>
+          <span className="min-w-0 flex-1 font-medium text-alerte-orange">Photos pas chargées.</span>
           <button type="button" onClick={() => void chargerUrls()} className={`shrink-0 ${BOUTON_CONTOUR}`}>
             Réessayer
           </button>
@@ -388,16 +386,14 @@ export function PhotosProjet({
       )}
 
       {!erreurUrls && chemins.length > 0 && (
-        // Design v3 (24/10) : vignettes au rayon 12, sans contour ; la place
-        // vide d'une photo qui charge est immobile, en creux.
         <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {chemins.map((chemin) => (
-            <div key={chemin} className="relative aspect-square overflow-hidden rounded-xl bg-paper-warm">
+            <div key={chemin} className="relative aspect-square overflow-hidden rounded-[10px] bg-gris-clair">
               {urls[chemin] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={urls[chemin]} alt="Photo du projet" className="h-full w-full object-cover" />
               ) : (
-                <div className="h-full w-full bg-paper-warm" />
+                null
               )}
               {/*
                 Sprint Beta Final (27/08) — 🔴E : toujours visible (pas de

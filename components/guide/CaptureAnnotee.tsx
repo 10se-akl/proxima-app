@@ -70,11 +70,7 @@ export function CaptureAnnotee({
 
   return (
     <figure
-      // Design v3 (24/10) : l'ombre douce des cartes et un filet, plus
-      // d'ombre sur mesure.
-      className={`relative w-full overflow-hidden bg-paper ${
-        appareil === "telephone" ? "mx-auto max-w-[330px] rounded-xl " : "rounded-xl "
-      }`}
+      className={`relative w-full overflow-hidden rounded-xl border border-gris-clair bg-paper ${appareil === "telephone" ? "mx-auto max-w-[330px]" : ""}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/guide/${nom}.webp`} width={W} height={H} alt={alt} loading="lazy" decoding="async" className="hidden h-auto w-full" />
@@ -107,20 +103,20 @@ export function CaptureAnnotee({
                 height={c.h + ecart * 2}
                 rx={13 * k}
                 fill="none"
-                className="stroke-signal"
+                className="stroke-action"
                 strokeWidth={3 * k}
               />
               {trait && (
                 <>
                   <line {...trait} className="stroke-paper" strokeWidth={8 * k} strokeLinecap="round" strokeOpacity={0.85} />
                   <polygon points={pointe(trait, 13 * k)} className="fill-paper stroke-paper" strokeWidth={6 * k} strokeLinejoin="round" strokeOpacity={0.85} />
-                  <line {...trait} className="stroke-signal" strokeWidth={3.5 * k} strokeLinecap="round" />
-                  <polygon points={pointe(trait, 13 * k)} className="fill-signal stroke-signal" strokeWidth={1.5 * k} strokeLinejoin="round" />
+                  <line {...trait} className="stroke-action" strokeWidth={3.5 * k} strokeLinecap="round" />
+                  <polygon points={pointe(trait, 13 * k)} className="fill-action stroke-action" strokeWidth={1.5 * k} strokeLinejoin="round" />
                 </>
               )}
               {numeros && (
                 <>
-                  <circle cx={bx} cy={by} r={r} className="fill-signal stroke-paper" strokeWidth={3 * k} />
+                  <circle cx={bx} cy={by} r={r} className="fill-action stroke-paper" strokeWidth={3 * k} />
                   <text x={bx} y={by} textAnchor="middle" dominantBaseline="central" className="fill-white" fontSize={14 * k} fontWeight={700}>
                     {i + 1}
                   </text>

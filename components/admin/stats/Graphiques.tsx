@@ -10,16 +10,16 @@ import type { Part } from "@/lib/statistiques/calculerStatistiques";
 // lecteurs d'écran.
 // ============================================================
 
-// Couleurs des parts : des tokens seulement (le mode sombre suit), du plus
-// marqué au plus discret.
+// Couleurs des parts : le bleu, l'encre et leurs gris, du plus marqué au
+// plus discret (le vert et l'ambre ont un sens, ils restent aux statuts).
 const TEINTES = [
+  "rgb(var(--c-lien))",
   "rgb(var(--c-ink))",
-  "rgb(var(--c-pret))",
-  "rgb(var(--c-envoi))",
-  "rgb(var(--c-steel))",
-  "rgb(var(--c-graph-bleu))",
-  "rgb(var(--c-graph-ambre))",
-  "rgb(var(--c-contour) / 0.5)",
+  "rgb(var(--c-steel) / 0.75)",
+  "rgb(var(--c-lien) / 0.5)",
+  "rgb(var(--c-ink) / 0.45)",
+  "rgb(var(--c-steel) / 0.4)",
+  "rgb(var(--c-lien) / 0.25)",
 ];
 
 function pourcent(valeur: number, total: number): string {
@@ -46,18 +46,18 @@ export function Anneau({ parts, titre }: { parts: Part[]; titre: string }) {
       <div
         role="img"
         aria-label={`${titre} : ${parts.map((p) => `${p.nom} ${pourcent(p.valeur, total)}`).join(", ")}`}
-        className="relative h-44 w-44 shrink-0 rounded-full"
+        className="relative h-40 w-40 shrink-0 rounded-full"
         style={{ background: `conic-gradient(${segments.join(", ")})` }}
       >
         <div className="absolute inset-[22%] grid place-items-center rounded-full bg-surface">
-          <span className="text-titre font-semibold tabular-nums text-ink">{total}</span>
+          <span className="text-section font-semibold tabular-nums text-ink">{total}</span>
         </div>
       </div>
       <ul className="min-w-[14rem] flex-1 space-y-2.5 text-base">
         {parts.map((p, i) => (
           <li key={p.nom} className="flex items-center justify-between gap-3">
             <span className="flex min-w-0 items-center gap-2">
-              <span aria-hidden className="h-5 w-5 shrink-0 rounded-[7px]" style={{ background: TEINTES[i % TEINTES.length] }} />
+              <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-[3px]" style={{ background: TEINTES[i % TEINTES.length] }} />
               <span className="truncate">{p.nom}</span>
             </span>
             <span className="shrink-0 tabular-nums text-steel">
@@ -85,8 +85,8 @@ export function ListeBarres({ parts, unite, vide = "Pas encore de données." }: 
               {unite ? ` ${unite}` : ""}
             </span>
           </div>
-          <div aria-hidden className="mt-1.5 h-4 overflow-hidden rounded-full bg-paper">
-            <div className="h-full rounded-full bg-ink" style={{ width: `${(p.valeur / max) * 100}%` }} />
+          <div aria-hidden className="mt-1.5 h-2 overflow-hidden rounded-full bg-gris-clair">
+            <div className="h-full rounded-full bg-lien" style={{ width: `${(p.valeur / max) * 100}%` }} />
           </div>
         </li>
       ))}
@@ -100,25 +100,25 @@ export function BarresJours({ jours, jourActuel }: { jours: { jour: number; visi
   const total = jours.reduce((s, j) => s + j.visiteurs, 0);
   return (
     <figure>
-      <div className="flex h-56 items-end gap-[2px] sm:gap-1.5" role="img" aria-label={`${total} visites sur le mois, jour par jour`}>
+      <div className="flex h-44 items-end gap-[2px] sm:gap-1.5" role="img" aria-label={`${total} visites sur le mois, jour par jour`}>
         {jours.map((j) => {
           const futur = jourActuel !== null && j.jour > jourActuel;
           return (
             <div key={j.jour} className="group relative flex h-full flex-1 items-end" title={`${j.jour} : ${j.visiteurs} visite${j.visiteurs > 1 ? "s" : ""}`}>
               <div
-                className={`w-full rounded-t-2xl sm:rounded-t-2xl ${futur ? "bg-ink/10" : j.jour === jourActuel ? "bg-paper" : "bg-ink"}`}
+                className={`w-full rounded-t-[3px] ${futur ? "bg-gris-clair" : j.jour === jourActuel ? "bg-lien" : "bg-ink"}`}
                 style={{ height: futur ? "3%" : `${j.visiteurs === 0 ? 1.5 : Math.max(4, (j.visiteurs / max) * 100)}%` }}
               />
             </div>
           );
         })}
       </div>
-      <div aria-hidden className="mt-2 flex justify-between text-base tabular-nums text-steel">
+      <div aria-hidden className="mt-2 flex justify-between text-sm tabular-nums text-steel">
         <span>1</span>
         <span>{Math.ceil(jours.length / 2)}</span>
         <span>{jours.length}</span>
       </div>
-      <figcaption className="mt-2 text-base text-steel">
+      <figcaption className="mt-2 text-sm text-steel">
         Le plus haut : {max} visite{max > 1 ? "s" : ""} dans la journée.
       </figcaption>
     </figure>
@@ -145,9 +145,9 @@ export function Entonnoir({ etapes }: { etapes: Part[] }) {
                 {passage !== null && <span className="ml-2 text-steel">{passage} %</span>}
               </span>
             </div>
-            <div aria-hidden className="mt-1.5 h-6 overflow-hidden rounded-full bg-paper">
+            <div aria-hidden className="mt-1.5 h-2 overflow-hidden rounded-full bg-gris-clair">
               <div
-                className={`h-full rounded-full ${i === 0 ? "bg-ink" : "bg-paper"}`}
+                className={`h-full rounded-full ${i === 0 ? "bg-ink" : "bg-lien"}`}
                 style={{ width: `${Math.max(e.valeur > 0 ? 2 : 0, (e.valeur / premier) * 100)}%` }}
               />
             </div>

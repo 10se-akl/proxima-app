@@ -4,12 +4,12 @@ import { evolution } from "@/lib/activite";
 import { cle, decaler, libelle, nomMois } from "@/lib/moisParis";
 import type { Part, Statistiques } from "@/lib/statistiques/calculerStatistiques";
 import { Bloc, PageAdmin, Partie } from "@/components/admin/Cadre";
-import { BOUTON_CLAIR, CARTE_PLEINE, FOCUS, MONTANT, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_ICONE, CARTE_PLEINE, MONTANT, SECONDAIRE } from "@/components/ui/recettes";
 import { Anneau, BarresJours, Entonnoir, ListeBarres } from "./Graphiques";
 import { InterrupteurAppareil, InterrupteurExclusion } from "./Interrupteurs";
 
 // ============================================================
-// /admin/statistiques — l'affichage (22/09, « Le fil » le 29/12). Les
+// /admin/statistiques — l'affichage (22/09). Les
 // données viennent de lib/statistiques/calculerStatistiques.ts ; séparé pour
 // pouvoir être vérifié avec des données d'exemple, sans session ni base.
 //
@@ -29,12 +29,12 @@ function nomPays(code: string): string {
 function Evolution({ actuel, precedent, reference }: { actuel: number; precedent: number; reference: string }) {
   const e = evolution(actuel, precedent);
   if (e.sens === "aucun") return null;
-  if (e.sens === "nouveau") return <p className="mt-1.5 text-base text-steel">Rien {reference}</p>;
-  if (e.sens === "stable") return <p className="mt-1.5 text-base text-steel">Comme {reference}</p>;
+  if (e.sens === "nouveau") return <p className="mt-1 text-sm text-steel">Rien {reference}</p>;
+  if (e.sens === "stable") return <p className="mt-1 text-sm text-steel">Comme {reference}</p>;
   const hausse = e.sens === "hausse";
   return (
-    <p className="mt-1.5 text-base leading-snug text-steel">
-      <strong className={hausse ? "text-succes" : "text-ink"}>
+    <p className="mt-1 text-sm text-steel">
+      <strong className="text-ink">
         <span aria-hidden>{hausse ? "+" : "−"}</span>
         <span className="sr-only">{hausse ? "En hausse de " : "En baisse de "}</span>
         {e.pourcentage} %
@@ -48,16 +48,16 @@ function Evolution({ actuel, precedent, reference }: { actuel: number; precedent
 function Chiffre({ titre, valeur, detail, children }: { titre: string; valeur: string; detail?: string; children?: ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className={`text-titre ${MONTANT}`}>{valeur}</p>
-      <p className="mt-1.5 text-carte font-semibold text-ink">{titre}</p>
-      {detail && <p className="mt-0.5 text-base leading-snug text-steel">{detail}</p>}
+      <p className={`text-section ${MONTANT}`}>{valeur}</p>
+      <p className="mt-0.5 text-base font-medium text-ink">{titre}</p>
+      {detail && <p className="text-sm text-steel">{detail}</p>}
       {children}
     </div>
   );
 }
 
 const avecPays = (parts: Part[]) => parts.map((p) => ({ ...p, nom: p.nom === "Autres" ? p.nom : nomPays(p.nom) }));
-const FLECHE = `grid h-14 w-14 place-items-center rounded-full bg-paper-warm text-section font-semibold text-ink sm:hover:bg-ink/20 ${FOCUS}`;
+const FLECHE = BOUTON_ICONE;
 
 export function VueStatistiques({ stats }: { stats: Statistiques }) {
   const { site, app, mois } = stats;
@@ -119,7 +119,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
           </Chiffre>
         </div>
 
-        <div className="mt-2 grid gap-2 lg:grid-cols-2">
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div className="lg:col-span-2">
             <Bloc titre="Visiteurs, jour par jour">
               <BarresJours jours={site.parJour} jourActuel={stats.enCours ? stats.jourCompare : null} />
@@ -141,7 +141,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
               <ul className="grid gap-3 text-base">
                 {site.votes.map((v) => (
                   <li key={v.idee} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="min-w-0 break-words font-semibold text-ink">{v.idee.replace(/-/g, " ")}</span>
+                    <span className="min-w-0 break-words font-medium text-ink">{v.idee.replace(/-/g, " ")}</span>
                     <span className="tabular-nums text-steel">
                       {v.oui} pour, {v.non} contre
                     </span>
@@ -173,7 +173,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
           <Chiffre titre="à relancer" valeur={String(app.inactifs.length)} detail="rien depuis 14 jours ou plus" />
         </div>
 
-        <div className="mt-2 grid gap-2 lg:grid-cols-2">
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {/* Ce qui demande un geste passe avant ce qui se regarde. */}
           <div className="lg:col-span-2">
             {app.inactifs.length === 0 ? (
@@ -182,8 +182,8 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
               </Bloc>
             ) : (
               <section className={CARTE_PLEINE}>
-                <h3 className="text-section font-semibold">Passe-leur un coup de fil.</h3>
-                <ul className="mt-5 grid gap-x-10 gap-y-3 text-base sm:grid-cols-2">
+                <h3 className="text-carte font-semibold">Passe-leur un coup de fil.</h3>
+                <ul className="mt-4 grid gap-x-10 gap-y-3 text-base sm:grid-cols-2">
                   {app.inactifs.map((c) => (
                     <li key={c.nom} className="flex flex-wrap items-baseline justify-between gap-x-4">
                       <strong className="min-w-0 break-words">{c.nom}</strong>
@@ -217,8 +217,8 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
                         , {f.actions} action{f.actions > 1 ? "s" : ""}
                       </span>
                     </div>
-                    <div aria-hidden className="mt-1.5 h-4 overflow-hidden rounded-full bg-paper">
-                      <div className="h-full rounded-full bg-paper" style={{ width: `${app.comptes ? (f.artisans / app.comptes) * 100 : 0}%` }} />
+                    <div aria-hidden className="mt-1.5 h-2 overflow-hidden rounded-full bg-gris-clair">
+                      <div className="h-full rounded-full bg-lien" style={{ width: `${app.comptes ? (f.artisans / app.comptes) * 100 : 0}%` }} />
                     </div>
                   </li>
                 ))}
@@ -233,7 +233,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
 
       {/* -------------------------------------------------------- réglages */}
       <Partie titre="Tes tests ne comptent pas">
-        <div className="grid items-start gap-2 lg:grid-cols-2">
+        <div className="grid items-start gap-4 lg:grid-cols-2">
           <div className={CARTE_PLEINE}>
             <InterrupteurAppareil />
           </div>
@@ -250,7 +250,7 @@ export function VueStatistiques({ stats }: { stats: Statistiques }) {
         </div>
       </Partie>
 
-      <p className={`mt-10 max-w-3xl px-1 ${SECONDAIRE}`}>
+      <p className={`mt-10 max-w-3xl ${SECONDAIRE}`}>
         Visites mesurées sans cookie ni adresse IP conservée : un visiteur est compté une fois par jour, sans pouvoir être suivi d&apos;un jour à l&apos;autre. Les
         navigateurs qui demandent à ne pas être suivis ne sont pas comptés. Conservation : 13 mois.
       </p>

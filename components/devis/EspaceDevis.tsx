@@ -345,7 +345,7 @@ export function VueEspaceDevis({
       )}
 
       {estBrouillon && (
-        <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-paper-warm p-1 max-sm:hidden xl:hidden" role="tablist">
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-[10px] border border-gris-clair bg-paper p-1 max-sm:hidden xl:hidden" role="tablist">
           {(
             [
               ["edition", "Modifier"],

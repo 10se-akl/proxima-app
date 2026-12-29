@@ -155,7 +155,7 @@ export function CarteMentale({ estAdmin }: { estAdmin: boolean }) {
     return (
       <div className={CARTE_PLEINE}>
         <h2 className={TITRE_CARTE}>Aucun retour pour l&apos;instant.</h2>
-        <p className={`mt-2 ${DETAIL}`}>Le premier peut être le vôtre : dans Compyo, ouvrez votre compte, puis « Donner mon avis ».</p>
+        <p className={`mt-2 ${DETAIL}`}>Le premier peut être le vôtre : dans Compyo, ouvrez votre compte, puis «&nbsp;Donner mon avis&nbsp;».</p>
       </div>
     );
   }
@@ -167,7 +167,7 @@ export function CarteMentale({ estAdmin }: { estAdmin: boolean }) {
             <summary
               className={`flex min-h-16 cursor-pointer list-none items-center gap-4 rounded-xl px-5 py-3.5 [&::-webkit-details-marker]:hidden ${FOCUS}`}
             >
-              <span className="min-w-8 text-section font-semibold tabular-nums">{s.nombreAvis}</span>
+              <span className="min-w-8 text-carte font-semibold tabular-nums">{s.nombreAvis}</span>
               <span className="min-w-0 flex-1">
                 <span className="block break-words text-base font-semibold">{s.label}</span>
                 <span className="block text-sm text-steel">
@@ -231,7 +231,7 @@ function VueAdmin({ sujet, detailsAdmin }: { sujet: Sujet; detailsAdmin: Map<str
                 {LABELS_TYPE[a.type] ?? a.type}, {a.importance} sur 10, le{" "}
                 {new Date(a.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
               </p>
-              {(a.texteNettoye || a.texteOriginal) && <p className="mt-2">« {a.texteNettoye || a.texteOriginal} »</p>}
+              {(a.texteNettoye || a.texteOriginal) && <p className="mt-2">«&nbsp;{a.texteNettoye || a.texteOriginal}&nbsp;»</p>}
               {a.pieceJointeUrl && (
                 <a href={a.pieceJointeUrl} target="_blank" rel="noreferrer" className={`-ml-3 ${BOUTON_TEXTE}`}>
                   Voir la pièce jointe

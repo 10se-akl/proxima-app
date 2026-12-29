@@ -18,13 +18,16 @@ import {
   AIDE,
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
+  CARTE_PLEINE,
   CHAMP,
   CREUX,
   ERREUR,
-  ETIQUETTE,
+  FOCUS,
   LIBELLE,
-  CARTE_PLEINE,
+  PAGE_ETROITE,
   SECONDAIRE,
+  TITRE_ECRAN,
+  TITRE_SECTION,
   puce,
 } from "@/components/ui/recettes";
 import { LABEL_STATUT } from "@/components/dashboard/DemandeCard";
@@ -432,21 +435,13 @@ export default function NouveauProjetPage() {
     router.replace(`/dashboard/demandes/${data.id}?cree=1`);
   }
 
-  // Design v3 (24/10) : titre d'écran, champs des recettes (libellé au-dessus,
-  // contour fin), une grande zone pour « ce que veut le client », le bouton
-  // plein collé en bas au-dessus de la barre (ou du clavier). Les champs sont
-  // écrits ici plutôt qu'avec <Field> (components/ui/Input.tsx, hors zone)
-  // pour porter les recettes v3 ; mêmes id, attributs et gestionnaires.
   return (
-    <div className="grid gap-2 px-2 pb-6 pt-1 sm:p-2 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-      {/* 29/12 (« Le fil ») : écrit par vous, donc du papier cerclé. */}
-      <div className={`${CARTE_PLEINE} flex items-end`}>
-        <h1 className="text-titre font-semibold [text-wrap:balance]">Nouveau projet</h1>
-      </div>
-      <div className={CARTE_PLEINE}>
+    <div className={PAGE_ETROITE}>
+      <h1 className={TITRE_ECRAN}>Nouveau projet</h1>
+      <div className={`mt-6 ${CARTE_PLEINE}`}>
 
       {messageErreurPartage && (
-        <p role="alert" className={`mb-5 rounded-xl px-5 py-3.5 text-base ${ETIQUETTE.attention}`}>
+        <p role="alert" className="mb-5 text-base text-alerte-orange">
           {messageErreurPartage}
         </p>
       )}
@@ -454,23 +449,21 @@ export default function NouveauProjetPage() {
       {/* 27/09 — Pendant la dictée, l'écran est tout entier à l'écoute : un
           grand micro, le texte qui s'écrit en gros, un seul bouton. Avant,
           on arrivait sur un formulaire, le clavier s'ouvrait sur « Nom du
-          client », et le seul signe d'écoute était un petit lien.
-          Design v3 (24/10) : plus de halo qui pulse en boucle ; le micro
-          plein suffit à dire « j'écoute ». */}
+          client », et le seul signe d'écoute était un petit lien. */}
       {enregistrement && (
-        <div className="flex min-h-full flex-col items-center justify-center py-8 text-center">
+        <div className="flex flex-col items-center py-8 text-center">
           <button
             type="button"
             onClick={arreterDictee}
             aria-label="Arrêter l'écoute"
-            className="grid h-40 w-40 place-items-center rounded-full bg-signal text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            className={`grid h-24 w-24 place-items-center rounded-full bg-action text-sur-action ${FOCUS}`}
           >
-            <IconeMicro className="h-16 w-16" />
+            <IconeMicro className="h-10 w-10" />
           </button>
-          <p className="mt-8 text-titre font-semibold">Je vous écoute</p>
+          <p className={`mt-6 ${TITRE_SECTION}`}>Je vous écoute</p>
           <p className={`mt-1 ${SECONDAIRE}`}>Le client, le chantier, son numéro.</p>
           {description && (
-            <p className="mt-6 w-full rounded-xl bg-surface p-5 text-left text-carte leading-relaxed text-ink">
+            <p className="mt-6 w-full rounded-[10px] border border-gris-clair bg-paper p-4 text-left text-base text-ink">
               {description}
             </p>
           )}
@@ -485,7 +478,7 @@ export default function NouveauProjetPage() {
           <div>
             {/* 25/10 — l'astérisque d'un champ requis revient (perdu avec <Field>). */}
             <label htmlFor="nom-client" className={LIBELLE}>
-              Nom du client{" "}<span className="text-signal-fonce">*</span>
+              Nom du client{" "}<span className="text-steel">*</span>
             </label>
             <input
               id="nom-client"
@@ -495,7 +488,7 @@ export default function NouveauProjetPage() {
               value={nomClient}
               onChange={(e) => setNomClient(e.target.value)}
               onBlur={() => verifierClientExistant("nom")}
-              className={`${CHAMP} py-3`}
+              className={CHAMP}
             />
             {anciensProjets.length > 0 && (
               <div className={`mt-2 p-4 ${CREUX}`}>
@@ -534,14 +527,14 @@ export default function NouveauProjetPage() {
               value={telephoneClient}
               onChange={(e) => setTelephoneClient(e.target.value)}
               onBlur={() => verifierClientExistant("telephone")}
-              className={`${CHAMP} py-3`}
+              className={CHAMP}
             />
           </div>
 
           <div>
             <div className="mb-2 flex items-center justify-between gap-3">
               <label htmlFor="description-projet" className="block text-base font-semibold text-ink">
-                Ce que veut le client{" "}<span className="text-signal-fonce">*</span>
+                Ce que veut le client{" "}<span className="text-steel">*</span>
               </label>
               {/* Seulement si le téléphone sait dicter ; sinon, le micro du
                   clavier fait très bien l'affaire. */}
@@ -563,7 +556,7 @@ export default function NouveauProjetPage() {
               placeholder="Ex : veut refaire sa salle de bain, douche à l'italienne"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className={`${CHAMP} min-h-[8.5rem] resize-none py-3 leading-relaxed`}
+              className={`${CHAMP} min-h-[8.5rem] resize-none py-3`}
             />
           </div>
 

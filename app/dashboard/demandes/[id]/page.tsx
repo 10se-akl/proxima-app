@@ -1389,7 +1389,7 @@ export default function DetailDemandePage({
             tachesProposees && tachesProposees.length > 0 ? (
               // Design v3 (24/10) : l'encart en creux, « Oui » en creux posé
               // en surface (visible sur l'encart).
-              <div className="mt-3 rounded-xl bg-paper-warm p-4">
+              <div className="mt-3 rounded-[10px] border border-gris-clair bg-paper p-4">
                 <p className="text-base font-semibold text-ink">
                   {tachesProposees.length} tâche{tachesProposees.length > 1 ? "s" : ""} repérée{tachesProposees.length > 1 ? "s" : ""} dans vos notes. Les ajouter ?
                 </p>

@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { BOUTON_CONTOUR, BOUTON_TEXTE } from "@/components/projet/Blocs";
 import type { NoteVocale } from "@/types";
 import { dateEtHeure } from "@/lib/heure";
-import { CHAMP, ERREUR, SECONDAIRE } from "@/components/ui/recettes";
+import { CHAMP, CREUX, ERREUR, SECONDAIRE } from "@/components/ui/recettes";
 
 // La reconnaissance vocale sait aussi s'interrompre sans rien rendre
 // (abort) : c'est ce qu'il faut quand la feuille se ferme.
@@ -279,10 +279,8 @@ export function NotesVocales({
   return (
     <div>
       {enregistrement && (
-        // Design v3 (24/10) : le point d'écoute reste fixe (pas d'animation
-        // en boucle) ; la phrase dit que le micro est ouvert.
-        <p className="flex items-center gap-2 text-base font-semibold text-ink" aria-live="polite">
-          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-signal" />
+        <p className="flex items-center gap-2 text-base text-ink" aria-live="polite">
+          <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-action" />
           J&apos;écoute… Parlez, le texte s&apos;écrit ici.
         </p>
       )}
@@ -310,7 +308,7 @@ export function NotesVocales({
           }}
           rows={4}
           placeholder={editionManuelle ? "Ex : deux chevrons à remplacer…" : undefined}
-          className={`${CHAMP} mt-3 block resize-none py-3 leading-relaxed`}
+          className={`${CHAMP} mt-3 block resize-none py-3`}
         />
       )}
 
@@ -318,12 +316,12 @@ export function NotesVocales({
           projet » ensuite, « Dicter » quand il n'y a rien. */}
       <div className="mt-3 flex flex-col gap-2">
         {enregistrement ? (
-          <Button onClick={arreter} className="min-h-14 w-full">
+          <Button onClick={arreter} className="w-full">
             Terminé
           </Button>
         ) : aDuTexte ? (
           <>
-            <Button onClick={enregistrerNote} loading={sauvegarde} className="min-h-14 w-full">
+            <Button onClick={enregistrerNote} loading={sauvegarde} className="w-full">
               Ajouter au projet
             </Button>
             {ClasseReconnaissance && (
@@ -335,7 +333,7 @@ export function NotesVocales({
         ) : (
           <>
             {ClasseReconnaissance && (
-              <Button onClick={demarrer} className="min-h-14 w-full">
+              <Button onClick={demarrer} className="w-full">
                 {erreur ? "Réessayer" : "Dicter"}
               </Button>
             )}
@@ -376,8 +374,8 @@ function NoteVocaleItem({ note }: { note: NoteVocale }) {
       : note.transcription;
 
   return (
-    <div className="rounded-xl bg-paper-warm px-4 py-3">
-      <p className="whitespace-pre-line text-base leading-relaxed text-ink">{texteAffiche}</p>
+    <div className={`px-4 py-3 ${CREUX}`}>
+      <p className="whitespace-pre-line text-base text-ink">{texteAffiche}</p>
       {estLongue && (
         <button type="button" onClick={() => setEtendue(!etendue)} className={`-ml-3 ${BOUTON_TEXTE}`}>
           {etendue ? "Afficher moins" : "Afficher plus"}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { IconeCoche } from "@/components/projet/icones";
-import { CARTE, ETIQUETTE, FOCUS, FORME_ETIQUETTE } from "@/components/ui/recettes";
+import { ETIQUETTE, FOCUS_DEDANS, FORME_ETIQUETTE, OUVRE } from "@/components/ui/recettes";
 import type { ImportanceNote, Note } from "@/types";
 import { dateEtHeure } from "@/lib/heure";
 
@@ -18,10 +18,8 @@ import { dateEtHeure } from "@/lib/heure";
 // « Aujourd'hui »…) dit déjà quand : la ligne ne le répète pas.
 // ============================================================
 
-// Design v3 (24/10) — la note est une LIGNE d'une liste groupée (GROUPE,
-// posé par la page) : plus de cadre ni de fond à elle. L'importance n'est
-// plus un point de couleur seul, mais une étiquette sobre qui dit le mot ;
-// seul ce qui presse se signale.
+// La note est une LIGNE d'une liste groupée (GROUPE, posé par la page). Seul
+// ce qui presse se signale, et le dit en toutes lettres.
 const ETIQUETTE_IMPORTANCE: Partial<Record<ImportanceNote, string>> = {
   rouge: ETIQUETTE.urgent,
   orange: ETIQUETTE.attention,
@@ -38,31 +36,19 @@ function quandRappel(iso: string): string {
   return dateEtHeure(iso, formatRappel);
 }
 
-export type TonNote = "neutre" | "note" | "pret" | "client" | "retard";
-const FOND: Record<TonNote, string> = {
-  neutre: "",
-  note: `${CARTE} bg-paper ring-1 ring-inset ring-gris-clair`,
-  pret: `${CARTE} bg-paper text-ink`,
-  client: `${CARTE} bg-paper`,
-  retard: `${CARTE} bg-paper`,
-};
-
 export function NoteCard({
-  ton = "neutre",
   note,
   afficherProjet = true,
   onTerminer,
   className = "",
 }: {
-  /** Le fond de la bulle ; « neutre » : posée dans un bloc qui a le sien. */
-  ton?: TonNote;
   note: Note;
   afficherProjet?: boolean;
   onTerminer?: (noteId: string, terminee: boolean) => void;
   className?: string;
 }) {
   const estTerminee = note.statut === "terminee";
-  // Design v3 (25/10) : « Bernard-Lefèvre » ne se coupe plus au trait
+  // « Bernard-Lefèvre » ne se coupe plus au trait
   // d'union (trait d'union insécable, U+2011).
   const nomProjet = afficherProjet ? note.demandes?.nom_client?.replace(/-/g, "\u2011") : null;
   const etiquette = estTerminee ? undefined : ETIQUETTE_IMPORTANCE[note.importance];
@@ -70,22 +56,22 @@ export function NoteCard({
 
   const texte = (
     <>
-      <span className={`block break-words text-carte font-semibold text-ink [text-wrap:pretty] ${estTerminee ? "line-through" : ""}`}>{note.titre}</span>
+      <span className={`block break-words text-base font-semibold [text-wrap:pretty] ${estTerminee ? "text-steel line-through" : "text-ink"}`}>{note.titre}</span>
       {(etiquette || detail) && (
-        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
           {etiquette && <span className={`${FORME_ETIQUETTE} ${etiquette}`}>Important</span>}
-          {detail && <span className="break-words text-sm leading-snug text-steel [hyphens:none]">{detail}</span>}
+          {detail && <span className="break-words text-sm text-steel [hyphens:none]">{detail}</span>}
         </span>
       )}
-      {note.description && <span className="mt-1.5 line-clamp-2 whitespace-pre-line text-sm leading-snug text-steel">{note.description}</span>}
+      {note.description && <span className="mt-0.5 line-clamp-2 whitespace-pre-line text-sm text-steel">{note.description}</span>}
     </>
   );
-  const classeTexte = "flex min-h-16 min-w-0 flex-1 flex-col justify-center py-4 pr-5";
+  const classeTexte = "flex min-h-16 min-w-0 flex-1 flex-col justify-center py-3.5 pl-1 pr-4 sm:pr-5";
 
   return (
-    <div className={`flex items-center gap-1 ${FOND[ton]} ${className}`}>
+    <div className={`flex items-stretch ${className}`}>
       {onTerminer ? (
-        // Un rond de 34 px dans une cible de 56.
+        // Un rond de 24 px dans une cible de 48.
         <button
           type="button"
           onClick={() => {
@@ -93,18 +79,16 @@ export function NoteCard({
             onTerminer(note.id, !estTerminee);
           }}
           aria-label={estTerminee ? `Pas fait : ${note.titre}` : `Fait : ${note.titre}`}
-          className={`group ml-2 mt-1.5 grid h-14 w-14 shrink-0 place-items-center self-start rounded-full ${FOCUS}`}
+          className={`group ml-1.5 mt-1 grid h-12 w-12 shrink-0 place-items-center self-start rounded-full sm:ml-2 ${FOCUS_DEDANS}`}
         >
-          {/* Design v3 (24/10) : le rond au trait acier (8:1), plus l'encre
-              à 40 % qui passait sous 3:1. */}
           <span
-            className={`grid h-[34px] w-[34px] place-items-center rounded-full border motion-safe:transition-colors ${
+            className={`grid h-6 w-6 place-items-center rounded-full border motion-safe:transition-colors ${
               estTerminee
-                ? "border-gris-clair bg-succes text-white "
-                : "border-gris-clair text-transparent group-active:border-gris-clair group-active:text-succes sm:group-hover:border-gris-clair sm:group-hover:text-succes"
+                ? "border-succes bg-succes text-surface"
+                : "border-contour text-transparent group-active:border-succes group-active:text-succes sm:group-hover:border-succes sm:group-hover:text-succes"
             }`}
           >
-            <IconeCoche className="h-5 w-5" />
+            <IconeCoche className="h-4 w-4" />
           </span>
         </button>
       ) : (
@@ -113,14 +97,12 @@ export function NoteCard({
       {note.demande_id ? (
         <Link
           href={`/dashboard/demandes/${note.demande_id}`}
-          className={`${classeTexte} rounded-xl pl-1 active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
+          className={`${classeTexte} ${OUVRE}`}
         >
           {texte}
         </Link>
       ) : (
-        // 25/10 — même retrait que la version lien (pl-1) : les titres des
-        // notes sans projet s'alignaient 4 px plus à gauche.
-        <div className={`${classeTexte} pl-1`}>{texte}</div>
+        <div className={classeTexte}>{texte}</div>
       )}
     </div>
   );

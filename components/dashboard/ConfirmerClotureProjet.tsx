@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { marquerRendezVousDuChantierFaits } from "@/components/planning/actionsEvenement";
 import { getOrganisationId } from "@/lib/organisation";
-import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_TEXTE, CARTE, ERREUR, SECONDAIRE, TITRE_SECTION } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_TEXTE, CARTE, ERREUR, SECONDAIRE, TITRE_CARTE } from "@/components/ui/recettes";
 import { vibrer, vibrerEchec } from "@/lib/retour";
 
 type ProjetAConfirmer = { id: string; nom_client: string };
@@ -129,8 +129,6 @@ export function ConfirmerClotureProjet({ projets, integre = false }: { projets: 
       <div className="flex flex-col gap-2">
         {restants.map((p) =>
           proposerPlanification.has(p.id) ? (
-            // Design v3 (24/10) : une carte, sans avatar coloré ; un lien
-            // plein (pas un bouton dans un lien) et « Plus tard » en texte.
             <div key={p.id} className={`${CARTE} p-4`}>
               <p className="text-base text-ink">
                 D&apos;accord. Voulez-vous planifier le prochain rendez-vous pour{" "}
@@ -169,7 +167,7 @@ export function ConfirmerClotureProjet({ projets, integre = false }: { projets: 
   if (integre) return liste;
   return (
     <div className="mt-8">
-      <h2 className={`mb-3 px-1 ${TITRE_SECTION}`}>Chantiers à confirmer</h2>
+      <h2 className={`mb-3 ${TITRE_CARTE}`}>Chantiers à confirmer</h2>
       {liste}
     </div>
   );

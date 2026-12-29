@@ -8,7 +8,7 @@ import { FeuilleMessageClient, type DemandeMessage } from "@/components/projet/F
 import { vibrer, vibrerEchec } from "@/lib/retour";
 import { FeuilleDeplacer } from "./FeuilleDeplacer";
 import { changerStatutEvenement, type EvenementAvecProjet } from "./actionsEvenement";
-import { BOUTON_ALERTE, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, ERREUR } from "@/components/ui/recettes";
+import { BOUTON_CLAIR_LARGE, BOUTON_PLEIN_LARGE, BOUTON_TEXTE_DISCRET, ERREUR } from "@/components/ui/recettes";
 
 // ============================================================
 // Déplacer ou annuler un rendez-vous, et prévenir le client (refonte 03/10,
@@ -118,20 +118,16 @@ export function useChangerRendezVous(
       />
 
       <Feuille ouverte={mode === "annuler"} titre="Annuler le rendez-vous ?" surFermer={fermerQuestion}>
-        {/* Design v3 (24/10) : un seul plein (« Annuler et prévenir »),
-            l'annulation sèche en bouton d'alerte (teinte opaque, jamais
-            pleine), « Garder » en lien. */}
         <div className="flex flex-col gap-2">
           {rdvClient && (
             <button type="button" disabled={enCours} onClick={() => void annuler(true)} className={`py-3 ${BOUTON_PLEIN_LARGE}`}>
-              {/* Design v3 (25/10) : le nom du client ne disparaît jamais. */}
               <span className="line-clamp-2 break-words text-center">Annuler et prévenir {nomClient ?? "le client"}</span>
             </button>
           )}
-          <button type="button" disabled={enCours} onClick={() => void annuler(false)} className={`w-full ${BOUTON_ALERTE}`}>
+          <button type="button" disabled={enCours} onClick={() => void annuler(false)} className={BOUTON_CLAIR_LARGE}>
             {rdvClient ? "Annuler sans prévenir" : "Annuler"}
           </button>
-          <button type="button" onClick={fermerQuestion} className={`w-full justify-center ${BOUTON_TEXTE}`}>
+          <button type="button" onClick={fermerQuestion} className={`w-full ${BOUTON_TEXTE_DISCRET}`}>
             Garder
           </button>
         </div>

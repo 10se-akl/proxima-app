@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Feuille } from "@/components/projet/Feuille";
 import { IconeChevron, IconeCrayon, IconeDocument, IconePhoto } from "@/components/projet/icones";
 import { IconeNote } from "@/components/ui/Icones";
-import { FOCUS, SECONDAIRE, TUILE_ICONE } from "@/components/ui/recettes";
+import { GROUPE, LIGNE, OUVRE, SECONDAIRE, TUILE_ICONE } from "@/components/ui/recettes";
 
 // ============================================================
 // La capture d'un nouveau projet — ce qu'ouvre le bouton [+] de la
@@ -63,21 +63,14 @@ const NOTE: Choix = {
   ia: false,
 };
 
-// Design v3 (24/10) : chaque porte est une carte (surface + ombre douce, plus
-// de contour), haute de 76 px : tuile d'icône neutre de 48 px, titre en
-// 17 semi-gras, une ligne de détail en gris lisible. La même ligne sert à
-// l'accueil d'un compte neuf (components/accueil/PremiersPas.tsx).
+/** Une porte : son icône, son nom, une ligne de détail. */
 export function LigneChoix({ c, surFermer }: { c: Choix; surFermer: () => void }) {
   return (
-    <Link
-      href={c.href}
-      onClick={surFermer}
-      className={`r-carte flex min-h-[5.75rem] items-center gap-4 rounded-xl bg-surface px-4 py-4 active:bg-paper-warm sm:hover:bg-paper-warm motion-safe:transition-colors ${FOCUS}`}
-    >
-      <span className={`${TUILE_ICONE} !h-14 !w-14`}>{c.icone}</span>
+    <Link href={c.href} onClick={surFermer} className={`${LIGNE} ${OUVRE}`}>
+      <span className={TUILE_ICONE}>{c.icone}</span>
       <span className="min-w-0 flex-1">
-        <span className="r-ligne-titre block text-carte font-semibold text-ink">{c.libelle}</span>
-        <span className={`mt-0.5 block leading-snug ${SECONDAIRE}`}>{c.detail}</span>
+        <span className="block text-base font-semibold text-ink">{c.libelle}</span>
+        <span className={`block ${SECONDAIRE}`}>{c.detail}</span>
       </span>
       <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
     </Link>
@@ -87,17 +80,16 @@ export function LigneChoix({ c, surFermer }: { c: Choix; surFermer: () => void }
 export function FeuilleCapture({ ouverte, surFermer }: { ouverte: boolean; surFermer: () => void }) {
   return (
     <Feuille ouverte={ouverte} titre="Nouveau projet" surFermer={surFermer}>
-      <ul className="flex flex-col gap-3">
+      <ul className={GROUPE}>
         {CHOIX_CAPTURE.map((c) => (
           <li key={c.href}>
             <LigneChoix c={c} surFermer={surFermer} />
           </li>
         ))}
       </ul>
-      {/* À part : ce n'est pas un projet. Design v3 (24/10) : un vide et un
-          petit titre plutôt qu'un filet. */}
-      <p className={`mt-6 px-1 ${SECONDAIRE}`}>Autre chose</p>
-      <div className="mt-2">
+      {/* À part : ce n'est pas un projet. */}
+      <p className={`mt-6 ${SECONDAIRE}`}>Autre chose</p>
+      <div className={`mt-2 ${GROUPE}`}>
         <LigneChoix c={NOTE} surFermer={surFermer} />
       </div>
     </Feuille>

@@ -16,7 +16,18 @@ import {
 } from "@/lib/messagesClient";
 import { Feuille } from "./Feuille";
 import { IconeChevron } from "./icones";
-import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_PLEIN_LARGE, CARTE, CHAMP, ERREUR, FOCUS, LIBELLE } from "@/components/ui/recettes";
+import {
+  BOUTON_CLAIR,
+  BOUTON_PLEIN,
+  BOUTON_PLEIN_LARGE,
+  CARTE,
+  CHAMP,
+  ERREUR,
+  LIBELLE,
+  LIGNE,
+  OUVRE,
+  TITRE_CARTE,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // « Message au client » (26/09 — « moins mais mieux », lot D).
@@ -182,11 +193,11 @@ export function FeuilleMessageClient({
         <div aria-busy="true" aria-label="Chargement" className="flex flex-col gap-3">
           {[0, 1].map((i) => (
             <div key={i} className={`${CARTE} p-4`}>
-              <div className="h-4 w-24 rounded-full bg-paper-warm" />
-              <div className="mt-2 h-4 w-full rounded-full bg-paper-warm" />
+              <div className="h-4 w-24 rounded bg-gris-clair" />
+              <div className="mt-2 h-4 w-full rounded bg-gris-clair" />
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <div className="h-16 rounded-xl bg-paper-warm" />
-                <div className="h-16 rounded-xl bg-paper-warm" />
+                <div className="h-12 rounded-[10px] bg-paper" />
+                <div className="h-12 rounded-[10px] bg-paper" />
               </div>
             </div>
           ))}
@@ -203,11 +214,10 @@ export function FeuilleMessageClient({
         />
       )}
       {charge && surEcrireAvecIA && (
-        // Design v3 (24/10) : une carte, comme les messages prêts au-dessus.
         <button
           type="button"
           onClick={surEcrireAvecIA}
-          className={`mt-3 flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left active:bg-ink/10 motion-safe:transition-colors sm:hover:bg-ink/5 ${CARTE} ${FOCUS}`}
+          className={`mt-3 w-full text-left ${LIGNE} ${CARTE} ${OUVRE}`}
         >
           <span className="min-w-0 flex-1 text-base font-semibold text-ink">Un message sur mesure</span>
           <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
@@ -282,8 +292,8 @@ export function ContenuMessageClient({
     <ul className="flex flex-col gap-3">
       {suggestions.map((s, rang) => (
         <li key={s.cle} className={`${CARTE} p-4`}>
-          <p className="text-base font-semibold text-steel">{LIBELLES[s.cle]}</p>
-          <p className="mt-1 text-base leading-relaxed text-ink">
+          <p className={TITRE_CARTE}>{LIBELLES[s.cle]}</p>
+          <p className="mt-1 text-base text-steel">
             {/* À l'écran seulement : « 1 250,00 € » ne se coupe pas en fin de ligne. */}
             {premierePhrase(s.texte, s.cle === "decalage" && demande?.nouvelleDate ? 2 : 1).replace(/(\d) (?=\d{3}\b|€)/g, "$1\u00a0")}
           </p>
@@ -297,9 +307,7 @@ export function ContenuMessageClient({
                 }}
                 // 08/10 (passe de finition) — un seul bouton plein (règle
                 // 5) : le SMS du premier message, le plus probable. Les
-                // autres sont en contour.
-                // Design v3 (24/10) : les autres en creux (un seul style de
-                // secondaire).
+                // autres sont blancs.
                 className={`${canal === "sms" && rang === 0 ? BOUTON_PLEIN : BOUTON_CLAIR} w-full px-3`}
               >
                 {canal === "sms" ? "SMS" : "WhatsApp"}

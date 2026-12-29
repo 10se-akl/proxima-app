@@ -7,7 +7,7 @@ import { getOrganisationId } from "@/lib/organisation";
 import { FormulaireNote } from "@/components/notes/FormulaireNote";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import { SquelettePage } from "@/components/ui/Skeleton";
-import { TITRE_ECRAN } from "@/components/ui/recettes";
+import { CARTE_PLEINE, PAGE_ETROITE, TITRE_ECRAN } from "@/components/ui/recettes";
 
 type ProjetLeger = { id: string; nom_client: string };
 
@@ -84,10 +84,11 @@ function NouvelleNoteForm() {
   }
 
   return (
-    <div className="px-4 pt-5 pb-8 sm:p-8 max-w-lg mx-auto lg:mr-auto lg:ml-[max(0px,calc((100%-72rem)/2))] lg:px-10">
-      {/* Design v3 (24/10) : le titre d'écran commun (TITRE_ECRAN). */}
-      <h1 className={`mb-6 ${TITRE_ECRAN}`}>Nouvelle note</h1>
-      <FormulaireNote projetIdFixe={projetIdFixe} nomProjetFixe={nomProjetFixe} projets={projets} />
+    <div className={PAGE_ETROITE}>
+      <h1 className={TITRE_ECRAN}>Nouvelle note</h1>
+      <div className={`mt-6 ${CARTE_PLEINE}`}>
+        <FormulaireNote projetIdFixe={projetIdFixe} nomProjetFixe={nomProjetFixe} projets={projets} />
+      </div>
     </div>
   );
 }

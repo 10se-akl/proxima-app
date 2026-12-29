@@ -8,9 +8,11 @@ import {
   AIDE,
   BOUTON_CLAIR,
   BOUTON_PLEIN,
+  CARTE,
   CARTE_PLEINE,
   CHAMP,
   ERREUR,
+  GROUPE,
   LIBELLE,
   SECONDAIRE,
   SELECT,
@@ -106,11 +108,11 @@ export function GestionAnnonces({
   return (
     <PageAdmin
       titre="Messages"
-      phrase="Il dans la cloche de l’application et du site. Rien ne part par e-mail ni sur le téléphone."
+      phrase="Il s’affiche dans la cloche de l’application et du site. Rien ne part par e-mail ni sur le téléphone."
     >
 
       {moduleManquant && (
-        <p className="mt-6 rounded-xl border border-gris-clair bg-surface p-5 text-base font-semibold text-signal-fonce">
+        <p className={`mt-6 p-4 text-base font-medium text-alerte-orange ${CARTE}`}>
           Le Module 54 n’est pas encore passé : colle supabase/migrations/54-annonces.sql dans Supabase (SQL Editor), puis
           recharge la page.
         </p>
@@ -162,7 +164,7 @@ export function GestionAnnonces({
           <button type="submit" disabled={enCours || !titre.trim() || moduleManquant} className={BOUTON_PLEIN}>
             {enCours ? "Publication…" : "Publier"}
           </button>
-          {publie && <span className="text-base font-semibold text-succes">Publié. Il est dans les cloches.</span>}
+          {publie && <span className="text-base font-medium text-succes">Publié. Il est dans les cloches.</span>}
         </div>
         {erreur && <p className={ERREUR}>{erreur}</p>}
       </form>
@@ -171,9 +173,9 @@ export function GestionAnnonces({
       {annonces.length === 0 ? (
         <p className={`mt-2 ${SECONDAIRE}`}>Aucun message pour l’instant.</p>
       ) : (
-        <ul className="mt-3 flex flex-col gap-3">
+        <ul className={`mt-4 ${GROUPE}`}>
           {annonces.map((a) => (
-            <li key={a.id} className={a.active ? CARTE_PLEINE : `${CARTE_PLEINE} !bg-paper ring-2 ring-inset ring-contour`}>
+            <li key={a.id} className={`p-4 sm:p-5 ${a.active ? "" : "bg-paper"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className={TITRE_CARTE}>{a.titre}</p>

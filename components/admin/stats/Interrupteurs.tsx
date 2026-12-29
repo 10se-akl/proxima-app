@@ -87,7 +87,7 @@ export function InterrupteurAppareil() {
   return (
     <div>
       <p className={TITRE_CARTE}>{exclu ? "Cet appareil n'est pas compté." : "Cet appareil est compté."}</p>
-      <p className="mb-5 mt-1.5 text-base leading-snug text-steel">
+      <p className="mb-4 mt-1 text-base text-steel">
         Quand tu es connecté, tes visites sont déjà ignorées. Ce réglage couvre celles où tu ne l&apos;es pas, sur ce navigateur précisément.
       </p>
       <button

@@ -5,9 +5,19 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { getOrganisationId } from "@/lib/organisation";
 import { listerNotesActivesOrganisation, marquerNoteTerminee } from "@/lib/notes";
-import { NoteCard, type TonNote } from "@/components/notes/NoteCard";
+import { NoteCard } from "@/components/notes/NoteCard";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CLAIR, BOUTON_PLEIN, BOUTON_TEXTE, COMPTEUR, ERREUR, GROUPE, CARTE_PLEINE, TITRE_SECTION, puce } from "@/components/ui/recettes";
+import {
+  BOUTON_CLAIR,
+  BOUTON_PLEIN,
+  BOUTON_TEXTE,
+  CARTE_PLEINE,
+  COMPTEUR,
+  ERREUR,
+  GROUPE,
+  TITRE_CARTE,
+  puce,
+} from "@/components/ui/recettes";
 import { IconeCoche } from "@/components/projet/icones";
 import { EtatErreur } from "@/components/ui/EtatErreur";
 import type { Note } from "@/types";
@@ -102,9 +112,8 @@ export default function NotesPage() {
 
   const trace = (groupe: string) =>
     cochee?.groupe === groupe ? (
-      // Design v3 (24/10) : une ligne du groupe, en teinte opaque (succes-fond).
-      <div className="flex min-h-16 items-center gap-3 rounded-xl border border-gris-clair bg-surface pl-5 pr-2 text-base font-semibold text-ink">
-        <IconeCoche className="h-6 w-6 shrink-0" />
+      <div className="flex min-h-14 items-center gap-3 pl-5 pr-2 text-base text-steel">
+        <IconeCoche className="h-5 w-5 shrink-0 text-succes" />
         {/* 25/10 : le titre entier sur deux lignes au plus (plus de troncature). */}
         <p className="line-clamp-2 min-w-0 flex-1 break-words py-2">Fait&nbsp;: {cochee.note.titre}</p>
         <button type="button" onClick={annuler} className={`shrink-0 ${BOUTON_TEXTE}`}>
@@ -150,9 +159,6 @@ export default function NotesPage() {
 
   return (
     <div className={CLASSE_PAGE_LARGE}>
-      {/* Le titre posé sur le fond (EnTetePage, TITRE_ECRAN), les chantiers
-          en filtres dessous. Design v3 (24/10) : recettes BOUTON_PLEIN et
-          puce(), plus de pastille d'icône. */}
       <EnTetePage
         titre="Notes"
         sousTitre={notes.length === 0 ? "Aucune note" : notes.length === 1 ? "1 note" : `${notes.length} notes`}
@@ -188,11 +194,10 @@ export default function NotesPage() {
       </div>
 
       {notesFiltrees.length === 0 && !cochee ? (
-        // Design v3 (24/10) : l'état vide en tuile neutre et bouton creux
-        // (le plein reste « Nouvelle note », en haut).
-        <div className={`-mx-1 mt-6 sm:mx-0 ${CARTE_PLEINE}`}>
-          <p className="text-titre font-semibold">Aucune note.</p>
-          <Link href="/dashboard/notes/nouvelle" className={`mt-8 ${BOUTON_CLAIR}`}>
+        <div className={`mt-6 max-w-[46rem] ${CARTE_PLEINE}`}>
+          <p className={TITRE_CARTE}>Aucune note.</p>
+          <p className="mt-1 text-base text-steel">Un rappel, une pièce à commander, un client à rappeler.</p>
+          <Link href="/dashboard/notes/nouvelle" className={`mt-5 ${BOUTON_CLAIR}`}>
             Créer votre première note
           </Link>
         </div>
@@ -216,13 +221,7 @@ export default function NotesPage() {
   );
 }
 
-/** 29/12 — la couleur dit l'urgence : rouge pâle, en retard ; jaune, pour
- *  aujourd'hui ; gris, plus tard ; cerclé, une simple note. */
-const TON_GROUPE: Record<string, TonNote> = { "En retard": "retard", "Aujourd'hui": "pret", "À venir": "client" };
-
-/** Un groupe de notes : son titre et son compteur, puis les notes en liste
- *  groupée. Design v3 (24/10) : une seule carte (GROUPE) par groupe, des
- *  filets entre les notes, plus de pastille de couleur décorative. */
+/** Un groupe de notes : son titre et son compteur, puis une carte de lignes. */
 function GroupeNotes({
   titre,
   notes,
@@ -236,14 +235,14 @@ function GroupeNotes({
   trace: React.ReactNode;
 }) {
   return (
-    <section aria-label={titre} className="mt-10">
-      <h2 className={`flex items-baseline gap-2 px-3 ${TITRE_SECTION}`}>
+    <section aria-label={titre} className="mt-8 max-w-[46rem]">
+      <h2 className={`flex items-baseline gap-2 ${TITRE_CARTE}`}>
         {titre}
         <span className={COMPTEUR}>{notes.length}</span>
       </h2>
-      <div className="mt-4 grid items-start gap-2 lg:grid-cols-2">
+      <div className={`mt-3 ${GROUPE}`}>
         {notes.map((note) => (
-          <NoteCard key={note.id} note={note} ton={TON_GROUPE[titre] ?? "note"} onTerminer={(id, terminee) => onTerminer(id, terminee, titre)} />
+          <NoteCard key={note.id} note={note} onTerminer={(id, terminee) => onTerminer(id, terminee, titre)} />
         ))}
         {trace}
       </div>

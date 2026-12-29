@@ -1,9 +1,8 @@
 "use client";
 
-import { PAGE_ETROITE } from "@/components/ui/recettes";
+import { PAGE_ETROITE, TITRE_ECRAN } from "@/components/ui/recettes";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CeQueCompyoPrepare } from "@/components/projet/CeQueCompyoPrepare";
 import { BrouillonProjetForm } from "@/components/dashboard/BrouillonProjet";
 import { ConfirmationRdv } from "@/components/dashboard/ConfirmationRdv";
 import {
@@ -266,16 +265,14 @@ export default function ImporterMessagePage() {
     );
   }
 
-  // 29/12 (« Le fil ») : le message du client va dans la bulle grise du
-  // client ; Compyo le lit et prépare le projet. L'IA se signale sous le
-  // bouton : l'étincelle, « avec l'IA », et la relecture.
+  // L'IA se signale sous le bouton : l'étincelle, « avec l'IA », et la relecture.
   return (
-    <div className="grid gap-2 px-2 pb-6 pt-1 sm:p-2 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-      <form onSubmit={handleSubmit} className={`flex flex-col gap-4 ${CARTE_PLEINE}`}>
-        <div>
-          <h1 className="text-titre font-semibold [text-wrap:balance]">Coller un message</h1>
-          <p className="mt-3 text-base leading-snug text-steel">Le message du client, tel quel.</p>
-        </div>
+    <div className={PAGE_ETROITE}>
+      <h1 className={TITRE_ECRAN}>Coller un message</h1>
+      <p className="mt-2 text-base text-steel">
+        Compyo y trouve le client, son numéro, l&apos;adresse, ce qu&apos;il demande et le rendez-vous s&apos;il en propose un.
+      </p>
+      <form onSubmit={handleSubmit} className={`mt-6 flex flex-col gap-3 ${CARTE_PLEINE}`}>
         <textarea
           required
           rows={8}
@@ -283,7 +280,7 @@ export default function ImporterMessagePage() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-label="Message du client"
-          className={`${CHAMP} min-h-[15rem] flex-1 resize-none !rounded-xl !px-5 py-4 text-base leading-relaxed`}
+          className={`${CHAMP} min-h-[13rem] resize-none py-3`}
         />
         {/* 27/09 — Un appui pour coller le message copié : avec des gants,
             l'appui long dans un champ puis « Coller » est un vrai effort.
@@ -317,12 +314,11 @@ export default function ImporterMessagePage() {
                 : "Préparer le projet"}
           </button>
         </div>
-        <p className="flex items-center gap-1.5 text-base leading-snug text-steel">
-          <IconeEtincelle className="h-4 w-4 shrink-0 text-ink" />
+        <p className="flex items-center gap-1.5 text-sm text-steel">
+          <IconeEtincelle className="h-4 w-4 shrink-0" />
           Préparé avec l&apos;IA. Vous relisez avant de créer.
         </p>
       </form>
-      <CeQueCompyoPrepare />
     </div>
   );
 }

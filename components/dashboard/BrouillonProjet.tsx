@@ -6,13 +6,17 @@ import { IconeCrayon } from "@/components/projet/icones";
 import {
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
+  CARTE,
   CASE,
   CHAMP as CHAMP_V3,
   ERREUR,
   ETIQUETTE,
   FORME_ETIQUETTE,
-  CARTE_PLEINE,
+  GROUPE,
+  LIGNE,
+  OUVRE,
   SECONDAIRE,
+  TITRE_ECRAN,
 } from "@/components/ui/recettes";
 import type { BrouillonProjet as TypeBrouillonProjet, NiveauConfiance, TypeChantier } from "@/types";
 
@@ -60,8 +64,7 @@ const TYPES_CHANTIER: TypeChantier[] = [
   "autre",
 ];
 
-// Design v3 (24/10) : le champ des recettes (contour fin, 48 px), posé sous
-// son libellé.
+// Le champ des recettes, posé sous son libellé.
 const CHAMP = `mt-1.5 ${CHAMP_V3}`;
 
 type Props = {
@@ -93,8 +96,6 @@ function Ligne({
   children: (id: string) => ReactNode;
 }) {
   const id = useId();
-  // Design v3 (24/10) : « à compléter » / « à vérifier » deviennent des
-  // étiquettes sobres (teinte opaque), plus du texte orange accolé.
   const mention =
     confiance === "absent" ? (
       <span className={`${FORME_ETIQUETTE} ${ETIQUETTE.attention}`}>À compléter</span>
@@ -117,16 +118,16 @@ function Ligne({
       <button
         type="button"
         onClick={surOuvrir}
-        className={`flex min-h-[4.75rem] w-full items-center gap-3 px-5 py-3 text-left active:bg-ink/10 sm:hover:bg-ink/5 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`}
+        className={`w-full text-left ${LIGNE} ${OUVRE}`}
       >
         <span className="min-w-0 flex-1">
           <span className={`flex flex-wrap items-center gap-2 ${SECONDAIRE}`}>
             {libelle}
             {mention}
           </span>
-          <span className="mt-0.5 line-clamp-2 block break-words text-carte font-semibold text-ink">{apercu}</span>
+          <span className="mt-0.5 line-clamp-2 block break-words text-base font-medium text-ink">{apercu}</span>
         </span>
-        <IconeCrayon className="h-6 w-6 shrink-0 text-ink" />
+        <IconeCrayon className="h-5 w-5 shrink-0 text-steel" />
         <span className="sr-only">Modifier</span>
       </button>
     </li>
@@ -179,15 +180,12 @@ export function BrouillonProjetForm({ brouillon, onValider, validationEnCours, e
         : "Tout a été lu dans le message.";
 
   return (
-    // 29/12 (« Le fil ») : jaune, Compyo l'a préparé, à vous de relire. Un
-    // appui sur une ligne la corrige.
-    <div className={`-mx-1 sm:mx-0 ${CARTE_PLEINE}`}>
-      <h1 className="text-titre font-semibold [text-wrap:balance]">{titre}</h1>
-      <p className="mt-3 text-base leading-snug text-steel">{sousTitre}</p>
+    // Un appui sur une ligne la corrige.
+    <div>
+      <h1 className={TITRE_ECRAN}>{titre}</h1>
+      <p className="mt-2 text-base text-steel">{sousTitre}</p>
 
-      {/* Design v3 (24/10) : le récapitulatif en liste groupée (surface,
-          ombre douce, filets fins), plus de contour. */}
-      <ul className="mt-6 flex flex-col gap-1.5 [&>li]:overflow-hidden [&>li]:rounded-xl [&>li]:bg-white">
+      <ul className={`mt-6 ${GROUPE}`}>
         <Ligne
           libelle="Client"
           confiance={valeurs.nomClient.confiance}
@@ -313,7 +311,7 @@ export function BrouillonProjetForm({ brouillon, onValider, validationEnCours, e
         )}
       </ul>
 
-      <label className="mt-3 flex min-h-12 cursor-pointer items-center gap-3 px-1 text-base font-semibold text-ink">
+      <label className="mt-3 flex min-h-12 cursor-pointer items-center gap-3 text-base text-ink">
         <input
           type="checkbox"
           checked={valeurs.priorite.valeur === "urgent"}
@@ -329,12 +327,12 @@ export function BrouillonProjetForm({ brouillon, onValider, validationEnCours, e
             type="button"
             onClick={() => setTexteOuvert((v) => !v)}
             aria-expanded={texteOuvert}
-            className={`-ml-2 ${BOUTON_TEXTE}`}
+            className={`-ml-3 ${BOUTON_TEXTE}`}
           >
             {texteOuvert ? "Masquer le message" : "Voir le message"}
           </button>
           {texteOuvert && (
-            <p className={`mt-2 whitespace-pre-wrap break-words rounded-xl border border-gris-clair bg-surface px-5 py-4 text-base leading-snug text-ink`}>{valeurs.texteOrigine}</p>
+            <p className={`mt-1 whitespace-pre-wrap break-words px-4 py-3 text-base text-ink ${CARTE}`}>{valeurs.texteOrigine}</p>
           )}
         </div>
       )}
@@ -350,9 +348,7 @@ export function BrouillonProjetForm({ brouillon, onValider, validationEnCours, e
           type="button"
           onClick={() => onValider(valeurs)}
           disabled={validationEnCours}
-          // Design v3 (24/10) : le bouton plein large des recettes, sans
-          // l'ombre arbitraire d'avant.
-          className={`${BOUTON_PLEIN_LARGE} ring-4 ring-gris-clair`}
+          className={BOUTON_PLEIN_LARGE}
         >
           {validationEnCours ? "Création…" : "Créer le projet"}
         </button>

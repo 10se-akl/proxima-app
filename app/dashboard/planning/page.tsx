@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { BOUTON_CLAIR, BOUTON_ICONE, BOUTON_PLEIN } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_ICONE, BOUTON_PLEIN, CARTE } from "@/components/ui/recettes";
 import { IconeChevron, IconeCoche } from "@/components/projet/icones";
 import { GrilleAgenda } from "@/components/planning/GrilleAgenda";
 import { AgendaMobile } from "@/components/planning/AgendaMobile";
@@ -116,18 +116,15 @@ export default async function PlanningPage({
       <PlanifierDepuisLien projet={projetAPlanifier} />
 
       {searchParams.rdvCree === "1" && (
-        // Design v3 (24/10) : teinte opaque (succes-fond), plus de contour ni d'encre pâlie.
-        <div className="mb-3 flex items-start gap-3 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-base font-semibold leading-snug text-ink">
-          <IconeCoche className="mt-0.5 h-6 w-6 shrink-0" />
+        <div className={`mb-6 flex items-start gap-3 px-4 py-3 text-base text-ink ${CARTE}`}>
+          <IconeCoche className="mt-0.5 h-5 w-5 shrink-0 text-succes" />
           <p>Un rendez-vous a été ajouté au planning à partir du message du client.</p>
         </div>
       )}
 
       {/* Le titre posé sur le fond (EnTetePage). Sur ordinateur, la semaine
           et ses flèches y vivent ; sur téléphone, les sept jours glissants
-          gardent leurs flèches juste en dessous.
-          Design v3 (24/10) : flèches en BOUTON_ICONE, « Aujourd'hui » en
-          creux, « + Ajouter » seul plein de l'écran. */}
+          gardent leurs flèches juste en dessous. */}
       <EnTetePage
         titre="Planning"
         sousTitre={<span className="hidden lg:inline">{libelleSemaine}</span>}
@@ -138,7 +135,7 @@ export default async function PlanningPage({
               aria-label="Semaine précédente"
               className={`hidden lg:grid ${BOUTON_ICONE}`}
             >
-              <IconeChevron className="h-6 w-6 rotate-180" />
+              <IconeChevron className="h-5 w-5 rotate-180" />
             </Link>
             <Link href="/dashboard/planning" className={`hidden lg:inline-flex ${BOUTON_CLAIR}`}>
               Aujourd&apos;hui
@@ -148,7 +145,7 @@ export default async function PlanningPage({
               aria-label="Semaine suivante"
               className={`hidden lg:grid ${BOUTON_ICONE}`}
             >
-              <IconeChevron className="h-6 w-6" />
+              <IconeChevron className="h-5 w-5" />
             </Link>
             <Link href="/dashboard/planning/nouveau" className={BOUTON_PLEIN}>
               + Ajouter
@@ -162,19 +159,15 @@ export default async function PlanningPage({
           13/10 — à partir de 1024 px : en dessous, avec la barre latérale,
           chaque jour de la grille n'avait que 60 à 100 px de large. */}
       <div className="lg:hidden">
-        <div className="-mx-1 mt-3">
+        <div className="mt-2">
           <AgendaMobile key={offset} jours={joursGlissants} evenements={dans(glissante)} meteoParJour={alertesMeteo} offset={offset} />
         </div>
       </div>
 
       <div className="hidden lg:block">
-        {/* Design v3 (24/10) : la légende en hexadécimal (pastilles rouge,
-            orange, vert) faisait doublon avec celle de la grille
-            (GrilleAgenda, LEGENDE, en jetons) et ne prenait pas les mêmes
-            couleurs : retirée. Reste la phrase météo, quand elle sert. */}
         {chantierMenace && (
-          <p className="mt-4 inline-block rounded-xl border border-gris-clair bg-surface px-5 py-3 text-base text-[#0e1512]">
-            <span className="font-semibold">Météo à risque</span> sur un chantier extérieur&nbsp;:
+          <p className="mt-4 text-base text-steel">
+            <span className="font-medium text-alerte-orange">Météo à risque</span> sur un chantier extérieur&nbsp;:
             cliquez le rendez-vous pour prévenir le client.
           </p>
         )}
@@ -184,10 +177,10 @@ export default async function PlanningPage({
             totalement nue sans confirmer que c'est bien "rien de prévu" et
             pas un chargement raté. */}
         {evenementsSemaine.length === 0 && (
-          <p className="mt-4 text-carte font-semibold text-steel">Rien de prévu cette semaine.</p>
+          <p className="mt-4 text-base text-steel">Rien de prévu cette semaine.</p>
         )}
 
-        <div className="mt-5">
+        <div className="mt-6">
           <GrilleAgenda jours={joursSemaine} evenements={evenementsSemaine} meteoParJour={alertesMeteo} />
         </div>
       </div>

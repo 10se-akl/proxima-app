@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { enregistrerEvenement } from "@/lib/timeline";
 import { BOUTON_CONTOUR, BOUTON_TEXTE } from "@/components/projet/Blocs";
+import { CARTE } from "@/components/ui/recettes";
 
 // ============================================================
 // Proposition de passage en urgent (Module 38, supabase/schema.sql).
@@ -71,9 +72,8 @@ export function PropositionUrgence({
   }
 
   return (
-    // Design v3 (24/10) : filet commun, la phrase entière (plus coupée).
-    <div className="mt-4 rounded-xl border border-gris-clair bg-surface p-4">
-      <p className="text-carte font-semibold text-ink">Ça a l&apos;air urgent, d&apos;après vos notes.</p>
+    <div className={`mt-4 p-4 ${CARTE}`}>
+      <p className="text-base font-semibold text-ink">Ça a l&apos;air urgent, d&apos;après vos notes.</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => repondre("oui")} disabled={enCours} className={BOUTON_CONTOUR}>
           Passer en urgent
@@ -86,7 +86,6 @@ export function PropositionUrgence({
         type="button"
         onClick={() => repondre("auto")}
         disabled={enCours}
-        // 25/10 — un bouton texte des recettes (plus de lien souligné).
         className={`-ml-3 text-left ${BOUTON_TEXTE}`}
       >
         La prochaine fois, passer en urgent sans demander

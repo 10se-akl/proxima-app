@@ -16,26 +16,24 @@ import {
 // n'a pas de transparence fiable à l'impression). Hexadécimal admis ICI
 // seulement : le moteur PDF ne lit pas les jetons CSS.
 //
-// Design v3 (25/10) : comme la version web, un document à l'encre seule.
-// L'encre est celle de l'application (#141924) ; les deux gris trop pâles
-// (#848991, #9A9FA5 : 3,5:1 et 2,6:1) deviennent un seul gris lisible
-// (#4A505D, 8:1 sur blanc). Plus d'orange (titre, filet, liserés de lots),
-// plus de capitales espacées ; mentions en 8 pt au moins, explications en
+// Comme la version web, un document à l'encre seule : les couleurs sont
+// celles de l'application (app/globals.css). Mentions en 8 pt au moins,
+// explications en
 // 8,5 pt. Aucun texte, aucun montant ne change.
 // ============================================================
 
 const C = {
-  encre: "#141924",
-  encre80: "#4C545F",
-  encre70: "#626973",
+  encre: "#14213D",
+  encre80: "#4B5563",
+  encre70: "#4B5563",
   // Le gris des libellés, mentions et explications (8:1 sur blanc).
-  encre55: "#4A505D",
-  encre45: "#4A505D",
+  encre55: "#4B5563",
+  encre45: "#4B5563",
   // Le contour du cadre de signature (jeton `contour` : 3,5:1).
-  contour: "#848994",
-  trait15: "#DDDFE1",
-  trait10: "#E9EAEB",
-  encadre: "#F8F5F1",
+  contour: "#4B5563",
+  trait15: "#E5E7EB",
+  trait10: "#E5E7EB",
+  encadre: "#F7F8FA",
   blanc: "#FFFFFF",
 };
 

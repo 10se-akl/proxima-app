@@ -14,7 +14,7 @@ import {
   type SpeechRecognitionInstance,
 } from "@/lib/dictee";
 import { IconeMicro } from "@/components/projet/icones";
-import { AIDE, BOUTON_CLAIR, BOUTON_PLEIN_LARGE, CASE, CHAMP, ERREUR, FOCUS, LIBELLE, SELECT, puce } from "@/components/ui/recettes";
+import { AIDE, BOUTON_CLAIR, BOUTON_PLEIN_LARGE, CASE, CHAMP, ERREUR, LIBELLE, SELECT, puce } from "@/components/ui/recettes";
 import type { ImportanceNote } from "@/types";
 import { heure as ecrireHeure } from "@/lib/heure";
 
@@ -340,8 +340,6 @@ export function FormulaireNote({
     }
   }
 
-  // Design v3 (24/10) : recettes CHAMP / LIBELLE / AIDE / puce(), un seul
-  // plein (Enregistrer) ; la dictée en pastille creuse.
   const champ = CHAMP;
   const quand = instantRappel();
   const libelleBouton = chargement
@@ -351,7 +349,7 @@ export function FormulaireNote({
       : "Enregistrer";
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       {!projetIdFixe && (
         <div>
           <label htmlFor={idProjet} className={LIBELLE}>
@@ -364,7 +362,6 @@ export function FormulaireNote({
               setDemandeId(e.target.value);
               setProjetSuggereNom(null);
             }}
-            // Design v3 (25/10) : la liste déroulante maison (SELECT).
             className={SELECT}
           >
             <option value="">Aucun (note générale)</option>
@@ -400,21 +397,18 @@ export function FormulaireNote({
                 type="button"
                 onClick={dicter}
                 disabled={dicteeEnCours}
-                className={`absolute bottom-2.5 right-2.5 ${BOUTON_CLAIR}`}
+                className={`absolute bottom-2 right-2 ${BOUTON_CLAIR}`}
               >
                 <IconeMicro className="h-5 w-5" />
                 {dicteeEnCours ? "Un instant…" : "Dicter"}
               </button>
             ) : (
-              // Design v3 (24/10) : l'enregistrement en cours en teinte
-              // orange (maintenant), plus en plein ; le point ne clignote
-              // plus (pas d'animation en boucle).
               <button
                 type="button"
                 onClick={arreterDictee}
-                className={`absolute bottom-2.5 right-2.5 inline-flex min-h-12 items-center gap-2 rounded-full bg-signal px-5 text-base font-semibold text-white ${FOCUS}`}
+                className={`absolute bottom-2 right-2 ${BOUTON_CLAIR}`}
               >
-                <span aria-hidden className="h-3 w-3 rounded-full bg-white" />
+                <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-lien" />
                 J&apos;ai fini
               </button>
             ))}
@@ -484,8 +478,6 @@ export function FormulaireNote({
       </div>
 
       <button type="submit" disabled={chargement} className={`py-3 ${BOUTON_PLEIN_LARGE}`}>
-        {/* Design v3 (25/10) : le jour et l'heure du rappel ne disparaissent
-            jamais (deux lignes au plus, plus de troncature). */}
         <span className="line-clamp-2 text-center">{libelleBouton}</span>
       </button>
     </form>

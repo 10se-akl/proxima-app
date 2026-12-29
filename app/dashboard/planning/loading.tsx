@@ -1,24 +1,34 @@
 import { Skeleton } from "@/components/ui/Skeleton";
+import { CARTE, GROUPE, LIGNE, PAGE } from "@/components/ui/recettes";
 
-// 29/12 (« Le fil ») : la vraie forme du planning, vidée — un panneau par
-// jour sur téléphone, sept colonnes sur ordinateur.
+/** Le planning, vidé : des jours et leurs lignes au téléphone, sept colonnes
+ *  sur ordinateur. */
 export default function ChargementPlanning() {
   return (
-    <>
-      <div className="flex flex-col gap-2 px-2 pb-10 pt-1 lg:hidden" aria-busy="true" aria-label="Chargement">
-        <Skeleton className="h-16 rounded-full" />
-        <Skeleton className="h-64 rounded-xl" />
-        <Skeleton className="h-40 rounded-xl" />
-        <Skeleton className="h-40 rounded-xl" />
+    <div className={PAGE} aria-busy="true" aria-label="Chargement">
+      <Skeleton className="h-9 w-40 rounded-lg" />
+      <div className="mt-10 flex flex-col gap-8 lg:hidden">
+        {Array.from({ length: 3 }, (_, i) => (
+          <div key={i}>
+            <Skeleton className="h-5 w-32" />
+            <div className={`mt-3 ${GROUPE}`}>
+              {Array.from({ length: 2 }, (_, j) => (
+                <div key={j} className={LIGNE}>
+                  <Skeleton className="h-4 w-12" />
+                  <Skeleton className="h-4 w-40" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-      <div className="hidden p-2 lg:block" aria-busy="true" aria-label="Chargement">
-        <Skeleton className="h-24 rounded-xl" />
-        <div className="mt-2 grid grid-cols-7 gap-1.5">
-          {Array.from({ length: 7 }, (_, i) => (
-            <Skeleton key={i} className="h-[34rem] rounded-xl" />
-          ))}
-        </div>
+      <div className={`mt-10 hidden grid-cols-7 divide-x divide-gris-clair lg:grid ${CARTE}`}>
+        {Array.from({ length: 7 }, (_, i) => (
+          <div key={i} className="h-[34rem] p-3">
+            <Skeleton className="h-4 w-16" />
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 }

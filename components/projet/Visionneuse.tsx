@@ -60,9 +60,7 @@ export function Visionneuse({
       }}
     >
       <div className="flex items-center justify-between px-4 py-3 [padding-top:calc(0.75rem+env(safe-area-inset-top))]">
-        {/* Design v3 (24/10) : le compteur en blanc plein (pas de blanc
-            estompé), chiffres alignés. */}
-        <p className="text-carte font-semibold tabular-nums text-white">
+        <p className="text-base font-semibold tabular-nums text-white">
           {index + 1} / {chemins.length}
         </p>
         <button

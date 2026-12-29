@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ActionsCandidature } from "@/components/admin/ActionsCandidature";
 import { PageAdmin, Partie } from "@/components/admin/Cadre";
-import { BOUTON_CLAIR, CARTE, ERREUR, CARTE_PLEINE, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, CARTE_PLEINE, ERREUR, SECONDAIRE, TITRE_CARTE } from "@/components/ui/recettes";
 import type { Candidature } from "@/types";
 
 export const metadata: Metadata = {
@@ -41,10 +41,10 @@ export default async function AdminCandidaturesPage() {
       phrase={`${ouvertes.length} compte${ouvertes.length > 1 ? "s" : ""} ouvert${ouvertes.length > 1 ? "s" : ""}. Le site promet un message à chacun dans la semaine.`}
     >
       {/* Une lecture ratée ne doit pas passer pour « personne ». */}
-      {error && <p className={`${ERREUR} px-1`}>La liste n&apos;a pas pu être lue. Recharge la page.</p>}
+      {error && <p className={ERREUR}>La liste n&apos;a pas pu être lue. Recharge la page.</p>}
 
       <Partie titre={enAttente.length ? `À toi de répondre : ${enAttente.length}` : "Personne n'attend"}>
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-4">
           {enAttente.map((c) => (
             <li key={c.id} className={CARTE_PLEINE}>
               <Personne candidature={c} grand />
@@ -56,9 +56,9 @@ export default async function AdminCandidaturesPage() {
 
       {ouvertes.length > 0 && (
         <Partie titre="Comptes ouverts">
-          <ul className="grid gap-2 lg:grid-cols-2">
+          <ul className="grid gap-4 lg:grid-cols-2">
             {ouvertes.map((c) => (
-              <li key={c.id} className={`${CARTE} bg-surface p-5`}>
+              <li key={c.id} className={CARTE_PLEINE}>
                 <Personne candidature={c} />
               </li>
             ))}
@@ -70,7 +70,7 @@ export default async function AdminCandidaturesPage() {
         <Partie titre="Refusés">
           <ul className="flex flex-col gap-1">
             {refusees.map((c) => (
-              <li key={c.id} className={`px-1 ${SECONDAIRE}`}>
+              <li key={c.id} className={SECONDAIRE}>
                 {c.prenom} {c.nom}, {c.metier}, le {jour.format(new Date(c.created_at))}
               </li>
             ))}
@@ -93,19 +93,17 @@ function Personne({ candidature: c, grand = false }: { candidature: Candidature;
   return (
     <div className="min-w-0">
       <p
-        className={`break-words font-semibold text-ink ${
-          grand ? "text-section" : "text-section"
-        }`}
+        className={`break-words ${TITRE_CARTE}`}
       >
         {c.prenom} {c.nom}
       </p>
-      <p className="mt-2 text-base text-ink">
-        <span className="">{c.metier}</span>
+      <p className="mt-1 text-base text-ink">
+        {c.metier}
         {c.entreprise && `, ${c.entreprise}`}
       </p>
-      <p className={`mt-1 ${SECONDAIRE}`}>Inscrit le {jour.format(new Date(c.created_at))}</p>
+      <p className={SECONDAIRE}>Inscrit le {jour.format(new Date(c.created_at))}</p>
       {details.length > 0 && <p className={SECONDAIRE}>{details.join(" · ")}</p>}
-      {c.probleme_principal && <p className="mt-3 text-base text-ink">« {c.probleme_principal} »</p>}
+      {c.probleme_principal && <p className="mt-3 text-base text-ink">«&nbsp;{c.probleme_principal}&nbsp;»</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         <a href={`tel:${c.telephone.replace(/[^\d+]/g, "")}`} className={BOUTON_CLAIR} aria-label={`Appeler ${c.prenom} ${c.nom}`}>
           {c.telephone}

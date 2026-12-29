@@ -52,7 +52,7 @@ export function PanneauToi({ r, maj, nbMois }: { r: Reglages; maj: Maj; nbMois: 
         <Interrupteur id="pleinTemps" label="Plein temps à 18 ans" detail="ton démarchage passe au niveau « plein temps »" actif={r.pleinTemps} onChange={(v) => set("pleinTemps", v)} />
       </div>
 
-      <div className="mt-6 rounded-xl bg-paper p-4 sm:p-5">
+      <div className="mt-6 rounded-[10px] border border-gris-clair bg-paper p-4">
         <p className="text-carte font-semibold text-ink">Ton salaire</p>
         <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Mode de salaire">
           {(["auto", "fixe"] as const).map((mode) => (
@@ -75,7 +75,7 @@ export function PanneauToi({ r, maj, nbMois }: { r: Reglages; maj: Maj; nbMois: 
             <Nombre label="Augmentation chaque année" valeur={r.salaire.hausse} suffixe="%" min={0} pas={1} onChange={(v) => setSalaire({ hausse: v })} />
           </div>
         ) : (
-          <p className="mt-2 text-sm leading-snug text-steel">
+          <p className="mt-2 text-sm text-steel">
             À partir de tes 18 ans : 1 500 € net/mois dès 150 000 € de chiffre d&apos;affaires annuel, puis 2 500, 4 000, 6 000, 9 000 €. Rien tant que la
             caisse ne couvre pas trois mois de ce salaire.
           </p>
@@ -114,7 +114,7 @@ export function PanneauEquipe({ r, maj, nbMois }: { r: Reglages; maj: Maj; nbMoi
       </div>
 
       <p className="mt-4 text-carte font-semibold text-ink">Tes recrutements</p>
-      <p className="text-sm leading-snug text-steel">En plus des embauches automatiques. Au plus tôt à la création de la société.</p>
+      <p className="text-sm text-steel">En plus des embauches automatiques. Au plus tôt à la création de la société.</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {(Object.keys(MODELES_RECRUTEMENT) as Role[]).map((role) => (
           <BoutonPetit key={role} onClick={() => ajouter(role)}>+ {ROLES[role]}</BoutonPetit>
@@ -122,7 +122,7 @@ export function PanneauEquipe({ r, maj, nbMois }: { r: Reglages; maj: Maj; nbMoi
       </div>
       <ul className="mt-3 space-y-3">
         {r.recrutements.map((h) => (
-          <li key={h.id} className="rounded-xl bg-paper p-4 sm:p-5">
+          <li key={h.id} className="rounded-[10px] border border-gris-clair bg-paper p-4">
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]">
               <label className="block">
                 <span className={NOM_CHAMP}>Poste</span>
@@ -151,7 +151,7 @@ export function PanneauEquipe({ r, maj, nbMois }: { r: Reglages; maj: Maj; nbMoi
                 <div />
               )}
             </div>
-            <p className="mt-2 text-sm leading-snug text-steel">
+            <p className="mt-2 text-sm text-steel">
               Coût pour la société : {eur(h.net * (h.tempsPct / 100) * r.coefEmployeur + 150)}/mois (outils compris)
               {r.inflation ? `, +${r.inflation} %/an d'inflation` : ""}.
             </p>
@@ -212,7 +212,7 @@ export function PanneauMonde({ r, maj, p, jourEnMois }: { r: Reglages; maj: Maj;
               const lance = p.marchesLances.includes(mk.id);
               const jourLance = lance ? p.evenements.find((e) => e.type === "international" && e.texte.endsWith(mk.nom))?.jour : undefined;
               return (
-                <tr key={mk.id} className="border-t-2 border-paper align-middle">
+                <tr key={mk.id} className="border-t border-gris-clair align-middle">
                   <td className="px-1.5 py-1.5">
                     <label className="flex min-h-10 items-center gap-2">
                       <input type="checkbox" checked={mk.id === "fr" || mk.actif} disabled={mk.id === "fr"} onChange={(e) => setMk(mk.id, { actif: e.target.checked })} className={CASE} />
@@ -233,7 +233,7 @@ export function PanneauMonde({ r, maj, p, jourEnMois }: { r: Reglages; maj: Maj;
                       />
                     </td>
                   ))}
-                  <td className="whitespace-nowrap px-1.5 py-1.5 text-sm leading-snug text-steel">
+                  <td className="whitespace-nowrap px-1.5 py-1.5 text-sm text-steel">
                     {mk.id === "fr" ? "dès le lancement" : lance && jourLance !== undefined ? `ouvert ${jourEnMois(jourLance)}` : r.international && mk.actif ? "pas atteint" : "—"}
                   </td>
                 </tr>
@@ -242,7 +242,7 @@ export function PanneauMonde({ r, maj, p, jourEnMois }: { r: Reglages; maj: Maj;
           </tbody>
         </table>
       </div>
-      <p className="mt-3 max-w-3xl text-sm leading-snug text-steel">
+      <p className="mt-3 max-w-3xl text-sm text-steel">
         Les tailles de marché sont des ordres de grandeur à vérifier. La part tenable multiplie la part de marché que le scénario tient en France.
       </p>
     </Section>
@@ -276,7 +276,7 @@ export function PanneauPonctuels({ r, maj, nbMois }: { r: Reglages; maj: Maj; nb
       </div>
       <ul className="mt-3 space-y-3">
         {r.ponctuels.map((e) => (
-          <li key={e.id} className="rounded-xl bg-paper p-4 sm:p-5">
+          <li key={e.id} className="rounded-[10px] border border-gris-clair bg-paper p-4">
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto]">
               <label className="block">
                 <span className={NOM_CHAMP}>Type</span>
@@ -318,7 +318,7 @@ export function PanneauPonctuels({ r, maj, nbMois }: { r: Reglages; maj: Maj; nb
           </li>
         ))}
       </ul>
-      <p className="mt-3 max-w-3xl text-sm leading-snug text-steel">
+      <p className="mt-3 max-w-3xl text-sm text-steel">
         Dépense et recette passent dans le résultat (donc dans l&apos;impôt). Une levée ou un prêt remplissent la caisse sans être du chiffre d&apos;affaires ; seuls les
         intérêts du prêt sont une charge.
       </p>
@@ -405,7 +405,7 @@ export function PanneauScenario({ r, maj, sc }: { r: Reglages; maj: Maj; sc: Sce
             className={`mt-1.5 ${CHAMP}`}
             placeholder="1000, 2500, 5000"
           />
-          <span className="mt-1.5 block text-sm leading-snug text-steel">Séparés par des virgules (embauches automatiques).</span>
+          <span className="mt-1.5 block text-sm text-steel">Séparés par des virgules (embauches automatiques).</span>
         </label>
       </div>
       {nb > 0 && (

@@ -64,7 +64,7 @@ export default async function AdminLogsPage() {
           : `Les ${logs.length} derniers événements, ${erreurs.length === 0 ? "sans aucune erreur." : `dont ${erreurs.length} erreur${erreurs.length > 1 ? "s" : ""}.`}`
       }
     >
-      {error && <p className={`${ERREUR} px-1`}>Le journal n&apos;a pas pu être lu. Recharge la page.</p>}
+      {error && <p className={ERREUR}>Le journal n&apos;a pas pu être lu. Recharge la page.</p>}
       {erreurs.length > 0 && (
         <Partie titre="Les erreurs">
           <Lignes logs={erreurs} />
@@ -96,7 +96,7 @@ function Lignes({ logs }: { logs: Log[] }) {
           </p>
           {log.details && (
             <details className="mt-1">
-              <summary className="inline-flex min-h-12 cursor-pointer items-center text-base text-steel underline underline-offset-4">Détail</summary>
+              <summary className="inline-flex min-h-12 cursor-pointer items-center text-base text-lien underline underline-offset-4">Détail</summary>
               <pre className="whitespace-pre-wrap break-all pb-2 text-sm text-steel">{JSON.stringify(log.details, null, 1)}</pre>
             </details>
           )}

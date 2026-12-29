@@ -10,9 +10,9 @@ import { montantAcompte as calculerAcompteSigne } from "@/lib/devis/mentionsLega
 import { Feuille } from "@/components/projet/Feuille";
 import { BOUTON_CREUX_SUR_TEINTE, BOUTON_TEXTE } from "@/components/projet/Blocs";
 import {
-  BOUTON_ALERTE,
   BOUTON_PLEIN_LARGE,
   CHAMP,
+  CREUX,
   ETIQUETTE,
   FORME_ETIQUETTE,
   LIBELLE,
@@ -228,7 +228,7 @@ export function FacturesProjet({
 
   // Règle 11 : la forme vide d'une ligne, pas un mot.
   if (chargement) {
-    return <div className="mt-3 h-20 rounded-xl bg-paper-warm" aria-busy="true" aria-label="Chargement des factures" />;
+    return <div className="mt-3 h-20 rounded-[10px] bg-paper" aria-busy="true" aria-label="Chargement des factures" />;
   }
 
   // Somme SANS filtrer sur le statut, volontairement : une facture annulée
@@ -259,15 +259,15 @@ export function FacturesProjet({
       {!erreurChargement && factures.length === 0 && <p className={`mt-2 ${SECONDAIRE}`}>Aucune facture.</p>}
 
       {factures.length > 0 && (
-        <div className="mt-2 flex flex-col gap-1.5">
+        <div className="mt-2 divide-y divide-gris-clair">
           {factures.map((f) => (
-            <div key={f.id} className="rounded-xl bg-surface px-5 py-4">
+            <div key={f.id} className="py-4">
               <div className="flex min-h-12 items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-carte font-semibold text-ink">
+                  <p className="text-base font-semibold text-ink">
                     {LIBELLE_TYPE[f.type]} n°&nbsp;{f.numero}
                   </p>
-                  <p className={`mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 ${SECONDAIRE}`}>
+                  <p className={`mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 ${SECONDAIRE}`}>
                     <span className="tabular-nums">{new Date(f.date_emission).toLocaleDateString("fr-FR")}</span>
                     {/* Un avoir est créé « émis » : il annule, il ne s'encaisse pas. */}
                     {f.type === "avoir" && f.statut === "emise" ? (
@@ -277,7 +277,7 @@ export function FacturesProjet({
                     )}
                   </p>
                 </div>
-                <p className={`shrink-0 whitespace-nowrap text-section ${MONTANT}`}>{formatEuros(f.total_ttc)}</p>
+                <p className={`shrink-0 whitespace-nowrap text-carte ${MONTANT}`}>{formatEuros(f.total_ttc)}</p>
               </div>
               <div className="-ml-3 flex flex-wrap">
                 <button
@@ -379,8 +379,6 @@ export function FacturesProjet({
       </div>
 
       {afficherFormAcompte && (
-        // Design v3 (24/10) : le champ commun (surface, contour fin) ; « Créer »
-        // en creux, le bouton plein de l'écran reste celui de « Maintenant ».
         <div className="mt-3 flex items-end gap-3">
           <div className="min-w-0 flex-1">
             <label htmlFor={`montant-acompte-${devis.id}`} className={LIBELLE}>
@@ -414,8 +412,8 @@ export function FacturesProjet({
       )}
 
       {afficherFormAcompte && depassement && (
-        <div role="alert" className="mt-3 rounded-xl border border-gris-clair bg-surface p-5 text-ink">
-          <p className="text-carte font-semibold">Attention : cet acompte dépasse le devis.</p>
+        <div role="alert" className={`mt-3 p-4 text-ink ${CREUX}`}>
+          <p className="text-base font-semibold text-alerte-orange">Attention : cet acompte dépasse le devis.</p>
           <p className="mt-1 text-base text-ink">
             Avec lui, {formatEuros(depassement.total)} seront facturés sur un devis de {formatEuros(depassement.plafond)}
             {depassement.deja > 0 ? ` (dont ${formatEuros(depassement.deja)} déjà en acompte)` : ""}. La facture de solde ne sera
@@ -463,7 +461,7 @@ export function FacturesProjet({
                 setQuestion(null);
                 void creerAvoir(id);
               }}
-              className={`${BOUTON_ALERTE} min-h-14 w-full`}
+              className={BOUTON_PLEIN_LARGE}
             >
               Créer l&apos;avoir
             </button>

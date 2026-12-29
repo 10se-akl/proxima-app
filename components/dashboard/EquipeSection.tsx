@@ -6,7 +6,7 @@ import { lireMembership } from "@/lib/organisation";
 import { Field } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Feuille } from "@/components/projet/Feuille";
-import { BOUTON_ALERTE, BOUTON_CLAIR, BOUTON_TEXTE, ERREUR, SECONDAIRE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_TEXTE, BOUTON_TEXTE_DISCRET, ERREUR, SECONDAIRE } from "@/components/ui/recettes";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { lienPartageWhatsApp, messageInvitationEquipe } from "@/lib/messagesClient";
 
@@ -266,9 +266,9 @@ export function EquipeSection() {
     <div className="flex flex-col gap-6">
       <ul className="divide-y divide-gris-clair" aria-label="Équipe">
         {membres.map((m) => (
-          <li key={m.userId} className="flex min-h-[5rem] items-center gap-3 py-3">
+          <li key={m.userId} className="flex min-h-[4.25rem] items-center gap-3 py-3">
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words text-carte font-semibold text-ink">
+              <p className="line-clamp-2 break-words text-base font-semibold text-ink">
                 {m.nom}
                 {m.estMoi ? ", vous" : ""}
               </p>
@@ -277,7 +277,7 @@ export function EquipeSection() {
             {peutGerer && !m.estMoi && !m.estProprietaire && (
               <button
                 type="button"
-                className={BOUTON_ALERTE}
+                className={BOUTON_TEXTE_DISCRET}
                 onClick={() => {
                   setErreurRetrait(null);
                   setARetirer(m);
@@ -289,9 +289,9 @@ export function EquipeSection() {
           </li>
         ))}
         {invitations.map((i) => (
-          <li key={i.id} className="flex min-h-[5rem] flex-wrap items-center gap-x-3 gap-y-1 py-3">
+          <li key={i.id} className="flex min-h-[4.25rem] flex-wrap items-center gap-x-3 gap-y-1 py-3">
             <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 break-words text-carte font-semibold text-ink">
+              <p className="line-clamp-2 break-words text-base font-semibold text-ink">
                 {premierMot(i.prenom)}, {i.expiree ? "invitation expirée" : "en attente"}
               </p>
               <p className={`truncate ${SECONDAIRE}`}>{i.email}</p>
@@ -318,7 +318,7 @@ export function EquipeSection() {
             )}
             <div aria-live="polite" className="w-full empty:hidden">
               {retourInvitation?.id === i.id && (
-                <p className={retourInvitation.erreur ? CLASSE_ALERTE : "text-base font-semibold text-succes"}>{retourInvitation.texte}</p>
+                <p className={retourInvitation.erreur ? CLASSE_ALERTE : "text-sm font-medium text-succes"}>{retourInvitation.texte}</p>
               )}
             </div>
           </li>
@@ -326,7 +326,7 @@ export function EquipeSection() {
       </ul>
 
       {peutGerer && (
-        <form onSubmit={inviter} className="flex flex-col gap-4 border-t-[3px] border-paper pt-7">
+        <form onSubmit={inviter} className="flex flex-col gap-4 border-t border-gris-clair pt-6">
           <h3 className="text-carte font-semibold text-ink">Inviter quelqu&apos;un</h3>
           <Field
             label="Prénom et nom"
@@ -346,11 +346,11 @@ export function EquipeSection() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <p className="text-base text-ink">
+          <p className="text-base text-steel">
             {prenomSaisi ? `${prenomSaisi} verra tout, comme vous : devis, prix, factures.` : PHRASE_PROMESSE}
           </p>
           <div aria-live="polite">{erreurInvitation && <p className={CLASSE_ALERTE}>{erreurInvitation}</p>}</div>
-          <Button type="submit" loading={envoi} className="min-h-14 w-full sm:w-auto">
+          <Button type="submit" loading={envoi} className="w-full sm:w-auto sm:self-start">
             Envoyer l&apos;invitation
           </Button>
         </form>
@@ -380,7 +380,7 @@ export function EquipeSection() {
             : "L'e-mail n'est pas parti. Réessayez « Renvoyer » dans un moment."}
         </p>
         <div className="mt-5 flex flex-col gap-3">
-          <Button onClick={prevenirParWhatsApp} className="min-h-14 w-full">
+          <Button onClick={prevenirParWhatsApp} className="w-full">
             {pret?.prenom ? `Prévenir ${pret.prenom} par WhatsApp` : "Prévenir par WhatsApp"}
           </Button>
           <Button variant="ghost" onClick={() => setPret(null)} className="w-full">

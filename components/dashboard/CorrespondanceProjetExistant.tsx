@@ -2,7 +2,18 @@
 
 import { LABEL_TYPE_CHANTIER } from "@/lib/libellesChantier";
 import { IconeChevron } from "@/components/projet/icones";
-import { BOUTON_PLEIN_LARGE, BOUTON_TEXTE, ERREUR, ETIQUETTE, FORME_ETIQUETTE, SECONDAIRE, TITRE_ECRAN } from "@/components/ui/recettes";
+import {
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  CARTE,
+  ERREUR,
+  GROUPE,
+  LIGNE,
+  OUVRE,
+  SECONDAIRE,
+  SURTITRE,
+  TITRE_ECRAN,
+} from "@/components/ui/recettes";
 
 // ============================================================
 // Audit pré-bêta (09/09), point 🔴 n°1 — extrait de app/dashboard/demandes/
@@ -53,18 +64,18 @@ export function CorrespondanceProjetExistant({
   // (lignes de 64 px), un seul bouton plein, l'autre choix en bouton texte.
   return (
     <div>
-      <span className={`${FORME_ETIQUETTE} ${ETIQUETTE.succes}`}>Client reconnu</span>
-      <h1 className={`mt-3 break-words ${TITRE_ECRAN}`}>
+      <p className={SURTITRE}>Client reconnu</p>
+      <h1 className={`mt-1 ${TITRE_ECRAN}`}>
         {seul ? `C'est ${nom}.` : "Client déjà connu."}
       </h1>
-      <p className={`mt-3 ${SECONDAIRE}`}>
+      <p className="mt-2 text-base text-steel">
         {seul
           ? `Numéro reconnu · ${LABEL_TYPE_CHANTIER[seul.type_chantier] || "projet en cours"}`
           : `${correspondances.length} projets ouverts.`}
       </p>
 
       {extrait?.trim() && (
-        <blockquote className={`mt-6 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-base leading-snug text-ink`}>
+        <blockquote className={`mt-6 px-4 py-3 text-base text-ink sm:px-5 ${CARTE}`}>
           <p className="line-clamp-3 whitespace-pre-line">{extrait.trim()}</p>
         </blockquote>
       )}
@@ -74,27 +85,27 @@ export function CorrespondanceProjetExistant({
           type="button"
           onClick={() => onChoisir(seul.id)}
           disabled={enCours}
-          className={`mt-2 ${BOUTON_PLEIN_LARGE}`}
+          className={`mt-6 ${BOUTON_PLEIN_LARGE}`}
         >
           <span className="block min-w-0 break-words">{enCours ? "Ajout…" : `Ajouter au projet ${seul.nom_client}`}</span>
         </button>
       ) : (
         <>
-          <p className={`mt-6 px-1 ${SECONDAIRE}`}>Ajouter au projet :</p>
-          <ul className={`mt-2 flex flex-col gap-1.5`}>
+          <p className={"mt-8 text-base text-steel"}>Ajouter au projet :</p>
+          <ul className={`mt-3 ${GROUPE}`}>
             {correspondances.map((projet) => (
               <li key={projet.id}>
                 <button
                   type="button"
                   onClick={() => onChoisir(projet.id)}
                   disabled={enCours}
-                  className={`flex min-h-[5rem] w-full items-center gap-3 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-left active:brightness-95 disabled:opacity-60 motion-safe:transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-ink`}
+                  className={`w-full text-left disabled:opacity-60 ${LIGNE} ${OUVRE}`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block break-words text-section font-semibold text-ink">{projet.nom_client}</span>
+                    <span className="block break-words text-base font-semibold text-ink">{projet.nom_client}</span>
                     <span className={`block ${SECONDAIRE}`}>{LABEL_TYPE_CHANTIER[projet.type_chantier] || "Chantier"}</span>
                   </span>
-                  <IconeChevron className="h-7 w-7 shrink-0 text-ink" />
+                  <IconeChevron className="h-5 w-5 shrink-0 text-steel" />
                 </button>
               </li>
             ))}

@@ -273,7 +273,7 @@ export function GraphiqueTemps({
         {ticks.map((t) => (
           <g key={t}>
             <line x1={mg.g} x2={largeur - mg.d} y1={Y(t)} y2={Y(t)} stroke={t === 0 ? "rgb(var(--c-ink) / 0.25)" : "rgb(var(--c-ink) / 0.07)"} />
-            <text x={mg.g - 8} y={Y(t) + 4} textAnchor="end" fontSize={15} fill="rgb(var(--c-steel))" className="tabular-nums">
+            <text x={mg.g - 8} y={Y(t) + 4} textAnchor="end" fontSize={14} fill="rgb(var(--c-steel))" className="tabular-nums">
               {(formatAxe ?? format)(t)}
             </text>
           </g>
@@ -283,7 +283,7 @@ export function GraphiqueTemps({
           <g key={r.jour}>
             <line x1={X(r.jour)} x2={X(r.jour)} y1={mg.h} y2={hauteur - mg.b} stroke={r.fort ? "rgb(var(--c-ink) / 0.1)" : "rgb(var(--c-ink) / 0.04)"} />
             {r.lisible && (
-              <text x={X(r.jour)} y={hauteur - 8} textAnchor="middle" fontSize={15} fill="rgb(var(--c-steel))" fontWeight={r.fort ? 700 : 400}>
+              <text x={X(r.jour)} y={hauteur - 8} textAnchor="middle" fontSize={14} fill="rgb(var(--c-steel))" fontWeight={r.fort ? 700 : 400}>
                 {r.texte}
               </text>
             )}

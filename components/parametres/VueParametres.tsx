@@ -15,8 +15,25 @@ import {
   type FormulaireParametres,
 } from "@/lib/parametres";
 import { IconeChevron } from "@/components/projet/icones";
-import { CLASSE_PAGE_LARGE, EnTetePage } from "@/components/ui/EnTetePage";
-import { AIDE, BOUTON_CLAIR, BOUTON_PLEIN_LARGE, BOUTON_TEXTE, ERREUR, LIBELLE } from "@/components/ui/recettes";
+import { EnTetePage } from "@/components/ui/EnTetePage";
+import {
+  AIDE,
+  BOUTON_CLAIR,
+  BOUTON_PLEIN_LARGE,
+  BOUTON_TEXTE,
+  BOUTON_TEXTE_DISCRET,
+  CARTE,
+  CASE,
+  CREUX,
+  ERREUR,
+  ETIQUETTE,
+  FORME_ETIQUETTE,
+  GROUPE,
+  LIBELLE,
+  LIGNE,
+  OUVRE,
+  PAGE_ETROITE,
+} from "@/components/ui/recettes";
 import { Engagements } from "@/components/confiance/Engagements";
 import { effacerBrouillon, ecrireBrouillon, empreinte, lireBrouillon } from "@/lib/brouillonLocal";
 
@@ -220,24 +237,20 @@ export function VueParametres({
   const piedFormulaire = (
     <div className="mt-6 flex flex-col gap-3">
       {erreur && <p className={`!mt-0 ${ERREUR}`}>{erreur}</p>}
-      {confirme && <p className="text-base font-semibold text-succes">Enregistré. Vos prochains devis l&apos;utiliseront.</p>}
-      {/* Design v3 (24/10) : le seul bouton plein de l'écran (un seul
-          groupe s'ouvre à la fois). */}
-      <button type="submit" disabled={enregistrement} className={`sm:!w-auto sm:self-start sm:px-14 ${BOUTON_PLEIN_LARGE}`}>
+      {confirme && <p className="text-base text-succes">Enregistré. Vos prochains devis l&apos;utiliseront.</p>}
+      <button type="submit" disabled={enregistrement} className={`sm:!w-auto sm:self-start sm:px-8 ${BOUTON_PLEIN_LARGE}`}>
         {enregistrement ? "Enregistrement…" : "Enregistrer"}
       </button>
     </div>
   );
 
   return (
-    // Design v3 (24/10) : la grille commune (16 px de marge sur téléphone,
-    // 20 dès 400 px), les groupes dans une carte groupée.
-    <div className={CLASSE_PAGE_LARGE}>
+    <div className={PAGE_ETROITE}>
       <EnTetePage titre="Paramètres" sousTitre="Votre entreprise, vos devis, votre équipe." />
 
       {retrouve && (
-        <div className="mt-6 rounded-xl border border-gris-clair bg-surface px-5 py-4 text-ink">
-          <p className="text-carte font-semibold leading-snug">Des modifications non enregistrées ont été retrouvées.</p>
+        <div className={`mt-6 px-4 py-3 sm:px-5 ${CARTE}`}>
+          <p className="text-base font-semibold text-ink">Des modifications non enregistrées ont été retrouvées.</p>
           {erreur && !ouvert && <p className={ERREUR}>{erreur}</p>}
           <div className="-ml-3 mt-1 flex flex-wrap">
             <button
@@ -255,7 +268,7 @@ export function VueParametres({
                 setForm(enregistre);
                 setRetrouve(null);
               }}
-              className={`${BOUTON_TEXTE} font-normal`}
+              className={BOUTON_TEXTE_DISCRET}
             >
               Les oublier
             </button>
@@ -263,11 +276,9 @@ export function VueParametres({
         </div>
       )}
 
-      {/* 29/12 (« Le fil ») : un panneau par groupe. Jaune, il reste quelque
-          chose à remplir ; vert pâle, c'est complet. Ouvert, il prend toute
-          la largeur. Le formulaire ne crée pas de boîte (« contents »). */}
-      <div className="-mx-1 mt-6 grid gap-2 sm:mx-0 lg:grid-cols-2">
-      <form ref={formRef} onSubmit={handleSubmit} className="contents">
+      {/* Une carte, une ligne par groupe ; ouvert, il se déplie sur place. */}
+      <div className={`mt-6 sm:mt-8 [&>form]:divide-y [&>form]:divide-gris-clair ${GROUPE}`}>
+      <form ref={formRef} onSubmit={handleSubmit}>
         {groupe(
           "entreprise",
           "Entreprise",
@@ -279,10 +290,10 @@ export function VueParametres({
                 <img
                   src={logoUrl}
                   alt="Logo de l'entreprise"
-                  className="h-24 w-24 rounded-xl bg-white object-contain p-2"
+                  className="h-20 w-20 rounded-[10px] border border-gris-clair bg-white object-contain p-2"
                 />
               ) : (
-                <div className="grid h-24 w-24 place-items-center rounded-xl bg-paper-warm text-center text-sm text-steel">
+                <div className="grid h-20 w-20 place-items-center rounded-[10px] border border-gris-clair bg-paper text-center text-sm text-steel">
                   Aucun logo
                 </div>
               )}
@@ -340,7 +351,7 @@ export function VueParametres({
           "Mentions légales",
           manques.mentions,
           <>
-            <p className="mb-5 max-w-2xl text-base leading-snug text-steel">Imprimées sur chaque devis et chaque facture. À remplir une seule fois.</p>
+            <p className="mb-5 text-base text-steel">Imprimées sur chaque devis et chaque facture. À remplir une seule fois.</p>
             <div className="grid sm:grid-cols-2 gap-5">
               <Field
                 label="Forme juridique"
@@ -408,21 +419,21 @@ export function VueParametres({
                         tva_pct: franchise ? 0 : form.tva_pct === 0 ? 20 : form.tva_pct,
                       });
                     }}
-                    className="h-7 w-7 shrink-0 accent-ink"
+                    className={CASE}
                   />
                   Franchise en base de TVA (art. 293 B du CGI)
                 </label>
               </div>
             </div>
             {estEntrepreneurIndividuel(form.forme_juridique) && (
-              <p className="mt-4 text-base leading-snug text-steel">
+              <p className="mt-4 text-base text-steel">
                 Entrepreneur individuel : la mention « EI » sera ajoutée automatiquement à côté de
                 votre nom, comme la loi l&apos;exige.
               </p>
             )}
 
-            <h3 className="mb-2 mt-9 text-section font-semibold text-ink">Médiateur de la consommation</h3>
-            <p className="mb-5 max-w-2xl text-base leading-snug text-steel">
+            <h3 className="mb-1 mt-8 text-carte font-semibold text-ink">Médiateur de la consommation</h3>
+            <p className="mb-5 text-base text-steel">
               Obligatoire dès que vous travaillez pour des particuliers : vous devez adhérer à un
               médiateur et l&apos;indiquer sur vos devis. Si ce n&apos;est pas encore fait, votre
               fédération professionnelle peut vous en indiquer un.
@@ -449,7 +460,7 @@ export function VueParametres({
           "Assurances",
           manques.assurances,
           <>
-            <p className="mb-5 max-w-2xl text-base leading-snug text-steel">
+            <p className="mb-5 text-base text-steel">
               Obligatoires sur vos devis et vos factures — avec l&apos;assureur <em>et</em> la zone
               couverte. Leur absence est la mention la plus sanctionnée du bâtiment.
             </p>
@@ -517,7 +528,7 @@ export function VueParametres({
               )}
             </div>
             {(ibanVerrouille || bicVerrouille) && (
-              <p className="mt-4 text-base leading-snug text-steel">
+              <p className="mt-4 text-base text-steel">
                 {nomProprietaire ? `Seul ${nomProprietaire} peut les changer.` : "Seule la personne qui a ouvert le compte peut les changer."}
               </p>
             )}
@@ -530,7 +541,7 @@ export function VueParametres({
           "Tarifs",
           0,
           <>
-            <p className="mb-5 max-w-2xl text-base leading-snug text-steel">
+            <p className="mb-5 text-base text-steel">
               Utilisés pour calculer chaque devis, sans IA. Le coût journalier ne s&apos;applique
               qu&apos;au-delà d&apos;une journée de travail sur un même poste ; laissez-le vide pour
               toujours facturer à l&apos;heure.
@@ -615,7 +626,7 @@ export function VueParametres({
           "Conditions générales",
           0,
           <>
-            <p className="mb-5 max-w-2xl text-base leading-snug text-steel">
+            <p className="mb-5 text-base text-steel">
               Chaque nouveau devis part avec ces valeurs — vous pouvez toujours les changer devis par devis.
             </p>
             <div className="grid sm:grid-cols-2 gap-5">
@@ -680,7 +691,7 @@ function ValeurFigee({ libelle, valeur }: { libelle: string; valeur: string }) {
   return (
     <div>
       <p className={LIBELLE}>{libelle}</p>
-      <p className="flex min-h-14 items-center break-all rounded-xl bg-paper-warm px-4 text-base text-ink">
+      <p className={`flex min-h-12 items-center break-all px-3.5 text-base text-ink ${CREUX}`}>
         {valeur}
       </p>
     </div>
@@ -703,34 +714,21 @@ function GroupeReplie({
   surBasculer: () => void;
   children: ReactNode;
 }) {
-  const ton = ouvert
-    ? "bg-surface lg:col-span-2"
-    : manque === null
-      ? "bg-paper"
-      : manque === 0
-        ? "bg-paper"
-        : "bg-paper";
   return (
-    <section id={id} className={`scroll-mt-4 rounded-xl text-ink sm:rounded-xl ${ton}`}>
+    <section id={id} className="scroll-mt-4">
       <h2>
-        <button
-          type="button"
-          onClick={surBasculer}
-          aria-expanded={ouvert}
-          aria-controls={`groupe-${id}`}
-          className={`flex w-full items-center justify-between gap-3 rounded-xl p-5 lg:items-end text-left active:bg-ink/10 sm:rounded-xl sm:p-7 motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-inset focus-visible:ring-ink ${ouvert ? "" : "min-h-[6rem] lg:min-h-[11rem]"}`}
-        >
-          <span className="min-w-0 flex-1">
-            <span className={`block font-semibold ${ouvert ? "text-section" : "text-section"}`}>{titre}</span>
-            {manque !== null && !ouvert && (
-              <span className="mt-2 block text-base font-semibold">{manque === 0 ? "✓ Complet" : `${manque} à compléter`}</span>
-            )}
-          </span>
-          <IconeChevron className={`mb-0.5 h-7 w-7 shrink-0 motion-safe:transition-transform ${ouvert ? "-rotate-90" : "rotate-90"}`} />
+        <button type="button" onClick={surBasculer} aria-expanded={ouvert} aria-controls={`groupe-${id}`} className={`w-full text-left ${LIGNE} ${OUVRE}`}>
+          <span className="min-w-0 flex-1 text-base font-semibold text-ink">{titre}</span>
+          {manque !== null && !ouvert && (
+            <span className={`${FORME_ETIQUETTE} ${manque === 0 ? ETIQUETTE.succes : ETIQUETTE.attention}`}>
+              {manque === 0 ? "Complet" : `${manque} à compléter`}
+            </span>
+          )}
+          <IconeChevron className={`h-5 w-5 shrink-0 text-steel motion-safe:transition-transform ${ouvert ? "-rotate-90" : "rotate-90"}`} />
         </button>
       </h2>
       {ouvert && (
-        <div id={`groupe-${id}`} className="px-5 pb-7 pt-1 sm:px-7 sm:pb-9">
+        <div id={`groupe-${id}`} className="px-4 pb-6 pt-2 sm:px-5">
           {children}
         </div>
       )}

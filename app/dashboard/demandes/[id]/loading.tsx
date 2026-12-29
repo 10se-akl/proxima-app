@@ -1,22 +1,27 @@
 import { Skeleton } from "@/components/ui/Skeleton";
+import { CARTE_PLEINE, PAGE } from "@/components/ui/recettes";
 
-// 29/12 (« Le fil ») : la forme de la fiche, vidée — le panneau du client
-// avec son nom, ses trois boutons, puis le panneau « maintenant ».
+// La forme de la fiche, vidée : le nom du client et ses boutons, puis les
+// cartes.
 export default function ChargementFiche() {
   return (
-    <div className="grid gap-2 px-2 pb-28 pt-1 sm:p-2 sm:pb-16 lg:grid-cols-2" aria-busy="true" aria-label="Chargement">
-      <div className="flex h-[22rem] flex-col justify-between rounded-xl bg-surface p-5 sm:rounded-xl sm:p-8">
-        <div>
-          <Skeleton className="h-14 w-4/5 rounded-xl" />
-          <Skeleton className="mt-3 h-5 w-1/2 rounded-full" />
-        </div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {Array.from({ length: 3 }, (_, i) => (
-            <Skeleton key={i} className="h-20 rounded-xl" />
-          ))}
-        </div>
+    <div className={PAGE} aria-busy="true" aria-label="Chargement">
+      <Skeleton className="h-9 w-56 rounded" />
+      <Skeleton className="mt-3 h-4 w-40 rounded" />
+      <div className="mt-5 flex gap-2">
+        {Array.from({ length: 3 }, (_, i) => (
+          <Skeleton key={i} className="h-12 w-28 rounded-[10px]" />
+        ))}
       </div>
-      <Skeleton className="h-[16rem] rounded-xl sm:rounded-xl lg:h-[22rem]" />
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+        {Array.from({ length: 2 }, (_, i) => (
+          <div key={i} className={CARTE_PLEINE}>
+            <Skeleton className="h-4 w-24 rounded" />
+            <Skeleton className="mt-3 h-6 w-3/4 rounded" />
+            <Skeleton className="mt-6 h-12 w-full rounded-[10px]" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

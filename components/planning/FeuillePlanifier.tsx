@@ -8,7 +8,7 @@ import { vibrer, vibrerEchec } from "@/lib/retour";
 import { IconeCoche } from "@/components/projet/icones";
 import { Feuille } from "@/components/projet/Feuille";
 import { ChoisirJour } from "./ChoisirJour";
-import { BOUTON_PLEIN_LARGE, CHAMP, LIBELLE, puce } from "@/components/ui/recettes";
+import { BOUTON_PLEIN_LARGE, CARTE, CHAMP, LIBELLE, puce } from "@/components/ui/recettes";
 import { chargerCreneauParDefaut, titreParDefaut } from "./creneau";
 import { heure as ecrireHeure } from "@/lib/heure";
 import {
@@ -51,14 +51,13 @@ const PLAGES: Record<Exclude<Plage, "heure">, { libelle: string; heure: string; 
 
 const DUREES = [30, 60, 90, 120, 180, 240];
 
-/** La trace d'un rendez-vous planifié, qui reste jusqu'à ce qu'on quitte l'écran (règle 16).
- *  Design v3 (24/10) : teinte opaque (succes-fond), texte entier sur plusieurs lignes s'il le faut. */
+/** La trace d'un rendez-vous planifié, qui reste jusqu'à ce qu'on quitte l'écran (règle 16). */
 export function TracePlanifie({ texte }: { texte: string | null }) {
   return (
     <div aria-live="polite">
       {texte && (
-        <p className="mb-2 mt-2 flex min-h-12 items-center gap-3 rounded-xl border border-gris-clair bg-surface px-5 py-3.5 text-base font-semibold leading-snug text-ink">
-          <IconeCoche aria-hidden className="h-6 w-6 shrink-0" />
+        <p className={`mb-2 mt-3 flex min-h-12 items-center gap-3 px-4 py-3 text-base text-ink ${CARTE}`}>
+          <IconeCoche aria-hidden className="h-5 w-5 shrink-0 text-succes" />
           <span className="min-w-0">{texte}</span>
         </p>
       )}
@@ -187,12 +186,10 @@ export function FeuillePlanifier({
     }
   }
 
-  // Design v3 (24/10) : les choix rapides en puce() des recettes (creux,
-  // l'actif à l'encre), les champs en CHAMP, un seul plein en bas.
   return (
     <Feuille ouverte={!!projet} titre="Quand ?" surFermer={surFermer}>
-      <div className="flex flex-col gap-3">
-        <p className="text-section font-semibold text-ink">{projet?.nom_client}</p>
+      <div className="flex flex-col gap-4">
+        <p className="text-base text-steel">{projet?.nom_client}</p>
 
         <ChoisirJour
           jour={jour}
@@ -251,8 +248,8 @@ export function FeuillePlanifier({
 
         {/* « Planifier » reste sous le pouce même si la liste des jours fait
             défiler la feuille (360 × 640). */}
-        <div className="sticky bottom-[calc(-1.25rem_-_env(safe-area-inset-bottom))] -mx-5 -mb-[calc(1.25rem_+_env(safe-area-inset-bottom))] bg-paper px-5 pt-3 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">
-          <p aria-live="polite" className="min-h-5 text-base font-semibold text-signal-fonce">
+        <div className="sticky bottom-[calc(-1.25rem_-_env(safe-area-inset-bottom))] -mx-5 -mb-[calc(1.25rem_+_env(safe-area-inset-bottom))] border-t border-gris-clair bg-surface px-5 pt-2 [padding-bottom:calc(1.25rem+env(safe-area-inset-bottom))]">
+          <p aria-live="polite" className="min-h-5 text-sm font-medium text-alerte-orange">
             {erreur}
           </p>
           <button
@@ -261,8 +258,6 @@ export function FeuillePlanifier({
             onClick={() => void planifier()}
             className={`mt-1 py-3 ${BOUTON_PLEIN_LARGE}`}
           >
-            {/* Design v3 (25/10) : la date à confirmer ne disparaît jamais
-                (deux lignes au plus, plus de troncature). */}
             <span className="line-clamp-2 text-center">{enCours ? "…" : `Planifier ${quand} ${resume}`}</span>
           </button>
         </div>

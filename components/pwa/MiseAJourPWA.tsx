@@ -46,10 +46,8 @@ export function MiseAJourPWA() {
 
   return (
     <div className="pwa-carte-entree fixed inset-x-4 top-4 z-50 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[26rem] [top:calc(1rem+env(safe-area-inset-top))]">
-      {/* Design v3 (24/10) : une carte (surface, ombre des feuilles, sans
-          contour ni émoji), le texte en 15 px, un vrai bouton de 48 px. */}
-      <div className="flex items-center gap-3 rounded-xl border border-gris-clair bg-surface py-2 pl-5 pr-2 text-ink ombre-feuille">
-        <p className="min-w-0 flex-1 text-base font-semibold">
+      <div className="flex items-center gap-3 rounded-xl border border-gris-clair bg-surface py-2 pl-4 pr-2 text-ink shadow-feuille">
+        <p className="min-w-0 flex-1 text-base">
           Une nouvelle version de Compyo est disponible.
         </p>
         <button

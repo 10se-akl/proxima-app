@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { libelleMois } from "@/lib/projection/moteur";
-import { CASE, FOCUS, TITRE_CARTE } from "@/components/ui/recettes";
+import { BOUTON_CLAIR, BOUTON_PLEIN, CARTE, CASE, CHAMP_COMPACT, FOCUS, TITRE_CARTE, puce } from "@/components/ui/recettes";
 
 // ============================================================
 // Les petites commandes de /admin/projection (06/10) : un nombre avec son
@@ -11,25 +11,24 @@ import { CASE, FOCUS, TITRE_CARTE } from "@/components/ui/recettes";
 // base (les réglages restent dans le navigateur).
 // ============================================================
 
-export const CHAMP =
-  "min-h-12 w-full rounded-xl bg-paper px-3 text-base tabular-nums text-ink ring-2 ring-inset ring-contour focus:outline-none focus:ring-[3.5px] focus:ring-ink disabled:opacity-60";
+export const CHAMP = `${CHAMP_COMPACT} tabular-nums`;
 /** Le libellé et l'aide d'une commande. */
 export const NOM_CHAMP = "block text-base leading-snug text-ink";
 export const AIDE_CHAMP = "mt-1.5 block text-sm leading-snug text-steel";
 
 export function Section({ titre, resume, ouverte = false, children }: { titre: string; resume?: ReactNode; ouverte?: boolean; children: ReactNode }) {
   return (
-    <details open={ouverte} className="group rounded-xl bg-surface">
-      <summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
+    <details open={ouverte} className={`group ${CARTE}`}>
+      <summary className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 sm:px-5 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
         <span className="min-w-0">
           <span className={`block ${TITRE_CARTE}`}>{titre}</span>
-          {resume && <span className="mt-1 block text-base leading-snug text-steel">{resume}</span>}
+          {resume && <span className="block text-base text-steel">{resume}</span>}
         </span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-7 w-7 shrink-0 text-ink motion-safe:transition-transform group-open:rotate-180">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5 shrink-0 text-steel motion-safe:transition-transform group-open:rotate-180">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </summary>
-      <div className="px-5 pb-6 pt-2 sm:px-6">{children}</div>
+      <div className="border-t border-gris-clair px-4 pb-6 pt-5 sm:px-5">{children}</div>
     </details>
   );
 }
@@ -138,18 +137,12 @@ export function ChoixMois({
   );
 }
 
-const PASTILLE = `inline-flex min-h-12 items-center rounded-full px-4 text-left text-base font-semibold motion-safe:transition-colors ${FOCUS}`;
-/** Un choix parmi plusieurs (durée, zoom, mode) : l'actif à l'encre. */
-export const choix = (actif: boolean) => `${PASTILLE} ${actif ? "bg-ink text-paper" : "bg-paper-warm text-ink sm:hover:bg-ink/20"}`;
+/** Un choix parmi plusieurs (durée, zoom, mode). */
+export const choix = (actif: boolean) => puce(actif);
 
 export function BoutonPetit({ children, onClick, plein = false, titre }: { children: ReactNode; onClick: () => void; plein?: boolean; titre?: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={titre}
-      className={`${PASTILLE} ${plein ? "bg-ink text-paper active:opacity-85" : "text-ink ring-2 ring-inset ring-gris-clair active:bg-ink/15 sm:hover:bg-ink sm:hover:text-paper"}`}
-    >
+    <button type="button" onClick={onClick} title={titre} className={`!px-4 text-left ${plein ? BOUTON_PLEIN : BOUTON_CLAIR}`}>
       {children}
     </button>
   );

@@ -11,7 +11,7 @@ import { IconeChevron, IconeLieu, IconeMessage, IconeTelephone } from "@/compone
 import { useChangerRendezVous } from "./ChangerRendezVous";
 import { changerStatutEvenement, type EvenementAvecProjet } from "./actionsEvenement";
 import { heure } from "@/lib/heure";
-import { BOUTON_TEXTE, ERREUR, GROUPE, TUILE_ACTION } from "@/components/ui/recettes";
+import { BOUTON_TEXTE, BOUTON_TEXTE_DISCRET, CREUX, ERREUR, GROUPE, OUVRE, TUILE_ACTION } from "@/components/ui/recettes";
 
 // ============================================================
 // Ce qu'on peut faire d'un rendez-vous, sur téléphone (refonte 03/10, duel
@@ -26,17 +26,10 @@ import { BOUTON_TEXTE, ERREUR, GROUPE, TUILE_ACTION } from "@/components/ui/rece
 // créneau est libéré. Il reste au menu de la grille de l'ordinateur.
 // ============================================================
 
-// Design v3 (24/10) : les trois gestes en TUILE_ACTION (creux, sans contour) ;
-// un geste impossible (pas de téléphone, pas d'adresse) garde sa place mais
-// en simple trait, sans fond. Les lignes en GROUPE, les gestes rares en
-// BOUTON_TEXTE.
-const TUILE_INACTIVE =
-  "flex min-h-[4rem] flex-col items-center justify-center gap-1 rounded-xl px-2 text-sm font-semibold text-steel ring-1 ring-inset ring-gris-clair";
-// Design v3 (25/10) : « Annuler le rendez-vous » n'est plus un lien
-// souligné : la forme de BOUTON_TEXTE (sans soulignement), en orange foncé
-// parce que le geste défait quelque chose.
-const BOUTON_TEXTE_ALERTE = BOUTON_TEXTE.replace("text-ink ", "text-signal-fonce disabled:opacity-60 ");
-const LIGNE = `flex w-full min-h-14 items-center justify-between gap-3 px-4 text-left text-base font-semibold text-ink active:bg-ink/[0.06] sm:hover:bg-ink/[0.03] motion-safe:transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink`;
+// Trois tuiles, puis des lignes, puis les gestes rares en lien. Un geste
+// impossible (pas de téléphone, pas d'adresse) garde sa place, en creux.
+const TUILE_INACTIVE = `flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 px-2 text-sm font-medium text-steel ${CREUX}`;
+const LIGNE = `flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-base text-ink disabled:opacity-60 ${OUVRE}`;
 
 /** Un titre de feuille tient sur une ligne à 360 px (règle 2). */
 function abreger(texte: string, max: number) {
@@ -92,7 +85,7 @@ export function ActionsRendezVous({
           <div className="grid grid-cols-3 gap-2">
             {telephone ? (
               <a href={`tel:${telephone.replace(/\s/g, "")}`} className={tuile}>
-                <IconeTelephone className="h-5 w-5 text-ink" /> Appeler
+                <IconeTelephone className="h-5 w-5 text-lien" /> Appeler
               </a>
             ) : (
               <span className={tuileInactive} aria-disabled>
@@ -100,7 +93,7 @@ export function ActionsRendezVous({
               </span>
             )}
             <button type="button" onClick={() => setMessageOuvert(true)} className={tuile}>
-              <IconeMessage className="h-5 w-5 text-ink" />
+              <IconeMessage className="h-5 w-5 text-lien" />
               {meteo ? "Prévenir" : "Message"}
             </button>
             {adresse ? (
@@ -110,7 +103,7 @@ export function ActionsRendezVous({
                 rel="noopener noreferrer"
                 className={tuile}
               >
-                <IconeLieu className="h-5 w-5 text-ink" /> Itinéraire
+                <IconeLieu className="h-5 w-5 text-lien" /> Itinéraire
               </a>
             ) : (
               <span className={tuileInactive} aria-disabled>
@@ -123,18 +116,18 @@ export function ActionsRendezVous({
         <div className={`${GROUPE} ${evenement.demande_id ? "mt-3" : ""}`}>
           <button type="button" disabled={enCours} onClick={() => void basculerFait()} className={ligne}>
             {fait ? "Remettre à faire" : "C'est fait"}
-            <IconeChevron className="h-4 w-4 text-steel" />
+            <IconeChevron className="h-5 w-5 text-steel" />
           </button>
           {evenement.demande_id && (
             <Link href={`/dashboard/demandes/${evenement.demande_id}`} className={ligne}>
               Ouvrir le projet
-              <IconeChevron className="h-4 w-4 text-steel" />
+              <IconeChevron className="h-5 w-5 text-steel" />
             </Link>
           )}
           {evenement.statut !== "annule" && (
             <button type="button" disabled={enCours} onClick={changer.ouvrirDeplacer} className={ligne}>
               Déplacer
-              <IconeChevron className="h-4 w-4 text-steel" />
+              <IconeChevron className="h-5 w-5 text-steel" />
             </button>
           )}
         </div>
@@ -150,7 +143,7 @@ export function ActionsRendezVous({
               type="button"
               disabled={enCours}
               onClick={changer.ouvrirAnnuler}
-              className={BOUTON_TEXTE_ALERTE}
+              className={BOUTON_TEXTE_DISCRET}
             >
               Annuler le rendez-vous
             </button>

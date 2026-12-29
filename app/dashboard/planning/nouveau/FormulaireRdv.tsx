@@ -1,6 +1,5 @@
 "use client";
 
-import { PAGE_ETROITE } from "@/components/ui/recettes";
 import { Suspense, useEffect, useId, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -9,13 +8,14 @@ import { getOrganisationId } from "@/lib/organisation";
 import { Avatar } from "@/components/ui/Avatar";
 import {
   BOUTON_CLAIR,
-  BOUTON_ICONE,
   BOUTON_PLEIN_LARGE,
   BOUTON_TEXTE,
   CARTE_PLEINE,
   CHAMP,
   ERREUR,
   LIBELLE,
+  OUVRE,
+  PAGE_ETROITE,
   TITRE_ECRAN,
   puce,
 } from "@/components/ui/recettes";
@@ -61,8 +61,7 @@ function NouvelEvenementForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = createClient();
-  // Les libellés reliés à leurs champs (Design v3, 24/10 : champs natifs
-  // aux recettes CHAMP / LIBELLE au lieu de Field / TextareaField).
+  // Les libellés reliés à leurs champs.
   const idTitre = useId();
   const idDate = useId();
   const idHeure = useId();
@@ -442,12 +441,8 @@ function NouvelEvenementForm() {
           }}
         />
       ) : (
-      // Design v3 (24/10) : le formulaire dans une carte (CARTE_PLEINE), les
-      // choix rapides en puce(), les champs en CHAMP, un seul plein en bas.
-      // Les pastilles de priorité (rouge, orange, vert) devant chaque
-      // chantier sont retirées : de la couleur sans mot, ici sans usage.
-      <div className="mt-6 max-w-2xl sm:mt-9">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-7">
+      <div className={`mt-6 ${CARTE_PLEINE}`}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="flex gap-2" role="group" aria-label="Type">
             <button
               type="button"
@@ -473,7 +468,7 @@ function NouvelEvenementForm() {
             {projetSelectionne && (
               <div className="mb-2 flex items-center gap-2.5">
                 <Avatar nom={projetSelectionne.nom_client || "?"} taille={32} />
-                <span className="min-w-0 flex-1 break-words text-carte font-semibold text-ink">{projetSelectionne.nom_client}</span>
+                <span className="min-w-0 flex-1 break-words text-base font-semibold text-ink">{projetSelectionne.nom_client}</span>
                 <button type="button" onClick={() => setDemandeId("")} className={`shrink-0 ${BOUTON_TEXTE}`}>
                   Retirer
                 </button>
@@ -485,7 +480,7 @@ function NouvelEvenementForm() {
             </button>
 
             {selecteurOuvert && (
-              <div className="mt-2 max-h-80 divide-y divide-gris-clair overflow-y-auto rounded-xl bg-surface">
+              <div className="mt-2 max-h-80 divide-y divide-gris-clair overflow-y-auto rounded-[10px] border border-gris-clair">
                 {projets.length === 0 && (
                   <p className="p-3 text-base text-steel">Aucun projet en cours.</p>
                 )}
@@ -494,7 +489,7 @@ function NouvelEvenementForm() {
                     key={p.id}
                     type="button"
                     onClick={() => choisirProjet(p)}
-                    className="flex min-h-16 w-full items-center gap-3 px-5 text-left text-base font-semibold text-ink active:bg-ink/[0.06] motion-safe:transition-colors sm:hover:bg-ink/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                    className={`flex min-h-14 w-full items-center gap-3 px-4 text-left text-base text-ink ${OUVRE}`}
                   >
                     <Avatar nom={p.nom_client || "?"} taille={28} />
                     {p.nom_client}
@@ -582,11 +577,11 @@ function NouvelEvenementForm() {
                   aria-label="15 minutes de moins"
                   onClick={() => setDureeMinutes((m) => Math.max(15, m - 15))}
                   disabled={dureeMinutes <= 15}
-                  className={`!bg-ink !text-paper text-section font-semibold disabled:opacity-60 ${BOUTON_ICONE}`}
+                  className={`w-12 !px-0 text-carte ${BOUTON_CLAIR}`}
                 >
                   −
                 </button>
-                <span className="min-w-[6rem] text-center text-carte font-semibold tabular-nums text-ink" aria-live="polite">
+                <span className="min-w-[6rem] text-center text-base font-semibold tabular-nums text-ink" aria-live="polite">
                   {dureeMinutes >= 60
                     ? `${Math.floor(dureeMinutes / 60)} h${dureeMinutes % 60 ? ` ${String(dureeMinutes % 60).padStart(2, "0")}` : ""}`
                     : `${dureeMinutes} min`}
@@ -596,7 +591,7 @@ function NouvelEvenementForm() {
                   aria-label="15 minutes de plus"
                   onClick={() => setDureeMinutes((m) => Math.min(1440, m + 15))}
                   disabled={dureeMinutes >= 1440}
-                  className={`!bg-ink !text-paper text-section font-semibold disabled:opacity-60 ${BOUTON_ICONE}`}
+                  className={`w-12 !px-0 text-carte ${BOUTON_CLAIR}`}
                 >
                   +
                 </button>

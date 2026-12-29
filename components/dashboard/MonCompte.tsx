@@ -9,9 +9,9 @@ import { EtatErreur } from "@/components/ui/EtatErreur";
 import { METIERS } from "@/lib/metiers";
 
 // Design v3 (24/10) — les briques de mise en page des sections.
-const SECTION = "py-7 first:pt-0 last:pb-0";
-const TITRE = "mb-2 text-section font-semibold text-ink";
-const TEXTE = "mb-3 text-base leading-relaxed text-steel";
+const SECTION = "py-6 first:pt-0 last:pb-0";
+const TITRE = "mb-1 text-carte font-semibold text-ink";
+const TEXTE = "mb-3 text-base text-steel";
 const CASE = "flex min-h-12 cursor-pointer items-center gap-3 text-base text-ink";
 
 export function MonCompte() {
@@ -241,7 +241,7 @@ export function MonCompte() {
             <Button type="submit" disabled={enregistrementProfil} className="self-start">
               {enregistrementProfil ? "Enregistrement…" : "Enregistrer"}
             </Button>
-            {profilConfirme && <span className="text-base font-semibold text-succes">Enregistré</span>}
+            {profilConfirme && <span className="text-base text-succes">Enregistré</span>}
           </div>
         </form>
       </section>
@@ -316,7 +316,7 @@ export function MonCompte() {
             >
               {enregistrementMdp ? "Enregistrement…" : "Changer le mot de passe"}
             </Button>
-            {mdpConfirme && <span className="text-base font-semibold text-succes">Changé</span>}
+            {mdpConfirme && <span className="text-base text-succes">Changé</span>}
           </div>
         </form>
       </section>

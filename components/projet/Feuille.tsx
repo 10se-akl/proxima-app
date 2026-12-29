@@ -35,6 +35,7 @@ export function Feuille({
   const idTitre = useId();
   const panneau = useRef<HTMLDivElement>(null);
   const retourFocus = useRef<HTMLElement | null>(null);
+  const ouverteA = useRef(0);
   const fermer = useRef(surFermer);
   // Design v3 : le geste « tirer vers le bas » en cours (voir debutGlisser).
   const glisse = useRef<{ y: number; t: number; dy: number } | null>(null);
@@ -42,6 +43,7 @@ export function Feuille({
 
   useEffect(() => {
     if (!ouverte) return;
+    ouverteA.current = performance.now();
     retourFocus.current = document.activeElement as HTMLElement | null;
     const ancienDebordement = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -123,7 +125,20 @@ export function Feuille({
   // rendez-vous du planning), elle doit couvrir tout l'écran quel que soit
   // le parent qui l'appelle.
   return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6" role="presentation">
+    <div
+      className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
+      role="presentation"
+      // 29/12 — Double appui : le second appui tombait sur la feuille à peine
+      // ouverte. Il la refermait aussitôt (« ça n'a rien fait ») ou touchait un
+      // bouton pas encore lu. On l'ignore. `detail` vaut 0 au clavier et pour
+      // un lecteur d'écran : eux ne sont jamais freinés.
+      onClickCapture={(e) => {
+        if (e.detail > 0 && performance.now() - ouverteA.current < 350) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
       <button
         type="button"
         aria-label="Fermer"

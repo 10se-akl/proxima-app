@@ -258,13 +258,13 @@ export function EnTeteProjet({
               <MarquePriorite niveau={priorite} className="!px-4 !py-2.5 !text-[17px]" />
             </div>
             {/* Le nom passe à la ligne plutôt que d'être coupé. */}
-            <h1 className="mt-5 break-words font-display text-[clamp(3.25rem,16vw,7rem)] font-extrabold leading-[0.86] tracking-[-0.055em] text-ink sm:text-[clamp(3.75rem,7.5vw,7rem)] [text-wrap:balance]">
+            <h1 className="mt-5 [overflow-wrap:anywhere] font-display text-[clamp(3.25rem,16vw,7rem)] font-extrabold leading-[0.86] tracking-[-0.055em] text-ink sm:text-[clamp(3.75rem,7.5vw,7rem)] [text-wrap:balance]">
               {nomClient}
             </h1>
             {sousTitre && <p className="mt-4 line-clamp-2 text-[18px] leading-snug text-steel sm:text-[20px]">{sousTitre}</p>}
             {citation && (
               // Ses mots, tels qu'il les a écrits.
-              <p className="mt-5 line-clamp-6 whitespace-pre-line rounded-[24px] rounded-bl-[6px] bg-paper px-5 py-4 text-[19px] leading-[1.4] text-ink">
+              <p className="mt-5 line-clamp-6 whitespace-pre-line [overflow-wrap:anywhere] rounded-[24px] rounded-bl-[6px] bg-paper px-5 py-4 text-[19px] leading-[1.4] text-ink">
                 {citation}
               </p>
             )}

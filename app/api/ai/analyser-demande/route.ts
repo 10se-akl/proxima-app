@@ -46,7 +46,7 @@ Reste concret et orienté métier du bâtiment. Ne propose jamais de prix à ce 
 export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
-  const { demandeId } = await request.json();
+  const { demandeId } = await request.json().catch(() => ({}));
 
   if (!demandeId) {
     return NextResponse.json({ error: "demandeId requis" }, { status: 400 });

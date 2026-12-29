@@ -22,7 +22,7 @@ Réponds uniquement avec le texte du message, sans guillemets, sans formule "Voi
 export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
-  const { demandeId, contexteSupplementaire } = await request.json();
+  const { demandeId, contexteSupplementaire } = await request.json().catch(() => ({}));
 
   if (!demandeId) {
     return NextResponse.json({ error: "demandeId requis" }, { status: 400 });

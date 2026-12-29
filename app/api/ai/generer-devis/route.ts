@@ -123,7 +123,7 @@ Propose entre 3 et 6 postes cohérents avec le métier et la description du proj
 export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
-  const { demandeId } = await request.json();
+  const { demandeId } = await request.json().catch(() => ({}));
 
   if (!demandeId) {
     return NextResponse.json({ error: "demandeId requis" }, { status: 400 });

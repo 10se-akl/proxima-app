@@ -69,7 +69,7 @@ type LigneImport = {
 };
 
 export async function POST(request: NextRequest) {
-  const { lignes } = (await request.json()) as { lignes?: LigneImport[] };
+  const { lignes } = (await request.json().catch(() => ({}))) as { lignes?: LigneImport[] };
 
   if (!lignes || lignes.length === 0) {
     return NextResponse.json({ error: "Rien à importer" }, { status: 400 });

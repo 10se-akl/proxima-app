@@ -573,7 +573,7 @@ export function VueProjet({
           l'analyse et le métier conseillent de vérifier. */}
       <Feuille ouverte={conseilsOuverts} titre="À vérifier avant de chiffrer" surFermer={() => setConseilsOuverts(false)}>
         <p className="sr-only">La demande</p>
-        <p className="sur-client whitespace-pre-line rounded-[24px] rounded-bl-[7px] bg-client px-5 py-4 text-[18px] leading-relaxed text-ink">{projet.description}</p>
+        <p className="sur-client whitespace-pre-line [overflow-wrap:anywhere] rounded-[24px] rounded-bl-[7px] bg-client px-5 py-4 text-[18px] leading-relaxed text-ink">{projet.description}</p>
         {conseils && (
           <div className="mt-7 space-y-7">
             {conseils.infos.length > 0 && <ListeConseils titre="Ce qui manque peut-être" lignes={conseils.infos} />}

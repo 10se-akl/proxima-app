@@ -1,3 +1,4 @@
+import { dateFr } from "@/lib/formatFr";
 import { appelerClaude, parserReponseJSON } from "@/lib/ai/client";
 import type { BrouillonProjet, NiveauConfiance, Priorite, TypeChantier } from "@/types";
 
@@ -94,7 +95,7 @@ export async function preparerBrouillonDepuisTexte(
   texte: string,
   signal?: AbortSignal
 ): Promise<BrouillonProjet> {
-  const dateDuJour = new Date().toLocaleDateString("fr-FR", {
+  const dateDuJour = dateFr(new Date(), {
     weekday: "long",
     year: "numeric",
     month: "long",

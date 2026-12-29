@@ -1,3 +1,4 @@
+import { dateFr, montantFr } from "@/lib/formatFr";
 import type { Candidature } from "@/types";
 import type { BilanMensuel } from "@/lib/bilan-mensuel";
 import { SITE_URL } from "@/lib/site";
@@ -70,7 +71,7 @@ Liste des inscrits : ${SITE_URL}/admin/candidatures`,
 // reste vide et l'envoi est sauté silencieusement — le bilan reste
 // consultable dans l'app, voir app/dashboard/bilan/page.tsx.
 function texteBilanMensuel(bilan: BilanMensuel, prenom: string, urlBilan: string): string {
-  const periode = new Date(bilan.debut).toLocaleDateString("fr-FR", {
+  const periode = dateFr(bilan.debut, {
     month: "long",
     year: "numeric",
   });
@@ -82,7 +83,7 @@ function texteBilanMensuel(bilan: BilanMensuel, prenom: string, urlBilan: string
 
 Voici votre relevé Compyo pour ${periode} :
 
-Montant encaissé via les factures Compyo : ${bilan.montantEncaisse.toFixed(2)} €
+Montant encaissé via les factures Compyo : ${montantFr(bilan.montantEncaisse)}
 Devis envoyés : ${bilan.devisEnvoyes}
 Devis acceptés : ${bilan.devisAcceptes}
 Temps estimé gagné : ${bilan.heuresGagnees} h
@@ -100,7 +101,7 @@ export async function envoyerBilanMensuel(params: {
   const expediteur = process.env.RESEND_FROM_EMAIL;
   if (!process.env.RESEND_API_KEY || !expediteur) return;
 
-  const periode = new Date(params.bilan.debut).toLocaleDateString("fr-FR", {
+  const periode = dateFr(params.bilan.debut, {
     month: "long",
     year: "numeric",
   });

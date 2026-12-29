@@ -20,7 +20,7 @@ import { getOrganisationId } from "@/lib/organisation";
 // ============================================================
 
 export async function POST(request: NextRequest) {
-  const { devisId } = await request.json();
+  const { devisId } = await request.json().catch(() => ({}));
 
   if (!devisId) {
     return NextResponse.json({ error: "devisId requis" }, { status: 400 });

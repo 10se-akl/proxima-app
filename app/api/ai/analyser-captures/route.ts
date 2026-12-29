@@ -1,3 +1,4 @@
+import { dateFr } from "@/lib/formatFr";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { appelerClaudeAvecImages, parserReponseJSON, ErreurIA, reponseErreurIA } from "@/lib/ai/client";
@@ -65,7 +66,7 @@ type Extrait = {
 export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
-  const { images } = (await request.json()) as {
+  const { images } = (await request.json().catch(() => ({}))) as {
     images?: { base64: string; mediaType: string }[];
   };
 
@@ -155,7 +156,7 @@ export async function POST(request: NextRequest) {
     .neq("statut", "termine");
   const projetsActifs = (projetsActifsBrut as ProjetActifLeger[] | null) ?? [];
 
-  const dateDuJour = new Date().toLocaleDateString("fr-FR", {
+  const dateDuJour = dateFr(new Date(), {
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -221,6 +222,8 @@ export async function POST(request: NextRequest) {
       if (extrait.capture_illisible) {
         return { index, erreur: "Aucun texte lisible trouvé sur cette capture." };
       }
+      // Le nom peut manquer malgré la consigne : on ne perd pas la capture.
+      extrait.nom_client = extrait.nom_client?.trim() || "Client à identifier";
       const correspondances = rapprocher(extrait);
       return {
         index,

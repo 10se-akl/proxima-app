@@ -32,7 +32,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     // Design v3 : la barre d'état du téléphone suit, dans l'application.
     // Le site public a ses propres couleurs (« Le fil », 28/12/2026).
     const site = document.documentElement.classList.contains("site-fil");
-    const barre = site ? (nouveau ? "#13181C" : "#FFFFFF") : nouveau ? "#1B2023" : "#F3F2ED";
+    const barre = site ? (nouveau ? "#13181C" : "#FFFFFF") : nouveau ? "#141B18" : "#FFFFFF";
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", barre));
   }
 

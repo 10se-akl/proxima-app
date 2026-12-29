@@ -1,3 +1,4 @@
+import { ajouterMois } from "@/lib/formatFr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Note, ImportanceNote, TypeChantier } from "@/types";
 
@@ -230,8 +231,7 @@ export async function creerRappelRecurrentClient(
     mois: number;
   }
 ): Promise<{ note: Note | null; erreur: string | null }> {
-  const rappelA = new Date();
-  rappelA.setMonth(rappelA.getMonth() + params.mois);
+  const rappelA = ajouterMois(new Date(), params.mois);
   rappelA.setHours(9, 0, 0, 0);
 
   return creerNote(supabase, {
